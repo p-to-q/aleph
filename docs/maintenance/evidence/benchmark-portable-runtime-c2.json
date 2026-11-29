@@ -1,0 +1,138 @@
+{
+  "benchmarkEligible": false,
+  "canonicalAcceptance": {
+    "cleanAtBothEnds": true,
+    "expectedSkips": 4,
+    "fidelityChecks": 42,
+    "leakageChecks": 28,
+    "packageTreeSha256": "be213ca07782f108815bf94264b4d87f48570c29cbe8511f6346e31296bf0cd8",
+    "receiptSha256": "314e821cb026d0391044791795cca7d3253579bc73cdcd7e37b7bdf7d8f7c459",
+    "runtime": {
+      "implementation": "CPython",
+      "python": "3.13.2",
+      "unicode": "15.1.0"
+    },
+    "status": "ok",
+    "testsRun": 543,
+    "unsupportedMetricChecks": 4
+  },
+  "cliVersion": "0.2.0.dev1",
+  "comparabilityStatus": "unproven",
+  "date": "2026-11-29",
+  "evidencePacket": {
+    "bytes": 9950960,
+    "downloadByteEqual": true,
+    "extractedOfflineVerifierPassed": true,
+    "failedAttemptsRetained": true,
+    "manifestSha256": "9e05a4d283b1ea45747d65039cf7fec82eb69ab8ca7a5b2d034aea176638540a",
+    "members": 205,
+    "name": "aleph-bench-portable-c2-371372a-20261129.tar.gz",
+    "offlineVerifier": "verify-evidence.py",
+    "sha256": "f3e64b28b0a6008ad84dc60a02e085a7807e541f86c1b59d22d19f6918be763e",
+    "sourceBundleIncluded": true,
+    "url": "https://github.com/p-to-q/aleph-benchmark/releases/download/v0.2.0.dev1/aleph-bench-portable-c2-371372a-20261129.tar.gz",
+    "verifiedBeforeUpload": true
+  },
+  "hfH2Published": false,
+  "hostedCIGreenConfirmed": false,
+  "hostedQualification": false,
+  "issues": [
+    "https://github.com/p-to-q/aleph-benchmark/issues/42",
+    "https://github.com/p-to-q/aleph/issues/78"
+  ],
+  "linuxAcceptance": {
+    "exactSourceRetested": true,
+    "host": "arm64 Docker amd64 emulation",
+    "nativeExtensionTmpfs": "rw,exec,nosuid,nodev,size=96m",
+    "negativeControls": [
+      "wrong-abi",
+      "wrong-source",
+      "preloaded-provider"
+    ],
+    "network": "none",
+    "platform": "linux/amd64",
+    "positiveLanes": [
+      {
+        "controls": {
+          "preloaded-provider": {
+            "returnCode": 1,
+            "stderrSha256": "37cffd9bd5fb87082f69d4b49919e35f174f632db5333fb7762d3b23dd5f328f",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "runtime-identity": {
+            "returnCode": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdoutSha256": "411abc78e3bff5548de1a32777b09085ee8e57a8b8fab81d0ed0d95ca339aba8"
+          },
+          "wrong-abi": {
+            "returnCode": 1,
+            "stderrSha256": "f5ca8c5f1f8d19f67598d36032389265153b1456c06186cc636ecc03f8b33f64",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wrong-source": {
+            "returnCode": 1,
+            "stderrSha256": "ad76d26ec0060639020c31d05db48bbefd02094146ddb7d9ed619d5813fc9741",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exitCode": 0,
+        "image": "python@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d",
+        "receiptSha256": "c94112c238e770301462334611bc8cc3a0011a2223562741db35dbfa65219f08",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutSha256": "8ca89c5544460490ca5685ee2170a21dec301c2bec29337c2eefde698cc4f2fd",
+        "target": "cp311-linux-x86_64"
+      },
+      {
+        "controls": {
+          "preloaded-provider": {
+            "returnCode": 1,
+            "stderrSha256": "37cffd9bd5fb87082f69d4b49919e35f174f632db5333fb7762d3b23dd5f328f",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "runtime-identity": {
+            "returnCode": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdoutSha256": "848e38207b00984d20d71309a81cd8bec97c6529bbe8ed378634780aab8354e5"
+          },
+          "wrong-abi": {
+            "returnCode": 1,
+            "stderrSha256": "f5ca8c5f1f8d19f67598d36032389265153b1456c06186cc636ecc03f8b33f64",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wrong-source": {
+            "returnCode": 1,
+            "stderrSha256": "ad76d26ec0060639020c31d05db48bbefd02094146ddb7d9ed619d5813fc9741",
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exitCode": 0,
+        "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+        "receiptSha256": "fd14a17513d3dfd333f3a1030bb74d9a2b18705144ec1645b85b40b6506da635",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutSha256": "151b318a8bf01566317b11302477571d92e3fd173bcef6fee9fc495bddbfa9d6",
+        "target": "cp312-linux-x86_64"
+      }
+    ],
+    "pythonAndPipNotBundled": true,
+    "pythonAuditIsNotOsSandbox": true,
+    "status": "ok",
+    "twoBuildsByteIdentical": true
+  },
+  "modelCalls": 0,
+  "nextGate": "https://github.com/p-to-q/aleph/issues/77",
+  "packageFormatVersion": 1,
+  "portablePackageVersion": "0.1.0",
+  "protocolAuthorityCutover": false,
+  "protocolVersion": "0.2.0",
+  "publicRecord": {
+    "bytes": 5473,
+    "downloadByteEqual": true,
+    "sha256": "aebb9db32bd1a75cf77bc55d8dbffeabcb9f0cc660ec8959d4594849b28e6f19",
+    "url": "https://github.com/p-to-q/aleph-benchmark/releases/download/v0.2.0.dev1/aleph-bench-portable-c2-371372a-20261129.json"
+  },
+  "repository": "https://github.com/p-to-q/aleph-benchmark",
+  "schemaVersion": "aleph-bench-portable-c2-acceptance/1",
+  "scope": "C2 exact-runtime package and no-score offline preflight only",
+  "score": null,
+  "sourceCommit": "371372a693f9f7a6df22820b0671b01a5e576663"
+}

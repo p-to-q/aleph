@@ -177,7 +177,9 @@ Near-term research tracks:
 
 ## Current status
 
-Aleph is at `v1.0.3`: a small formal release of the active Next.js launch surface, shared `AlephRun` contract, fixture demos, local MLX evidence traces, a hosted black-box model adapter, and updated MLX runtime framing.
+Aleph is at product `v1.0.5`: a maintenance release of the active Next.js launch surface, shared `AlephRun` contract, fixture demos, local MLX evidence traces, a hosted black-box model adapter, and updated MLX runtime framing.
+
+Current source maintenance and separately versioned benchmark C2/D1 acceptance are tracked in the [November 29 ledger](docs/maintenance/2026-11-29-c2-d1-checkpoint.md). These later source checkpoints do not retag the released product or supply a qualified Kaggle score.
 
 The release is intentionally honest about evidence:
 

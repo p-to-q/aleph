@@ -1,6 +1,6 @@
 {
   "schemaVersion": "aleph-maintenance-release/1",
-  "asOf": "2026-11-27",
+  "asOf": "2026-11-29",
   "repository": "p-to-q/aleph",
   "productVersion": "1.0.5",
   "productTag": "v1.0.5",
@@ -143,6 +143,16 @@
         "downloadVerified": true
       },
       "acceptanceRecord": "docs/maintenance/evidence/benchmark-linux-installed-cli.json"
+    },
+    "c2D1Checkpoint": {
+      "record": "docs/maintenance/evidence/c2d1-platform-checkpoint-20261129.json",
+      "mainCommitAsOf": "f052f36f11048adcecef965e498075aa22d65eef",
+      "cliDistributionVersion": "0.2.0.dev1",
+      "portablePackageVersion": "0.1.0",
+      "referenceProtocolVersion": "0.2.0",
+      "comparabilityStatus": "unproven",
+      "upstream77Complete": false,
+      "qualifiedKaggleScore": null
     }
   },
   "huggingFace": {
@@ -243,13 +253,14 @@
       "installedDistributionQualified": false,
       "protocolAuthorityCutover": false,
       "hostedCIGreenConfirmed": false
-    }
+    },
+    "maintenanceC2D1": "docs/maintenance/2026-11-29-c2-d1-checkpoint.md"
   },
   "publicationGates": [
     "Standalone source authority and portable scorer gates",
     "Exact task-version/run, closed-world archive, raw usage and quota evidence",
     "HF H2 reviewed exact-source CAS release with unauthenticated readback",
-    "A newly authorized diagnostic after versioned null-control compatibility review; #107 remains unresolved."
+    "Formal evaluation requires current #40/#47 research/model/version/budget gates; historical one-shot diagnostics remain consumed and are not scores."
   ],
   "hostedCIObservation": {
     "httpStatus": 422,

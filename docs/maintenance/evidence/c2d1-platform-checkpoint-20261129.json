@@ -1,0 +1,84 @@
+{
+  "benchmarkMain": "f052f36f11048adcecef965e498075aa22d65eef",
+  "branchCleanup": {
+    "archive": {
+      "bytes": 3945767,
+      "downloadByteEqual": true,
+      "name": "aleph-product-branch-archive-c2d1-20261129.bundle",
+      "restoreExample": "git fetch ARCHIVE.bundle refs/remotes/origin/BRANCH:refs/heads/RESTORED_BRANCH",
+      "sha256": "16eff2e94c8c93dc79253fe1985d11337046e7061ae0d7f794f19cbef49f5f79",
+      "url": "https://github.com/p-to-q/aleph/releases/download/v1.0.5/aleph-product-branch-archive-c2d1-20261129.bundle"
+    },
+    "deletedRemoteBranches": 8,
+    "localBranchesOrWorktreesDeleted": false,
+    "receiptSha256": "9da2cde25344589fe9b2d70e71d675acaefee2c8701fbcb8db19a4eb3571611b",
+    "receiptUrl": "https://github.com/p-to-q/aleph/releases/download/v1.0.5/aleph-product-branch-cleanup-c2d1-20261129.json",
+    "record": "docs/maintenance/evidence/product-branch-cleanup-c2d1-20261129.json"
+  },
+  "c2": {
+    "closedIssues": [
+      "p-to-q/aleph-benchmark#42",
+      "p-to-q/aleph#78"
+    ],
+    "mergeCommit": "589c898bdb6484df6745b7a649056d189e72a041",
+    "pullRequest": "https://github.com/p-to-q/aleph-benchmark/pull/52",
+    "record": "docs/maintenance/evidence/benchmark-portable-runtime-c2.json"
+  },
+  "comparabilityStatus": "unproven",
+  "d1": {
+    "mergeCommit": "f052f36f11048adcecef965e498075aa22d65eef",
+    "mergeReadback": {
+      "acceptedHead": "e10bba21a81c9934634acc7894ca0e93bce5df17",
+      "headIsAncestor": true,
+      "headTree": "f3d6beb834cbee3cfc41e61b716188ffe13563fc",
+      "main": "f052f36f11048adcecef965e498075aa22d65eef",
+      "mainTree": "f3d6beb834cbee3cfc41e61b716188ffe13563fc",
+      "mergeTreeEqualsAcceptedHead": true,
+      "observedAt": "2026-11-29T05:00:51.648608+00:00",
+      "pr": 53
+    },
+    "pullRequest": "https://github.com/p-to-q/aleph-benchmark/pull/53",
+    "record": "docs/maintenance/evidence/benchmark-portable-equivalence-d1.json"
+  },
+  "hfH2Published": false,
+  "hostedCIGreenConfirmed": false,
+  "huggingFace": {
+    "disabled": false,
+    "id": "p-to-q/aleph-bench",
+    "lastModified": "2026-11-27T22:05:22.000Z",
+    "private": false,
+    "sha": "5e98afb77c9a21260fa3f6d82c9633450f117f21"
+  },
+  "kaggle": {
+    "formalQualifiedScore": null,
+    "historicalDiagnosticTask": "jahyee/aleph-bench-v0-2-native-numeric-canary-20261128-r5/1",
+    "historicalRunId": 7827813,
+    "historicalRunResult": null,
+    "historicalRunState": "COMPLETED",
+    "modelProxyQuota": {
+      "quotaBalances": [
+        {
+          "quotaUsed": 0.008365500000000026,
+          "refillPeriod": "DAILY",
+          "refillTime": "2026-11-29T12:17:05.230Z",
+          "totalQuotaAllowed": 10
+        },
+        {
+          "quotaUsed": 0.017106499999997027,
+          "refillPeriod": "MONTHLY",
+          "refillTime": "2026-12-26T21:11:26.728Z",
+          "totalQuotaAllowed": 100
+        }
+      ]
+    },
+    "newRuns": 0,
+    "newTaskWrites": 0,
+    "quotaDebitIsBillingEvidence": false,
+    "scope": "read_only_owner_task_run_and_quota_inventory_not_benchmark_attachment_refresh"
+  },
+  "modelCalls": 0,
+  "observedAt": "2026-11-29T04:41:28.142183+00:00",
+  "protocolAuthorityCutover": false,
+  "schemaVersion": "aleph-maintenance-c2d1-checkpoint/1",
+  "upstream77Complete": false
+}

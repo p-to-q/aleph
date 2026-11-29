@@ -45,11 +45,12 @@ Use this file to prevent accidental overpromising.
 
 ## Current release and benchmark surfaces
 
-[Release identities](../release-status.json) bind product 1.0.4 to the separate
+[Release identities](../release-status.json) bind product 1.0.5 to the separate
 standalone benchmark staging checkpoint. The replayable engine lives in
 `search/engine/`; AlephRun remains its selected-view product projection.
 `p-to-q/aleph-benchmark` owns ongoing source extraction and offline acceptance;
-its protocol/package 0.2.0 is still staging. HF `p-to-q/aleph-bench` is the
+its protocol/scorer is 0.2.0, CLI candidate is 0.2.0.dev1 and portable C2 package is
+0.1.0. C2 and D1 passed offline acceptance; full equivalence #77 remains open. HF `p-to-q/aleph-bench` is the
 historical M0/v0.1 mock dataset; Kaggle `jahyee/aleph-bench` is the long-lived
 execution entry. Neither surface is upgraded to qualified v0.2 merely by a
-product version bump. See the [maintenance ledger](maintenance/2026-11-27-closeout.md).
+product version bump. See the [current maintenance ledger](maintenance/2026-11-29-c2-d1-checkpoint.md).
