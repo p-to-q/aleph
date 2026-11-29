@@ -1,0 +1,98 @@
+{
+  "archive": {
+    "bytes": 3945767,
+    "downloadByteEqual": true,
+    "name": "aleph-product-branch-archive-c2d1-20261129.bundle",
+    "restoreExample": "git fetch ARCHIVE.bundle refs/remotes/origin/BRANCH:refs/heads/RESTORED_BRANCH",
+    "sha256": "16eff2e94c8c93dc79253fe1985d11337046e7061ae0d7f794f19cbef49f5f79",
+    "url": "https://github.com/p-to-q/aleph/releases/download/v1.0.5/aleph-product-branch-archive-c2d1-20261129.bundle"
+  },
+  "branches": [
+    {
+      "disposition": "ancestor",
+      "exitCode": 0,
+      "name": "codex/installed-cli-evidence-followup",
+      "sha": "109caff36b1ccf3c184368e3b0bcec3fda4c27df",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/installed-cli-evidence-followup\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "patch-equivalent",
+      "exitCode": 0,
+      "name": "codex/issue-29-complete-license",
+      "sha": "13cd830d6a90049df36ce3e865845fd6b75dff0a",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/issue-29-complete-license\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "ancestor",
+      "exitCode": 0,
+      "name": "codex/linux-qualification-release",
+      "sha": "9d0c69d258bbdc0ef6874062f28be34457d809f2",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/linux-qualification-release\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "ancestor",
+      "exitCode": 0,
+      "name": "codex/platform-metadata-sync",
+      "sha": "208d9874c737dd63a100e80ea0c3784e154ab711",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/platform-metadata-sync\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "ancestor",
+      "exitCode": 0,
+      "name": "codex/publication-handoff-reconciliation",
+      "sha": "932c32c31a6a63676a77ebc6608d9f0381e3e84b",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/publication-handoff-reconciliation\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "ancestor",
+      "exitCode": 0,
+      "name": "codex/publication-readback-reconciliation",
+      "sha": "19962734d446b859a8ab0decfbfec031b55e4a0e",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/publication-readback-reconciliation\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "patch-equivalent",
+      "exitCode": 0,
+      "name": "fix/frozen-config-strict-canonical",
+      "sha": "ec494d66708900baf4b5252e012b3df04487da80",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         fix/frozen-config-strict-canonical\n",
+      "stdout": ""
+    },
+    {
+      "disposition": "superseded-by-accepted-next-16.4.6",
+      "exitCode": 0,
+      "name": "dependabot/npm_and_yarn/next-16.2.7",
+      "sha": "28c35ec8dfe6fc17fd04a56c20df0eb02c953225",
+      "status": "deleted",
+      "stderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         dependabot/npm_and_yarn/next-16.2.7\n",
+      "stdout": ""
+    }
+  ],
+  "date": "2026-11-29T04:57:22.945416+00:00",
+  "localBranchesOrWorktreesDeleted": false,
+  "mainAfter": "3fd9ba3d8e8500d04f034b7715bbbc8e680a581c",
+  "mainBefore": "3fd9ba3d8e8500d04f034b7715bbbc8e680a581c",
+  "remainingRemoteHeads": {
+    "refs/heads/benchmark/source-v0.1": "ecc3badb3cedeb659dd4a47c8664e725f4d57232",
+    "refs/heads/benchmark/source-v0.2": "43fa15de044efeb0e46ffba115809faa0d94ca79",
+    "refs/heads/codex/issue-38-unicode-proof": "a44218f5e4a8a0afc92afd08d96f92f57c1ab1f9",
+    "refs/heads/codex/mlx-canary": "2f454bbc5e20b9e105e98784c61208999191dca0",
+    "refs/heads/fix/compare-recorded-whole-prompt-tokens": "c0002510180b16b9eb7733ee337f9f3114cce29d",
+    "refs/heads/main": "3fd9ba3d8e8500d04f034b7715bbbc8e680a581c"
+  },
+  "schemaVersion": "aleph-product-branch-cleanup/1",
+  "status": "ok"
+}

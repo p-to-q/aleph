@@ -1,0 +1,42 @@
+{
+  "ambientNegativeControls": 2,
+  "archive": {
+    "bytes": 4097643,
+    "name": "aleph-bench-portable-d1-96446c8-20261129.tar.gz",
+    "sha256": "17ee03c63f356da7017b2c6f9dc2765399f9b53540e3b4c50ff259f0b16bf58b",
+    "url": "https://github.com/p-to-q/aleph-benchmark/releases/download/v0.2.0.dev1/aleph-bench-portable-d1-96446c8-20261129.tar.gz"
+  },
+  "canonicalTests": 563,
+  "codePointsPerLane": 1114112,
+  "comparabilityStatus": "unproven",
+  "date": "2026-11-29",
+  "expectedSkips": 4,
+  "frozenPackageSha256": "be213ca07782f108815bf94264b4d87f48570c29cbe8511f6346e31296bf0cd8",
+  "hostExecution": "local Docker Linux amd64 emulated on macOS arm64; not hosted CI",
+  "independentCloneTests": 563,
+  "manifestSha256": "b65fc1053badeea25ebbfcb12e3d189a523c5eab9cc814a639927ddb07aa6ada",
+  "mismatchedShardOperations": 0,
+  "modelCalls": 0,
+  "mutationControlsRejected": 8,
+  "operationsPerShard": 9,
+  "positiveLanes": 3,
+  "publicReadback": {
+    "archiveAndReceiptByteEqual": true,
+    "archiveMembers": 965,
+    "date": "2026-11-29",
+    "offlinePacketVerifierExitCode": 0
+  },
+  "publicReceipt": {
+    "bytes": 1252,
+    "sha256": "ebd12a04ffa9c755ca904e5908b95983ced1c7cb0e77f8efadf3ce120cb24199",
+    "url": "https://github.com/p-to-q/aleph-benchmark/releases/download/v0.2.0.dev1/aleph-bench-portable-d1-96446c8-20261129.json"
+  },
+  "schemaVersion": "aleph-d1-public-acceptance/1",
+  "score": null,
+  "shardsPerLane": 272,
+  "sourceCommit": "96446c8f4b68a61248a1f123cb58d9c178db914e",
+  "sourceSnapshotSha256": "aeafd920d3a2b2c46d65da14cefd669d43b73597b527830ac952bf56e0249e73",
+  "standaloneSourceAuthorityCutover": false,
+  "status": "accepted_offline_domain_only",
+  "upstream77Complete": false
+}
