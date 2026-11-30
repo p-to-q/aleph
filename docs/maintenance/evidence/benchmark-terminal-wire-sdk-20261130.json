@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "aleph-benchmark-terminal-wire-source-checkpoint/1",
+  "observedAtUtc": "2026-11-30T02:27:21Z",
+  "repository": "p-to-q/aleph-benchmark",
+  "merge": {
+    "pullRequest": 68,
+    "url": "https://github.com/p-to-q/aleph-benchmark/pull/68",
+    "mergedAtUtc": "2026-11-30T01:23:25Z",
+    "acceptedHead": "b1e9277ac68bb8e1a2dd8a9ba8b273d555c18c90",
+    "acceptedHeadTreeOid": "8a5f78c181f3007db554ec3459645a998081e58c",
+    "mergedMainCommit": "f20964aa7d845db3fa966c0b1ea1df7e44d32724",
+    "mergedTreeEqualsAcceptedHead": true,
+    "remoteTopicBranchRemovedAfterMerge": true
+  },
+  "versionAxes": {
+    "product": "1.0.5",
+    "cli": "0.2.0.dev1",
+    "protocol": "0.2.0",
+    "scorerPackage": "0.2.0",
+    "portableRuntimePackage": "0.1.0",
+    "historicalHfMock": "0.1.0",
+    "authorityCutover": false,
+    "hfH2Published": false
+  },
+  "offlineAcceptance": {
+    "record": "https://github.com/p-to-q/aleph-benchmark/blob/f20964aa7d845db3fa966c0b1ea1df7e44d32724/docs/evidence/2026-11-30-terminal-wire-acceptance.json",
+    "recordSha256": "29c6805b18e23f62d9b618b176d838feb0599ed659f802e45ad2a99d85fa6b59",
+    "testedSourceCommit": "9d9018c039d9d85171f0f0ce4a9b5fb33ea9a1d5",
+    "testedSourceTreeOid": "2c0c71bb550c4a1ebbb84d669c7f43de1b60a745",
+    "runtime": {
+      "implementation": "CPython",
+      "python": "3.13.2",
+      "unicode": "15.1.0"
+    },
+    "testsRun": 697,
+    "expectedSkips": 4,
+    "modelCalls": 0,
+    "packageTreeSha256": "be213ca07782f108815bf94264b4d87f48570c29cbe8511f6346e31296bf0cd8",
+    "scorerConformance": {
+      "fidelityChecks": 42,
+      "leakageChecks": 28,
+      "unsupportedMetricChecks": 4
+    },
+    "hostedCIGreenConfirmed": false
+  },
+  "terminalWireReplay": {
+    "record": "https://github.com/p-to-q/aleph-benchmark/blob/f20964aa7d845db3fa966c0b1ea1df7e44d32724/docs/evidence/2026-11-30-terminal-wire-sdk-offline.json",
+    "recordSha256": "2407f58d316f3e78751ade2e07b365385857fae66e71515747ee7f529e5eb8c8",
+    "rawReceipt": "https://github.com/p-to-q/aleph-benchmark/blob/f20964aa7d845db3fa966c0b1ea1df7e44d32724/scripts/kaggle-evidence/2026-11-30-terminal-wire-offline.json",
+    "rawReceiptSha256": "363120c9fdbe9f773c584f4807434d460a636bd72d9b0f2efb97138fb1df251b",
+    "mockCases": 7,
+    "externalNetworkRequests": 0,
+    "modelCalls": 0,
+    "rawResponseBytesPreserved": true,
+    "emptyNullAndMissingTerminationDistinguished": true,
+    "incompleteTerminationRejected": true,
+    "providerVersusProxyAttribution": "unknown"
+  },
+  "hostedSourceWorkflow": {
+    "targetMain": "e0dae63c9ddeb21d103776ffb3c6b361b748fe50",
+    "workflow": "source-parity.yml",
+    "httpStatus": 422,
+    "reason": "Actions has been disabled for this user",
+    "repositoryAndWorkflowEnabled": true,
+    "workflowRunsCreated": 0,
+    "accountSettingsChanged": false,
+    "hostedCIGreenConfirmed": false
+  },
+  "priorKaggleTaskReadback": {
+    "observedAtUtc": "2026-11-30T02:07:12.347255Z",
+    "taskUrl": "https://www.kaggle.com/benchmarks/tasks/jahyee/aleph-bench-v0-2-formal-900-20261129-r2/1",
+    "taskVersion": 1,
+    "visibility": "private",
+    "taskState": "errored",
+    "runId": 7849529,
+    "runCount": 1,
+    "runState": "errored",
+    "score": null,
+    "priorTerminalReceipt": "docs/maintenance/evidence/benchmark-r2-terminal-failure-20261130.json",
+    "oneShotAuthorizationConsumed": true,
+    "noRetryOrSecondModelCallInThisSync": true
+  },
+  "thisSync": {
+    "kaggleWrites": 0,
+    "newTaskCreations": 0,
+    "modelCalls": 0,
+    "hfWrites": 0,
+    "benchmarkAttachmentWrites": 0,
+    "qualifiedPublicScore": false
+  }
+}
