@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "aleph-recoverable-branch-closeout/1",
+  "observedAtUtc": "2026-11-30T00:38:44.567382+00:00",
+  "repository": "p-to-q/aleph",
+  "planCommit": "92fc3713f6996af3bcbc88f62b6a94cc12f904c2",
+  "state": "remote_heads_deleted_and_verified",
+  "mainAtDeletion": "549d469e6e429b327ab9d388cddefdb085236981",
+  "targets": [
+    {
+      "branch": "codex/maintenance-c2-d1-checkpoint",
+      "sha": "b20a3be7f7729587b2029ed79da182470600f0fd",
+      "disposition": "merged PR 170; tip is an ancestor of main",
+      "remoteDeleted": true
+    },
+    {
+      "branch": "codex/terminal-kaggle-checkpoint-20261130",
+      "sha": "4fa3ef07fe48ef04874c7bbb34dc1d55fef5075d",
+      "disposition": "merged PR 171; tip is an ancestor of main, merge tree equals accepted source",
+      "remoteDeleted": true
+    },
+    {
+      "branch": "fix/compare-recorded-whole-prompt-tokens",
+      "sha": "c0002510180b16b9eb7733ee337f9f3114cce29d",
+      "disposition": "superseded by PR 155; all original raw-summary tests retained plus malformed-count guard; not patch-id or ancestor equivalence",
+      "remoteDeleted": true
+    }
+  ],
+  "reviewedPullRequests": {
+    "155": {
+      "baseRefName": "main",
+      "headRefOid": "0a1c57aab202156ab72b184920de6c4caaae00a5",
+      "mergeCommit": {
+        "oid": "5036af8c6fcc4f6733039c859ebbdbf17115f2c5"
+      },
+      "mergedAt": "2026-11-26T19:55:11Z",
+      "number": 155,
+      "state": "MERGED",
+      "url": "https://github.com/p-to-q/aleph/pull/155"
+    },
+    "170": {
+      "baseRefName": "main",
+      "headRefOid": "b20a3be7f7729587b2029ed79da182470600f0fd",
+      "mergeCommit": {
+        "oid": "cd0964b075d89d665bf87e992239c1b3f1e08a5e"
+      },
+      "mergedAt": "2026-11-29T05:06:07Z",
+      "number": 170,
+      "state": "MERGED",
+      "url": "https://github.com/p-to-q/aleph/pull/170"
+    },
+    "171": {
+      "baseRefName": "main",
+      "headRefOid": "4fa3ef07fe48ef04874c7bbb34dc1d55fef5075d",
+      "mergeCommit": {
+        "oid": "549d469e6e429b327ab9d388cddefdb085236981"
+      },
+      "mergedAt": "2026-11-30T00:26:52Z",
+      "number": 171,
+      "state": "MERGED",
+      "url": "https://github.com/p-to-q/aleph/pull/171"
+    }
+  },
+  "archive": {
+    "releaseTag": "v1.0.5",
+    "assetId": 810458337,
+    "name": "aleph-maintainer-branch-archive-20261130.bundle",
+    "url": "https://github.com/p-to-q/aleph/releases/download/v1.0.5/aleph-maintainer-branch-archive-20261130.bundle",
+    "bytes": 3968107,
+    "sha256": "c6f05e46199b4afd4457bb24ff3b6d087969538d14b34274c9066ca962315e8b",
+    "originalBundleVerified": true,
+    "downloadedBytesEqualOriginal": true,
+    "restoredFromDownloadedAsset": true,
+    "restoredRefs": {
+      "refs/remotes/origin/codex/maintenance-c2-d1-checkpoint": "b20a3be7f7729587b2029ed79da182470600f0fd",
+      "refs/remotes/origin/codex/terminal-kaggle-checkpoint-20261130": "4fa3ef07fe48ef04874c7bbb34dc1d55fef5075d",
+      "refs/remotes/origin/fix/compare-recorded-whole-prompt-tokens": "c0002510180b16b9eb7733ee337f9f3114cce29d"
+    },
+    "unauthenticatedReadback": {
+      "observedAtUtc": "2026-11-30T00:38:36.473238+00:00",
+      "url": "https://github.com/p-to-q/aleph/releases/download/v1.0.5/aleph-maintainer-branch-archive-20261130.bundle",
+      "authenticationSupplied": false,
+      "httpStatus": 200,
+      "bytes": 3968107,
+      "sha256": "c6f05e46199b4afd4457bb24ff3b6d087969538d14b34274c9066ca962315e8b"
+    }
+  },
+  "deleteCommand": [
+    "git",
+    "push",
+    "--atomic",
+    "--force-with-lease=refs/heads/codex/maintenance-c2-d1-checkpoint:b20a3be7f7729587b2029ed79da182470600f0fd",
+    "--force-with-lease=refs/heads/codex/terminal-kaggle-checkpoint-20261130:4fa3ef07fe48ef04874c7bbb34dc1d55fef5075d",
+    "--force-with-lease=refs/heads/fix/compare-recorded-whole-prompt-tokens:c0002510180b16b9eb7733ee337f9f3114cce29d",
+    "origin",
+    ":refs/heads/codex/maintenance-c2-d1-checkpoint",
+    ":refs/heads/codex/terminal-kaggle-checkpoint-20261130",
+    ":refs/heads/fix/compare-recorded-whole-prompt-tokens"
+  ],
+  "deleteExitCode": 0,
+  "deleteStderr": "To https://github.com/p-to-q/aleph.git\n - [deleted]         codex/maintenance-c2-d1-checkpoint\n - [deleted]         codex/terminal-kaggle-checkpoint-20261130\n - [deleted]         fix/compare-recorded-whole-prompt-tokens\n",
+  "atomic": true,
+  "exactShaLeases": true,
+  "remoteHeadsAfter": {
+    "refs/heads/benchmark/source-v0.1": "ecc3badb3cedeb659dd4a47c8664e725f4d57232",
+    "refs/heads/benchmark/source-v0.2": "43fa15de044efeb0e46ffba115809faa0d94ca79",
+    "refs/heads/codex/issue-38-unicode-proof": "a44218f5e4a8a0afc92afd08d96f92f57c1ab1f9",
+    "refs/heads/codex/mlx-canary": "2f454bbc5e20b9e105e98784c61208999191dca0",
+    "refs/heads/main": "549d469e6e429b327ab9d388cddefdb085236981"
+  },
+  "localBranchesDeleted": 0,
+  "worktreesRemoved": 0,
+  "newTaskCreates": 0,
+  "newModelCalls": 0,
+  "productOrProtocolVersionChanged": false
+}
