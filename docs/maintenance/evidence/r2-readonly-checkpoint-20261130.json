@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "aleph-r2-readonly-public-checkpoint/1",
+  "observedAtUtc": "2026-11-30T00:38:00.970326+00:00",
+  "privateReadbackReceiptSha256": "b172cf298730996ecc3d23fcc0148a7f63c96f99c2ad39b2201e3733c05718e1",
+  "taskIdentity": {
+    "ownerSlug": "jahyee",
+    "taskSlug": "aleph-bench-v0-2-formal-900-20261129-r2",
+    "versionNumber": 1
+  },
+  "creationState": "BENCHMARK_TASK_VERSION_CREATION_STATE_ERRORED",
+  "public": false,
+  "backingNotebookPublished": false,
+  "sourceKernelId": 148400258,
+  "totalResults": 1,
+  "nextPageToken": null,
+  "run": {
+    "id": 7849529,
+    "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+    "startTime": "2026-11-29T20:53:17.551Z",
+    "endTime": "2026-11-29T21:05:18.925Z",
+    "modelVersionSlug": "gemini-3.8-flash",
+    "result": null
+  },
+  "quota": {
+    "quotaBalances": [
+      {
+        "quotaUsed": 0.2008170000000007,
+        "totalQuotaAllowed": 10,
+        "refillPeriod": "DAILY",
+        "refillTime": "2026-11-30T18:31:19.943Z"
+      },
+      {
+        "quotaUsed": 0.2183134999999936,
+        "totalQuotaAllowed": 100,
+        "refillPeriod": "MONTHLY",
+        "refillTime": "2026-12-26T21:11:26.728Z"
+      }
+    ]
+  },
+  "dispatchJournalSha256Before": "fa3063dc7bf2dcb88685a7986b6bbb84b837eee31968c943a76dcc5af8eb77ec",
+  "dispatchJournalSha256After": "fa3063dc7bf2dcb88685a7986b6bbb84b837eee31968c943a76dcc5af8eb77ec",
+  "journalUnchanged": true,
+  "taskCreates": 0,
+  "explicitRunCalls": 0,
+  "modelCalls": 0,
+  "newDispatchAuthorized": false,
+  "publicationEligible": false,
+  "qualifiedNumericScore": null
+}

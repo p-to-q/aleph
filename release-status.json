@@ -291,7 +291,8 @@
       "hostedCIGreenConfirmed": false
     },
     "maintenanceC2D1": "docs/maintenance/2026-11-29-c2-d1-checkpoint.md",
-    "maintenanceTerminalKaggle": "docs/maintenance/2026-11-30-terminal-kaggle-checkpoint.md"
+    "maintenanceTerminalKaggle": "docs/maintenance/2026-11-30-terminal-kaggle-checkpoint.md",
+    "maintenanceBranchCloseout": "docs/maintenance/2026-11-30-recoverable-branch-closeout.md"
   },
   "publicationGates": [
     "Standalone source authority and portable scorer gates",
