@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "aleph-terminal-kaggle-maintenance-checkpoint/1",
+  "observedAtUtc": "2026-11-30T00:22:21.587975+00:00",
+  "scope": "read_only_platform_reconciliation_and_offline_software_evidence",
+  "product": {
+    "version": "1.0.5",
+    "healthUrl": "https://aleph.ptoq.io/health",
+    "observedAtUtc": "2026-11-30T00:21:36.949182+00:00",
+    "httpStatus": 200,
+    "health": {
+      "status": "ok",
+      "version": "1.0.5",
+      "modes": [
+        "fixture",
+        "hosted_black_box"
+      ],
+      "search_modes": [
+        "fixture",
+        "hosted_black_box"
+      ],
+      "default_model": "deepseek-v4-pro",
+      "hosted_primary_model": "deepseek-v4-pro",
+      "hosted_black_box_configured": true,
+      "hosted_fallback_model": "qwen3.6-27b-nothinking",
+      "hosted_fallback_configured": true
+    },
+    "responseSha256": "f8bf6055edcfe6626396e9a88d86faff527a062a2d8af0a29565abc290dd9f60",
+    "scope": "health_only_not_new_model_or_browser_acceptance"
+  },
+  "benchmark": {
+    "repository": "p-to-q/aleph-benchmark",
+    "mainCommit": "e0dae63c9ddeb21d103776ffb3c6b361b748fe50",
+    "pullRequest": 67,
+    "acceptedHead": "57fe3e2df9054ceee5d77a7d2ee8b9354d5532a3",
+    "mergeTreeByteEqual": true,
+    "productVersion": "1.0.5",
+    "cliDistributionVersion": "0.2.0.dev1",
+    "protocolVersion": "0.2.0",
+    "scorerPackageVersion": "0.2.0",
+    "portableRuntimePackageVersion": "0.1.0",
+    "testsRun": 695,
+    "expectedSkips": 4,
+    "hostedCIGreenConfirmed": false,
+    "protocolAuthorityCutover": false
+  },
+  "sourceReceipts": {
+    "benchmark-r2-terminal-failure-20261130.json": {
+      "path": "docs/maintenance/evidence/benchmark-r2-terminal-failure-20261130.json",
+      "sha256": "ceb90341c1365a5fc4303446bf59d70f109f983cbc88e9c78c89b62fde920e6d",
+      "sourceRepository": "p-to-q/aleph-benchmark",
+      "sourceCommit": "e0dae63c9ddeb21d103776ffb3c6b361b748fe50",
+      "sourcePath": "docs/evidence/2026-11-30-kaggle-formal-900-r2-terminal-failure.json"
+    },
+    "benchmark-proof-release-d4-20261130.json": {
+      "path": "docs/maintenance/evidence/benchmark-proof-release-d4-20261130.json",
+      "sha256": "41b15f480618e200d90e635c7db26171e2c1321eee6cf269044e8052ecebe5e5",
+      "sourceRepository": "p-to-q/aleph-benchmark",
+      "sourceCommit": "e0dae63c9ddeb21d103776ffb3c6b361b748fe50",
+      "sourcePath": "docs/evidence/2026-11-29-portable-proof-release-d4.json"
+    },
+    "benchmark-cp31216-hosted-20261130.json": {
+      "path": "docs/maintenance/evidence/benchmark-cp31216-hosted-20261130.json",
+      "sha256": "f5e17c1fcc96284b4fb56a0229a01080a1b39017815390e895e3f2512205c5a4",
+      "sourceRepository": "p-to-q/aleph-benchmark",
+      "sourceCommit": "e0dae63c9ddeb21d103776ffb3c6b361b748fe50",
+      "sourcePath": "docs/evidence/2026-11-29-kaggle-cp31216-hosted.json"
+    },
+    "benchmark-r2-canonical-acceptance-20261130.json": {
+      "path": "docs/maintenance/evidence/benchmark-r2-canonical-acceptance-20261130.json",
+      "sha256": "f3187baf53bf2f00b8d3dfde1e9a0b9df25f4b2fee9b5d72e6623f9b8e3d3627",
+      "testedCommit": "57fe3e2df9054ceee5d77a7d2ee8b9354d5532a3",
+      "mergeTreeByteEqual": true
+    }
+  },
+  "kaggle": {
+    "observedAtUtc": "2026-11-30T00:09:47.395455+00:00",
+    "task": {
+      "ownerSlug": "jahyee",
+      "taskSlug": "aleph-bench-v0-2-formal-900-20261129-r2",
+      "versionNumber": 1
+    },
+    "sourceKernelId": 148400258,
+    "creationState": "BENCHMARK_TASK_VERSION_CREATION_STATE_ERRORED",
+    "public": false,
+    "backingNotebookPublished": false,
+    "runs": [
+      {
+        "id": 7849529,
+        "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+        "startTime": "2026-11-29T20:53:17.551Z",
+        "endTime": "2026-11-29T21:05:18.925Z",
+        "modelVersionSlug": "gemini-3.8-flash",
+        "result": null,
+        "taskSlug": {
+          "ownerSlug": "jahyee",
+          "taskSlug": "aleph-bench-v0-2-formal-900-20261129-r2",
+          "versionNumber": 1
+        }
+      }
+    ],
+    "totalResults": 1,
+    "nextPageToken": null,
+    "capturedResponses": 129,
+    "qualifiedResponses": 128,
+    "expectedResponses": 900,
+    "terminalFinishReason": "",
+    "observedUsageUsd": 0.1951995,
+    "usageIsAllowanceDebitNotInvoice": true,
+    "quota": {
+      "quotaBalances": [
+        {
+          "quotaUsed": 0.2008170000000007,
+          "totalQuotaAllowed": 10,
+          "refillPeriod": "DAILY",
+          "refillTime": "2026-11-30T18:31:19.943Z"
+        },
+        {
+          "quotaUsed": 0.2183134999999936,
+          "totalQuotaAllowed": 100,
+          "refillPeriod": "MONTHLY",
+          "refillTime": "2026-12-26T21:11:26.728Z"
+        }
+      ]
+    },
+    "dispatchJournalSha256": "fa3063dc7bf2dcb88685a7986b6bbb84b837eee31968c943a76dcc5af8eb77ec",
+    "journalUnchanged": true,
+    "runAuthorizationConsumed": true,
+    "retryOrRerun": false,
+    "furtherModelRunAuthorized": false,
+    "score": null,
+    "publicationEligible": false,
+    "providerRevision": null,
+    "providerEffectiveDecoding": null
+  },
+  "huggingFace": {
+    "dataset": "p-to-q/aleph-bench",
+    "observedAtUtc": "2026-11-30T00:21:36.707720+00:00",
+    "httpStatus": 200,
+    "mainCommit": "5e98afb77c9a21260fa3f6d82c9633450f117f21",
+    "lastModified": "2026-11-27T22:05:22.000Z",
+    "private": false,
+    "disabled": false,
+    "responseSha256": "0ac86fa76e508352b3f6bc8d75d23611d014474e5fc12b764b1f5b282146e448",
+    "historicalVersion": "0.1.0",
+    "historicalTag": "v0.1.0-m0",
+    "evidenceMode": "historical_mock",
+    "h2Published": false,
+    "writeAccessVerified": false
+  },
+  "actionsInThisCheckpoint": {
+    "taskCreates": 0,
+    "explicitRunCalls": 0,
+    "modelCalls": 0,
+    "hubWrites": 0,
+    "benchmarkAttachments": 0
+  },
+  "remainingGates": [
+    "Full qualified 900-slot result and independent scorer replay; any new execution needs separately coordinated preregistration and authorization.",
+    "Reviewed standalone source-authority transition and exact-source HF H2 CAS publication/readback.",
+    "Hosted Actions success is not evidenced by local acceptance or a neutral CodeRabbit status."
+  ]
+}

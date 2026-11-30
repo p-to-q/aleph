@@ -1,5 +1,18 @@
 # Execution runbook: local smoke to larger validation
 
+## Latest checkpoint — 2026-11-30
+
+Read the [terminal Kaggle checkpoint](2026-11-30-terminal-kaggle-checkpoint.md)
+before using the historical commands below. Benchmark PR #67 is merged and its
+exact tree passed 695 canonical offline tests (four expected skips). D4 offline
+proof and the separately reviewed Kaggle 3.12.16 zero-call admission are complete
+within their documented scopes. Private formal attempts r1 and r2 are terminal,
+scoreless, and their single-create authorizations are consumed. No new Task,
+retry or model call is authorized by this runbook. A further evaluation needs a
+new reviewed preregistration and coordinated authorization; H2/source authority
+and qualified public score/attachment gates remain open.
+
+
 ## Current publication checkpoint — 2026-11-27
 
 Product PR #168 and standalone PR #34 merged the authenticated platform

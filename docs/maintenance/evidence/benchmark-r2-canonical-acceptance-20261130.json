@@ -1,0 +1,383 @@
+{
+  "conformance": {
+    "errors": [],
+    "fidelityChecks": 42,
+    "leakageChecks": 28,
+    "observedPythonVersion": "3.13",
+    "observedUnicodeDatabaseVersion": "15.1.0",
+    "protocolVersion": "0.2.0",
+    "requiredPythonVersion": "3.13",
+    "requiredUnicodeDatabaseVersion": "15.1.0",
+    "scoringProfile": {
+      "leakageFailClosedPolicy": "bidi_controls_and_cjk_compatibility_ideographs_v1",
+      "leakageUnit": "unicode_dual_channel_v1",
+      "lexicalProfile": "unicode_nfc_casefold_whitespace_char3_multiset_jaccard_v1",
+      "maxNormalizedTextCharacters": 32768,
+      "maxQuadraticCells": 1000000,
+      "maxScoringTextCharacters": 16384,
+      "normalizationProfile": "unicode_nfc_newline_v1",
+      "pythonVersion": "3.13",
+      "responseCaptureVersion": "raw-v1",
+      "schemaVersion": "0.2.0",
+      "scorerId": "aleph-unicode",
+      "scorerVersion": "0.2.0",
+      "unicodeDatabaseVersion": "15.1.0"
+    },
+    "status": "ok",
+    "unsupportedMetricChecks": 4
+  },
+  "endingSourceCommit": "57fe3e2df9054ceee5d77a7d2ee8b9354d5532a3",
+  "endingWorkingTreeDirty": false,
+  "errors": [],
+  "evidence": {
+    "files": [
+      {
+        "bytes": 0,
+        "path": "01-source_parity.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 625,
+        "path": "01-source_parity.stdout",
+        "sha256": "20ef9b74bcd7c539a201d95ed425adb80e36726f9a3e121ce040c2ac122ad0c9"
+      },
+      {
+        "bytes": 0,
+        "path": "02-authority_lock.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 140,
+        "path": "02-authority_lock.stdout",
+        "sha256": "88be90fb1179e562e5850eff6022f243948ec98725ade685de3893565722e80c"
+      },
+      {
+        "bytes": 0,
+        "path": "03-unicode_inputs.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 73,
+        "path": "03-unicode_inputs.stdout",
+        "sha256": "04f24508582d8c258c84c8b6e09577c986520478caf9f1f5bd1a089cfe77ecf2"
+      },
+      {
+        "bytes": 0,
+        "path": "04-string_semantics.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 601,
+        "path": "04-string_semantics.stdout",
+        "sha256": "04f7c636f700128538bc2779ecb105df841bbcaa28362f71ae68afb8dfb7989a"
+      },
+      {
+        "bytes": 0,
+        "path": "05-frozen_dataset.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 127,
+        "path": "05-frozen_dataset.stdout",
+        "sha256": "b3cdc5f07f70b604e2a383d1bd943777a49cd3abff3a361bf4520f82ce98201e"
+      },
+      {
+        "bytes": 0,
+        "path": "06-source_governance.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 20749,
+        "path": "06-source_governance.stdout",
+        "sha256": "76c6d9e7a80d260172a098d641c4719b71eca2a06276a50c91fbc4ffbf084b6b"
+      },
+      {
+        "bytes": 0,
+        "path": "07-generated_tasks.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1110,
+        "path": "07-generated_tasks.stdout",
+        "sha256": "2c274d130d806b93371f3463458b9f648ccb795ade4d445f26a89fc351d300fc"
+      },
+      {
+        "bytes": 1321,
+        "path": "08-regression_suites.stderr",
+        "sha256": "6b7e789db56fb1ae82f5289c6e38e89cdeccc0f771e8127783c1d99f94afa7d0"
+      },
+      {
+        "bytes": 256,
+        "path": "08-regression_suites.stdout",
+        "sha256": "0a75bcf737417267b61d10de16d1e347a86964a8bb2963bda1af5cdc1b67e52a"
+      },
+      {
+        "bytes": 0,
+        "path": "09-package_build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3427,
+        "path": "09-package_build.stdout",
+        "sha256": "80df0a1764b2428cd315e73402e2fb16d23686e8c4092015f326221025d3dfa2"
+      },
+      {
+        "bytes": 0,
+        "path": "10-package_check.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 519,
+        "path": "10-package_check.stdout",
+        "sha256": "114496d19a53f056664bf698975d97047e73b0084c2da7fc11b71f3f6c96bd95"
+      },
+      {
+        "bytes": 0,
+        "path": "11-packaged_scorer.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 918,
+        "path": "11-packaged_scorer.stdout",
+        "sha256": "13e6597c1f77a73487694f37051275085db34a2c5b14f3e10c34ad511e7996ba"
+      },
+      {
+        "bytes": 19223,
+        "path": "SOURCE.json",
+        "sha256": "ace6657fdbc055b639479eafd46bf2e2e5e3ed21b386c3403bca947012b9b602"
+      },
+      {
+        "bytes": 40039,
+        "path": "generated-source/bench/tasks/kaggle/aleph_bench_v0_2_capture.py",
+        "sha256": "d83c9177adb6ee119ca57192385ef03a0a7e44cd21af8bdaf344b5cbea3c0c21"
+      },
+      {
+        "bytes": 32081,
+        "path": "generated-source/bench/tasks/kaggle/aleph_bench_v0_2_diagnostic.py",
+        "sha256": "f25f8a6378385114743f62cea922eac9d592e253e5750494065cbff8891a7de2"
+      },
+      {
+        "bytes": 15116,
+        "path": "generated-source/provenance/aleph/e5.generated-tasks.json",
+        "sha256": "83a55c083e14715227eeb364edd33778a7843a5d089a8f7dbfd9aadfb30387c8"
+      },
+      {
+        "bytes": 17875,
+        "path": "generated-source/schemas/v0.2/aleph-bench-kaggle-diagnostic-receipt.schema.json",
+        "sha256": "a48e7c52b1d433da5d4d3f980285f0bcd354e2c563e4606fd6bfbe65ae548e57"
+      },
+      {
+        "bytes": 1153,
+        "path": "package/README.md",
+        "sha256": "0d31f66335c9ed1c69e2bce45a5fe97657b2bef7802a860815eb42e7a6012179"
+      },
+      {
+        "bytes": 764,
+        "path": "package/checksums.sha256",
+        "sha256": "c11dfd7796013fde2ccd9657ba9f9eee6a61bc718aa4c0eb410590919cac36ed"
+      },
+      {
+        "bytes": 18057,
+        "path": "package/conformance/scorer-v0.2.json",
+        "sha256": "044925b055db9051329e1556ed524f165d6c8e1e47f02eaf9bdb129aeadf67c6"
+      },
+      {
+        "bytes": 89395,
+        "path": "package/data/public_s2_items.jsonl",
+        "sha256": "53334e3e0394631ec128d7c7d2bd364ad0bc7d44b030c66cb3cc91b432e04747"
+      },
+      {
+        "bytes": 16621,
+        "path": "package/kaggle/_scoring.py",
+        "sha256": "bf38b1ac35bc1cdb99fb59f26de5d0e6ac953ca7f29a07a2b90e7cf3b028dd01"
+      },
+      {
+        "bytes": 6950,
+        "path": "package/kaggle/run_conformance.py",
+        "sha256": "12885e24c099c79bb1565566f0ebaead1b04bf5203866f2a74eb884868845d4e"
+      },
+      {
+        "bytes": 3427,
+        "path": "package/package-manifest.json",
+        "sha256": "80df0a1764b2428cd315e73402e2fb16d23686e8c4092015f326221025d3dfa2"
+      },
+      {
+        "bytes": 2446,
+        "path": "package/schemas/aleph-bench-item.schema.json",
+        "sha256": "ad2b014b897084552b481aa73eb0e399f137f16edbd2248a2c8a1578fd8a1bc9"
+      },
+      {
+        "bytes": 3494,
+        "path": "package/schemas/aleph-bench-platform-package.schema.json",
+        "sha256": "48a395a6ba930785556fe356c8eb2a142a8042ba12a38c4e5fdd9649ffc765bf"
+      },
+      {
+        "bytes": 20453,
+        "path": "package/schemas/aleph-bench-result.schema.json",
+        "sha256": "05414d02ef0d12a678e22387777adab4fb720967f8dafc58faa908b4b57f9bfb"
+      }
+    ],
+    "manifestScope": "all_retained_files_except_receipt.json"
+  },
+  "evidenceMode": "offline_tests_and_mock",
+  "generatedTaskSource": {
+    "artifacts": [
+      {
+        "bytes": 17875,
+        "gitBlobSha1": "241c51450e730f30f05cede9c02b28e9de4ae453",
+        "mode": "100644",
+        "path": "schemas/v0.2/aleph-bench-kaggle-diagnostic-receipt.schema.json",
+        "sha256": "a48e7c52b1d433da5d4d3f980285f0bcd354e2c563e4606fd6bfbe65ae548e57"
+      },
+      {
+        "bytes": 40039,
+        "gitBlobSha1": "9319efc3681dc50397198569f402a05adf7603d9",
+        "mode": "100644",
+        "path": "bench/tasks/kaggle/aleph_bench_v0_2_capture.py",
+        "sha256": "d83c9177adb6ee119ca57192385ef03a0a7e44cd21af8bdaf344b5cbea3c0c21"
+      },
+      {
+        "bytes": 32081,
+        "gitBlobSha1": "194f0a0c2027aecc02f3420866386f8168404270",
+        "mode": "100644",
+        "path": "bench/tasks/kaggle/aleph_bench_v0_2_diagnostic.py",
+        "sha256": "f25f8a6378385114743f62cea922eac9d592e253e5750494065cbff8891a7de2"
+      },
+      {
+        "bytes": 15116,
+        "gitBlobSha1": "f37c63b966ec0fc9706bd3bdc46aa14f488d2527",
+        "mode": "100644",
+        "path": "provenance/aleph/e5.generated-tasks.json",
+        "sha256": "83a55c083e14715227eeb364edd33778a7843a5d089a8f7dbfd9aadfb30387c8"
+      }
+    ],
+    "generatedTasks": 2,
+    "hostedQualification": false,
+    "modelCalls": 0,
+    "retainedPrefix": "generated-source/",
+    "schemaRebindings": 4,
+    "schemaVersion": "aleph-bench-generated-tasks/1",
+    "status": "ok"
+  },
+  "modelCalls": 0,
+  "package": {
+    "artifactCount": 8,
+    "packageTreeSha256": "be213ca07782f108815bf94264b4d87f48570c29cbe8511f6346e31296bf0cd8",
+    "packageVersion": "0.2.0",
+    "protocolVersion": "0.2.0"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.13.2",
+    "unicode": "15.1.0"
+  },
+  "schemaVersion": "aleph-bench-local-acceptance/2",
+  "scope": "standalone_source_staging_not_protocol_cutover",
+  "sourceCommit": "57fe3e2df9054ceee5d77a7d2ee8b9354d5532a3",
+  "sourceGovernance": {
+    "citationValidationScope": "local_project_contract_not_full_external_CFF_schema",
+    "packageTreeSha256": "be213ca07782f108815bf94264b4d87f48570c29cbe8511f6346e31296bf0cd8",
+    "retainedPath": "SOURCE.json",
+    "schemaVersion": "aleph-bench-source-governance/1",
+    "sourceManifestBytes": 19223,
+    "sourceManifestSha256": "ace6657fdbc055b639479eafd46bf2e2e5e3ed21b386c3403bca947012b9b602"
+  },
+  "status": "ok",
+  "steps": [
+    {
+      "name": "source_parity",
+      "returnCode": 0,
+      "stderrPath": "01-source_parity.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "01-source_parity.stdout",
+      "stdoutSha256": "20ef9b74bcd7c539a201d95ed425adb80e36726f9a3e121ce040c2ac122ad0c9"
+    },
+    {
+      "name": "authority_lock",
+      "returnCode": 0,
+      "stderrPath": "02-authority_lock.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "02-authority_lock.stdout",
+      "stdoutSha256": "88be90fb1179e562e5850eff6022f243948ec98725ade685de3893565722e80c"
+    },
+    {
+      "name": "unicode_inputs",
+      "returnCode": 0,
+      "stderrPath": "03-unicode_inputs.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "03-unicode_inputs.stdout",
+      "stdoutSha256": "04f24508582d8c258c84c8b6e09577c986520478caf9f1f5bd1a089cfe77ecf2"
+    },
+    {
+      "name": "string_semantics",
+      "returnCode": 0,
+      "stderrPath": "04-string_semantics.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "04-string_semantics.stdout",
+      "stdoutSha256": "04f7c636f700128538bc2779ecb105df841bbcaa28362f71ae68afb8dfb7989a"
+    },
+    {
+      "name": "frozen_dataset",
+      "returnCode": 0,
+      "stderrPath": "05-frozen_dataset.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "05-frozen_dataset.stdout",
+      "stdoutSha256": "b3cdc5f07f70b604e2a383d1bd943777a49cd3abff3a361bf4520f82ce98201e"
+    },
+    {
+      "name": "source_governance",
+      "returnCode": 0,
+      "stderrPath": "06-source_governance.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "06-source_governance.stdout",
+      "stdoutSha256": "76c6d9e7a80d260172a098d641c4719b71eca2a06276a50c91fbc4ffbf084b6b"
+    },
+    {
+      "name": "generated_tasks",
+      "returnCode": 0,
+      "stderrPath": "07-generated_tasks.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "07-generated_tasks.stdout",
+      "stdoutSha256": "2c274d130d806b93371f3463458b9f648ccb795ade4d445f26a89fc351d300fc"
+    },
+    {
+      "name": "regression_suites",
+      "returnCode": 0,
+      "stderrPath": "08-regression_suites.stderr",
+      "stderrSha256": "6b7e789db56fb1ae82f5289c6e38e89cdeccc0f771e8127783c1d99f94afa7d0",
+      "stdoutPath": "08-regression_suites.stdout",
+      "stdoutSha256": "0a75bcf737417267b61d10de16d1e347a86964a8bb2963bda1af5cdc1b67e52a"
+    },
+    {
+      "name": "package_build",
+      "returnCode": 0,
+      "stderrPath": "09-package_build.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "09-package_build.stdout",
+      "stdoutSha256": "80df0a1764b2428cd315e73402e2fb16d23686e8c4092015f326221025d3dfa2"
+    },
+    {
+      "name": "package_check",
+      "returnCode": 0,
+      "stderrPath": "10-package_check.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "10-package_check.stdout",
+      "stdoutSha256": "114496d19a53f056664bf698975d97047e73b0084c2da7fc11b71f3f6c96bd95"
+    },
+    {
+      "name": "packaged_scorer",
+      "returnCode": 0,
+      "stderrPath": "11-packaged_scorer.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPath": "11-packaged_scorer.stdout",
+      "stdoutSha256": "13e6597c1f77a73487694f37051275085db34a2c5b14f3e10c34ad511e7996ba"
+    }
+  ],
+  "testSummary": [
+    "----------------------------------------------------------------------",
+    "Ran 695 tests in 102.541s",
+    "",
+    "OK (skipped=4)"
+  ],
+  "workingTreeDirty": false
+}
