@@ -170,6 +170,26 @@
       "expectedSkips": 4,
       "hostedCIGreenConfirmed": false,
       "protocolAuthorityCutover": false
+    },
+    "latestSourceCheckpoint": {
+      "record": "docs/maintenance/evidence/benchmark-terminal-wire-sdk-20261130.json",
+      "repository": "p-to-q/aleph-benchmark",
+      "mainCommit": "f20964aa7d845db3fa966c0b1ea1df7e44d32724",
+      "pullRequest": 68,
+      "acceptedHead": "b1e9277ac68bb8e1a2dd8a9ba8b273d555c18c90",
+      "acceptedHeadTreeOid": "8a5f78c181f3007db554ec3459645a998081e58c",
+      "testedSourceCommit": "9d9018c039d9d85171f0f0ce4a9b5fb33ea9a1d5",
+      "acceptanceRecord": "docs/evidence/2026-11-30-terminal-wire-acceptance.json",
+      "acceptanceRecordSha256": "29c6805b18e23f62d9b618b176d838feb0599ed659f802e45ad2a99d85fa6b59",
+      "terminalWireRecord": "scripts/kaggle-evidence/2026-11-30-terminal-wire-offline.json",
+      "terminalWireRecordSha256": "363120c9fdbe9f773c584f4807434d460a636bd72d9b0f2efb97138fb1df251b",
+      "testsRun": 697,
+      "expectedSkips": 4,
+      "modelCalls": 0,
+      "hostedCIGreenConfirmed": false,
+      "authorityCutover": false,
+      "hfH2Published": false,
+      "qualifiedPublicKaggleScore": null
     }
   },
   "huggingFace": {

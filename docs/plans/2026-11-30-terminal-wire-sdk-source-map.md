@@ -44,3 +44,7 @@ No benchmark code change, Kaggle write, task/run dispatch, HF mutation, release
 or tag movement, score promotion, or issue closure. The one-shot r2 authorization
 is consumed; a future evaluation requires separate coordination and a new
 preregistered authorization after the termination boundary is addressed.
+
+## Results — 2026-11-30
+
+PR #68 is merged to Benchmark main `f20964aa7d845db3fa966c0b1ea1df7e44d32724`; its tree equals accepted head `b1e9277ac68bb8e1a2dd8a9ba8b273d555c18c90` (tree `8a5f78c181f3007db554ec3459645a998081e58c`). The exact offline receipt, SDK replay hashes, and prior private Kaggle terminal state are now referenced in `docs/maintenance/evidence/benchmark-terminal-wire-sdk-20261130.json` and `release-status.json`. Versions, scorer authority, HF publication, and public score state did not change. The r2 task remains consumed; this sync made no Kaggle/HF writes and no model calls.
