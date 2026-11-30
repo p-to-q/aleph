@@ -1,5 +1,10 @@
 # November 29 — C2/D1 and branch checkpoint
 
+Historical checkpoint: its #77-pending/next-step statements are superseded by the
+[November 30 source and terminal-evaluation checkpoint](2026-11-30-terminal-kaggle-checkpoint.md).
+The receipts and claims below retain their original source and date.
+
+
 Product remains **1.0.5**. Benchmark CLI **0.2.0.dev1**, frozen protocol/scorer
 **0.2.0**, portable runtime package **0.1.0**, and the historical HF **0.1.0**
 mock dataset are separate identities. Maintenance receipts describe their exact

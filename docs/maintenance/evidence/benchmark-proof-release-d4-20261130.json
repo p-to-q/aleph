@@ -1,0 +1,28 @@
+{
+  "archive": {
+    "bytes": 2420468,
+    "members": 81,
+    "name": "aleph-bench-proof-release-d4-29144fd-20261129.tar.gz",
+    "sha256": "a800abaa50137e397c03b690da7b241c34b2d40b85ca7f8955e2c37c3c3a9082",
+    "url": "https://github.com/p-to-q/aleph-benchmark/releases/download/v0.2.0.dev1/aleph-bench-proof-release-d4-29144fd-20261129.tar.gz"
+  },
+  "canonicalTests": 604,
+  "claim": "zero mismatch within the declared offline Unicode-domain and finite-corpus contracts",
+  "comparabilityStatus": "proven",
+  "date": "2026-11-29",
+  "expectedSkips": 4,
+  "hostedCIGreenConfirmed": false,
+  "hostedQualified": false,
+  "independentReconstruction": "Docker --network=none; independent tool and proof clones; same published D3 inputs",
+  "leaderboardEligible": false,
+  "modelCallCount": 0,
+  "proofCommit": "25cf2ef539a2c4599491970769f91631be0c0996",
+  "publicationEligible": false,
+  "releaseId": "sha256:fccf5753405be5fd882c62aa55bd742f3147288e9a46ec2ab20747541c0c3de9",
+  "requiredD3ArchiveSha256": "53f341dd5b8ab3491658dfcc606c1248f1c39a0880512be069da53828a7f24bb",
+  "schemaVersion": "aleph-d4-public-acceptance/1",
+  "score": null,
+  "sourceAuthorityCutover": false,
+  "status": "accepted_new_offline_proof_bound_release",
+  "toolCommit": "29144fd15601ef122fbc85f65e1e2142a7ce5c91"
+}

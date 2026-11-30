@@ -1,0 +1,180 @@
+{
+  "admission": {
+    "codePoints": 1114112,
+    "corpusCases": 386487,
+    "operationStreams": 11,
+    "receiptId": "sha256:abfb54e21c48860cb439676ce683d572efdd151f6f750e0907fed86040919a06",
+    "scope": {
+      "amendsFrozenRelease": false,
+      "leaderboardEligible": false,
+      "modelCallCount": 0,
+      "publicationEligible": false,
+      "score": null
+    },
+    "shards": 272,
+    "status": "verified"
+  },
+  "archive": {
+    "bytes": 20629364,
+    "expandedBytes": 34323277,
+    "fileCount": 2001,
+    "sha256": "71062efcf0403d99e51ea138b1fbb7b013cde13bea741404129576766d37a722"
+  },
+  "contract": "aleph-kaggle-cp31216-success-envelope/1",
+  "dataset": {
+    "archiveSha256": "39b59c54af1ac7f7d82bb0f1a7b618fb87d39cd347563dcf44798853a6d8f026",
+    "bytes": 10007075,
+    "dataset": "jahyee/aleph-portable-proof-d4-20261129",
+    "downloadByteEqual": true,
+    "isPrivate": true,
+    "observedAt": "2026-11-29T07:11:12.355487+00:00",
+    "sha256": "e2a92d95e379a6f49dcfd4ae496e1a8aea81e3fc7db3ce0816b65163ed26c849",
+    "version": 1
+  },
+  "executedCodeCellEquality": true,
+  "frozenReleaseFileSha256": "20c399702b1bce4c7a648e7ad2212dd10e46076284d4396d25117d805a1b90cd",
+  "frozenReleaseId": "sha256:fccf5753405be5fd882c62aa55bd742f3147288e9a46ec2ab20747541c0c3de9",
+  "hostedRuntimeGatePassed": true,
+  "journalUnmodifiedSha256": "76e6ff8bd0332551435b4b808a05feeec9b8b7f3b6a4d0043a596b70a3c27ad3",
+  "leaderboardEligible": false,
+  "limitations": [
+    "Runtime admission only; no model calls, qualified score, public Task or Benchmark attachment.",
+    "Provider revision and effective decoding are not established.",
+    "Hosted Actions remains unavailable; this is a real Kaggle Task execution."
+  ],
+  "manifestSha256": "6f1c88535329087bca708225f0329ebf49b2bfd56674deb7294bc4fed3191ae7",
+  "modelCallCount": 0,
+  "modelQualificationPassed": false,
+  "mutations": [
+    {
+      "case": "public-task",
+      "reason": "private Task identity differs",
+      "rejected": true
+    },
+    {
+      "case": "extra-run",
+      "reason": "unique run required",
+      "rejected": true
+    },
+    {
+      "case": "wrong-kernel",
+      "reason": "source kernel differs",
+      "rejected": true
+    },
+    {
+      "case": "wrong-dataset",
+      "reason": "Dataset binding differs",
+      "rejected": true
+    },
+    {
+      "case": "score-promotion",
+      "reason": "proof promoted to model score",
+      "rejected": true
+    },
+    {
+      "case": "wrong-runtime",
+      "reason": "hosted proof status/runtime differs",
+      "rejected": true
+    },
+    {
+      "case": "worker-drift",
+      "reason": "worker differs",
+      "rejected": true
+    },
+    {
+      "case": "notebook-code-drift",
+      "reason": "executed code differs",
+      "rejected": true
+    },
+    {
+      "case": "sdk-source-drift",
+      "reason": "SDK source bytes differ",
+      "rejected": true
+    },
+    {
+      "case": "release-drift",
+      "reason": "reconstruction differs",
+      "rejected": true
+    }
+  ],
+  "nativeEmptyConversations": true,
+  "nativeResultType": "dictResult",
+  "publicModelScore": null,
+  "publicationEligible": false,
+  "quotaAfter": {
+    "dailyQuotaUsed": 0.008365500000000026,
+    "totalDailyQuotaAllowed": 10
+  },
+  "quotaBefore": {
+    "observedAt": "2026-11-29T10:28:51.803772+00:00",
+    "quota": {
+      "dailyQuotaUsed": 0.008365500000000026,
+      "totalDailyQuotaAllowed": 10
+    }
+  },
+  "quotaUnchanged": true,
+  "rawEnvelopeSha256": "ca6c8ee956cfa1ffc7bf3c907cf485509fbb068131de364d4ddc9e5448ba036e",
+  "readbackAtUtc": "2026-11-29T10:34:43Z",
+  "run": {
+    "endTime": "2026-11-29T10:33:01.656Z",
+    "id": 7843571,
+    "modelVersionSlug": "gemini-3.8-flash",
+    "startTime": "2026-11-29T10:31:07.176Z",
+    "state": "BENCHMARK_TASK_RUN_STATE_COMPLETED",
+    "taskSlug": {
+      "ownerSlug": "jahyee",
+      "taskSlug": "aleph-cp31216-runtime-proof-20261129",
+      "versionNumber": 1
+    }
+  },
+  "runId": 7843571,
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "linux"
+  },
+  "score": null,
+  "sdk": {
+    "packages": {
+      "kaggle-benchmarks": "0.6.3",
+      "openai": "3.16.2"
+    },
+    "sources": {
+      "kaggle_benchmarks.actors.llms": {
+        "bytes": 14017,
+        "file": "kaggle_benchmarks_actors_llms.py",
+        "sha256": "5b295810cebf81e1fdf00865b85887207b1eb77b36b8f8419f4837a7d44d19a3"
+      },
+      "kaggle_benchmarks.actors.proxy_openai": {
+        "bytes": 9563,
+        "file": "kaggle_benchmarks_actors_proxy_openai.py",
+        "sha256": "9c9291b0e7f420529b6ac97239c05fe0f5fd7d78b9860bcdf7a4cf108313d97d"
+      },
+      "kaggle_benchmarks.kaggle.model_proxy": {
+        "bytes": 3903,
+        "file": "kaggle_benchmarks_kaggle_model_proxy.py",
+        "sha256": "f229b9423672ccfadaa8798703de3f623dba54e1620cab43cec3ee0870a147ae"
+      }
+    }
+  },
+  "sourceCommit": "dc843d489f371307e65d5986f09da5f6569a37df",
+  "sourceSha256": "f68c2f85b952b6d1659949698e875e109cb9675e8310b3651576e8d83d0a8d2f",
+  "static": {
+    "actorArgumentUnused": true,
+    "modelCallCount": 0,
+    "taskRunCalls": 1
+  },
+  "status": "verified_hosted_runtime_admission",
+  "submittedNotebookSha256": "4b64310bac8f37cdda8220894bbf3144c5c9d65105e7152debbd0314f3846edb",
+  "task": {
+    "isBackingNotebookPublished": false,
+    "isPublic": false,
+    "ownerSlug": "jahyee",
+    "sourceKernelId": 148291442,
+    "taskSlug": "aleph-cp31216-runtime-proof-20261129",
+    "versionNumber": 1
+  },
+  "upstreamTrackingIssue": "https://github.com/p-to-q/aleph/issues/79",
+  "verifierSha256": "4d3b293379ebf98656e4f46eaee46f80aeeb9957ee9ab70fb7d0f10773b2bdc8"
+}

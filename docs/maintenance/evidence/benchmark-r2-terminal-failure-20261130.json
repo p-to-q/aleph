@@ -1,0 +1,90 @@
+{
+  "archive": {
+    "bytes": 1473303,
+    "members": {
+      "__notebook__.ipynb": {
+        "bytes": 11082199,
+        "sha256": "5a34648ef1451888ddda45977d9140189ee2790e5386358d8376e40d96695691"
+      },
+      "aleph-bench-v0.2-native-numeric-responses.jsonl": {
+        "bytes": 602158,
+        "sha256": "1bb49bb54a16e678e86e53fd22cbce01c4ab2f7009095c1dc9097344c84e8806"
+      },
+      "aleph-bench-v0.2-native-numeric.json": {
+        "bytes": 695748,
+        "sha256": "9ae4c639383611890d6bf27328592273761571bf0e0b0b00d790930f187a1317"
+      },
+      "aleph_bench_v0_2_formal_900_20261129_r2-run_id_Run_1_google_gemini-3.8-flash.run.json": {
+        "bytes": 321396,
+        "sha256": "e576e4b1fe60c333a2b79081db22a12067339ad7f242f6ef97d8d11bbfc2b863"
+      },
+      "aleph_bench_v0_2_formal_900_20261129_r2.task.json": {
+        "bytes": 4440,
+        "sha256": "d9ee54beebf64b527b0b85db8149e0a591f8638779eecc1c6f6a7f89c454b726"
+      }
+    },
+    "sha256": "1e64e5a490ae515330631b93eb8dd559e0561cc16d3d855cb2701285038a7a21"
+  },
+  "claimBoundary": "Terminal raw finish_reason was empty on response slot 129; the bounded task stopped immediately, retained 129/900 observations, withheld its numeric score, and was not retried. This is not a qualified benchmark result.",
+  "datasets": [
+    {
+      "slug": "jahyee/aleph-bench-v02-reproduction-source",
+      "versionBeforeCreate": 2
+    },
+    {
+      "slug": "jahyee/aleph-cpython313-6c30bd0f-20261128",
+      "versionBeforeCreate": 1
+    }
+  ],
+  "limits": {
+    "dailyReserveUsd": 2.0,
+    "monthlyReserveUsd": 20.0,
+    "singleCallCapNanodollars": 10000000,
+    "totalCapExceeded": false,
+    "totalCapNanodollars": 1000000000
+  },
+  "platformReadback": {
+    "capturedAtUtc": "2026-11-29T21:17:44Z",
+    "headersOmitted": true,
+    "httpStatus": 200
+  },
+  "run": {
+    "expectedResponseSlots": 900,
+    "id": 7849529,
+    "modelAlias": "google/gemini-3.8-flash",
+    "qualifiedCostNanodollars": 195065250,
+    "qualifiedResponses": 128,
+    "responseSlots": 129,
+    "score": null,
+    "state": "BENCHMARK_TASK_RUN_STATE_ERRORED",
+    "terminalAttemptCostNanodollars": 134250,
+    "terminalErrorStage": "wire_qualification",
+    "terminalErrorType": "WireEvidenceError",
+    "terminalFinishReason": "",
+    "terminalModelDispatches": 1,
+    "totalDispatchedCostNanodollars": 195199500
+  },
+  "schemaVersion": "aleph-kaggle-formal-r2-terminal-failure/1",
+  "source": {
+    "commit": "5a1b1f5b63c1ace589d9f031aef68843a50bfa21",
+    "notebookSha256": "0ee19b2b18ce78a658534d0e702387748fda731b862a399819f9e144fe67e29b",
+    "sha256": "30603b10b1547b195a32a12dd6e942664be4ecdb641951903c39d33b82e05c5f"
+  },
+  "status": "verified_terminal_failure_no_score",
+  "task": {
+    "backingNotebookPublished": false,
+    "owner": "jahyee",
+    "public": false,
+    "slug": "aleph-bench-v0-2-formal-900-20261129-r2",
+    "sourceKernelId": 148400258,
+    "version": 1
+  },
+  "usage": {
+    "paidOverageAllowed": false,
+    "quotaDeltaUsd": {
+      "DAILY": 0.19519950000000108,
+      "MONTHLY": 0.19519949999998687
+    },
+    "reconciled": true
+  }
+}
