@@ -1,0 +1,71 @@
+# Pilot A declaration contract
+
+`search.pilot_a.manifest` freezes the cross-method study identity before a
+run. It intentionally separates three things that are easy to blur.
+
+- `TargetSpec` records split, source stratum, and a contamination-screen receipt
+  without embedding target text in the public declaration.
+- `MethodSpec` records access tier, baseline role, code/config identity, and a
+  multidimensional `BudgetVector`. Budget fields remain separate and are never
+  collapsed into one scalar.
+- `PilotManifest.digest` binds the declaration with the repository's canonical
+  NFC/JCS-compatible SHA-256 form.
+
+The parser is fail-closed. Unknown fields, missing fields, duplicate IDs,
+invalid digests, invalid split/role values, and a missing development,
+confirmation, or held-out split are rejected before any search begins.
+
+`search.pilot_a.target_set` provides the frozen metadata-only Pilot A target
+set. Its default layout has 40 targets, with 16 development, 8 confirmation,
+and 16 held-out targets. Four target families are balanced across the splits
+exact reconstruction, structured constraint, behavior/specification, and
+boundary/negative control. The public artifact contains only target IDs,
+digests, source kinds, split/family metadata, and contamination-screen
+receipts. It never stores target text. The checked-in artifact is
+`search/pilot_a/target_sets/pilot-a-targets-v0.json`.
+
+This is a declaration contract only. It does not certify a result, compare
+methods, or imply that the target text is uncontaminated. Those claims require
+the archive, confirmation, human-panel, and analysis contracts.
+
+## Simultaneous confirmation
+
+`search.pilot_a.statistics` evaluates a pre-registered candidate-by-constraint
+matrix. Every cell carries the same exact sample count and a digest of the
+fresh evidence. The family-wise error budget is split by Bonferroni over all
+matrix cells, and a conservative Hoeffding interval gives each cell a lower and
+upper pass-rate bound.
+
+Candidate outcomes are `confirmed` only when every declared constraint has a
+lower bound at or above the threshold. A candidate is `rejected` when any
+constraint has an upper bound below the threshold. Incomplete cells and bounds
+that straddle the threshold remain `indeterminate`. Missing, duplicate, or
+unknown matrix cells are errors, and receipt parsing recomputes all derived
+fields before accepting the canonical receipt.
+
+## Human panel artifact
+
+`search.pilot_a.human_panel` freezes the inputs to a human construct-validity
+analysis without exposing target or candidate text. Surface items are
+target-blind, decoy pairs are balanced, rater IDs are SHA-256 pseudonyms, and
+each rater receives an explicit randomized display position. Ratings preserve
+ordinal scores or an explicit abstention reason. The artifact keeps the full
+item-by-rater matrix needed for inter-rater reliability and declares separate
+fit and held-out splits for predictive-validity analysis.
+
+Human-panel artifacts use schema `aleph-pilot-a-human-panel/0.2.0`. The design
+also commits to `positionSeedDigest` and `rubricDigest`, so position assignment
+and scoring rules can be independently replayed. Version `0.1.0` artifacts are
+intentionally rejected because these fields are required in the new contract.
+
+## Baseline facade and resource ledger
+
+`search.pilot_a.baselines` freezes five baseline families
+`explicit_reconstruction`, `human_reference`, `generic_instruction`,
+`random_control`, and `audited_search`. A request requires an open
+`ResourceLedger` reservation and records its pre-call ledger digest. A terminal
+receipt records the post-call digest, multidimensional usage, and an explicit
+completed, failed, indeterminate, or blocked status. Usage is checked against
+the declared `BudgetVector` without collapsing access tiers into one scalar.
+Unsupported, blocked, and indeterminate failure codes remain in the archive,
+and request/receipt binding is validated by digest and reservation identity.
