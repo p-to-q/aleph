@@ -14,11 +14,11 @@ from typing import Any, Mapping, Protocol, runtime_checkable
 from search.engine.canonical import canonicalize, digest, is_digest
 from search.engine.ledger import ResourceLedger
 
-from .manifest import ACCESS_TIERS, BudgetVector, PilotManifest
+from .manifest import ACCESS_TIERS, SPLITS, BudgetVector, PilotManifest
 
 
 BASELINE_SCHEMA = "aleph-pilot-a-baseline/0.1.0"
-REQUEST_SCHEMA = "aleph-pilot-a-baseline-request/0.1.0"
+REQUEST_SCHEMA = "aleph-pilot-a-baseline-request/0.2.0"
 RECEIPT_SCHEMA = "aleph-pilot-a-baseline-receipt/0.1.0"
 USAGE_SCHEMA = "aleph-pilot-a-baseline-usage/0.1.0"
 BASELINE_KINDS = (
@@ -28,6 +28,23 @@ BASELINE_KINDS = (
     "random_control",
     "audited_search",
 )
+PHASES = ("discovery", "confirmation", "held_out")
+TARGET_VISIBILITIES = ("none", "digest_only", "predicate_only", "target_text")
+COPY_POLICIES = ("copy_allowed", "copy_restricted", "no_target_content")
+# A request phase is a protocol boundary.  The default policy is deliberately
+# fail-closed so a discovery or confirmation run cannot silently read held-out
+# targets through a broad caller-provided split list.
+PHASE_ALLOWED_SPLITS = {
+    "discovery": ("development",),
+    "confirmation": ("confirmation",),
+    "held_out": ("held_out",),
+}
+
+
+def _validate_visibility_copy_policy(target_visibility: str, copy_policy: str, where: str) -> None:
+    """Reject visibility/copy combinations that contradict their names."""
+    if target_visibility == "target_text" and copy_policy == "no_target_content":
+        raise BaselineError(f"{where}: target_text is incompatible with no_target_content")
 RUN_STATUSES = ("completed", "failed", "indeterminate", "blocked")
 FAILURE_CODES = (
     "unsupported_access_tier",
@@ -166,6 +183,11 @@ class BaselineRequest:
     reservation_id: str
     ledger_digest: str
     payload_digest: str
+    phase: str = "discovery"
+    target_split: str = "development"
+    allowed_splits: tuple[str, ...] = ("development",)
+    target_visibility: str = "digest_only"
+    copy_policy: str = "no_target_content"
 
     def __post_init__(self) -> None:
         for name in ("manifest_digest", "ledger_digest", "payload_digest", "config_digest"):
@@ -176,6 +198,27 @@ class BaselineRequest:
                 raise BaselineError(f"request.{name}: expected a non-empty string")
         if self.baseline_kind not in BASELINE_KINDS:
             raise BaselineError(f"request.baseline_kind: expected one of {BASELINE_KINDS!r}")
+        if self.phase not in PHASES:
+            raise BaselineError(f"request.phase: expected one of {PHASES!r}")
+        if self.target_split not in SPLITS:
+            raise BaselineError(f"request.target_split: expected one of {SPLITS!r}")
+        if isinstance(self.allowed_splits, str) or not isinstance(self.allowed_splits, (tuple, list)):
+            raise BaselineError("request.allowed_splits: expected a tuple or list of split names")
+        if not self.allowed_splits:
+            raise BaselineError("request.allowed_splits: expected a non-empty tuple")
+        if len(set(self.allowed_splits)) != len(self.allowed_splits):
+            raise BaselineError("request.allowed_splits: duplicate split")
+        if any(split not in SPLITS for split in self.allowed_splits):
+            raise BaselineError(f"request.allowed_splits: expected values from {SPLITS!r}")
+        if self.target_split not in self.allowed_splits:
+            raise BaselineError("request.target_split must be included in allowed_splits")
+        if set(self.allowed_splits) - set(PHASE_ALLOWED_SPLITS[self.phase]):
+            raise BaselineError("request.allowed_splits are not permitted for request.phase")
+        if self.target_visibility not in TARGET_VISIBILITIES:
+            raise BaselineError(f"request.target_visibility: expected one of {TARGET_VISIBILITIES!r}")
+        if self.copy_policy not in COPY_POLICIES:
+            raise BaselineError(f"request.copy_policy: expected one of {COPY_POLICIES!r}")
+        _validate_visibility_copy_policy(self.target_visibility, self.copy_policy, "request")
 
     @property
     def request_digest(self) -> str:
@@ -191,9 +234,14 @@ class BaselineRequest:
             "codeRevision": self.code_revision,
             "configDigest": self.config_digest,
             "targetId": self.target_id,
+            "targetSplit": self.target_split,
             "model": {"id": self.model_id, "revision": self.model_revision},
             "seed": self.seed,
             "accessTier": self.access_tier,
+            "phase": self.phase,
+            "allowedSplits": list(self.allowed_splits),
+            "targetVisibility": self.target_visibility,
+            "copyPolicy": self.copy_policy,
             "budget": self.budget.to_canonical(),
             "reservationId": self.reservation_id,
             "ledgerDigest": self.ledger_digest,
@@ -286,10 +334,17 @@ class BaselineFacade:
     manifest: PilotManifest
     method_id: str
     baseline_kind: str
+    target_visibility: str = "digest_only"
+    copy_policy: str = "no_target_content"
 
     def __post_init__(self) -> None:
         if self.baseline_kind not in BASELINE_KINDS:
             raise BaselineError(f"baseline_kind: expected one of {BASELINE_KINDS!r}")
+        if self.target_visibility not in TARGET_VISIBILITIES:
+            raise BaselineError(f"target_visibility: expected one of {TARGET_VISIBILITIES!r}")
+        if self.copy_policy not in COPY_POLICIES:
+            raise BaselineError(f"copy_policy: expected one of {COPY_POLICIES!r}")
+        _validate_visibility_copy_policy(self.target_visibility, self.copy_policy, "facade")
         methods = [method for method in self.manifest.methods if method.method_id == self.method_id]
         if len(methods) != 1:
             raise BaselineError(f"unknown or duplicate methodId: {self.method_id!r}")
@@ -306,12 +361,33 @@ class BaselineFacade:
         request_payload: Mapping[str, Any],
         ledger: ResourceLedger,
         reservation_id: str,
+        phase: str = "discovery",
+        allowed_splits: tuple[str, ...] | None = None,
+        target_visibility: str | None = None,
+        copy_policy: str | None = None,
     ) -> BaselineRequest:
         targets = [target for target in self.manifest.targets if target.target_id == target_id]
         if len(targets) != 1:
             raise BaselineError(f"unknown or duplicate targetId: {target_id!r}")
         if not isinstance(request_payload, Mapping):
             raise BaselineError("request_payload must be a mapping")
+        if phase not in PHASES:
+            raise BaselineError(f"phase: expected one of {PHASES!r}")
+        target_split = targets[0].split
+        permitted = PHASE_ALLOWED_SPLITS[phase]
+        resolved_splits = tuple(permitted if allowed_splits is None else allowed_splits)
+        if not resolved_splits:
+            raise BaselineError("allowed_splits: expected a non-empty tuple")
+        if target_split not in resolved_splits:
+            raise BaselineError(f"target {target_id!r} split {target_split!r} is not in allowed_splits")
+        if set(resolved_splits) - set(permitted):
+            raise BaselineError(f"allowed_splits are not permitted for phase {phase!r}")
+        resolved_visibility = self.target_visibility if target_visibility is None else target_visibility
+        resolved_copy_policy = self.copy_policy if copy_policy is None else copy_policy
+        if resolved_visibility != self.target_visibility:
+            raise BaselineError("targetVisibility does not match facade policy")
+        if resolved_copy_policy != self.copy_policy:
+            raise BaselineError("copyPolicy does not match facade policy")
         try:
             ledger.require_open(reservation_id)
         except Exception as exc:
@@ -332,6 +408,11 @@ class BaselineFacade:
             reservation_id=reservation_id,
             ledger_digest=ledger.ledger_digest,
             payload_digest=digest(request_payload),
+            phase=phase,
+            target_split=target_split,
+            allowed_splits=resolved_splits,
+            target_visibility=resolved_visibility,
+            copy_policy=resolved_copy_policy,
         )
 
     def receipt(
@@ -357,8 +438,15 @@ class BaselineFacade:
             or request.access_tier != self.method.access_tier
             or request.budget != self.method.budget
             or request.target_id not in {target.target_id for target in self.manifest.targets}
+            or request.target_visibility != self.target_visibility
+            or request.copy_policy != self.copy_policy
         ):
             raise BaselineError("request is not bound to this facade")
+        target = next(target for target in self.manifest.targets if target.target_id == request.target_id)
+        if request.target_split != target.split:
+            raise BaselineError("request targetSplit does not match manifest target")
+        if set(request.allowed_splits) - set(PHASE_ALLOWED_SPLITS[request.phase]):
+            raise BaselineError("request allowedSplits are not permitted for phase")
         if not usage.within(request.budget):
             raise BaselineError("observed usage exceeds declared budget")
         if output_payload is not None and not isinstance(output_payload, Mapping):
@@ -400,7 +488,7 @@ def budget_usage_from_canonical(value: Any) -> BudgetUsage:
 
 def baseline_request_from_canonical(value: Any) -> BaselineRequest:
     mapping = _mapping(value, "request")
-    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "adapterId", "codeRevision", "configDigest", "targetId", "model", "seed", "accessTier", "budget", "reservationId", "ledgerDigest", "payloadDigest"), "request")
+    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "adapterId", "codeRevision", "configDigest", "targetId", "targetSplit", "model", "seed", "accessTier", "phase", "allowedSplits", "targetVisibility", "copyPolicy", "budget", "reservationId", "ledgerDigest", "payloadDigest"), "request")
     if mapping["schema"] != REQUEST_SCHEMA:
         raise BaselineError(f"request.schema: expected {REQUEST_SCHEMA!r}")
     model = _mapping(mapping["model"], "request.model")
@@ -411,6 +499,9 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
         budget = _budget_from_canonical(mapping["budget"], "request.budget")
     except Exception as exc:
         raise BaselineError(str(exc)) from exc
+    allowed_splits = mapping["allowedSplits"]
+    if not isinstance(allowed_splits, list) or not allowed_splits or any(not isinstance(split, str) for split in allowed_splits):
+        raise BaselineError("request.allowedSplits: expected a non-empty list of strings")
     request = BaselineRequest(
         manifest_digest=_digest(mapping, "manifestDigest", "request"),
         method_id=_string(mapping, "methodId", "request"),
@@ -419,10 +510,15 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
         code_revision=_string(mapping, "codeRevision", "request"),
         config_digest=_digest(mapping, "configDigest", "request"),
         target_id=_string(mapping, "targetId", "request"),
+        target_split=_enum(mapping, "targetSplit", "request", SPLITS),
         model_id=_string(model, "id", "request.model"),
         model_revision=_string(model, "revision", "request.model"),
         seed=_string(mapping, "seed", "request"),
         access_tier=_enum(mapping, "accessTier", "request", ACCESS_TIERS),
+        phase=_enum(mapping, "phase", "request", PHASES),
+        allowed_splits=tuple(allowed_splits),
+        target_visibility=_enum(mapping, "targetVisibility", "request", TARGET_VISIBILITIES),
+        copy_policy=_enum(mapping, "copyPolicy", "request", COPY_POLICIES),
         budget=budget,
         reservation_id=_string(mapping, "reservationId", "request"),
         ledger_digest=_digest(mapping, "ledgerDigest", "request"),
@@ -459,6 +555,7 @@ def baseline_receipt_from_canonical(value: Any) -> BaselineReceipt:
 
 __all__ = [
     "BASELINE_KINDS",
+    "COPY_POLICIES",
     "BaselineAdapter",
     "BASELINE_SCHEMA",
     "BaselineError",
@@ -467,9 +564,12 @@ __all__ = [
     "BaselineRequest",
     "BudgetUsage",
     "FAILURE_CODES",
+    "PHASES",
+    "PHASE_ALLOWED_SPLITS",
     "RECEIPT_SCHEMA",
     "REQUEST_SCHEMA",
     "RUN_STATUSES",
+    "TARGET_VISIBILITIES",
     "USAGE_SCHEMA",
     "baseline_receipt_from_canonical",
     "baseline_request_from_canonical",
