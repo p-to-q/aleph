@@ -436,11 +436,9 @@ def canonical_receipt(value: Any) -> dict[str, Any]:
         if cells[-1].pass_count > cells[-1].sample_count:
             raise ConfirmationError(f"cells[{index}].passCount: cannot exceed sampleCount")
     receipt = evaluate_confirmation(policy, cells)
-    for index, (raw, derived) in enumerate(zip(raw_cells, receipt.cells)):
-        if raw["lowerBound"] != derived.lower_bound or raw["upperBound"] != derived.upper_bound:
-            raise ConfirmationError(f"cells[{index}]: bounds do not match matrix")
-        if raw["outcome"] != derived.outcome:
-            raise ConfirmationError(f"cells[{index}]: outcome does not match matrix")
+    expected_cells = [cell.to_canonical() for cell in receipt.cells]
+    if raw_cells != expected_cells:
+        raise ConfirmationError("receipt.cells: does not match matrix")
     if mapping["complete"] != receipt.complete:
         raise ConfirmationError("receipt.complete: does not match matrix")
     raw_candidates = mapping["candidates"]

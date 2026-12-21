@@ -96,6 +96,21 @@ class PilotStatisticsTests(unittest.TestCase):
         with self.assertRaisesRegex(ConfirmationError, "unknown field"):
             canonical_receipt(value)
 
+    def test_receipt_rejects_cell_identity_reordering(self):
+        receipt = evaluate_confirmation(
+            self.policy,
+            [
+                self.cell("candidate-a", "fit", 100),
+                self.cell("candidate-a", "stability", 100),
+                self.cell("candidate-b", "fit", 100),
+                self.cell("candidate-b", "stability", 100),
+            ],
+        )
+        value = receipt.to_canonical()
+        value["cells"][0], value["cells"][2] = value["cells"][2], value["cells"][0]
+        with self.assertRaisesRegex(ConfirmationError, "receipt.cells"):
+            canonical_receipt(value)
+
 
 if __name__ == "__main__":
     unittest.main()
