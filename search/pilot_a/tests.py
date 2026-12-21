@@ -20,6 +20,8 @@ def make_manifest():
             "split": split,
             "sourceKind": source_kind,
             "stratum": source_kind,
+            "sourceGroupId": target_id,
+            "memberRole": "single",
             "contamination": {
                 "status": "screened_clean",
                 "screenVersion": "contamination-screen/0.1.0",
@@ -97,6 +99,12 @@ class PilotManifestTests(unittest.TestCase):
         value = make_manifest()
         value["model"]["tokenizerDigest"] = "sha256:not-a-digest"
         with self.assertRaises(PilotManifestError):
+            manifest_from_canonical(value)
+
+    def test_rejects_source_group_spanning_splits(self):
+        value = make_manifest()
+        value["targets"][1]["sourceGroupId"] = value["targets"][0]["sourceGroupId"]
+        with self.assertRaisesRegex(PilotManifestError, "sourceGroupId.*spans splits"):
             manifest_from_canonical(value)
         value = make_manifest()
         value["methods"][0]["budget"]["proposalCalls"] = -1

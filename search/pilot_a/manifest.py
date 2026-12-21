@@ -15,7 +15,7 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 MANIFEST_SCHEMA = "aleph-pilot-a-manifest/0.1.0"
-TARGET_SCHEMA = "aleph-pilot-a-target/0.1.0"
+TARGET_SCHEMA = "aleph-pilot-a-target/0.2.0"
 BUDGET_SCHEMA = "aleph-pilot-a-budget/0.1.0"
 
 SPLITS = ("development", "confirmation", "held_out")
@@ -130,6 +130,8 @@ class TargetSpec:
     split: str
     source_kind: str
     stratum: str
+    source_group_id: str
+    member_role: str
     contamination: Contamination
 
     def to_canonical(self) -> dict[str, Any]:
@@ -140,6 +142,8 @@ class TargetSpec:
             "split": self.split,
             "sourceKind": self.source_kind,
             "stratum": self.stratum,
+            "sourceGroupId": self.source_group_id,
+            "memberRole": self.member_role,
             "contamination": self.contamination.to_canonical(),
         }
 
@@ -260,6 +264,8 @@ def _target_from_canonical(value: Any, position: int) -> TargetSpec:
         "split",
         "sourceKind",
         "stratum",
+        "sourceGroupId",
+        "memberRole",
         "contamination",
     )
     _fields(mapping, required, where)
@@ -271,6 +277,8 @@ def _target_from_canonical(value: Any, position: int) -> TargetSpec:
         split=_enum(mapping, "split", where, SPLITS),
         source_kind=_enum(mapping, "sourceKind", where, SOURCE_KINDS),
         stratum=_string(mapping, "stratum", where),
+        source_group_id=_string(mapping, "sourceGroupId", where),
+        member_role=_string(mapping, "memberRole", where),
         contamination=_contamination_from_canonical(mapping["contamination"], f"{where}.contamination"),
     )
 
@@ -331,6 +339,13 @@ def manifest_from_canonical(value: Any) -> PilotManifest:
         raise PilotManifestError("manifest.methods: duplicate methodId")
     if not {target.split for target in targets} >= {"development", "confirmation", "held_out"}:
         raise PilotManifestError("manifest.targets: development, confirmation, and held_out splits are required")
+    source_group_splits: dict[str, str] = {}
+    for target in targets:
+        previous = source_group_splits.setdefault(target.source_group_id, target.split)
+        if previous != target.split:
+            raise PilotManifestError(
+                f"manifest.targets: sourceGroupId {target.source_group_id!r} spans splits"
+            )
     return PilotManifest(
         study_id=_string(mapping, "studyId", "manifest"),
         version=_string(mapping, "version", "manifest"),
