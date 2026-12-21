@@ -108,6 +108,21 @@ from .deterministic_baselines import (
     RandomControlAdapter,
     deterministic_baseline_adapters,
 )
+from .target_set import (
+    DEFAULT_FAMILY_COUNTS,
+    DEFAULT_FAMILY_SPLIT_COUNTS,
+    DEFAULT_SPLIT_COUNTS,
+    PilotTargetSet,
+    TARGET_FAMILIES,
+    TARGET_FAMILY_SOURCE_KINDS,
+    TARGET_SET_SCHEMA,
+    TARGET_SET_VERSION,
+    TargetSetError,
+    build_target_set,
+    canonical_target_set,
+    target_set_from_canonical,
+    validate_target_set,
+)
 
 __all__ += [
     "METHOD_RECORD_SCHEMA",
@@ -155,4 +170,17 @@ __all__ += [
     "GenericInstructionAdapter",
     "RandomControlAdapter",
     "deterministic_baseline_adapters",
+    "DEFAULT_FAMILY_COUNTS",
+    "DEFAULT_FAMILY_SPLIT_COUNTS",
+    "DEFAULT_SPLIT_COUNTS",
+    "PilotTargetSet",
+    "TARGET_FAMILIES",
+    "TARGET_FAMILY_SOURCE_KINDS",
+    "TARGET_SET_SCHEMA",
+    "TARGET_SET_VERSION",
+    "TargetSetError",
+    "build_target_set",
+    "canonical_target_set",
+    "target_set_from_canonical",
+    "validate_target_set",
 ]

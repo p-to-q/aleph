@@ -15,6 +15,14 @@ The parser is fail-closed. Unknown fields, missing fields, duplicate IDs,
 invalid digests, invalid split/role values, and a missing development,
 confirmation, or held-out split are rejected before any search begins.
 
+`search.pilot_a.target_set` provides the frozen metadata-only Pilot A target
+set. Its default layout has 40 targets, with 16 development, 8 confirmation,
+and 16 held-out targets. Four target families are balanced across the splits
+exact reconstruction, structured constraint, behavior/specification, and
+boundary/negative control. The public artifact contains only target IDs,
+digests, source kinds, split/family metadata, and contamination-screen
+receipts. It never stores target text.
+
 This is a declaration contract only. It does not certify a result, compare
 methods, or imply that the target text is uncontaminated. Those claims require
 the archive, confirmation, human-panel, and analysis contracts.
