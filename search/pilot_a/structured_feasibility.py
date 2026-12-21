@@ -151,6 +151,8 @@ class FeasibilityRecord:
         _optional_digest(contamination["evidenceDigest"], "record.contamination.evidenceDigest")
         if contamination["status"] == "unassessed" and contamination["evidenceDigest"] is not None:
             raise StructuredFeasibilityError("unassessed records must have null evidenceDigest")
+        if contamination["status"] == "screened_clean" and contamination["evidenceDigest"] is None:
+            raise StructuredFeasibilityError("screened_clean records require an independent evidenceDigest")
 
     def to_canonical(self) -> dict[str, Any]:
         return canonicalize({

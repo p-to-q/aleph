@@ -90,6 +90,12 @@ class StructuredFeasibilityTests(unittest.TestCase):
         with self.assertRaisesRegex(StructuredFeasibilityError, "unassessed records"):
             structured_feasibility_from_canonical(artifact)
 
+        artifact = build_structured_feasibility_bundle().to_canonical()
+        artifact["records"][0]["contamination"]["status"] = "screened_clean"
+        artifact["bundleDigest"] = digest({k: v for k, v in artifact.items() if k != "bundleDigest"})
+        with self.assertRaisesRegex(StructuredFeasibilityError, "screened_clean records"):
+            structured_feasibility_from_canonical(artifact)
+
     def test_checked_in_artifact_matches_generator(self):
         path = Path(__file__).with_name("feasibility") / "structured-feasibility-v0.json"
         self.assertEqual(json.loads(path.read_text(encoding="utf-8")), build_structured_feasibility_bundle().to_canonical())
