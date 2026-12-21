@@ -4,6 +4,8 @@ import unittest
 from search.engine.canonical import digest
 from search.pilot_a.structured_feasibility import build_structured_feasibility_bundle
 from search.pilot_a.structured_renderer import (
+    ADAPTER_METADATA_SCHEMA,
+    RENDERER_REVISION,
     StructuredRendererError,
     build_render_request,
     dispatch_structured_prompt,
@@ -118,11 +120,17 @@ class StructuredRendererTests(unittest.TestCase):
 
             def render(self, value):
                 self.seen = value
-                return {"echoPromptDigest": value.prompt_digest}
+                return {
+                    "schema": ADAPTER_METADATA_SCHEMA,
+                    "promptDigest": value.prompt_digest,
+                    "rendererRevision": RENDERER_REVISION,
+                    "adapterId": "fake-structured-adapter",
+                }
 
         adapter = FakeAdapter()
         output = dispatch_structured_prompt(envelope, adapter)
-        self.assertEqual(output, {"echoPromptDigest": envelope.prompt_digest})
+        self.assertEqual(output["promptDigest"], envelope.prompt_digest)
+        self.assertEqual(output["adapterId"], "fake-structured-adapter")
         self.assertIs(adapter.seen, envelope)
         self.assertFalse(envelope.to_canonical()["scientificUse"])
         self.assertNotIn("receiptDigest", output)
@@ -133,6 +141,44 @@ class StructuredRendererTests(unittest.TestCase):
             dispatch_structured_prompt(envelope, None)
         with self.assertRaisesRegex(StructuredRendererError, "must return a mapping"):
             dispatch_structured_prompt(envelope, type("Bad", (), {"render": lambda self, value: "bad"})())
+
+    def test_fake_adapter_scientific_fields_are_rejected(self):
+        envelope = render_structured_prompt(self.bundle, self.request())
+
+        class BadAdapter:
+            def render(self, value):
+                return {
+                    "schema": ADAPTER_METADATA_SCHEMA,
+                    "promptDigest": value.prompt_digest,
+                    "rendererRevision": RENDERER_REVISION,
+                    "adapterId": "bad",
+                    "receiptDigest": digest({"receipt": True}),
+                    "reliability": 1.0,
+                    "countsTowardScientificDenominator": True,
+                    "status": "completed",
+                }
+
+        with self.assertRaisesRegex(StructuredRendererError, "scientific fields"):
+            dispatch_structured_prompt(envelope, BadAdapter())
+
+    def test_adapter_metadata_is_strictly_typed(self):
+        envelope = render_structured_prompt(self.bundle, self.request())
+
+        class MissingFieldAdapter:
+            def render(self, value):
+                return {
+                    "schema": ADAPTER_METADATA_SCHEMA,
+                    "promptDigest": value.prompt_digest,
+                    "rendererRevision": RENDERER_REVISION,
+                }
+
+        with self.assertRaisesRegex(StructuredRendererError, "exactly"):
+            dispatch_structured_prompt(envelope, MissingFieldAdapter())
+
+    def test_renderer_visibility_vocab_is_not_baseline_vocab(self):
+        self.assertEqual({"public", "private", "held_out"}, set(("public", "private", "held_out")))
+        with self.assertRaisesRegex(StructuredRendererError, "targetVisibility"):
+            self.request(target_visibility="digest_only")
 
     def test_invalid_evaluator_digest_is_rejected(self):
         with self.assertRaisesRegex(StructuredRendererError, "evaluatorProtocolDigest"):

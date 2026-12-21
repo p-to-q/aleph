@@ -28,6 +28,13 @@ SCIENTIFIC_USE = False
 DENOMINATOR_POLICY = "excluded_from_scientific_denominator"
 PHASES = ("discovery", "confirmation")
 TARGET_VISIBILITIES = ("public", "private", "held_out")
+ADAPTER_METADATA_SCHEMA = "aleph-pilot-a-structured-adapter-metadata/0.1.0"
+ADAPTER_METADATA_FIELDS = ("schema", "promptDigest", "rendererRevision", "adapterId")
+
+# This renderer's ``targetVisibility`` enum describes whether the structured
+# fixture payload itself is exposed. It is intentionally independent from
+# Pilot-A BaselineRequest's visibility enum (``none``, ``digest_only``, and
+# ``predicate_only``). Callers must map between the two protocols explicitly.
 
 
 class StructuredRendererError(ValueError):
@@ -167,6 +174,36 @@ def dispatch_structured_prompt(
         raise StructuredRendererError("structured prompt adapter failed") from exc
     if not isinstance(output, Mapping):
         raise StructuredRendererError("structured prompt adapter must return a mapping")
+    keys = set(output)
+    if keys != set(ADAPTER_METADATA_FIELDS):
+        forbidden = sorted(
+            keys
+            & {
+                "receiptDigest",
+                "reliability",
+                "countsTowardScientificDenominator",
+                "scientificUse",
+                "status",
+                "failureCode",
+                "outputDigest",
+            }
+        )
+        if forbidden:
+            raise StructuredRendererError(
+                "structured adapter metadata cannot contain scientific fields: "
+                + ", ".join(forbidden)
+            )
+        raise StructuredRendererError(
+            "structured adapter metadata must contain exactly "
+            + ", ".join(ADAPTER_METADATA_FIELDS)
+        )
+    if output["schema"] != ADAPTER_METADATA_SCHEMA:
+        raise StructuredRendererError("structured adapter metadata schema is unsupported")
+    if output["promptDigest"] != envelope.prompt_digest:
+        raise StructuredRendererError("structured adapter metadata promptDigest mismatch")
+    if output["rendererRevision"] != RENDERER_REVISION:
+        raise StructuredRendererError("structured adapter metadata rendererRevision mismatch")
+    _non_empty_string(output["adapterId"], "adapter metadata.adapterId")
     return canonicalize(dict(output))
 
 
@@ -210,7 +247,8 @@ def build_render_request(
         raise StructuredRendererError("targetSplit does not match bundle split")
     if target_visibility != "public":
         raise StructuredRendererError(
-            "structured feasibility records are public-only and cannot use private or held_out visibility"
+            "request.targetVisibility: structured feasibility records are public-only "
+            "and cannot use private or held_out visibility"
         )
     if copy_policy != record.copy_policy:
         raise StructuredRendererError("copyPolicy does not match selected record")
@@ -261,6 +299,8 @@ def render_structured_prompt(
 
 
 __all__ = [
+    "ADAPTER_METADATA_FIELDS",
+    "ADAPTER_METADATA_SCHEMA",
     "DENOMINATOR_POLICY",
     "PHASES",
     "RENDER_ENVELOPE_SCHEMA",

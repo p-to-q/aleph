@@ -20,3 +20,11 @@ not yet render these structured payloads into model prompts. Therefore this
 track currently supports loader, predicate, and digest smoke tests only. A
 future endpoint smoke needs an explicit structured prompt-rendering adapter and
 its own receipt schema before any model call is interpreted.
+
+The renderer readiness seam uses `targetVisibility` values `public`, `private`,
+and `held_out` to describe exposure of structured fixture payloads. This enum
+is independent from the Pilot-A baseline facade's visibility values
+`none`, `digest_only`, and `predicate_only`. They must never be passed between
+the two protocols without an explicit, reviewed mapping. Renderer adapter
+outputs use a strict non-scientific metadata schema and cannot contain receipt,
+reliability, status, or denominator fields.
