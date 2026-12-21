@@ -1,5 +1,7 @@
 import copy
+import json
 import unittest
+from pathlib import Path
 
 from search.pilot_a.target_set import (
     DEFAULT_FAMILY_COUNTS,
@@ -51,6 +53,11 @@ class TargetSetTests(unittest.TestCase):
         parsed = target_set_from_canonical(artifact)
         self.assertEqual(parsed.digest, artifact["targetSetDigest"])
         self.assertEqual(canonical_target_set(artifact), artifact)
+
+    def test_checked_in_artifact_matches_generator(self):
+        path = Path(__file__).with_name("target_sets") / "pilot-a-targets-v0.json"
+        artifact = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(artifact, build_target_set().to_canonical())
 
     def test_rejects_tampered_counts_or_digest(self):
         artifact = build_target_set().to_canonical()

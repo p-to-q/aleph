@@ -21,7 +21,8 @@ and 16 held-out targets. Four target families are balanced across the splits
 exact reconstruction, structured constraint, behavior/specification, and
 boundary/negative control. The public artifact contains only target IDs,
 digests, source kinds, split/family metadata, and contamination-screen
-receipts. It never stores target text.
+receipts. It never stores target text. The checked-in artifact is
+`search/pilot_a/target_sets/pilot-a-targets-v0.json`.
 
 This is a declaration contract only. It does not certify a result, compare
 methods, or imply that the target text is uncontaminated. Those claims require
