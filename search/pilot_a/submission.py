@@ -81,6 +81,11 @@ class SubmissionEntry:
                 raise SubmissionError("entry.retainedOutput has no canonical form") from exc
             if not isinstance(self.retained_output, dict):
                 raise SubmissionError("entry.retainedOutput must be a mapping envelope")
+            _fields(self.retained_output, ("value", "candidates", "scores"), "entry.retainedOutput")
+            for field in ("candidates", "scores"):
+                item = self.retained_output[field]
+                if item is not None and not isinstance(item, list):
+                    raise SubmissionError(f"entry.retainedOutput.{field} must be null or a list")
             if self.output_digest != digest(self.retained_output):
                 raise SubmissionError("entry.outputDigest does not match retainedOutput")
         if self.status == "completed" and (self.output_digest is None or self.retained_output is None):
