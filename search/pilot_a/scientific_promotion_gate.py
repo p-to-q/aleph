@@ -18,7 +18,7 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 from .manifest import PilotManifest, PilotManifestError, manifest_from_canonical
-from .paired import PAIRED_ARCHIVE_SCHEMA, PairedArchive, PairedArchiveError, paired_archive_from_canonical
+from .paired import PairedArchive, PairedArchiveError, paired_archive_from_canonical
 from .structured_feasibility import StructuredFeasibilityError, structured_feasibility_from_canonical
 
 PROMOTION_GATE_SCHEMA = "aleph-pilot-a-scientific-promotion-gate/0.1.0"
@@ -127,10 +127,6 @@ class PromotionGateInput:
     confirmation_sample_set: Mapping[str, Any] | None = None
     randomness: Mapping[str, Any] | None = None
     visibility_mapping: Mapping[str, Any] | None = None
-
-
-def _mapping(value: Any) -> Mapping[str, Any] | None:
-    return value if isinstance(value, Mapping) else None
 
 
 def _required_digest(value: Mapping[str, Any], key: str) -> bool:
