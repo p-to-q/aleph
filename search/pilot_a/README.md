@@ -51,3 +51,18 @@ unscorable outputs are explicit fail-closed states. `replay_evaluation` and
 `replay_evaluations` recompute results from retained outputs without model calls
 or target payloads. This contract reports evaluator state only. It defines no
 scientific score or denominator.
+
+## Submission contract
+
+`submission.py` declares an offline submission under
+`aleph-pilot-a-submission/0.1.0`. It binds the manifest digest, method identity,
+access tier, budget vector, and reference-evaluator digest. Every declared
+target appears exactly once. Completed entries retain a canonical evaluator
+output and its `outputDigest`; blocked and other failure states carry an
+explicit failure code. Protected target text, unknown fields, duplicate target
+IDs, and manifest/evaluator mismatches are rejected before replay.
+
+`replay_submission` only replays retained outputs through the reference
+evaluator. Blocked and unscorable entries remain preserved states. The replay
+contract reports declaration state and evaluator state, without producing a
+scientific score or changing any denominator.

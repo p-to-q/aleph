@@ -169,6 +169,9 @@ class ReferenceEvaluation:
                 canonicalize(self.retained_output)
             except Exception as exc:
                 raise ReferenceEvaluatorError("retained_output has no canonical form") from exc
+            if not isinstance(self.retained_output, dict):
+                raise ReferenceEvaluatorError("retained_output must be a mapping envelope")
+            _fields(self.retained_output, ("value", "candidates", "scores"), "retained_output")
 
     @property
     def output_digest(self) -> str | None:
@@ -254,6 +257,9 @@ def reference_evaluation_from_canonical(value: Any, *, predicates: Mapping[str, 
         raise ReferenceEvaluatorError("result.outputDigest must be null or a sha256 digest")
     if retained is not None and output_digest != digest(retained):
         raise ReferenceEvaluatorError("result.outputDigest does not match retainedOutput")
+    if retained is not None:
+        retained_mapping = _mapping(retained, "result.retainedOutput")
+        _fields(retained_mapping, ("value", "candidates", "scores"), "result.retainedOutput")
     result = ReferenceEvaluation(
         case_id=_string(mapping["caseId"], "result.caseId"),
         evaluator=reference_evaluator_from_canonical(mapping["evaluator"], predicates=predicates),

@@ -1,5 +1,6 @@
 import unittest
 
+from search.engine.canonical import digest
 from search.pilot_a.reference_evaluator import (
     REFERENCE_REPLAY_SCHEMA,
     ReferenceEvaluator,
@@ -62,6 +63,14 @@ class ReferenceEvaluatorTests(unittest.TestCase):
         missing = reference_evaluation_from_canonical(result.to_canonical(), predicates={})
         self.assertEqual(replay_evaluation(missing).status, "unscorable")
         self.assertEqual(replay_evaluation(missing).failure_code, "missing_predicate_adapter")
+
+    def test_canonical_result_rejects_non_mapping_retained_output(self):
+        evaluator = ReferenceEvaluator.exact("golden-v0", "ok")
+        result = evaluator.evaluate("case", "ok").to_canonical()
+        result["retainedOutput"] = "scalar"
+        result["outputDigest"] = digest("scalar")
+        with self.assertRaisesRegex(ReferenceEvaluatorError, "mapping"):
+            reference_evaluation_from_canonical(result)
 
 if __name__ == "__main__":
     unittest.main()
