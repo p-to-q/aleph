@@ -143,7 +143,7 @@ class RandomControlAdapter(DeterministicBaselineAdapter):
     baseline_kind = "random_control"
 
     def candidate_for(self, *, target_digest: str, seed: str) -> str:
-        token = digest({"targetDigest": target_digest, "seed": seed})[7:23]
+        token = digest({"seed": seed})[7:23]
         return f"random-control:{token}"
 
 
