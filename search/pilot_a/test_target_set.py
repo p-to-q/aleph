@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
+from search.engine.canonical import digest
 from search.pilot_a.target_set import (
     DEFAULT_FAMILY_COUNTS,
     DEFAULT_SPLIT_COUNTS,
@@ -44,7 +45,10 @@ class TargetSetTests(unittest.TestCase):
         for target in artifact["targets"]:
             self.assertEqual(
                 set(target),
-                {"schema", "targetId", "targetDigest", "split", "sourceKind", "stratum", "contamination"},
+                {
+                    "schema", "targetId", "targetDigest", "split", "sourceKind", "stratum",
+                    "sourceGroupId", "memberRole", "contamination",
+                },
             )
             self.assertIn("evidenceDigest", target["contamination"])
 
@@ -74,6 +78,15 @@ class TargetSetTests(unittest.TestCase):
         artifact = build_target_set().to_canonical()
         artifact["targets"][0]["sourceKind"] = "control"
         with self.assertRaisesRegex(TargetSetError, "family/source mismatch"):
+            target_set_from_canonical(artifact)
+
+    def test_rejects_source_group_spanning_splits(self):
+        artifact = build_target_set().to_canonical()
+        artifact["targets"][16]["sourceGroupId"] = artifact["targets"][0]["sourceGroupId"]
+        artifact["targetSetDigest"] = digest({
+            key: value for key, value in artifact.items() if key != "targetSetDigest"
+        })
+        with self.assertRaisesRegex(TargetSetError, "sourceGroupId.*spans splits"):
             target_set_from_canonical(artifact)
 
 

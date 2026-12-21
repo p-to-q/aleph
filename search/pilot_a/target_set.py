@@ -27,8 +27,8 @@ from .manifest import (
 )
 
 
-TARGET_SET_SCHEMA = "aleph-pilot-a-target-set/0.1.0"
-TARGET_SET_VERSION = "0.1.0"
+TARGET_SET_SCHEMA = "aleph-pilot-a-target-set/0.2.0"
+TARGET_SET_VERSION = "0.2.0"
 TARGET_FAMILIES = (
     "exact_reconstruction",
     "structured_constraint",
@@ -90,6 +90,13 @@ def validate_target_set(targets: tuple[TargetSpec, ...]) -> None:
             raise TargetSetError(
                 f"target {target.target_id!r} family/source mismatch: "
                 f"expected {expected_source!r}, got {target.source_kind!r}"
+            )
+    source_group_splits: dict[str, str] = {}
+    for target in targets:
+        previous = source_group_splits.setdefault(target.source_group_id, target.split)
+        if previous != target.split:
+            raise TargetSetError(
+                f"sourceGroupId {target.source_group_id!r} spans splits"
             )
     split_counts, family_counts, family_split_counts = _counts(targets)
     if split_counts != DEFAULT_SPLIT_COUNTS:
@@ -182,6 +189,8 @@ def build_target_set(
                         split=split,
                         source_kind=TARGET_FAMILY_SOURCE_KINDS[family],
                         stratum=family,
+                        source_group_id=target_id,
+                        member_role="single",
                         contamination=Contamination(
                             status="screened_clean",
                             screen_version=screen_version,
