@@ -11,7 +11,11 @@ from search.pilot_a.synthetic_calibration import (
     build_synthetic_calibration_bundle,
     write_synthetic_calibration_bundle,
 )
-from search.pilot_a.target_material import bind_target_bundle_to_run_manifest
+from search.pilot_a.target_material import (
+    PrivateTargetBundleError,
+    bind_target_bundle_to_run_manifest,
+    load_private_target_bundle,
+)
 from search.pilot_a.target_set import build_target_set
 
 
@@ -44,6 +48,20 @@ class SyntheticCalibrationTests(unittest.TestCase):
         scientific = {target.target_id for target in build_target_set().targets}
         synthetic = {target.target_id for target in build_synthetic_calibration_bundle().private_bundle.targets}
         self.assertTrue(synthetic.isdisjoint(scientific))
+
+    def test_synthetic_records_cannot_be_loaded_as_scientific_targets(self):
+        bundle = build_synthetic_calibration_bundle()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic.jsonl"
+            path.write_text(
+                "".join(
+                    json.dumps(target.material.to_canonical()) + "\n"
+                    for target in bundle.targets
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(PrivateTargetBundleError, "extra or wrong-split"):
+                load_private_target_bundle(path, build_target_set())
 
     def test_manifest_binding_is_digest_only_and_marks_calibration_use(self):
         bundle = build_synthetic_calibration_bundle()
