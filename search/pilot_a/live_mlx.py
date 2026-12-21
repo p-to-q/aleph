@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
-from search.engine.canonical import canonicalize, digest
+from search.engine.canonical import canonicalize, digest, digest_bytes
 from search.engine.canary import run_canary
 from search.engine.fixtures import canary as canary_fixture
 from search.engine.ledger import Reservation, new_ledger
@@ -24,7 +24,7 @@ from .baselines import BudgetUsage
 from .manifest import PilotManifest
 
 
-LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.1.0"
+LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.2.0"
 EXPECTED_ADAPTER_ID = "aleph-mlx-canary/pinned-evaluator"
 
 
@@ -46,6 +46,8 @@ class LiveBindingReceipt:
     model_revision: str
     tokenizer_digest: str
     runtime_digest: str
+    evaluator_protocol_digest: str
+    target_material_digest: str
     ledger_digest_before: str
     ledger_digest_after: str
     status: str
@@ -70,6 +72,8 @@ class LiveBindingReceipt:
                 "model": {"id": self.model_id, "revision": self.model_revision},
                 "tokenizerDigest": self.tokenizer_digest,
                 "runtimeDigest": self.runtime_digest,
+                "evaluatorProtocolDigest": self.evaluator_protocol_digest,
+                "targetMaterialDigest": self.target_material_digest,
                 "ledgerDigestBefore": self.ledger_digest_before,
                 "ledgerDigestAfter": self.ledger_digest_after,
                 "status": self.status,
@@ -99,6 +103,26 @@ def _bundle_digest(bundle: Path) -> str:
     if not isinstance(stream_digest, str) or not stream_digest.startswith("sha256:"):
         raise LiveBindingError("engine bundle manifest has no streamDigest")
     return stream_digest
+
+
+def _target_material_digest(bundle: Path, engine_manifest: Mapping[str, Any]) -> str:
+    """Bind the pinned canary source text to both manifest and stored blob."""
+    target_text = canary_fixture.CANARY_TARGET
+    target_bytes = target_text.encode("utf-8")
+    expected_target_digest = canary_fixture.canary_target_digest()
+    expected_blob_digest = digest_bytes(target_bytes)
+    if engine_manifest.get("targetDigest") != expected_target_digest:
+        raise LiveBindingError("engine bundle targetDigest does not match pinned canary source")
+    if engine_manifest.get("targetBlobDigest") != expected_blob_digest:
+        raise LiveBindingError("engine bundle targetBlobDigest does not match pinned canary source")
+    blob_path = Path(bundle) / "blobs" / "sha256" / expected_blob_digest.split(":", 1)[1]
+    try:
+        stored_target = blob_path.read_bytes()
+    except OSError as error:
+        raise LiveBindingError("engine bundle is missing pinned canary target blob") from error
+    if stored_target != target_bytes:
+        raise LiveBindingError("engine bundle target blob differs from pinned canary source")
+    return digest({"materialKind": "payload", "payload": target_text})
 
 
 def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -> BudgetUsage:
@@ -196,12 +220,42 @@ def run_development_canary(
         raise LiveBindingError("engine bundle has no modelManifest")
     actual_tokenizer = model_manifest.get("tokenizerDigest")
     actual_runtime = model_manifest.get("runtime")
-    if not isinstance(actual_tokenizer, str) or not isinstance(actual_runtime, Mapping):
+    actual_model = model_manifest.get("model")
+    actual_revision = model_manifest.get("revision")
+    actual_decoding = model_manifest.get("decoding")
+    actual_observation_mode = model_manifest.get("observationMode")
+    if (
+        not isinstance(actual_tokenizer, str)
+        or not isinstance(actual_runtime, Mapping)
+        or not isinstance(actual_model, str)
+        or not isinstance(actual_revision, str)
+        or not isinstance(actual_decoding, Mapping)
+        or not isinstance(actual_observation_mode, str)
+    ):
         raise LiveBindingError("engine model manifest lacks tokenizer/runtime identity")
+    if actual_model != f"{manifest.model_id}@{manifest.model_revision}":
+        raise LiveBindingError("engine model identity does not match the Pilot-A manifest")
+    if actual_revision != manifest.model_revision:
+        raise LiveBindingError("engine model revision does not match the Pilot-A manifest")
+    if canonicalize(dict(actual_decoding)) != canonicalize(canary_fixture.canary_decoding()):
+        raise LiveBindingError("engine decoding does not match the pinned canary protocol")
+    if actual_observation_mode != "black_box":
+        raise LiveBindingError("engine observation mode does not match the pinned canary protocol")
     if manifest.tokenizer_digest != actual_tokenizer:
         raise LiveBindingError("manifest tokenizer digest does not match the engine bundle")
     if manifest.runtime_digest != digest(dict(actual_runtime)):
         raise LiveBindingError("manifest runtime digest does not match the engine bundle")
+    expected_evaluator = canary_fixture.canary_evaluation_identity(
+        model=actual_model,
+        revision=actual_revision,
+        decoding=actual_decoding,
+        observation_mode=actual_observation_mode,
+        runtime=actual_runtime,
+    )
+    adapter_digests = engine_manifest.get("adapterDigests")
+    if not isinstance(adapter_digests, list) or expected_evaluator.adapter_digest not in adapter_digests:
+        raise LiveBindingError("engine bundle does not declare the expected evaluator identity")
+    target_material_digest = _target_material_digest(engine_bundle, engine_manifest)
     usage = _usage_from_engine_ledger(resource_ledger, elapsed)
     if not usage.within(method.budget):
         raise LiveBindingError("real canary usage exceeds the Pilot-A budget")
@@ -250,6 +304,8 @@ def run_development_canary(
         model_revision=manifest.model_revision,
         tokenizer_digest=actual_tokenizer,
         runtime_digest=digest(dict(actual_runtime)),
+        evaluator_protocol_digest=expected_evaluator.adapter_digest,
+        target_material_digest=target_material_digest,
         ledger_digest_before=ledger_before,
         ledger_digest_after=ledger_after,
         status=str(summary.get("status")),
