@@ -39,6 +39,12 @@ PHASE_ALLOWED_SPLITS = {
     "confirmation": ("confirmation",),
     "held_out": ("held_out",),
 }
+
+
+def _validate_visibility_copy_policy(target_visibility: str, copy_policy: str, where: str) -> None:
+    """Reject visibility/copy combinations that contradict their names."""
+    if target_visibility == "target_text" and copy_policy == "no_target_content":
+        raise BaselineError(f"{where}: target_text is incompatible with no_target_content")
 RUN_STATUSES = ("completed", "failed", "indeterminate", "blocked")
 FAILURE_CODES = (
     "unsupported_access_tier",
@@ -212,6 +218,7 @@ class BaselineRequest:
             raise BaselineError(f"request.target_visibility: expected one of {TARGET_VISIBILITIES!r}")
         if self.copy_policy not in COPY_POLICIES:
             raise BaselineError(f"request.copy_policy: expected one of {COPY_POLICIES!r}")
+        _validate_visibility_copy_policy(self.target_visibility, self.copy_policy, "request")
 
     @property
     def request_digest(self) -> str:
@@ -337,6 +344,7 @@ class BaselineFacade:
             raise BaselineError(f"target_visibility: expected one of {TARGET_VISIBILITIES!r}")
         if self.copy_policy not in COPY_POLICIES:
             raise BaselineError(f"copy_policy: expected one of {COPY_POLICIES!r}")
+        _validate_visibility_copy_policy(self.target_visibility, self.copy_policy, "facade")
         methods = [method for method in self.manifest.methods if method.method_id == self.method_id]
         if len(methods) != 1:
             raise BaselineError(f"unknown or duplicate methodId: {self.method_id!r}")

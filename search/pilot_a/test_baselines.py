@@ -7,6 +7,7 @@ from search.pilot_a.baselines import (
     BaselineError,
     BaselineFacade,
     BaselineReceipt,
+    BaselineRequest,
     BudgetUsage,
     baseline_receipt_from_canonical,
     baseline_request_from_canonical,
@@ -131,6 +132,24 @@ class BaselineTests(unittest.TestCase):
             facade.request(
                 "dev-1", "seed-1", request_payload={}, ledger=self.ledger,
                 reservation_id="r1", target_visibility="target_text",
+            )
+
+    def test_visibility_copy_policy_rejects_contradictory_pair(self):
+        with self.assertRaisesRegex(BaselineError, "target_text.*no_target_content"):
+            BaselineFacade(
+                self.manifest, "aleph", "audited_search",
+                target_visibility="target_text", copy_policy="no_target_content",
+            )
+
+        with self.assertRaisesRegex(BaselineError, "target_text.*no_target_content"):
+            BaselineRequest(
+                manifest_digest=self.manifest.digest,
+                method_id="aleph", baseline_kind="audited_search",
+                adapter_id="adapter", code_revision="rev", config_digest=self.manifest.digest,
+                target_id="dev-1", model_id=self.manifest.model_id, model_revision=self.manifest.model_revision, seed="seed-1",
+                access_tier="black_box", budget=self.facade.method.budget, reservation_id="r1",
+                ledger_digest=self.ledger.ledger_digest, payload_digest=self.manifest.digest,
+                target_visibility="target_text", copy_policy="no_target_content",
             )
 
     def test_request_round_trip_preserves_phase_and_visibility(self):
