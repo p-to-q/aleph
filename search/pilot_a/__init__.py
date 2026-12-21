@@ -184,3 +184,25 @@ __all__ += [
     "target_set_from_canonical",
     "validate_target_set",
 ]
+
+from .scientific_promotion_gate import (
+    BLOCK_REASON_CODES,
+    PROMOTION_GATE_SCHEMA,
+    PROMOTION_RESULT_SCHEMA,
+    PromotionBlock,
+    PromotionGateInput,
+    ScientificPromotionGateError,
+    ScientificPromotionResult,
+    check_scientific_promotion_gate,
+)
+
+__all__ += [
+    "BLOCK_REASON_CODES",
+    "PROMOTION_GATE_SCHEMA",
+    "PROMOTION_RESULT_SCHEMA",
+    "PromotionBlock",
+    "PromotionGateInput",
+    "ScientificPromotionGateError",
+    "ScientificPromotionResult",
+    "check_scientific_promotion_gate",
+]
