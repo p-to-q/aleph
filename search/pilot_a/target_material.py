@@ -111,8 +111,11 @@ def _strict_record(value: Any, where: str) -> PrivateTargetMaterial:
     if kind not in ("payload", "predicate"):
         raise PrivateTargetBundleError(f"{where}.materialKind: expected 'payload' or 'predicate'")
     field = "payload" if kind == "payload" else "predicate"
+    other_field = "predicate" if field == "payload" else "payload"
     if field not in value:
         raise PrivateTargetBundleError(f"{where}: missing {field}")
+    if other_field in value:
+        raise PrivateTargetBundleError(f"{where}: {kind} records must not include {other_field}")
     if kind == "predicate" and not isinstance(value[field], str):
         raise PrivateTargetBundleError(f"{where}.predicate: expected a string")
     if not isinstance(material_digest, str) or not is_digest(material_digest):
