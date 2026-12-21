@@ -83,6 +83,7 @@ from .human_panel import (
 from .baselines import (
     BASELINE_KINDS,
     BASELINE_SCHEMA,
+    BaselineAdapter,
     BaselineError,
     BaselineFacade,
     BaselineReceipt,
@@ -96,6 +97,15 @@ from .baselines import (
     baseline_receipt_from_canonical,
     baseline_request_from_canonical,
     budget_usage_from_canonical,
+)
+from .deterministic_baselines import (
+    DETERMINISTIC_RUN_SCHEMA,
+    DeterministicBaselineAdapter,
+    DeterministicBaselineRun,
+    ExplicitReconstructionAdapter,
+    GenericInstructionAdapter,
+    RandomControlAdapter,
+    deterministic_baseline_adapters,
 )
 
 __all__ += [
@@ -122,6 +132,7 @@ __all__ += [
     "panel_from_canonical",
     "BASELINE_KINDS",
     "BASELINE_SCHEMA",
+    "BaselineAdapter",
     "BaselineError",
     "BaselineFacade",
     "BaselineReceipt",
@@ -135,4 +146,11 @@ __all__ += [
     "baseline_receipt_from_canonical",
     "baseline_request_from_canonical",
     "budget_usage_from_canonical",
+    "DETERMINISTIC_RUN_SCHEMA",
+    "DeterministicBaselineAdapter",
+    "DeterministicBaselineRun",
+    "ExplicitReconstructionAdapter",
+    "GenericInstructionAdapter",
+    "RandomControlAdapter",
+    "deterministic_baseline_adapters",
 ]

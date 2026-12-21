@@ -9,7 +9,7 @@ request/receipt to a ``ResourceLedger`` digest and reservation.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol, runtime_checkable
 
 from search.engine.canonical import canonicalize, digest, is_digest
 from search.engine.ledger import ResourceLedger
@@ -154,6 +154,9 @@ class BaselineRequest:
     manifest_digest: str
     method_id: str
     baseline_kind: str
+    adapter_id: str
+    code_revision: str
+    config_digest: str
     target_id: str
     model_id: str
     model_revision: str
@@ -165,10 +168,10 @@ class BaselineRequest:
     payload_digest: str
 
     def __post_init__(self) -> None:
-        for name in ("manifest_digest", "ledger_digest", "payload_digest"):
+        for name in ("manifest_digest", "ledger_digest", "payload_digest", "config_digest"):
             if not is_digest(getattr(self, name)):
                 raise BaselineError(f"request.{name}: expected a sha256 digest")
-        for name in ("method_id", "target_id", "model_id", "model_revision", "seed", "access_tier", "reservation_id"):
+        for name in ("method_id", "adapter_id", "code_revision", "target_id", "model_id", "model_revision", "seed", "access_tier", "reservation_id"):
             if not isinstance(getattr(self, name), str) or not getattr(self, name):
                 raise BaselineError(f"request.{name}: expected a non-empty string")
         if self.baseline_kind not in BASELINE_KINDS:
@@ -184,6 +187,9 @@ class BaselineRequest:
             "manifestDigest": self.manifest_digest,
             "methodId": self.method_id,
             "baselineKind": self.baseline_kind,
+            "adapterId": self.adapter_id,
+            "codeRevision": self.code_revision,
+            "configDigest": self.config_digest,
             "targetId": self.target_id,
             "model": {"id": self.model_id, "revision": self.model_revision},
             "seed": self.seed,
@@ -259,6 +265,20 @@ class BaselineReceipt:
             raise BaselineError("receipt.ledgerDigestBefore does not match request")
 
 
+@runtime_checkable
+class BaselineAdapter(Protocol):
+    """Minimal adapter boundary for a declared baseline method.
+
+    Implementations may be local, hosted, or fixture-backed.  This protocol
+    defines only the request/receipt hand-off and does not perform execution.
+    """
+
+    @property
+    def adapter_id(self) -> str: ...
+
+    def run(self, request: BaselineRequest) -> BaselineReceipt: ...
+
+
 @dataclass(frozen=True)
 class BaselineFacade:
     """Bind one declared manifest method and baseline family."""
@@ -300,6 +320,9 @@ class BaselineFacade:
             manifest_digest=self.manifest.digest,
             method_id=self.method_id,
             baseline_kind=self.baseline_kind,
+            adapter_id=self.method.adapter_id,
+            code_revision=self.method.code_revision,
+            config_digest=self.method.config_digest,
             target_id=target_id,
             model_id=self.manifest.model_id,
             model_revision=self.manifest.model_revision,
@@ -325,6 +348,9 @@ class BaselineFacade:
         if (
             request.method_id != self.method_id
             or request.baseline_kind != self.baseline_kind
+            or request.adapter_id != self.method.adapter_id
+            or request.code_revision != self.method.code_revision
+            or request.config_digest != self.method.config_digest
             or request.manifest_digest != self.manifest.digest
             or request.model_id != self.manifest.model_id
             or request.model_revision != self.manifest.model_revision
@@ -374,7 +400,7 @@ def budget_usage_from_canonical(value: Any) -> BudgetUsage:
 
 def baseline_request_from_canonical(value: Any) -> BaselineRequest:
     mapping = _mapping(value, "request")
-    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "targetId", "model", "seed", "accessTier", "budget", "reservationId", "ledgerDigest", "payloadDigest"), "request")
+    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "adapterId", "codeRevision", "configDigest", "targetId", "model", "seed", "accessTier", "budget", "reservationId", "ledgerDigest", "payloadDigest"), "request")
     if mapping["schema"] != REQUEST_SCHEMA:
         raise BaselineError(f"request.schema: expected {REQUEST_SCHEMA!r}")
     model = _mapping(mapping["model"], "request.model")
@@ -389,6 +415,9 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
         manifest_digest=_digest(mapping, "manifestDigest", "request"),
         method_id=_string(mapping, "methodId", "request"),
         baseline_kind=_enum(mapping, "baselineKind", "request", BASELINE_KINDS),
+        adapter_id=_string(mapping, "adapterId", "request"),
+        code_revision=_string(mapping, "codeRevision", "request"),
+        config_digest=_digest(mapping, "configDigest", "request"),
         target_id=_string(mapping, "targetId", "request"),
         model_id=_string(model, "id", "request.model"),
         model_revision=_string(model, "revision", "request.model"),
@@ -430,6 +459,7 @@ def baseline_receipt_from_canonical(value: Any) -> BaselineReceipt:
 
 __all__ = [
     "BASELINE_KINDS",
+    "BaselineAdapter",
     "BASELINE_SCHEMA",
     "BaselineError",
     "BaselineFacade",
