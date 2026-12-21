@@ -54,3 +54,27 @@ __all__ = [
     "evaluate_confirmation",
     "receipt_from_canonical",
 ]
+
+from .paired import (
+    METHOD_RECORD_SCHEMA,
+    PAIRED_ARCHIVE_SCHEMA,
+    RUN_STATUSES,
+    MethodFacade,
+    MethodRunRecord,
+    PairedArchive,
+    PairedArchiveError,
+    method_record_from_canonical,
+    paired_archive_from_canonical,
+)
+
+__all__ += [
+    "METHOD_RECORD_SCHEMA",
+    "PAIRED_ARCHIVE_SCHEMA",
+    "RUN_STATUSES",
+    "MethodFacade",
+    "MethodRunRecord",
+    "PairedArchive",
+    "PairedArchiveError",
+    "method_record_from_canonical",
+    "paired_archive_from_canonical",
+]
