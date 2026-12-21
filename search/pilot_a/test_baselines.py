@@ -91,6 +91,69 @@ class BaselineTests(unittest.TestCase):
         with self.assertRaisesRegex(BaselineError, "unknown field"):
             baseline_request_from_canonical(value)
 
+    def test_phase_split_policy_is_fail_closed(self):
+        request = self.facade.request(
+            "dev-1", "seed-1", request_payload={}, ledger=self.ledger,
+            reservation_id="r1", phase="discovery",
+        )
+        self.assertEqual(request.allowed_splits, ("development",))
+        with self.assertRaisesRegex(BaselineError, "not in allowed_splits"):
+            self.facade.request(
+                "heldout-1", "seed-1", request_payload={}, ledger=self.ledger,
+                reservation_id="r1", phase="discovery",
+            )
+        with self.assertRaisesRegex(BaselineError, "not in allowed_splits|not permitted"):
+            self.facade.request(
+                "confirm-1", "seed-1", request_payload={}, ledger=self.ledger,
+                reservation_id="r1", phase="confirmation", allowed_splits=("held_out",),
+            )
+
+    def test_explicit_held_out_phase_is_the_only_held_out_path(self):
+        request = self.facade.request(
+            "heldout-1", "seed-1", request_payload={}, ledger=self.ledger,
+            reservation_id="r1", phase="held_out",
+        )
+        self.assertEqual(request.target_split, "held_out")
+        self.assertEqual(request.allowed_splits, ("held_out",))
+
+    def test_visibility_and_copy_policy_are_bound_to_facade(self):
+        facade = BaselineFacade(
+            self.manifest, "aleph", "audited_search",
+            target_visibility="predicate_only", copy_policy="copy_restricted",
+        )
+        request = facade.request(
+            "dev-1", "seed-1", request_payload={}, ledger=self.ledger,
+            reservation_id="r1",
+        )
+        self.assertEqual(request.target_visibility, "predicate_only")
+        self.assertEqual(request.copy_policy, "copy_restricted")
+        with self.assertRaisesRegex(BaselineError, "targetVisibility"):
+            facade.request(
+                "dev-1", "seed-1", request_payload={}, ledger=self.ledger,
+                reservation_id="r1", target_visibility="target_text",
+            )
+
+    def test_request_round_trip_preserves_phase_and_visibility(self):
+        request = self.facade.request(
+            "confirm-1", "seed-1", request_payload={}, ledger=self.ledger,
+            reservation_id="r1", phase="confirmation",
+        )
+        parsed = baseline_request_from_canonical(request.to_canonical())
+        self.assertEqual(parsed.phase, "confirmation")
+        self.assertEqual(parsed.target_split, "confirmation")
+        self.assertEqual(parsed.allowed_splits, ("confirmation",))
+        self.assertEqual(parsed.target_visibility, "digest_only")
+
+    def test_parser_rejects_tampered_phase_policy(self):
+        request = self.facade.request(
+            "dev-1", "seed-1", request_payload={}, ledger=self.ledger,
+            reservation_id="r1",
+        )
+        value = request.to_canonical()
+        value["allowedSplits"] = ["held_out"]
+        with self.assertRaises(BaselineError):
+            baseline_request_from_canonical(value)
+
 
 if __name__ == "__main__":
     unittest.main()

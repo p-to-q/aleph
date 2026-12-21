@@ -81,6 +81,11 @@ class DeterministicBaselineAdapter:
         target = next((item for item in facade.manifest.targets if item.target_id == target_id), None)
         if target is None:
             raise BaselineError(f"unknown targetId: {target_id!r}")
+        phase = {
+            "development": "discovery",
+            "confirmation": "confirmation",
+            "held_out": "held_out",
+        }[target.split]
         if reservation_id is None:
             reservation_id = digest({
                 "adapter": facade.method.adapter_id,
@@ -91,7 +96,7 @@ class DeterministicBaselineAdapter:
         ledger.reserve(Reservation(
             reservation_id=reservation_id,
             account="W_search",
-            stage="discovery",
+            stage=phase,
             event_id=f"pilot-a:{self.baseline_kind}:{target_id}:{seed}",
             limits={"budget": facade.method.budget.to_canonical(), "deterministic": True},
         ))
@@ -106,6 +111,7 @@ class DeterministicBaselineAdapter:
             },
             ledger=ledger,
             reservation_id=reservation_id,
+            phase=phase,
         )
         if not available:
             ledger.settle(reservation_id, "failed")
