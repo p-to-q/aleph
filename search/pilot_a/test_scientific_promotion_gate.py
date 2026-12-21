@@ -103,6 +103,27 @@ class ScientificPromotionGateTests(unittest.TestCase):
         with self.assertRaises(Exception):
             check_scientific_promotion_gate(unknown_artifact={})
 
+    def test_non_mapping_artifacts_fail_closed_without_exceptions(self):
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(
+                bundle=[],
+                private_material=[],
+                evaluator_protocol=[],
+                candidate_freeze=[],
+                confirmation_sample_set=[],
+                randomness=[],
+                visibility_mapping=[],
+                renderer=[],
+                archive=[],
+                replay=[],
+            )
+        )
+        codes = {block.code for block in result.blocks}
+        self.assertIn("invalid_bundle", codes)
+        self.assertIn("invalid_private_material", codes)
+        self.assertIn("invalid_renderer", codes)
+        self.assertIn("invalid_replay_boundary", codes)
+
     def test_result_digest_is_stable(self):
         first = check_scientific_promotion_gate(self.synthetic_evidence())
         second = check_scientific_promotion_gate(self.synthetic_evidence())
