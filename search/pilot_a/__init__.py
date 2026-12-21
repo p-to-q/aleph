@@ -66,6 +66,20 @@ from .paired import (
     method_record_from_canonical,
     paired_archive_from_canonical,
 )
+from .human_panel import (
+    ASSIGNMENT_SCHEMA,
+    DIMENSIONS,
+    HumanPanelArtifact,
+    HumanPanelError,
+    ITEM_SCHEMA,
+    PANEL_SCHEMA,
+    PanelItem,
+    PanelRating,
+    RATING_SCHEMA,
+    RaterAssignment,
+    AssignmentItem,
+    panel_from_canonical,
+)
 
 __all__ += [
     "METHOD_RECORD_SCHEMA",
@@ -77,4 +91,16 @@ __all__ += [
     "PairedArchiveError",
     "method_record_from_canonical",
     "paired_archive_from_canonical",
+    "ASSIGNMENT_SCHEMA",
+    "DIMENSIONS",
+    "HumanPanelArtifact",
+    "HumanPanelError",
+    "ITEM_SCHEMA",
+    "PANEL_SCHEMA",
+    "PanelItem",
+    "PanelRating",
+    "RATING_SCHEMA",
+    "RaterAssignment",
+    "AssignmentItem",
+    "panel_from_canonical",
 ]
