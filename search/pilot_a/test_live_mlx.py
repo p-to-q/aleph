@@ -115,6 +115,32 @@ class LiveMlxBindingTests(unittest.TestCase):
             self.assertEqual(binding["evaluatorProtocolDigest"], receipt.evaluator_protocol_digest)
             self.assertEqual(binding["targetMaterialDigest"], receipt.target_material_digest)
 
+    def test_rejects_malformed_runner_summary_before_receipt_write(self):
+        manifest = _live_manifest()
+        for label, mutate, message in (
+            ("missing-run-id", lambda summary: summary.pop("runId"), "runId"),
+            ("wrong-status", lambda summary: summary.update(status="failed"), "status"),
+            ("missing-outcome", lambda summary: summary.update(confirmationOutcome=None), "confirmationOutcome"),
+            ("confirmed-without-id", lambda summary: summary.update(confirmedCandidateId=None), "confirmed canary summaries"),
+            ("non-confirmed-with-id", lambda summary: summary.update(confirmationOutcome="rejected"), "non-confirmed canary summaries"),
+        ):
+            def malformed_runner(*, bundle, created_at, mutate=mutate):
+                summary = _fake_runner(bundle=bundle, created_at=created_at)
+                mutate(summary)
+                return summary
+            with self.subTest(label=label):
+                with tempfile.TemporaryDirectory() as tmp:
+                    with self.assertRaisesRegex(LiveBindingError, message):
+                        run_development_canary(
+                            manifest=manifest,
+                            target_id="dev-1",
+                            method_id="aleph",
+                            output_dir=Path(tmp),
+                            created_at="2026-12-22T00:00:00Z",
+                            canary_runner=malformed_runner,
+                        )
+                    self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
+
     def test_rejects_engine_bundle_without_evaluator_identity_before_receipt_write(self):
         manifest = _live_manifest()
 
