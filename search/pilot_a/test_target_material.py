@@ -82,6 +82,15 @@ class PrivateTargetMaterialTests(unittest.TestCase):
             with self.assertRaisesRegex(PrivateTargetBundleError, "extra or wrong-split"):
                 load_private_target_bundle(path, self.target_set)
 
+    def test_material_kind_rejects_extra_material_field(self):
+        records = self._records()
+        records[0]["predicate"] = "opaque-predicate"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "targets.jsonl"
+            self._write_jsonl(path, records)
+            with self.assertRaisesRegex(PrivateTargetBundleError, "must not include predicate"):
+                load_private_target_bundle(path, self.target_set)
+
     def test_material_digest_mismatch_fails_closed(self):
         records = self._records()
         records[0]["materialDigest"] = "sha256:" + "0" * 64
