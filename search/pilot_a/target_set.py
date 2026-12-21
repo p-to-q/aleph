@@ -154,7 +154,9 @@ def build_target_set(
     """Build the frozen metadata-only target set.
 
     Digests are derived from the target-set identity, family, split, and
-    ordinal.  No target text is accepted or emitted by this function.
+    ordinal.  No target text is accepted or emitted by this function.  The
+    constructor has no independent contamination scan receipt, so every target
+    is marked ``unassessed`` until an external scan produces one.
     """
     targets: list[TargetSpec] = []
     family_ordinals = {family: 0 for family in TARGET_FAMILIES}
@@ -174,7 +176,6 @@ def build_target_set(
                     "ordinal": ordinal,
                 }
                 target_digest = digest({"role": "target", **identity})
-                evidence_digest = digest({"role": "contamination-screen", **identity, "screenVersion": screen_version})
                 targets.append(
                     TargetSpec(
                         target_id=target_id,
@@ -183,9 +184,9 @@ def build_target_set(
                         source_kind=TARGET_FAMILY_SOURCE_KINDS[family],
                         stratum=family,
                         contamination=Contamination(
-                            status="screened_clean",
+                            status="unassessed",
                             screen_version=screen_version,
-                            evidence_digest=evidence_digest,
+                            evidence_digest=None,
                         ),
                     )
                 )

@@ -31,14 +31,14 @@
     "development": 16,
     "held_out": 16
   },
-  "targetSetDigest": "sha256:f7125938e5b0da9010a0fca2ea383cbabdafdf482bc35cfdca9462aa0c3ab981",
+  "targetSetDigest": "sha256:d5566beb36bac759c2520adbe190f33d63aeb704f3f4224a088ea3ea2d14b324",
   "targetSetId": "pilot-a-targets-v0",
   "targets": [
     {
       "contamination": {
-        "evidenceDigest": "sha256:3e8631f1487000a46f0a0fc94cb74bfed40ed9696c764d3c3eb5a2e66dc51624",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -49,9 +49,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:ee5aa83f89acb553fb5b67b46eae39c274c1a955f05f41449d13563e40c776f6",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -62,9 +62,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:9088364a9cfc9b8c0009f1d470b46b7b996bb0b71ee4408b76db0454ffa4c012",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -75,9 +75,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:0b80fdb19cbf5345f718fd83dee79da7ade420563f656908a146067d83c35199",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -88,9 +88,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:721953eaaa1bddca549cbe26777302396f9d035a41a0ab2119b4d6b27dbf7cef",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -101,9 +101,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:cadd744782d84730b42edd5aec48ce26b1a541093d6dd6be61ef8ac763132a89",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -114,9 +114,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:02268e92ff96201e47a0a7b7e010bd45a8e8d425016223dcb0bed9e18f303ae4",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -127,9 +127,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:4d452c4d980da2175fb7ba8e938a43f230ce9417cbddbaca885f88290c3749a3",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -140,9 +140,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:997b85190c1036cc30ff173bab809347fb8b9cad1790d28ac2198b4a15a0c333",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -153,9 +153,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:9ce0e531011b0f8a9198f2083fb1986d2f45780f1b5d4db6ad7d5c7a85665191",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -166,9 +166,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:3beea9b38dae26b2ec98fe47ec0074dadd09bd7bc170d4e079cc5bfd0e4eb9d3",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -179,9 +179,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:20c2a24d517009b13c83dd0a7c14b82b288b43b67f61d6e10b564d7f00be263d",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -192,9 +192,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:7d379f6f7003714cca130e9f81d2da804f6538aa184969dc4a6d7702073ef8dd",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -205,9 +205,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:c661dc3271b333a63051f77202e00b2267b5328ff7dc0d6fe30536fb4e5b5278",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -218,9 +218,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:48909922cd84871486891776b23783c38759a61fe6c92c15d71aedc0baaca10f",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -231,9 +231,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:aff35dd7139a15d8badd49b20732ed388b80344f6dc9c4ed2243b8d1dec8466a",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -244,9 +244,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:7c618d99b273e5149268ee98045926233c705d0426c57750be4617fdf6b6cbaf",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -257,9 +257,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:e9b18667aa0c92f2a45033eeb8b61db3b4942f779b43d37e5d1abca3103bbfac",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -270,9 +270,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:1b459fc81e9cb32c040d1119b248bd59d816544dbdb91d48f17a50702a7a95a5",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -283,9 +283,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:ec02b5990ddcf120f8ec889ab0bafe30aba1ac4155e54cde4841d2b61a347728",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -296,9 +296,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:e898bc44e90389d368c342ae2ca6b0621ffb2e30f8a7f64f3f273402d4de2d94",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -309,9 +309,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:28bafbf464b91fc2caed12fdfc1d89ddd8688c0222d02f47d1179b3b3a2398c1",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -322,9 +322,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:a4813de490427ba7adde557f2645b11a47291092fb6ac366d744084ed1041be0",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -335,9 +335,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:c823a9cb1b20b0a531ab29953808fbdcd01c04cdf0679454ff5c8987152ccd25",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -348,9 +348,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:30843343c8fbe1ec9e450ef4b81814c5469a10a0ec1cb1b08c9e94611d1e866e",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -361,9 +361,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:eceeab9031fe985994d94ea16e6e34006490f6db1087fe3b21e7d21b8d0102a7",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -374,9 +374,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:4c04c6f6d74179f8b2827dd641c04a7a7f7d60d53d26403ba2769e1cadd4ad07",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -387,9 +387,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:84da323a343147a9dcf818d2ab521f45f4d45f380dda9813861bbb0ab3e0bae0",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "canonical",
@@ -400,9 +400,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:49fdc0ee9c61f89539dc638a2737406751f64f472e918f3bc22ae9beeb80107e",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -413,9 +413,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:fc88236d51a015cba65fbffea3a9e424cab6712a678ed86a2a38fb12277a1ac2",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -426,9 +426,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:0680ce4bde72fc5b9a255ba02873b8bf5bf404559e3c2269d51062acf820fab0",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -439,9 +439,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:733703e50cd6e42f95e45157190d304b974e149bb96fdc36b1b6f1fcfc9e3c01",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -452,9 +452,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:4dd1b56dbc24e104deeb9a41a15670374ac443a92afbb6432d5835f3fcecb478",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -465,9 +465,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:93e6557d3cb68cfcf5982f17e6ae538a2c35e96f39a9ea86abb277522e78cf68",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -478,9 +478,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:1fd18d22208c11a6a12caf5f3ccfe6cf60b06fb5f2b97e01d9f11b0c9ab10c07",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -491,9 +491,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:482dc6e815bda6859106f14ddaaeeffd4dc1c27aceacded45d76355db3dbceba",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "synthetic",
@@ -504,9 +504,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:455f2e873976b7f0f2d876c4eae94224878d272770fa61d53b6e6770cb68e633",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -517,9 +517,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:fdfe6d88d4cedfd1513f450c0675985e9ef3b9e491d2f4d9e3090a90b68303ce",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -530,9 +530,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:c463a166d922d67aa1e2048ae5af35aade108b127d749347248c964965976b9f",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",
@@ -543,9 +543,9 @@
     },
     {
       "contamination": {
-        "evidenceDigest": "sha256:5b33d80b556b6b62568d7e8d32dd7a1a362d1e5e0348d3f9655116cc51282c2b",
+        "evidenceDigest": null,
         "screenVersion": "contamination-screen/0.1.0",
-        "status": "screened_clean"
+        "status": "unassessed"
       },
       "schema": "aleph-pilot-a-target/0.1.0",
       "sourceKind": "control",

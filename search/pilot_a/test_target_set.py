@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
+from search.engine.canonical import digest
 from search.pilot_a.target_set import (
     DEFAULT_FAMILY_COUNTS,
     DEFAULT_SPLIT_COUNTS,
@@ -23,6 +24,11 @@ class TargetSetTests(unittest.TestCase):
         for split, counts in target_set.family_split_counts.items():
             self.assertEqual(set(counts), set(TARGET_FAMILIES))
             self.assertEqual(set(counts.values()), {4 if split != "confirmation" else 2})
+
+    def test_constructor_marks_contamination_unassessed_without_receipt(self):
+        target_set = build_target_set()
+        self.assertTrue(all(target.contamination.status == "unassessed" for target in target_set.targets))
+        self.assertTrue(all(target.contamination.evidence_digest is None for target in target_set.targets))
 
     def test_identity_and_digests_are_stable(self):
         first = build_target_set()
@@ -58,6 +64,18 @@ class TargetSetTests(unittest.TestCase):
         path = Path(__file__).with_name("target_sets") / "pilot-a-targets-v0.json"
         artifact = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(artifact, build_target_set().to_canonical())
+
+    def test_legacy_screened_clean_artifact_remains_parseable(self):
+        artifact = build_target_set().to_canonical()
+        for target in artifact["targets"]:
+            target["contamination"]["status"] = "screened_clean"
+            target["contamination"]["evidenceDigest"] = digest(
+                {"legacy": target["targetId"]}
+            )
+        artifact.pop("targetSetDigest")
+        artifact["targetSetDigest"] = digest(artifact)
+        parsed = target_set_from_canonical(artifact)
+        self.assertTrue(all(target.contamination.status == "screened_clean" for target in parsed.targets))
 
     def test_rejects_tampered_counts_or_digest(self):
         artifact = build_target_set().to_canonical()
