@@ -18,3 +18,18 @@ confirmation, or held-out split are rejected before any search begins.
 This is a declaration contract only. It does not certify a result, compare
 methods, or imply that the target text is uncontaminated. Those claims require
 the archive, confirmation, human-panel, and analysis contracts.
+
+## Simultaneous confirmation
+
+`search.pilot_a.statistics` evaluates a pre-registered candidate-by-constraint
+matrix. Every cell carries the same exact sample count and a digest of the
+fresh evidence. The family-wise error budget is split by Bonferroni over all
+matrix cells, and a conservative Hoeffding interval gives each cell a lower and
+upper pass-rate bound.
+
+Candidate outcomes are `confirmed` only when every declared constraint has a
+lower bound at or above the threshold. A candidate is `rejected` when any
+constraint has an upper bound below the threshold. Incomplete cells and bounds
+that straddle the threshold remain `indeterminate`. Missing, duplicate, or
+unknown matrix cells are errors, and receipt parsing recomputes all derived
+fields before accepting the canonical receipt.

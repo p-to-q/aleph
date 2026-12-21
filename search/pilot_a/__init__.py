@@ -17,6 +17,19 @@ from .manifest import (
     TargetSpec,
     manifest_from_canonical,
 )
+from .statistics import (
+    CELL_SCHEMA,
+    POLICY_SCHEMA,
+    STATISTICS_SCHEMA,
+    CandidateResult,
+    CellResult,
+    ConfirmationCell,
+    ConfirmationError,
+    ConfirmationPolicy,
+    ConfirmationReceipt,
+    evaluate_confirmation,
+    receipt_from_canonical,
+)
 
 __all__ = [
     "BUDGET_SCHEMA",
@@ -29,4 +42,15 @@ __all__ = [
     "PilotManifestError",
     "TargetSpec",
     "manifest_from_canonical",
+    "CELL_SCHEMA",
+    "POLICY_SCHEMA",
+    "STATISTICS_SCHEMA",
+    "CandidateResult",
+    "CellResult",
+    "ConfirmationCell",
+    "ConfirmationError",
+    "ConfirmationPolicy",
+    "ConfirmationReceipt",
+    "evaluate_confirmation",
+    "receipt_from_canonical",
 ]
