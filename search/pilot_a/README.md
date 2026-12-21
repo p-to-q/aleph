@@ -33,3 +33,18 @@ constraint has an upper bound below the threshold. Incomplete cells and bounds
 that straddle the threshold remain `indeterminate`. Missing, duplicate, or
 unknown matrix cells are errors, and receipt parsing recomputes all derived
 fields before accepting the canonical receipt.
+
+## Human panel artifact
+
+`search.pilot_a.human_panel` freezes the inputs to a human construct-validity
+analysis without exposing target or candidate text. Surface items are
+target-blind, decoy pairs are balanced, rater IDs are SHA-256 pseudonyms, and
+each rater receives an explicit randomized display position. Ratings preserve
+ordinal scores or an explicit abstention reason. The artifact keeps the full
+item-by-rater matrix needed for inter-rater reliability and declares separate
+fit and held-out splits for predictive-validity analysis.
+
+Human-panel artifacts use schema `aleph-pilot-a-human-panel/0.2.0`. The design
+also commits to `positionSeedDigest` and `rubricDigest`, so position assignment
+and scoring rules can be independently replayed. Version `0.1.0` artifacts are
+intentionally rejected because these fields are required in the new contract.

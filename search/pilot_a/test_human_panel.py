@@ -43,6 +43,8 @@ def make_panel():
         abstention_allowed=True,
         rater_id_scheme="sha256-pseudonym-v1",
         position_randomization="per-rater-position-v1",
+        position_seed_digest=digest({"positionSeed": "v0"}),
+        rubric_digest=digest({"rubric": "surface-target-link-v0"}),
         reliability_unit="item-ordinal-rating",
         reliability_min_raters=2,
         predictive_fit_splits=("development",),
@@ -93,6 +95,12 @@ class HumanPanelTests(unittest.TestCase):
         value = make_panel().to_canonical()
         value["assignments"][0]["raterId"] = "alice"
         with self.assertRaises(HumanPanelError):
+            panel_from_canonical(value)
+
+    def test_v01_schema_is_rejected_after_required_design_digests(self):
+        value = make_panel().to_canonical()
+        value["schema"] = "aleph-pilot-a-human-panel/0.1.0"
+        with self.assertRaisesRegex(HumanPanelError, "schema"):
             panel_from_canonical(value)
 
 

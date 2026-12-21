@@ -15,7 +15,7 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 
-PANEL_SCHEMA = "aleph-pilot-a-human-panel/0.1.0"
+PANEL_SCHEMA = "aleph-pilot-a-human-panel/0.2.0"
 ITEM_SCHEMA = "aleph-pilot-a-human-panel-item/0.1.0"
 ASSIGNMENT_SCHEMA = "aleph-pilot-a-human-panel-assignment/0.1.0"
 RATING_SCHEMA = "aleph-pilot-a-human-panel-rating/0.1.0"
@@ -216,6 +216,8 @@ class HumanPanelArtifact:
     abstention_allowed: bool
     rater_id_scheme: str
     position_randomization: str
+    position_seed_digest: str
+    rubric_digest: str
     reliability_unit: str
     reliability_min_raters: int
     predictive_fit_splits: tuple[str, ...]
@@ -234,6 +236,9 @@ class HumanPanelArtifact:
             raise HumanPanelError("panel design flags: expected booleans")
         if not self.rater_id_scheme or not self.position_randomization or not self.reliability_unit:
             raise HumanPanelError("panel design strings must be non-empty")
+        for name in ("position_seed_digest", "rubric_digest"):
+            if not is_digest(getattr(self, name)):
+                raise HumanPanelError(f"panel.{name}: expected a sha256:<64 hex> digest")
         if isinstance(self.reliability_min_raters, bool) or not isinstance(self.reliability_min_raters, int) or self.reliability_min_raters < 2:
             raise HumanPanelError("panel.reliabilityMinRaters: expected an integer >= 2")
         if not self.predictive_fit_splits or len(set(self.predictive_fit_splits)) != len(self.predictive_fit_splits):
@@ -309,6 +314,8 @@ class HumanPanelArtifact:
                 "abstentionAllowed": self.abstention_allowed,
                 "raterIdScheme": self.rater_id_scheme,
                 "positionRandomization": self.position_randomization,
+                "positionSeedDigest": self.position_seed_digest,
+                "rubricDigest": self.rubric_digest,
                 "reliabilityUnit": self.reliability_unit,
                 "reliabilityMinRaters": self.reliability_min_raters,
             },
@@ -386,7 +393,7 @@ def panel_from_canonical(value: Any) -> HumanPanelArtifact:
     if mapping["schema"] != PANEL_SCHEMA:
         raise HumanPanelError(f"panel.schema: expected {PANEL_SCHEMA!r}")
     design = _mapping(mapping["design"], "panel.design")
-    _fields(design, ("targetBlind", "balancedDecoy", "abstentionAllowed", "raterIdScheme", "positionRandomization", "reliabilityUnit", "reliabilityMinRaters"), "panel.design")
+    _fields(design, ("targetBlind", "balancedDecoy", "abstentionAllowed", "raterIdScheme", "positionRandomization", "positionSeedDigest", "rubricDigest", "reliabilityUnit", "reliabilityMinRaters"), "panel.design")
     predictive = _mapping(mapping["predictiveValidity"], "panel.predictiveValidity")
     _fields(predictive, ("fitSplits", "heldOutSplit"), "panel.predictiveValidity")
     raw_items = mapping["items"]
@@ -405,6 +412,8 @@ def panel_from_canonical(value: Any) -> HumanPanelArtifact:
         abstention_allowed=_boolean(design, "abstentionAllowed", "panel.design"),
         rater_id_scheme=_string(design, "raterIdScheme", "panel.design"),
         position_randomization=_string(design, "positionRandomization", "panel.design"),
+        position_seed_digest=_digest(design, "positionSeedDigest", "panel.design"),
+        rubric_digest=_digest(design, "rubricDigest", "panel.design"),
         reliability_unit=_string(design, "reliabilityUnit", "panel.design"),
         reliability_min_raters=_integer(design, "reliabilityMinRaters", "panel.design", minimum=2),
         predictive_fit_splits=_ids(predictive["fitSplits"], "panel.predictiveValidity.fitSplits"),
