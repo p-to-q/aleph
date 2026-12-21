@@ -142,6 +142,23 @@ class CalibrationAnalysisTests(unittest.TestCase):
         self.assertGreater(restricted["nullEmptyIntersectionRate"], 0.0)
         self.assertLess(restricted["nullEmptyIntersectionRate"], 1.0)
         self.assertEqual(restricted["nullInterval95"], {"lower": 0.0, "upper": 1.0})
+        self.assertTrue(restricted["nullIdentified"])
+        self.assertIsNone(restricted["degenerateReason"])
+
+    def test_random_intersection_null_marks_singleton_block_degenerate(self):
+        rows = [
+            _row("exact", "confirmation", "singleton", "raw-coordinate", reliable=True, length=5, block="one"),
+            _row("exact", "confirmation", "singleton", "readable-search", reliable=False, length=3, block="one"),
+        ]
+        result = analyze_calibration_rows(rows, null_replicates=100)
+        null = next(
+            item for item in result["randomIntersectionNulls"]
+            if item["targetClass"] == "exact" and item["phase"] == "confirmation"
+        )
+        self.assertFalse(null["nullIdentified"])
+        self.assertEqual(null["degenerateReason"], "singleton_exchangeability_block")
+        self.assertIsNone(null["nullInterval95"])
+        self.assertIsNone(null["nullEmptyIntersectionRate"])
 
     def test_rejects_unpaired_or_non_synthetic_rows(self):
         with self.assertRaisesRegex(CalibrationAnalysisError, "must belong to the synthetic"):
