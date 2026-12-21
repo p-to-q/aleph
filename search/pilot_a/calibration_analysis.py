@@ -207,6 +207,8 @@ def _intersection_null(
             "observedEmptyIntersection": None,
             "nullEmptyIntersectionRate": None,
             "nullInterval95": None,
+            "nullIdentified": False,
+            "degenerateReason": "no_complete_pairs",
             "replicates": replicates,
             "blockRestricted": False,
         }
@@ -223,6 +225,30 @@ def _intersection_null(
             blocks[block].append(index)
     else:
         blocks[None] = list(range(len(complete)))
+
+    block_sizes = [len(indices) for indices in blocks.values()]
+    if any(size < 2 for size in block_sizes):
+        reason = (
+            "singleton_exchangeability_block"
+            if block_restricted
+            else "fewer_than_two_exchangeable_units"
+        )
+        return {
+            "pairedCompleteTargets": len(complete),
+            "incompleteTargets": len(pairs) - len(complete),
+            "failedTargets": sum(any(row.status == "failed" for row in pair) for pair in pairs),
+            "unavailableTargets": sum(any(row.status in ("indeterminate", "blocked") for row in pair) for pair in pairs),
+            "rawPassCount": sum(bool(raw.reliable) for raw, _ in complete),
+            "readablePassCount": sum(bool(readable.reliable) for _, readable in complete),
+            "observedSharedCount": sum(bool(raw.reliable) and bool(readable.reliable) for raw, readable in complete),
+            "observedEmptyIntersection": sum(bool(raw.reliable) and bool(readable.reliable) for raw, readable in complete) == 0,
+            "nullEmptyIntersectionRate": None,
+            "nullInterval95": None,
+            "nullIdentified": False,
+            "degenerateReason": reason,
+            "replicates": replicates,
+            "blockRestricted": block_restricted,
+        }
 
     rng = random.Random(seed)
     intersections: list[int] = []
@@ -246,6 +272,8 @@ def _intersection_null(
         "observedEmptyIntersection": observed == 0,
         "nullEmptyIntersectionRate": sum(value == 0 for value in intersections) / replicates,
         "nullInterval95": {"lower": _quantile(intersections, 0.025), "upper": _quantile(intersections, 0.975)},
+        "nullIdentified": True,
+        "degenerateReason": None,
         "replicates": replicates,
         "blockRestricted": block_restricted,
     }
