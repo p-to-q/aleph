@@ -43,6 +43,13 @@ class DeterministicBaselineTests(unittest.TestCase):
         second = adapter.run(facade, "dev-1", "seed-2", ledger=self.ledger())
         self.assertNotEqual(first.candidate, second.candidate)
 
+    def test_random_control_is_target_blind_for_a_fixed_seed(self):
+        adapter = RandomControlAdapter()
+        facade = BaselineFacade(self.manifest, "aleph", adapter.baseline_kind)
+        first = adapter.run(facade, "dev-1", "seed-1", ledger=self.ledger())
+        second = adapter.run(facade, "confirm-1", "seed-1", ledger=self.ledger())
+        self.assertEqual(first.candidate, second.candidate)
+
     def test_unavailable_fixture_keeps_blocked_receipt_and_failed_settlement(self):
         adapter = ExplicitReconstructionAdapter()
         ledger = self.ledger()
