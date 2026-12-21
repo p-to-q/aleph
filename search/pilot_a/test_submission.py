@@ -93,6 +93,12 @@ class SubmissionTests(unittest.TestCase):
             SubmissionEntry("dev-1", "blocked")
         with self.assertRaisesRegex(SubmissionError, "mapping envelope"):
             SubmissionEntry("dev-1", "completed", digest("scalar"), "scalar")
+        malformed = {"value": "ok", "candidates": None, "scores": None, "extra": True}
+        with self.assertRaisesRegex(SubmissionError, "unknown field"):
+            SubmissionEntry("dev-1", "completed", digest(malformed), malformed)
+        malformed = {"value": "ok", "candidates": "candidate", "scores": None}
+        with self.assertRaisesRegex(SubmissionError, "candidates must be null or a list"):
+            SubmissionEntry("dev-1", "completed", digest(malformed), malformed)
 
 
 if __name__ == "__main__":
