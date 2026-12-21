@@ -1,9 +1,10 @@
 import unittest
 
-from search.engine.ledger import new_ledger
-from search.pilot_a.baselines import BaselineFacade
+from search.engine.ledger import Reservation, new_ledger
+from search.pilot_a.baselines import BaselineAdapter, BaselineFacade
 from search.pilot_a.deterministic_baselines import (
     ExplicitReconstructionAdapter,
+    FixtureAdapter,
     GenericInstructionAdapter,
     RandomControlAdapter,
     deterministic_baseline_adapters,
@@ -22,6 +23,45 @@ class DeterministicBaselineTests(unittest.TestCase):
             scheduler_model="pilot-a-deterministic-v0",
             model_manifest={"model": self.manifest.model_id, "revision": self.manifest.model_revision},
         )
+
+    def _request(self, facade, ledger, *, target_id="dev-1", seed="seed-1", reservation_id="fixture-reservation"):
+        ledger.reserve(Reservation(
+            reservation_id=reservation_id,
+            account="W_search",
+            stage="discovery",
+            event_id=f"fixture:{target_id}:{seed}",
+            limits={"budget": facade.method.budget.to_canonical(), "deterministic": True},
+        ))
+        target = next(item for item in facade.manifest.targets if item.target_id == target_id)
+        return facade.request(
+            target_id,
+            seed,
+            request_payload={"baselineKind": facade.baseline_kind, "targetDigest": target.target_digest, "seed": seed, "deterministic": True},
+            ledger=ledger,
+            reservation_id=reservation_id,
+        )
+
+    def test_fixture_adapter_implements_request_level_protocol(self):
+        ledger = self.ledger()
+        facade = BaselineFacade(self.manifest, "aleph", "explicit_reconstruction")
+        fixture = FixtureAdapter(facade, ledger, ExplicitReconstructionAdapter())
+        self.assertIsInstance(fixture, BaselineAdapter)
+        request = self._request(facade, ledger)
+        receipt = fixture.run(request)
+        self.assertEqual(receipt.status, "completed")
+        self.assertEqual(ledger.settled_reservations[request.reservation_id], "committed")
+        receipt.validate_request(request)
+
+    def test_fixture_adapter_preserves_blocked_receipt_contract(self):
+        ledger = self.ledger()
+        facade = BaselineFacade(self.manifest, "aleph", "generic_instruction")
+        fixture = FixtureAdapter(facade, ledger, GenericInstructionAdapter(), available=False)
+        request = self._request(facade, ledger, reservation_id="blocked-fixture")
+        receipt = fixture.run(request)
+        self.assertEqual(receipt.status, "blocked")
+        self.assertEqual(receipt.failure_code, "blocked_no_model")
+        self.assertEqual(ledger.settled_reservations[request.reservation_id], "failed")
+        receipt.validate_request(request)
 
     def test_three_adapters_are_deterministic_and_emit_bound_receipts(self):
         adapters = deterministic_baseline_adapters()

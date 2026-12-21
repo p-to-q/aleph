@@ -14,7 +14,13 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest
 from search.engine.ledger import Reservation, ResourceLedger
 
-from .baselines import BaselineError, BaselineFacade, BaselineReceipt, BaselineRequest, BudgetUsage
+from .baselines import (
+    BaselineError,
+    BaselineFacade,
+    BaselineReceipt,
+    BaselineRequest,
+    BudgetUsage,
+)
 
 
 DETERMINISTIC_RUN_SCHEMA = "aleph-pilot-a-deterministic-baseline-run/0.1.0"
@@ -125,6 +131,58 @@ class DeterministicBaselineAdapter:
         return DeterministicBaselineRun(facade.method.adapter_id, self.baseline_kind, candidate, request, receipt)
 
 
+@dataclass(frozen=True)
+class FixtureAdapter:
+    """Request-level adapter that executes a declared fixture against a ledger.
+
+    ``DeterministicBaselineAdapter.run`` remains the convenience orchestration
+    API that creates a request from a facade.  This adapter is the protocol
+    boundary for callers that already hold a ``BaselineRequest``: the caller
+    owns reservation creation, while this object settles it and returns the
+    same receipt schema.
+    """
+
+    facade: BaselineFacade
+    ledger: ResourceLedger
+    generator: DeterministicBaselineAdapter
+    available: bool = True
+
+    def __post_init__(self) -> None:
+        if self.facade.baseline_kind != self.generator.baseline_kind:
+            raise BaselineError("facade baseline kind does not match fixture adapter")
+
+    @property
+    def adapter_id(self) -> str:
+        return self.facade.method.adapter_id
+
+    def run(self, request: BaselineRequest) -> BaselineReceipt:
+        if request.baseline_kind != self.generator.baseline_kind:
+            raise BaselineError("request baseline kind does not match fixture adapter")
+        target = next((item for item in self.facade.manifest.targets if item.target_id == request.target_id), None)
+        if target is None:
+            raise BaselineError(f"unknown targetId: {request.target_id!r}")
+        self.ledger.require_open(request.reservation_id)
+        if not self.available:
+            self.ledger.settle(request.reservation_id, "failed")
+            return self.facade.receipt(
+                request,
+                status="blocked",
+                usage=BudgetUsage(),
+                ledger=self.ledger,
+                failure_code="blocked_no_model",
+                failure_detail_payload={"adapter": self.adapter_id, "reason": "fixture unavailable"},
+            )
+        candidate = self.generator.candidate_for(target_digest=target.target_digest, seed=request.seed)
+        self.ledger.settle(request.reservation_id, "committed")
+        return self.facade.receipt(
+            request,
+            status="completed",
+            usage=BudgetUsage(),
+            ledger=self.ledger,
+            output_payload={"candidate": candidate, "deterministic": True},
+        )
+
+
 class ExplicitReconstructionAdapter(DeterministicBaselineAdapter):
     baseline_kind = "explicit_reconstruction"
 
@@ -155,6 +213,7 @@ __all__ = [
     "DETERMINISTIC_RUN_SCHEMA",
     "DeterministicBaselineAdapter",
     "DeterministicBaselineRun",
+    "FixtureAdapter",
     "ExplicitReconstructionAdapter",
     "GenericInstructionAdapter",
     "RandomControlAdapter",
