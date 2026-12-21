@@ -18,3 +18,21 @@ confirmation, or held-out split are rejected before any search begins.
 This is a declaration contract only. It does not certify a result, compare
 methods, or imply that the target text is uncontaminated. Those claims require
 the archive, confirmation, human-panel, and analysis contracts.
+
+## Paired outcome states
+
+`search.pilot_a.paired` records the outcome of each method/target/seed row with
+the versioned state vocabulary `aleph-pilot-a-outcome/0.1.0`. The terminal
+states are `completed`, `failed`, `blocked`, `timed_out`, `invalid_output`,
+`unscorable`, and `cancelled`. Every state other than `completed` carries a
+non-empty `failureCode`; a completed row carries a `receiptDigest` and cannot
+carry a failure code. The older `indeterminate` value remains readable for
+existing 0.1 archives as an analysis/confirmation state and is not reclassified
+as a runtime failure.
+
+Replay output is versioned as `aleph-pilot-a-paired-replay/0.2.0`. The existing
+`byStatus` and `byMethod` four-state projection is preserved for old consumers.
+The additive `byOutcomeState` and `byMethodOutcomeState` maps expose every
+state explicitly, so new outcomes are neither dropped nor silently counted as
+`failed`. These fields only report row counts. They define no score mapping,
+reweighting, or change to the scientific denominator.

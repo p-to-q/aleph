@@ -18,11 +18,66 @@ from .manifest import BudgetVector, PilotManifest, PilotManifestError
 
 PAIRED_ARCHIVE_SCHEMA = "aleph-pilot-a-paired-archive/0.1.0"
 METHOD_RECORD_SCHEMA = "aleph-pilot-a-method-record/0.1.0"
-RUN_STATUSES = ("completed", "failed", "indeterminate", "blocked")
+OUTCOME_STATE_SCHEMA = "aleph-pilot-a-outcome/0.1.0"
+REPLAY_SCHEMA = "aleph-pilot-a-paired-replay/0.2.0"
+
+# The first four values are the historical 0.1 replay projection.  Keep this
+# tuple stable so existing readers can continue to consume ``byStatus``.
+LEGACY_RUN_STATUSES = ("completed", "failed", "indeterminate", "blocked")
+RUN_STATUSES = LEGACY_RUN_STATUSES
+
+# ``indeterminate`` predates this state machine and remains accepted for
+# archive compatibility.  It is a confirmation/analysis state, not a runtime
+# failure.  New runtime outcomes use one of the explicit terminal states below.
+OUTCOME_STATES = (
+    "completed",
+    "failed",
+    "blocked",
+    "timed_out",
+    "invalid_output",
+    "unscorable",
+    "cancelled",
+    "indeterminate",
+)
+FAILURE_OUTCOME_STATES = (
+    "failed",
+    "blocked",
+    "timed_out",
+    "invalid_output",
+    "unscorable",
+    "cancelled",
+)
 
 
 class PairedArchiveError(ValueError):
     """Raised when a paired record or archive violates its frozen contract."""
+
+
+def validate_outcome_state(
+    status: str,
+    *,
+    receipt_digest: str | None,
+    failure_code: str | None,
+) -> None:
+    """Validate the versioned runtime outcome state machine.
+
+    ``indeterminate`` is retained as a legacy analysis state so 0.1 archives
+    remain readable.  It deliberately has no failure-code requirement.  The
+    six explicit non-success runtime states do require a failure code.
+    This function changes validation only.  It does not define score
+    denominators or map failures to numeric values.
+    """
+    if not isinstance(status, str) or status not in OUTCOME_STATES:
+        raise PairedArchiveError(
+            f"record.status must be one of {OUTCOME_STATES!r} "
+            f"under {OUTCOME_STATE_SCHEMA!r}"
+        )
+    if status == "completed" and receipt_digest is None:
+        raise PairedArchiveError("completed records require receiptDigest")
+    if status == "completed" and failure_code is not None:
+        raise PairedArchiveError("completed records must not carry failureCode")
+    if status in FAILURE_OUTCOME_STATES and not failure_code:
+        raise PairedArchiveError(f"{status} records require failureCode")
 
 
 def _mapping(value: Any, where: str) -> dict[str, Any]:
@@ -86,20 +141,19 @@ class MethodRunRecord:
             value = getattr(self, name)
             if not isinstance(value, str) or not value:
                 raise PairedArchiveError(f"record.{name} must be a non-empty string")
-        if self.status not in RUN_STATUSES:
-            raise PairedArchiveError(f"record.status must be one of {RUN_STATUSES!r}")
         if not is_digest(self.request_digest):
             raise PairedArchiveError("record.requestDigest must be a sha256 digest")
         for name in ("receipt_digest", "failure_detail_digest"):
             value = getattr(self, name)
             if value is not None and not is_digest(value):
                 raise PairedArchiveError(f"record.{name} must be null or a sha256 digest")
-        if self.status == "completed" and self.receipt_digest is None:
-            raise PairedArchiveError("completed records require receiptDigest")
-        if self.status in ("failed", "blocked") and not self.failure_code:
-            raise PairedArchiveError(f"{self.status} records require failureCode")
         if self.failure_code is not None and (not isinstance(self.failure_code, str) or not self.failure_code):
             raise PairedArchiveError("record.failureCode must be null or a non-empty string")
+        validate_outcome_state(
+            self.status,
+            receipt_digest=self.receipt_digest,
+            failure_code=self.failure_code,
+        )
 
     @property
     def record_id(self) -> str:
@@ -246,19 +300,37 @@ class PairedArchive:
         return digest(self.to_canonical())
 
     def replay(self) -> dict[str, Any]:
-        """Return failure-inclusive counts without interpreting scores."""
-        by_status = {status: 0 for status in RUN_STATUSES}
+        """Return failure-inclusive counts without interpreting scores.
+
+        ``byStatus`` and ``byMethod`` preserve the four-key 0.1 projection.
+        New state-machine values are exposed in the additive
+        ``byOutcomeState`` and ``byMethodOutcomeState`` fields instead of
+        being silently folded into ``failed`` or dropped.
+        """
+        by_status = {status: 0 for status in LEGACY_RUN_STATUSES}
+        by_outcome_state = {status: 0 for status in OUTCOME_STATES}
         by_method: dict[str, dict[str, int]] = {}
+        by_method_outcome_state: dict[str, dict[str, int]] = {}
         for record in self.records:
-            by_status[record.status] += 1
-            counts = by_method.setdefault(record.method_id, {status: 0 for status in RUN_STATUSES})
-            counts[record.status] += 1
+            by_outcome_state[record.status] += 1
+            if record.status in by_status:
+                by_status[record.status] += 1
+            counts = by_method.setdefault(record.method_id, {status: 0 for status in LEGACY_RUN_STATUSES})
+            if record.status in counts:
+                counts[record.status] += 1
+            outcome_counts = by_method_outcome_state.setdefault(
+                record.method_id,
+                {status: 0 for status in OUTCOME_STATES},
+            )
+            outcome_counts[record.status] += 1
         return canonicalize({
-            "schema": "aleph-pilot-a-paired-replay/0.1.0",
+            "schema": REPLAY_SCHEMA,
             "archiveDigest": self.digest,
             "records": len(self.records),
             "byStatus": by_status,
             "byMethod": by_method,
+            "byOutcomeState": by_outcome_state,
+            "byMethodOutcomeState": by_method_outcome_state,
         })
 
 
@@ -338,8 +410,14 @@ def paired_archive_from_canonical(
 
 __all__ = [
     "METHOD_RECORD_SCHEMA",
+    "OUTCOME_STATE_SCHEMA",
+    "REPLAY_SCHEMA",
     "PAIRED_ARCHIVE_SCHEMA",
+    "LEGACY_RUN_STATUSES",
     "RUN_STATUSES",
+    "OUTCOME_STATES",
+    "FAILURE_OUTCOME_STATES",
+    "validate_outcome_state",
     "MethodFacade",
     "MethodRunRecord",
     "PairedArchive",

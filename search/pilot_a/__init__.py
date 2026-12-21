@@ -32,8 +32,13 @@ __all__ = [
 ]
 
 from .paired import (
+    FAILURE_OUTCOME_STATES,
+    LEGACY_RUN_STATUSES,
     METHOD_RECORD_SCHEMA,
+    OUTCOME_STATE_SCHEMA,
+    OUTCOME_STATES,
     PAIRED_ARCHIVE_SCHEMA,
+    REPLAY_SCHEMA,
     RUN_STATUSES,
     MethodFacade,
     MethodRunRecord,
@@ -41,11 +46,17 @@ from .paired import (
     PairedArchiveError,
     method_record_from_canonical,
     paired_archive_from_canonical,
+    validate_outcome_state,
 )
 
 __all__ += [
+    "FAILURE_OUTCOME_STATES",
+    "LEGACY_RUN_STATUSES",
     "METHOD_RECORD_SCHEMA",
+    "OUTCOME_STATE_SCHEMA",
+    "OUTCOME_STATES",
     "PAIRED_ARCHIVE_SCHEMA",
+    "REPLAY_SCHEMA",
     "RUN_STATUSES",
     "MethodFacade",
     "MethodRunRecord",
@@ -53,4 +64,5 @@ __all__ += [
     "PairedArchiveError",
     "method_record_from_canonical",
     "paired_archive_from_canonical",
+    "validate_outcome_state",
 ]

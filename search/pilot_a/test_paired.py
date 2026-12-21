@@ -4,7 +4,9 @@ from dataclasses import replace
 from search.engine.canonical import digest
 from search.pilot_a.manifest import manifest_from_canonical
 from search.pilot_a.paired import (
+    FAILURE_OUTCOME_STATES,
     MethodFacade,
+    OUTCOME_STATES,
     PairedArchive,
     PairedArchiveError,
     paired_archive_from_canonical,
@@ -96,6 +98,94 @@ class PairedArchiveTests(unittest.TestCase):
             facade.record("dev-1", "seed-1", "completed", request_payload={"x": 1})
         with self.assertRaisesRegex(PairedArchiveError, "failureCode"):
             facade.record("dev-1", "seed-2", "failed", request_payload={"x": 2})
+
+    def test_versioned_failure_states_require_failure_codes(self):
+        facade = MethodFacade(self.manifest, "aleph")
+        self.assertIn("indeterminate", OUTCOME_STATES)
+        for offset, status in enumerate(FAILURE_OUTCOME_STATES, start=10):
+            with self.subTest(status=status):
+                with self.assertRaisesRegex(PairedArchiveError, "failureCode"):
+                    facade.record(
+                        "dev-1",
+                        f"seed-{offset}",
+                        status,
+                        request_payload={"status": status},
+                    )
+                record = facade.record(
+                    "dev-1",
+                    f"seed-{offset}",
+                    status,
+                    request_payload={"status": status},
+                    failure_code=f"fixture_{status}",
+                )
+                self.assertEqual(record.status, status)
+
+    def test_outcome_state_boundaries_and_legacy_indeterminate(self):
+        facade = MethodFacade(self.manifest, "aleph")
+        with self.assertRaisesRegex(PairedArchiveError, "one of"):
+            facade.record("dev-1", "seed-unknown", "unknown", request_payload={"x": 1})
+        with self.assertRaisesRegex(PairedArchiveError, "must not carry failureCode"):
+            facade.record(
+                "dev-1",
+                "seed-completed-failure",
+                "completed",
+                request_payload={"x": 1},
+                receipt_payload={"ok": True},
+                failure_code="unexpected",
+            )
+        legacy = facade.record(
+            "dev-1",
+            "seed-legacy-indeterminate",
+            "indeterminate",
+            request_payload={"x": 1},
+        )
+        self.assertEqual(legacy.status, "indeterminate")
+
+    def test_replay_adds_outcome_state_counts_without_collapsing_new_states(self):
+        facade = MethodFacade(self.manifest, "aleph")
+        records = [
+            facade.record(
+                "dev-1",
+                "seed-completed",
+                "completed",
+                request_payload={"x": "completed"},
+                receipt_payload={"ok": True},
+            ),
+            facade.record(
+                "dev-1",
+                "seed-timeout",
+                "timed_out",
+                request_payload={"x": "timed_out"},
+                failure_code="adapter_timeout",
+            ),
+            facade.record(
+                "dev-1",
+                "seed-invalid",
+                "invalid_output",
+                request_payload={"x": "invalid_output"},
+                failure_code="schema_error",
+            ),
+            facade.record(
+                "dev-1",
+                "seed-legacy",
+                "indeterminate",
+                request_payload={"x": "indeterminate"},
+            ),
+        ]
+        archive = PairedArchive.for_manifest(self.manifest)
+        for record in records:
+            archive = archive.append(record)
+        replay = archive.replay()
+        self.assertEqual(
+            replay["byStatus"],
+            {"completed": 1, "failed": 0, "indeterminate": 1, "blocked": 0},
+        )
+        self.assertEqual(replay["byOutcomeState"]["timed_out"], 1)
+        self.assertEqual(replay["byOutcomeState"]["invalid_output"], 1)
+        self.assertEqual(replay["byMethodOutcomeState"]["aleph"]["timed_out"], 1)
+        self.assertEqual(replay["byMethodOutcomeState"]["aleph"]["invalid_output"], 1)
+        self.assertEqual(replay["byMethod"]["aleph"]["failed"], 0)
+        self.assertEqual(replay["schema"], "aleph-pilot-a-paired-replay/0.2.0")
 
 
 if __name__ == "__main__":
