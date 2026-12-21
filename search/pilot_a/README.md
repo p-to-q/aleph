@@ -48,3 +48,15 @@ Human-panel artifacts use schema `aleph-pilot-a-human-panel/0.2.0`. The design
 also commits to `positionSeedDigest` and `rubricDigest`, so position assignment
 and scoring rules can be independently replayed. Version `0.1.0` artifacts are
 intentionally rejected because these fields are required in the new contract.
+
+## Baseline facade and resource ledger
+
+`search.pilot_a.baselines` freezes five baseline families
+`explicit_reconstruction`, `human_reference`, `generic_instruction`,
+`random_control`, and `audited_search`. A request requires an open
+`ResourceLedger` reservation and records its pre-call ledger digest. A terminal
+receipt records the post-call digest, multidimensional usage, and an explicit
+completed, failed, indeterminate, or blocked status. Usage is checked against
+the declared `BudgetVector` without collapsing access tiers into one scalar.
+Unsupported, blocked, and indeterminate failure codes remain in the archive,
+and request/receipt binding is validated by digest and reservation identity.

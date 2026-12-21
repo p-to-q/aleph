@@ -80,6 +80,23 @@ from .human_panel import (
     AssignmentItem,
     panel_from_canonical,
 )
+from .baselines import (
+    BASELINE_KINDS,
+    BASELINE_SCHEMA,
+    BaselineError,
+    BaselineFacade,
+    BaselineReceipt,
+    BaselineRequest,
+    BudgetUsage,
+    FAILURE_CODES,
+    RECEIPT_SCHEMA,
+    REQUEST_SCHEMA,
+    RUN_STATUSES as BASELINE_RUN_STATUSES,
+    USAGE_SCHEMA,
+    baseline_receipt_from_canonical,
+    baseline_request_from_canonical,
+    budget_usage_from_canonical,
+)
 
 __all__ += [
     "METHOD_RECORD_SCHEMA",
@@ -103,4 +120,19 @@ __all__ += [
     "RaterAssignment",
     "AssignmentItem",
     "panel_from_canonical",
+    "BASELINE_KINDS",
+    "BASELINE_SCHEMA",
+    "BaselineError",
+    "BaselineFacade",
+    "BaselineReceipt",
+    "BaselineRequest",
+    "BudgetUsage",
+    "FAILURE_CODES",
+    "RECEIPT_SCHEMA",
+    "REQUEST_SCHEMA",
+    "BASELINE_RUN_STATUSES",
+    "USAGE_SCHEMA",
+    "baseline_receipt_from_canonical",
+    "baseline_request_from_canonical",
+    "budget_usage_from_canonical",
 ]
