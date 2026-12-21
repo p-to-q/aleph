@@ -214,9 +214,18 @@ class CalibrationObservationTests(unittest.TestCase):
         archive, artifact = self._archive_and_artifact()
         value = artifact.to_canonical()
         self.assertEqual(value["schema"], OBSERVATION_ARTIFACT_SCHEMA)
+        self.assertIs(value["scientificUse"], False)
+        self.assertEqual(value["purpose"], "synthetic calibration smoke only")
         value["extra"] = "not allowed"
         with self.assertRaisesRegex(CalibrationObservationError, "unknown field"):
             calibration_observations_from_canonical(value, archive=archive)
+
+        for field, wrong_value in (("scientificUse", True), ("purpose", "scientific benchmark")):
+            with self.subTest(field=field):
+                invalid = artifact.to_canonical()
+                invalid[field] = wrong_value
+                with self.assertRaisesRegex(CalibrationObservationError, "artifact\\.(scientificUse|purpose)"):
+                    calibration_observations_from_canonical(invalid, archive=archive)
 
 
 if __name__ == "__main__":

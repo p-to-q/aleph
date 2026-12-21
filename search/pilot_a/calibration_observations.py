@@ -23,6 +23,7 @@ from .synthetic_calibration import build_synthetic_calibration_bundle
 OBSERVATION_ARTIFACT_SCHEMA = "aleph-pilot-a-calibration-observations/0.1.0"
 OBSERVATION_LINK_SCHEMA = "aleph-pilot-a-calibration-observation-link/0.1.0"
 EVALUATOR_RECEIPT_SCHEMA = "aleph-pilot-a-calibration-evaluator-receipt/0.1.0"
+OBSERVATION_PURPOSE = "synthetic calibration smoke only"
 SYNTHETIC_CLASSES = ("exact", "semantic", "behavior")
 _SYNTHETIC_BUNDLE = build_synthetic_calibration_bundle()
 SYNTHETIC_CALIBRATION_DIGEST = _SYNTHETIC_BUNDLE.digest
@@ -278,6 +279,8 @@ class CalibrationObservationArtifact:
     def to_canonical(self) -> dict[str, Any]:
         return canonicalize({
             "schema": OBSERVATION_ARTIFACT_SCHEMA,
+            "scientificUse": False,
+            "purpose": OBSERVATION_PURPOSE,
             "archiveDigest": self.archive_digest,
             "calibrationDigest": self.calibration_digest,
             "rows": [row.to_canonical() for row in self.rows],
@@ -330,10 +333,17 @@ def calibration_observations_from_canonical(
     if not isinstance(archive, PairedArchive):
         raise CalibrationObservationError("archive must be a PairedArchive")
     mapping = _mapping(value, "artifact")
-    required = ("schema", "archiveDigest", "calibrationDigest", "rows", "evaluatorReceipts")
+    required = (
+        "schema", "scientificUse", "purpose", "archiveDigest", "calibrationDigest",
+        "rows", "evaluatorReceipts",
+    )
     _fields(mapping, required, "artifact")
     if mapping["schema"] != OBSERVATION_ARTIFACT_SCHEMA:
         raise CalibrationObservationError(f"artifact.schema must be {OBSERVATION_ARTIFACT_SCHEMA!r}")
+    if mapping["scientificUse"] is not False:
+        raise CalibrationObservationError("artifact.scientificUse must be false")
+    if mapping["purpose"] != OBSERVATION_PURPOSE:
+        raise CalibrationObservationError("artifact.purpose must identify synthetic calibration smoke only")
     if mapping["archiveDigest"] != archive.digest:
         raise CalibrationObservationError("artifact.archiveDigest disagrees with paired archive")
     if mapping["calibrationDigest"] != SYNTHETIC_CALIBRATION_DIGEST:
@@ -418,6 +428,7 @@ __all__ = [
     "EVALUATOR_RECEIPT_SCHEMA",
     "OBSERVATION_ARTIFACT_SCHEMA",
     "OBSERVATION_LINK_SCHEMA",
+    "OBSERVATION_PURPOSE",
     "ParsedCalibrationObservations",
     "SYNTHETIC_CALIBRATION_DIGEST",
     "calibration_observations_from_canonical",
