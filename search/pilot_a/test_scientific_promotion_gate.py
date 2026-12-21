@@ -124,6 +124,50 @@ class ScientificPromotionGateTests(unittest.TestCase):
         self.assertIn("invalid_renderer", codes)
         self.assertIn("invalid_replay_boundary", codes)
 
+    def test_complete_scientific_declarations_can_pass_readiness_gate(self):
+        def with_digest(payload, key):
+            value = dict(payload)
+            value[key] = digest(payload)
+            return value
+
+        bundle = with_digest(
+            {
+                "schema": "aleph-pilot-a-private-bundle/0.1.0",
+                "bundleId": "private-v0",
+                "version": "0.1.0",
+                "scientificUse": True,
+                "targetSetDigest": digest({"targets": "private"}),
+                "records": [{"targetId": "private:1", "materialDigest": digest({"payload": "x"})}],
+            },
+            "bundleDigest",
+        )
+        renderer = {
+            "scientificUse": True,
+            "promptDigest": digest("prompt"),
+            "bundleDigest": bundle["bundleDigest"],
+            "targetDigest": digest({"target": 1}),
+            "materialDigest": digest({"payload": "x"}),
+            "evaluatorProtocolDigest": digest({"protocol": 1}),
+        }
+        archive = self.archive.to_canonical()
+        replay = self.archive.replay()
+        evidence = PromotionGateInput(
+            manifest=self.manifest.to_canonical(),
+            bundle=bundle,
+            renderer=renderer,
+            archive=archive,
+            replay=replay,
+            private_material={"visibility": "private", "materialDigest": digest({"payload": "x"})},
+            evaluator_protocol={"evaluatorProtocolDigest": renderer["evaluatorProtocolDigest"]},
+            candidate_freeze=with_digest({"candidateIds": ["c1"]}, "candidateSetDigest"),
+            confirmation_sample_set=with_digest({"targetIds": ["private:1"], "phase": "confirmation"}, "sampleSetDigest"),
+            randomness=with_digest({"seed": "seed-1", "algorithm": "sha256"}, "randomnessDigest"),
+            visibility_mapping=with_digest({"rendererVisibility": "private", "baselineVisibility": "predicate_only"}, "mappingDigest"),
+        )
+        result = check_scientific_promotion_gate(evidence)
+        self.assertTrue(result.eligible, [block.to_canonical() for block in result.blocks])
+        self.assertEqual(result.blocks, ())
+
     def test_result_digest_is_stable(self):
         first = check_scientific_promotion_gate(self.synthetic_evidence())
         second = check_scientific_promotion_gate(self.synthetic_evidence())

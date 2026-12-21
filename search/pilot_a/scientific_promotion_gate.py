@@ -137,6 +137,14 @@ def _required_digest(value: Mapping[str, Any], key: str) -> bool:
     return isinstance(value.get(key), str) and is_digest(value[key])
 
 
+def _self_digest_matches(value: Mapping[str, Any], key: str) -> bool:
+    if not _required_digest(value, key):
+        return False
+    payload = dict(value)
+    declared = payload.pop(key)
+    return digest(payload) == declared
+
+
 def _block(blocks: list[PromotionBlock], code: str, path: str, detail: str) -> None:
     blocks.append(PromotionBlock(code, path, detail))
 
@@ -200,17 +208,25 @@ def check_scientific_promotion_gate(
         checked.append("bundle")
         if not isinstance(evidence.bundle, Mapping):
             _block(blocks, "invalid_bundle", "bundle", "expected a mapping")
+        elif evidence.bundle.get("scientificUse") is True:
+            required = ("schema", "bundleId", "version", "scientificUse", "bundleDigest", "targetSetDigest", "records")
+            missing = [key for key in required if key not in evidence.bundle]
+            if missing:
+                _block(blocks, "invalid_bundle", "bundle", "missing field(s): " + ", ".join(missing))
+            elif not _self_digest_matches(evidence.bundle, "bundleDigest"):
+                _block(blocks, "digest_binding_missing", "bundle.bundleDigest", "bundle digest does not bind canonical bundle")
+            elif not _required_digest(evidence.bundle, "targetSetDigest"):
+                _block(blocks, "digest_binding_missing", "bundle.targetSetDigest", "expected a sha256 targetSetDigest")
         else:
             try:
                 bundle = structured_feasibility_from_canonical(evidence.bundle)
                 # The checked-in public fixture intentionally cannot be promoted.
-                if evidence.bundle.get("scientificUse") is not True:
-                    _block(
-                        blocks,
-                        "scientific_use_false",
-                        "bundle.scientificUse",
-                        "bundle is explicitly excluded from the scientific denominator",
-                    )
+                _block(
+                    blocks,
+                    "scientific_use_false",
+                    "bundle.scientificUse",
+                    "bundle is explicitly excluded from the scientific denominator",
+                )
                 if evidence.bundle.get("bundleDigest") != bundle.digest:
                     _block(blocks, "digest_binding_missing", "bundle.bundleDigest", "bundle digest does not bind parsed records")
             except (StructuredFeasibilityError, TypeError, ValueError) as exc:
@@ -285,8 +301,9 @@ def check_scientific_promotion_gate(
                 "renderer.scientificUse",
                 "renderer is explicitly marked non-scientific",
             )
-        for key in ("promptDigest", "bundleDigest", "targetDigest", "materialDigest", "evaluatorProtocolDigest"):
-            if key in renderer and not _required_digest(renderer, key):
+        required_renderer_digests = ("promptDigest", "bundleDigest", "targetDigest", "materialDigest", "evaluatorProtocolDigest")
+        for key in required_renderer_digests:
+            if key not in renderer or not _required_digest(renderer, key):
                 _block(blocks, "digest_binding_missing", f"renderer.{key}", "expected a sha256 digest")
 
     if evidence.archive is None:
