@@ -66,3 +66,35 @@ __all__ += [
     "paired_archive_from_canonical",
     "validate_outcome_state",
 ]
+
+from .reference_evaluator import (
+    FAIL_CLOSED_STATES,
+    REFERENCE_EVALUATOR_SCHEMA,
+    REFERENCE_MODES,
+    REFERENCE_REPLAY_SCHEMA,
+    REFERENCE_RESULT_SCHEMA,
+    REFERENCE_STATES,
+    ReferenceEvaluation,
+    ReferenceEvaluator,
+    ReferenceEvaluatorError,
+    reference_evaluation_from_canonical,
+    reference_evaluator_from_canonical,
+    replay_evaluation,
+    replay_evaluations,
+)
+
+__all__ += [
+    "FAIL_CLOSED_STATES",
+    "REFERENCE_EVALUATOR_SCHEMA",
+    "REFERENCE_MODES",
+    "REFERENCE_REPLAY_SCHEMA",
+    "REFERENCE_RESULT_SCHEMA",
+    "REFERENCE_STATES",
+    "ReferenceEvaluation",
+    "ReferenceEvaluator",
+    "ReferenceEvaluatorError",
+    "reference_evaluation_from_canonical",
+    "reference_evaluator_from_canonical",
+    "replay_evaluation",
+    "replay_evaluations",
+]

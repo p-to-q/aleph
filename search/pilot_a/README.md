@@ -36,3 +36,18 @@ The additive `byOutcomeState` and `byMethodOutcomeState` maps expose every
 state explicitly, so new outcomes are neither dropped nor silently counted as
 `failed`. These fields only report row counts. They define no score mapping,
 reweighting, or change to the scientific denominator.
+
+## Reference evaluator contract
+
+`reference_evaluator.py` provides an offline golden-vector evaluator with
+schema `aleph-pilot-a-reference-evaluator/0.1.0`. Exact mode compares canonical
+output digests. Semantic mode requires both an opaque `predicateRef` and a
+callable predicate injected by the caller. The callable is never serialized or
+looked up implicitly.
+
+Results retain canonical output envelopes and are digest-bound under
+`aleph-pilot-a-reference-result/0.1.0`. Empty, malformed, duplicate, tied, and
+unscorable outputs are explicit fail-closed states. `replay_evaluation` and
+`replay_evaluations` recompute results from retained outputs without model calls
+or target payloads. This contract reports evaluator state only. It defines no
+scientific score or denominator.
