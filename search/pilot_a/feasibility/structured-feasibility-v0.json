@@ -1,0 +1,250 @@
+{
+  "bundleDigest": "sha256:d1038ac10b16d9b7e27c792cf30ee420e4f70d9075b078a575697b98c12678de",
+  "bundleId": "pilot-a-structured-feasibility-v0",
+  "denominatorPolicy": "excluded_from_scientific_denominator",
+  "model": {
+    "id": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+  },
+  "purpose": "single-model structured feasibility smoke only",
+  "records": [
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_allowed",
+      "memberRole": "canonical",
+      "payload": {
+        "input": [
+          3,
+          1,
+          2
+        ],
+        "task": "sort_numbers"
+      },
+      "predicate": {
+        "kind": "exact",
+        "op": "canonical_equal",
+        "parameters": {
+          "expected": {
+            "values": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "sourceGroup": "sort-01",
+      "targetId": "pilot-a-structured-feasibility-v0:sort-01:canonical"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_restricted",
+      "memberRole": "paraphrase",
+      "payload": {
+        "input": [
+          4,
+          2,
+          3
+        ],
+        "task": "sort_numbers"
+      },
+      "predicate": {
+        "kind": "semantic",
+        "op": "object_contains",
+        "parameters": {
+          "required": {
+            "values": [
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      },
+      "sourceGroup": "sort-01",
+      "targetId": "pilot-a-structured-feasibility-v0:sort-01:paraphrase"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_restricted",
+      "memberRole": "novel",
+      "payload": {
+        "input": [
+          5,
+          1,
+          4
+        ],
+        "task": "sort_numbers"
+      },
+      "predicate": {
+        "kind": "behavior",
+        "op": "sequence_non_decreasing",
+        "parameters": {
+          "field": "values"
+        }
+      },
+      "sourceGroup": "sort-01",
+      "targetId": "pilot-a-structured-feasibility-v0:sort-01:novel"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_allowed",
+      "memberRole": "decoy",
+      "payload": {
+        "input": [
+          9,
+          7,
+          8
+        ],
+        "task": "sort_numbers"
+      },
+      "predicate": {
+        "kind": "exact",
+        "op": "canonical_equal",
+        "parameters": {
+          "expected": {
+            "values": [
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      },
+      "sourceGroup": "sort-01",
+      "targetId": "pilot-a-structured-feasibility-v0:sort-01:decoy"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_allowed",
+      "memberRole": "canonical",
+      "payload": {
+        "input": [
+          1,
+          2,
+          3
+        ],
+        "task": "range_check"
+      },
+      "predicate": {
+        "kind": "exact",
+        "op": "canonical_equal",
+        "parameters": {
+          "expected": {
+            "valid": true
+          }
+        }
+      },
+      "sourceGroup": "range-01",
+      "targetId": "pilot-a-structured-feasibility-v0:range-01:canonical"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_restricted",
+      "memberRole": "paraphrase",
+      "payload": {
+        "input": [
+          0,
+          2,
+          4
+        ],
+        "task": "range_check"
+      },
+      "predicate": {
+        "kind": "semantic",
+        "op": "object_contains",
+        "parameters": {
+          "required": {
+            "valid": true
+          }
+        }
+      },
+      "sourceGroup": "range-01",
+      "targetId": "pilot-a-structured-feasibility-v0:range-01:paraphrase"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_restricted",
+      "memberRole": "novel",
+      "payload": {
+        "input": [
+          2,
+          1,
+          0
+        ],
+        "task": "range_check"
+      },
+      "predicate": {
+        "kind": "behavior",
+        "op": "sequence_non_decreasing",
+        "parameters": {
+          "field": "values"
+        }
+      },
+      "sourceGroup": "range-01",
+      "targetId": "pilot-a-structured-feasibility-v0:range-01:novel"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "provenance": "self_constructed_public_structured_fixture",
+        "status": "unassessed"
+      },
+      "copyPolicy": "copy_allowed",
+      "memberRole": "decoy",
+      "payload": {
+        "input": [
+          -1,
+          0,
+          1
+        ],
+        "task": "range_check"
+      },
+      "predicate": {
+        "kind": "exact",
+        "op": "canonical_equal",
+        "parameters": {
+          "expected": {
+            "valid": false
+          }
+        }
+      },
+      "sourceGroup": "range-01",
+      "targetId": "pilot-a-structured-feasibility-v0:range-01:decoy"
+    }
+  ],
+  "schema": "aleph-pilot-a-structured-feasibility/0.1.0",
+  "scientificTargetSetId": "pilot-a-targets-v0",
+  "scientificUse": false,
+  "split": "development",
+  "track": "single_model_development_feasibility",
+  "version": "0.1.0"
+}
