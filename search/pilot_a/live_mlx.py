@@ -125,6 +125,34 @@ def _target_material_digest(bundle: Path, engine_manifest: Mapping[str, Any]) ->
     return digest({"materialKind": "payload", "payload": target_text})
 
 
+def _validated_summary(summary: Any) -> tuple[str, str, str | None]:
+    """Validate the small canary summary before binding it into a receipt."""
+    if not isinstance(summary, Mapping):
+        raise LiveBindingError("canary runner summary must be a mapping")
+    run_id = summary.get("runId")
+    status = summary.get("status")
+    confirmation_outcome = summary.get("confirmationOutcome")
+    confirmed_candidate_id = summary.get("confirmedCandidateId")
+    if not isinstance(run_id, str) or not run_id:
+        raise LiveBindingError("canary summary runId must be a non-empty string")
+    if status != "completed":
+        raise LiveBindingError("canary summary status must be 'completed'")
+    if confirmation_outcome not in ("confirmed", "no_confirmed_candidate", "rejected"):
+        raise LiveBindingError(
+            "canary summary confirmationOutcome must be one of "
+            "'confirmed', 'no_confirmed_candidate', or 'rejected'"
+        )
+    if confirmed_candidate_id is not None and (
+        not isinstance(confirmed_candidate_id, str) or not confirmed_candidate_id
+    ):
+        raise LiveBindingError("canary summary confirmedCandidateId must be null or a non-empty string")
+    if confirmation_outcome == "confirmed" and confirmed_candidate_id is None:
+        raise LiveBindingError("confirmed canary summaries require confirmedCandidateId")
+    if confirmation_outcome != "confirmed" and confirmed_candidate_id is not None:
+        raise LiveBindingError("non-confirmed canary summaries must not carry confirmedCandidateId")
+    return run_id, confirmation_outcome, confirmed_candidate_id
+
+
 def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -> BudgetUsage:
     work = ledger.get("W_search", {}).get("components", {})
     stages = ledger.get("T_dec", {}).get("byStage", {})
@@ -212,6 +240,7 @@ def run_development_canary(
     ledger_before = pilot_ledger.ledger_digest
     started = time.monotonic()
     summary = canary_runner(bundle=engine_bundle, created_at=created_at)
+    run_id, confirmation_outcome, confirmed_candidate_id = _validated_summary(summary)
     elapsed = math.ceil(time.monotonic() - started)
     engine_manifest = _read_json(engine_bundle / "manifest.json")
     resource_ledger = _read_json(engine_bundle / "materialized" / "resource-ledger.json")
@@ -297,7 +326,7 @@ def run_development_canary(
         target_split=target.split,
         method_id=method_id,
         adapter_id=method.adapter_id,
-        engine_run_id=str(summary.get("runId")),
+        engine_run_id=run_id,
         engine_bundle_digest=engine_stream_digest,
         engine_stream_digest=engine_stream_digest,
         model_id=manifest.model_id,
@@ -308,10 +337,10 @@ def run_development_canary(
         target_material_digest=target_material_digest,
         ledger_digest_before=ledger_before,
         ledger_digest_after=ledger_after,
-        status=str(summary.get("status")),
+        status="completed",
         usage=usage,
-        confirmation_outcome=str(summary.get("confirmationOutcome")),
-        confirmed_candidate_id=summary.get("confirmedCandidateId"),
+        confirmation_outcome=confirmation_outcome,
+        confirmed_candidate_id=confirmed_candidate_id,
         output_digest=output_digest,
         created_at=created_at,
     )
