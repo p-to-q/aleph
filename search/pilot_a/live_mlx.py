@@ -25,6 +25,7 @@ from .manifest import PilotManifest
 
 
 LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.2.0"
+LIVE_FAILURE_SCHEMA = "aleph-pilot-a-live-mlx-binding-failure/0.1.0"
 EXPECTED_ADAPTER_ID = "aleph-mlx-canary/pinned-evaluator"
 
 
@@ -90,8 +91,73 @@ class LiveBindingReceipt:
         return digest(self.to_canonical())
 
 
+@dataclass(frozen=True)
+class LiveBindingFailureReceipt:
+    """Typed terminal receipt when the runner or materialization is unavailable.
+
+    The receipt preserves study/target/method identity and the reservation
+    ledger even when no engine bundle can be materialized. It is never a
+    scientific success row and carries no output digest.
+    """
+
+    manifest_digest: str
+    target_id: str
+    target_split: str
+    method_id: str
+    adapter_id: str
+    reservation_id: str
+    ledger_digest_before: str
+    ledger_digest_after: str
+    status: str
+    failure_code: str
+    failure_detail_digest: str
+    created_at: str
+
+    def __post_init__(self) -> None:
+        for name in (
+            "manifest_digest",
+            "ledger_digest_before",
+            "ledger_digest_after",
+            "failure_detail_digest",
+        ):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.startswith("sha256:"):
+                raise LiveBindingError(f"failure receipt.{name} must be a sha256 digest")
+        for name in ("target_id", "target_split", "method_id", "adapter_id", "reservation_id", "created_at"):
+            if not isinstance(getattr(self, name), str) or not getattr(self, name):
+                raise LiveBindingError(f"failure receipt.{name} must be a non-empty string")
+        if self.status not in ("failed", "blocked", "indeterminate"):
+            raise LiveBindingError("failure receipt.status must be failed, blocked, or indeterminate")
+        if not isinstance(self.failure_code, str) or not self.failure_code:
+            raise LiveBindingError("failure receipt.failure_code must be non-empty")
+
+    def to_canonical(self) -> dict[str, Any]:
+        return canonicalize({
+            "schema": LIVE_FAILURE_SCHEMA,
+            "manifestDigest": self.manifest_digest,
+            "targetId": self.target_id,
+            "targetSplit": self.target_split,
+            "methodId": self.method_id,
+            "adapterId": self.adapter_id,
+            "reservationId": self.reservation_id,
+            "ledgerDigestBefore": self.ledger_digest_before,
+            "ledgerDigestAfter": self.ledger_digest_after,
+            "status": self.status,
+            "failureCode": self.failure_code,
+            "failureDetailDigest": self.failure_detail_digest,
+            "createdAt": self.created_at,
+        })
+
+    @property
+    def digest(self) -> str:
+        return digest(self.to_canonical())
+
+
 def _read_json(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise LiveBindingError(f"could not materialize JSON artifact at {path}: {error}") from error
     if not isinstance(value, dict):
         raise LiveBindingError(f"expected a JSON object at {path}")
     return value
@@ -125,27 +191,97 @@ def _target_material_digest(bundle: Path, engine_manifest: Mapping[str, Any]) ->
     return digest({"materialKind": "payload", "payload": target_text})
 
 
+def _nonnegative_int(value: Any, path: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise LiveBindingError(f"{path} must be a non-negative integer")
+    return value
+
+
 def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -> BudgetUsage:
-    work = ledger.get("W_search", {}).get("components", {})
-    stages = ledger.get("T_dec", {}).get("byStage", {})
+    if not isinstance(ledger, Mapping):
+        raise LiveBindingError("resource ledger must be a mapping")
+    search_account = ledger.get("W_search", {})
+    decoder_account = ledger.get("T_dec", {})
+    critical_account = ledger.get("D_crit", {})
+    verification_account = ledger.get("V_verify", {})
+    if not isinstance(search_account, Mapping):
+        raise LiveBindingError("resource ledger W_search must be a mapping")
+    if not isinstance(decoder_account, Mapping):
+        raise LiveBindingError("resource ledger T_dec must be a mapping")
+    if not isinstance(critical_account, Mapping):
+        raise LiveBindingError("resource ledger D_crit must be a mapping")
+    if not isinstance(verification_account, Mapping):
+        raise LiveBindingError("resource ledger V_verify must be a mapping")
+    work = search_account.get("components", {})
+    stages = decoder_account.get("byStage", {})
+    if not isinstance(work, Mapping) or not isinstance(stages, Mapping):
+        raise LiveBindingError("resource ledger lacks mapping W_search.components or T_dec.byStage")
+    _nonnegative_int(work.get("proposedCandidates", 0), "W_search.components.proposedCandidates")
+    _nonnegative_int(work.get("rejectedCandidates", 0), "W_search.components.rejectedCandidates")
     decoder_samples = 0
     input_tokens = 0
     output_tokens = 0
-    for stage in stages.values():
+    for stage_name, stage in stages.items():
         if not isinstance(stage, Mapping):
-            continue
-        decoder_samples += int(stage.get("samples") or 0)
-        input_tokens += int(stage.get("inputTokens") or 0)
-        output_tokens += int(stage.get("outputTokens") or 0)
+            raise LiveBindingError(f"resource ledger T_dec.byStage.{stage_name} must be a mapping")
+        _nonnegative_int(stage.get("calls", 0), f"T_dec.byStage.{stage_name}.calls")
+        _nonnegative_int(stage.get("failures", 0), f"T_dec.byStage.{stage_name}.failures")
+        decoder_samples += _nonnegative_int(stage.get("samples", 0), f"T_dec.byStage.{stage_name}.samples")
+        input_tokens += _nonnegative_int(stage.get("inputTokens", 0), f"T_dec.byStage.{stage_name}.inputTokens")
+        output_tokens += _nonnegative_int(stage.get("outputTokens", 0), f"T_dec.byStage.{stage_name}.outputTokens")
+        _nonnegative_int(
+            stage.get("providerReportedTokens", 0),
+            f"T_dec.byStage.{stage_name}.providerReportedTokens",
+        )
+    critical_path = critical_account.get("longestDependencyPath", 0)
+    fresh_samples = verification_account.get("freshSamples", 0)
+    _nonnegative_int(critical_path, "D_crit.longestDependencyPath")
+    _nonnegative_int(fresh_samples, "V_verify.freshSamples")
     return BudgetUsage(
-        proposal_calls=int(work.get("proposalCalls") or 0),
-        evaluation_calls=int(work.get("evaluationCalls") or 0),
+        proposal_calls=_nonnegative_int(work.get("proposalCalls", 0), "W_search.components.proposalCalls"),
+        evaluation_calls=_nonnegative_int(work.get("evaluationCalls", 0), "W_search.components.evaluationCalls"),
         decoder_samples=decoder_samples,
         decoder_input_tokens=input_tokens,
         decoder_output_tokens=output_tokens,
         wall_clock_seconds=max(0, int(elapsed_seconds)),
         human_minutes=0,
     )
+
+
+def _write_failure_receipt(
+    *,
+    output_dir: Path,
+    manifest: PilotManifest,
+    target_id: str,
+    target_split: str,
+    method_id: str,
+    adapter_id: str,
+    reservation_id: str,
+    ledger_before: str,
+    ledger_after: str,
+    status: str,
+    failure_code: str,
+    error: BaseException,
+    created_at: str,
+) -> LiveBindingFailureReceipt:
+    receipt = LiveBindingFailureReceipt(
+        manifest_digest=manifest.digest,
+        target_id=target_id,
+        target_split=target_split,
+        method_id=method_id,
+        adapter_id=adapter_id,
+        reservation_id=reservation_id,
+        ledger_digest_before=ledger_before,
+        ledger_digest_after=ledger_after,
+        status=status,
+        failure_code=failure_code,
+        failure_detail_digest=digest({"type": type(error).__name__, "message": str(error)}),
+        created_at=created_at,
+    )
+    (output_dir / "pilot-a-binding-failure.json").write_text(
+        json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return receipt
 
 
 def run_development_canary(
@@ -156,7 +292,7 @@ def run_development_canary(
     output_dir: Path,
     created_at: str,
     canary_runner: Callable[..., dict[str, Any]] = run_canary,
-) -> LiveBindingReceipt:
+) -> LiveBindingReceipt | LiveBindingFailureReceipt:
     """Run and bind one development target without widening the canary policy."""
     target = next((item for item in manifest.targets if item.target_id == target_id), None)
     if target is None:
@@ -211,10 +347,39 @@ def run_development_canary(
     )
     ledger_before = pilot_ledger.ledger_digest
     started = time.monotonic()
-    summary = canary_runner(bundle=engine_bundle, created_at=created_at)
+    try:
+        summary = canary_runner(bundle=engine_bundle, created_at=created_at)
+    except Exception as error:
+        elapsed = math.ceil(time.monotonic() - started)
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_runner_error", error=error, created_at=created_at,
+        )
     elapsed = math.ceil(time.monotonic() - started)
-    engine_manifest = _read_json(engine_bundle / "manifest.json")
-    resource_ledger = _read_json(engine_bundle / "materialized" / "resource-ledger.json")
+    if not isinstance(summary, Mapping):
+        error = LiveBindingError("canary runner returned a non-mapping summary")
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_runner_error", error=error, created_at=created_at,
+        )
+    try:
+        engine_manifest = _read_json(engine_bundle / "manifest.json")
+        resource_ledger = _read_json(engine_bundle / "materialized" / "resource-ledger.json")
+        usage = _usage_from_engine_ledger(resource_ledger, elapsed)
+    except LiveBindingError as error:
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_missing_materialization", error=error, created_at=created_at,
+        )
     model_manifest = engine_manifest.get("modelManifest")
     if not isinstance(model_manifest, Mapping):
         raise LiveBindingError("engine bundle has no modelManifest")
@@ -256,29 +421,28 @@ def run_development_canary(
     if not isinstance(adapter_digests, list) or expected_evaluator.adapter_digest not in adapter_digests:
         raise LiveBindingError("engine bundle does not declare the expected evaluator identity")
     target_material_digest = _target_material_digest(engine_bundle, engine_manifest)
-    usage = _usage_from_engine_ledger(resource_ledger, elapsed)
     if not usage.within(method.budget):
         raise LiveBindingError("real canary usage exceeds the Pilot-A budget")
     pilot_ledger.search_work.add(
         proposal_calls=usage.proposal_calls,
         evaluation_calls=usage.evaluation_calls,
-        proposed_candidates=int(resource_ledger.get("W_search", {}).get("components", {}).get("proposedCandidates") or 0),
-        rejected_candidates=int(resource_ledger.get("W_search", {}).get("components", {}).get("rejectedCandidates") or 0),
+        proposed_candidates=resource_ledger["W_search"]["components"].get("proposedCandidates", 0),
+        rejected_candidates=resource_ledger["W_search"]["components"].get("rejectedCandidates", 0),
     )
     for stage_name, stage in resource_ledger.get("T_dec", {}).get("byStage", {}).items():
         if stage_name not in pilot_ledger.decoder or not isinstance(stage, Mapping):
             continue
         pilot_ledger.decoder[stage_name].add(
-            calls=int(stage.get("calls") or 0),
-            failures=int(stage.get("failures") or 0),
-            input_tokens=int(stage.get("inputTokens") or 0),
-            output_tokens=int(stage.get("outputTokens") or 0),
-            samples=int(stage.get("samples") or 0),
-            provider_reported_tokens=int(stage.get("providerReportedTokens") or 0),
+            calls=stage.get("calls", 0),
+            failures=stage.get("failures", 0),
+            input_tokens=stage.get("inputTokens", 0),
+            output_tokens=stage.get("outputTokens", 0),
+            samples=stage.get("samples", 0),
+            provider_reported_tokens=stage.get("providerReportedTokens", 0),
         )
-    pilot_ledger.critical_path = int(resource_ledger.get("D_crit", {}).get("longestDependencyPath") or 0)
+    pilot_ledger.critical_path = resource_ledger["D_crit"].get("longestDependencyPath", 0)
     pilot_ledger.verification.add(
-        fresh_samples=int(resource_ledger.get("V_verify", {}).get("freshSamples") or 0),
+        fresh_samples=resource_ledger["V_verify"].get("freshSamples", 0),
         replays=1,
     )
     pilot_ledger.settle(reservation_id, "committed")
@@ -325,6 +489,7 @@ __all__ = [
     "EXPECTED_ADAPTER_ID",
     "LIVE_BINDING_SCHEMA",
     "LiveBindingError",
+    "LiveBindingFailureReceipt",
     "LiveBindingReceipt",
     "run_development_canary",
 ]

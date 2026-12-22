@@ -5,7 +5,7 @@ from pathlib import Path
 
 from search.engine.canonical import digest, digest_bytes
 from search.engine.fixtures import canary as canary_fixture
-from search.pilot_a.live_mlx import LiveBindingError, run_development_canary
+from search.pilot_a.live_mlx import LiveBindingError, LiveBindingFailureReceipt, run_development_canary
 from search.pilot_a.manifest import manifest_from_canonical
 from search.pilot_a.tests import make_manifest
 
@@ -79,6 +79,25 @@ def _fake_runner(*, bundle, created_at):
 
 
 class LiveMlxBindingTests(unittest.TestCase):
+    def _assert_blocked_receipt(self, receipt, output_dir, *, code):
+        self.assertIsInstance(receipt, LiveBindingFailureReceipt)
+        self.assertEqual(receipt.status, "blocked")
+        self.assertEqual(receipt.failure_code, code)
+        self.assertEqual(receipt.manifest_digest, _live_manifest().digest)
+        self.assertEqual(receipt.target_id, "dev-1")
+        self.assertEqual(receipt.target_split, "development")
+        self.assertEqual(receipt.method_id, "aleph")
+        self.assertEqual(receipt.adapter_id, "aleph-mlx-canary/pinned-evaluator")
+        self.assertTrue(receipt.reservation_id.startswith("sha256:"))
+        self.assertNotEqual(receipt.ledger_digest_before, receipt.ledger_digest_after)
+        self.assertTrue(receipt.failure_detail_digest.startswith("sha256:"))
+        artifact = json.loads((Path(output_dir) / "pilot-a-binding-failure.json").read_text(encoding="utf-8"))
+        self.assertEqual(artifact["schema"], "aleph-pilot-a-live-mlx-binding-failure/0.1.0")
+        self.assertEqual(artifact["manifestDigest"], receipt.manifest_digest)
+        self.assertEqual(artifact["reservationId"], receipt.reservation_id)
+        self.assertEqual(artifact["ledgerDigestBefore"], receipt.ledger_digest_before)
+        self.assertEqual(artifact["ledgerDigestAfter"], receipt.ledger_digest_after)
+
     def test_binds_development_target_and_writes_receipt(self):
         manifest = _live_manifest()
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,6 +156,201 @@ class LiveMlxBindingTests(unittest.TestCase):
                     canary_runner=wrong_evaluator_runner,
                 )
             self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
+
+    def test_runner_exception_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def raising_runner(*, bundle, created_at):
+            raise RuntimeError("simulated runner outage")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=raising_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_runner_error")
+
+    def test_non_mapping_runner_result_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def non_mapping_runner(*, bundle, created_at):
+            return ["not", "a", "summary"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=non_mapping_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_runner_error")
+
+    def test_missing_engine_manifest_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def missing_manifest_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            (Path(bundle) / "manifest.json").unlink()
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=missing_manifest_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_missing_resource_ledger_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def missing_ledger_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            (Path(bundle) / "materialized" / "resource-ledger.json").unlink()
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=missing_ledger_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_malformed_engine_manifest_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def malformed_manifest_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            (Path(bundle) / "manifest.json").write_text("{broken", encoding="utf-8")
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=malformed_manifest_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_malformed_resource_ledger_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def malformed_ledger_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            (Path(bundle) / "materialized" / "resource-ledger.json").write_text("{broken", encoding="utf-8")
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=malformed_ledger_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_nested_ledger_string_is_blocked_with_typed_receipt(self):
+        manifest = _live_manifest()
+
+        def malformed_ledger_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            path = Path(bundle) / "materialized" / "resource-ledger.json"
+            value = json.loads(path.read_text(encoding="utf-8"))
+            value["W_search"]["components"]["proposalCalls"] = "1"
+            path.write_text(json.dumps(value), encoding="utf-8")
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=malformed_ledger_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_nested_ledger_negative_and_bool_are_blocked_with_typed_receipt(self):
+        manifest = _live_manifest()
+        for bad_value in (-1, True):
+            with self.subTest(bad_value=bad_value):
+                def malformed_ledger_runner(*, bundle, created_at, bad_value=bad_value):
+                    summary = _fake_runner(bundle=bundle, created_at=created_at)
+                    path = Path(bundle) / "materialized" / "resource-ledger.json"
+                    value = json.loads(path.read_text(encoding="utf-8"))
+                    value["T_dec"]["byStage"]["discovery"]["samples"] = bad_value
+                    path.write_text(json.dumps(value), encoding="utf-8")
+                    return summary
+
+                with tempfile.TemporaryDirectory() as tmp:
+                    receipt = run_development_canary(
+                        manifest=manifest,
+                        target_id="dev-1",
+                        method_id="aleph",
+                        output_dir=Path(tmp),
+                        created_at="2026-12-22T00:00:00Z",
+                        canary_runner=malformed_ledger_runner,
+                    )
+                    self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
+    def test_every_consumed_nested_ledger_counter_rejects_string(self):
+        manifest = _live_manifest()
+        paths = (
+            ("W_search", "components", "proposalCalls"),
+            ("W_search", "components", "evaluationCalls"),
+            ("W_search", "components", "proposedCandidates"),
+            ("W_search", "components", "rejectedCandidates"),
+            ("T_dec", "byStage", "discovery", "calls"),
+            ("T_dec", "byStage", "discovery", "failures"),
+            ("T_dec", "byStage", "discovery", "samples"),
+            ("T_dec", "byStage", "discovery", "inputTokens"),
+            ("T_dec", "byStage", "discovery", "outputTokens"),
+            ("T_dec", "byStage", "discovery", "providerReportedTokens"),
+            ("D_crit", "longestDependencyPath"),
+            ("V_verify", "freshSamples"),
+        )
+        for path_parts in paths:
+            with self.subTest(path=path_parts):
+                def malformed_ledger_runner(*, bundle, created_at, path_parts=path_parts):
+                    summary = _fake_runner(bundle=bundle, created_at=created_at)
+                    ledger_path = Path(bundle) / "materialized" / "resource-ledger.json"
+                    value = json.loads(ledger_path.read_text(encoding="utf-8"))
+                    cursor = value
+                    for part in path_parts[:-1]:
+                        cursor = cursor[part]
+                    cursor[path_parts[-1]] = "1"
+                    ledger_path.write_text(json.dumps(value), encoding="utf-8")
+                    return summary
+
+                with tempfile.TemporaryDirectory() as tmp:
+                    receipt = run_development_canary(
+                        manifest=manifest,
+                        target_id="dev-1",
+                        method_id="aleph",
+                        output_dir=Path(tmp),
+                        created_at="2026-12-22T00:00:00Z",
+                        canary_runner=malformed_ledger_runner,
+                    )
+                    self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
 
     def test_rejects_engine_bundle_target_blob_mismatch_before_receipt_write(self):
         manifest = _live_manifest()
