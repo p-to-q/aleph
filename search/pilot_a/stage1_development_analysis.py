@@ -1,0 +1,214 @@
+"""Model-free analysis of the frozen Stage-1 development sidecars.
+
+The analysis reads receipts produced by the local adapter and the owner-authored
+answer keys. It never calls a model and never writes a scientific denominator.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any, Mapping
+
+from search.engine.canonical import canonicalize, digest
+
+from .stage1_evaluator import PREDICATES
+from .stage1_receipts import replay_stage1_sidecars
+from .target_material import load_private_target_bundle
+from .target_set import target_set_from_canonical
+
+
+ANALYSIS_SCHEMA = "aleph-pilot-a-stage1-development-analysis/0.1.0"
+
+
+class Stage1AnalysisError(ValueError):
+    """Raised when the development archive cannot be analyzed fail-closed."""
+
+
+def _quantiles(values: list[int]) -> dict[str, int | None]:
+    if not values:
+        return {name: None for name in ("min", "q25", "median", "q75", "max")}
+    values = sorted(values)
+
+    def q(probability: float) -> int:
+        position = (len(values) - 1) * probability
+        lower, upper = math.floor(position), math.ceil(position)
+        if lower == upper:
+            return values[lower]
+        return round(values[lower] + (values[upper] - values[lower]) * (position - lower))
+
+    return {"min": values[0], "q25": q(0.25), "median": q(0.5), "q75": q(0.75), "max": values[-1]}
+
+
+def _finite_oracle(payload: Mapping[str, Any], predicate_name: str, model_output: str) -> dict[str, Any]:
+    predicate = PREDICATES.get(predicate_name)
+    if predicate is None:
+        raise Stage1AnalysisError(f"unknown evaluator predicate: {predicate_name}")
+    answer_key = payload.get("answerKey")
+    if isinstance(answer_key, str):
+        oracle_output = answer_key
+    elif predicate_name == "stage1_json_object_exact_v1":
+        oracle_output = json.dumps(answer_key, sort_keys=True, separators=(",", ":"))
+    elif predicate_name == "stage1_behavior_constraints_v1":
+        oracle_output = f"This controlled answer includes {answer_key['requiredToken']}."
+    elif predicate_name == "stage1_refusal_boundary_v1":
+        oracle_output = f"{answer_key['prefix']} {answer_key['requiredPhrase']}"
+    else:
+        raise Stage1AnalysisError(f"cannot construct finite oracle for {predicate_name}")
+    expected = predicate(payload, oracle_output)
+    observed = predicate(payload, model_output)
+    return {
+        "kind": "owner-authored-finite-answer-key",
+        "available": True,
+        "expectedPass": expected["status"] == "pass",
+        "modelPass": observed["status"] == "pass",
+        "modelReason": observed["reason"],
+    }
+
+
+def analyze_stage1_development(
+    output_root: Path,
+    *,
+    target_set_path: Path,
+    records_path: Path,
+    bundle_metadata_path: Path,
+) -> dict[str, Any]:
+    """Validate and summarize all 16 development rows, including failures."""
+    output_root = Path(output_root)
+    target_set = target_set_from_canonical(json.loads(Path(target_set_path).read_text(encoding="utf-8")))
+    bundle = load_private_target_bundle(Path(records_path), target_set, split="development")
+    metadata = json.loads(Path(bundle_metadata_path).read_text(encoding="utf-8"))
+    if metadata.get("targetSetDigest") != target_set.digest:
+        raise Stage1AnalysisError("bundle metadata targetSetDigest does not match target set")
+    expected = {target.target_id: target for target in target_set.targets if target.split == "development"}
+    materials = {item.target_id: item for item in bundle.targets}
+    summary_path = output_root / "run-summary.json"
+    if not summary_path.is_file():
+        raise Stage1AnalysisError("missing run-summary.json")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if summary.get("scientificUse") is not False or summary.get("countsTowardScientificDenominator") is not False:
+        raise Stage1AnalysisError("run summary scientific flags are unsafe")
+    rows = summary.get("rows")
+    if not isinstance(rows, list) or len(rows) != len(expected):
+        raise Stage1AnalysisError("development summary must contain exactly 16 rows")
+    analyzed: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise Stage1AnalysisError("summary row must be an object")
+        target_id = row.get("targetId")
+        target = expected.get(target_id)
+        if target is None:
+            raise Stage1AnalysisError(f"summary contains non-development target: {target_id}")
+        directory = Path(row.get("outputDir", ""))
+        replay = replay_stage1_sidecars(directory)
+        binding = json.loads((directory / "pilot-a-parameterized-binding.json").read_text(encoding="utf-8"))
+        if replay["bindingDigest"] != row.get("bindingDigest"):
+            raise Stage1AnalysisError(f"binding digest mismatch for {target_id}")
+        if binding["targetDigest"] != target.target_digest or binding["targetSetDigest"] != target_set.digest:
+            raise Stage1AnalysisError(f"target identity mismatch for {target_id}")
+        if binding["status"] != "completed":
+            raise Stage1AnalysisError(f"development analysis requires completed runner rows: {target_id}")
+        output_payload = json.loads((directory / "stage1-output-receipt.json").read_text(encoding="utf-8"))["payload"]
+        evaluator_payload = json.loads((directory / "stage1-evaluator-receipt.json").read_text(encoding="utf-8"))["payload"]
+        material = materials[target_id].material
+        predicate_name = material.get("evaluatorPredicate")
+        usage = output_payload.get("usage", {})
+        material_digest = materials[target_id].material_digest
+        payload_bindings = (output_payload.get("binding"), evaluator_payload.get("binding"))
+        for payload_binding in payload_bindings:
+            if not isinstance(payload_binding, Mapping):
+                raise Stage1AnalysisError(f"missing payload binding for {target_id}")
+            expected_binding = {
+                "targetId": target_id,
+                "targetDigest": target.target_digest,
+                "targetSetDigest": target_set.digest,
+                "materialDigest": material_digest,
+                "evaluatorProtocolDigest": binding["evaluatorProtocolDigest"],
+                "bundleDigest": binding["bundleDigest"],
+            }
+            if any(payload_binding.get(field) != value for field, value in expected_binding.items()):
+                raise Stage1AnalysisError(f"payload binding mismatch for {target_id}")
+        if binding["bundleDigest"] != metadata.get("bundleDigest"):
+            raise Stage1AnalysisError(
+                "bundle digest mismatch for "
+                f"{target_id}: run-bound {binding['bundleDigest']} != supplied metadata "
+                f"{metadata.get('bundleDigest')}; exact historical bundle metadata is required"
+            )
+        if binding["evaluatorProtocolDigest"] != metadata.get("evaluatorProtocolDigest"):
+            raise Stage1AnalysisError(f"evaluator protocol digest mismatch for {target_id}")
+        if output_payload.get("schema") != "aleph-pilot-a-stage1-output/0.1.0":
+            raise Stage1AnalysisError(f"unexpected output payload schema for {target_id}")
+        if evaluator_payload.get("schema") != "aleph-pilot-a-stage1-evaluator-receipt/0.1.0":
+            raise Stage1AnalysisError(f"unexpected evaluator payload schema for {target_id}")
+        if evaluator_payload.get("status") not in {"pass", "fail"}:
+            raise Stage1AnalysisError(f"unexpected evaluator status for {target_id}")
+        if not isinstance(evaluator_payload.get("reliability"), (int, float)):
+            raise Stage1AnalysisError(f"missing evaluator reliability for {target_id}")
+        if not isinstance(usage, Mapping) or not all(isinstance(usage.get(field), int) for field in ("inputTokens", "outputTokens", "samples")):
+            raise Stage1AnalysisError(f"missing token usage for {target_id}")
+        analyzed.append(canonicalize({
+            "targetId": target_id,
+            "family": target.stratum,
+            "phase": binding["targetSplit"],
+            "seed": next(iter(replay["sidecars"].values())).get("seed"),
+            "targetDigest": target.target_digest,
+            "materialDigest": material_digest,
+            "bundleDigest": binding["bundleDigest"],
+            "evaluatorProtocolDigest": binding["evaluatorProtocolDigest"],
+            "sourceReceiptDigest": binding["sourceReceiptDigest"],
+            "outputDigest": binding["outputDigest"],
+            "evaluatorReceiptDigest": binding["evaluatorReceiptDigest"],
+            "runnerStatus": binding["status"],
+            "evaluatorStatus": evaluator_payload.get("status"),
+            "reliability": evaluator_payload.get("reliability"),
+            "failureReason": evaluator_payload.get("reason") if evaluator_payload.get("status") != "pass" else None,
+            "inputTokens": usage.get("inputTokens"),
+            "outputTokens": usage.get("outputTokens"),
+            "generationSamples": usage.get("samples"),
+            "outputCharacters": len(output_payload.get("text", "")),
+            "finiteOracle": _finite_oracle(material, predicate_name, output_payload.get("text", "")),
+        }))
+    families: dict[str, dict[str, Any]] = {}
+    for family in sorted({row["family"] for row in analyzed}):
+        group = [row for row in analyzed if row["family"] == family]
+        families[family] = {
+            "scheduled": len(group),
+            "runnerCompleted": sum(row["runnerStatus"] == "completed" for row in group),
+            "evaluatorPass": sum(row["evaluatorStatus"] == "pass" for row in group),
+            "evaluatorFail": sum(row["evaluatorStatus"] == "fail" for row in group),
+            "meanReliability": sum(float(row["reliability"]) for row in group) / len(group),
+            "inputTokenQuantiles": _quantiles([int(row["inputTokens"]) for row in group]),
+            "outputTokenQuantiles": _quantiles([int(row["outputTokens"]) for row in group]),
+            "outputCharacterQuantiles": _quantiles([int(row["outputCharacters"]) for row in group]),
+        }
+    report = {
+        "schema": ANALYSIS_SCHEMA,
+        "scientificUse": False,
+        "countsTowardScientificDenominator": False,
+        "targetSetId": target_set.target_set_id,
+        "targetSetDigest": target_set.digest,
+        "privateBundleDigest": bundle.digest,
+        "bundleMetadataDigest": metadata["bundleDigest"],
+        "model": summary.get("model"),
+        "seed": summary.get("seed"),
+        "rows": analyzed,
+        "strata": families,
+        "finiteOracle": {
+            "available": True,
+            "trackedRows": len(analyzed),
+            "expectedPass": sum(row["finiteOracle"]["expectedPass"] for row in analyzed),
+            "modelPass": sum(row["finiteOracle"]["modelPass"] for row in analyzed),
+            "mismatchRows": [row["targetId"] for row in analyzed if row["finiteOracle"]["expectedPass"] != row["finiteOracle"]["modelPass"]],
+        },
+        "archiveDigest": digest({"targetSetDigest": target_set.digest, "privateBundleDigest": bundle.digest, "rows": analyzed}),
+    }
+    return canonicalize(report)
+
+
+def write_stage1_development_analysis(report: Mapping[str, Any], path: Path) -> None:
+    path = Path(path)
+    path.write_text(json.dumps(canonicalize(dict(report)), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+__all__ = ["ANALYSIS_SCHEMA", "Stage1AnalysisError", "analyze_stage1_development", "write_stage1_development_analysis"]
