@@ -67,6 +67,22 @@ def _valid_pair():
 
 
 class LocalMlxInterventionTests(unittest.TestCase):
+    def test_archived_qwen_single_pair_replay_is_identical_but_not_independent(self):
+        root = Path(__file__).parent / "calibration" / "local-mlx-intervention-feasibility-20261223"
+        original_path = root / "receipt.json"
+        repeat_path = root / "receipt-repeat.json"
+        original = json.loads(original_path.read_text(encoding="utf-8"))
+        repeat = json.loads(repeat_path.read_text(encoding="utf-8"))
+        self.assertTrue(verify_receipt(original_path)["valid"])
+        self.assertTrue(verify_receipt(repeat_path)["valid"])
+        self.assertEqual(original["plannedPairs"], repeat["plannedPairs"])
+        self.assertEqual(original["rows"], repeat["rows"])
+        self.assertEqual(original["summary"], repeat["summary"])
+        self.assertEqual(original["metadata"]["model"], repeat["metadata"]["model"])
+        self.assertEqual(original["summary"]["actualForwardCalls"], 8)
+        self.assertEqual(original["rows"][0]["interchange"]["sourceToDestination"]["delta"], 0.375)
+        self.assertEqual(original["rows"][0]["interchange"]["destinationToSource"]["delta"], 0.375)
+
     def test_pair_is_equal_length_answer_free_and_single_token(self):
         pair = validate_pair(TinyTokenizer(), synthetic_pair())
         self.assertEqual(pair["changedPromptPositions"], [3])

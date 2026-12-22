@@ -19,6 +19,8 @@ from typing import Any, Mapping, Sequence
 from search.engine.canonical import canonicalize, digest
 
 LOGIT_PROBE_SCHEMA = "aleph-local-mlx-logit-probe/0.1.0"
+GENERATION_PROMPT_TOKENIZATION = "mlx-lm 0.31.3 stream_generate BOS-aware string-prompt rule"
+TARGET_CONTINUATION_ENCODING = "tokenizer.encode(target, add_special_tokens=False)"
 DEFAULT_PREFIXES = ("", "reply", "answer", "output", "respond with", "emit the token")
 DEFAULT_TARGETS = ("42", "17", "red", "blue", "stop", "continue", "north", "south")
 
@@ -60,17 +62,46 @@ def render_prompt(tokenizer: Any, prompt: str) -> str:
         return tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
 
 
-def render_and_tokenize(tokenizer: Any, prompt: str) -> tuple[str, list[int]]:
-    """Return rendered prompt text and its token ids."""
-    rendered = render_prompt(tokenizer, prompt)
+def encode_rendered_prompt(tokenizer: Any, rendered: str) -> list[int]:
+    """Encode a rendered prompt with mlx-lm 0.31.3's generation-time rule."""
+    if not isinstance(rendered, str) or not rendered:
+        raise LogitProbeError("rendered prompt must be a non-empty string")
+    bos_token = getattr(tokenizer, "bos_token", None)
+    add_special_tokens = bos_token is None or not rendered.startswith(bos_token)
     try:
-        ids = tokenizer.encode(rendered)
+        ids = tokenizer.encode(rendered, add_special_tokens=add_special_tokens)
     except Exception as error:  # pragma: no cover - tokenizer-specific error
         raise LogitProbeError(f"prompt tokenization failed: {error}") from error
     ids = _as_ints(ids)
     if not ids:
         raise LogitProbeError("rendered prompt tokenizes to no tokens")
-    return rendered, ids
+    return ids
+
+
+def render_and_tokenize(tokenizer: Any, prompt: str) -> tuple[str, list[int]]:
+    """Return rendered prompt text and the IDs used by mlx-lm generation.
+
+    ``mlx-lm==0.31.3`` adds special tokens only when the rendered string does
+    not already begin with the tokenizer's BOS token. Matching that rule keeps
+    recorded prompt lengths and teacher-forced context IDs aligned with the
+    actual string-prompt generation path.
+    """
+    rendered = render_prompt(tokenizer, prompt)
+    return rendered, encode_rendered_prompt(tokenizer, rendered)
+
+
+def encode_text_continuation(tokenizer: Any, text: str) -> list[int]:
+    """Encode literal continuation text without adding a second BOS token."""
+    if not isinstance(text, str) or not text:
+        raise LogitProbeError("continuation text must be a non-empty string")
+    try:
+        ids = tokenizer.encode(text, add_special_tokens=False)
+    except Exception as error:  # pragma: no cover - tokenizer-specific error
+        raise LogitProbeError(f"continuation tokenization failed: {error}") from error
+    result = _as_ints(ids)
+    if not result:
+        raise LogitProbeError("continuation text tokenizes to no tokens")
+    return result
 
 
 def _decode_token(tokenizer: Any, token_id: int) -> str:
@@ -113,9 +144,16 @@ def score_target(
     if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
         raise LogitProbeError("top_k must be a positive integer")
     rendered, prompt_ids = render_and_tokenize(tokenizer, prompt)
-    target_ids = _as_ints(tokenizer.encode(target))
-    if not target_ids:
-        raise LogitProbeError("target tokenizes to no tokens")
+    target_ids = encode_text_continuation(tokenizer, target)
+    try:
+        combined_ids = encode_rendered_prompt(tokenizer, rendered + target)
+    except Exception as error:  # pragma: no cover - tokenizer-specific error
+        raise LogitProbeError(f"prompt-plus-target tokenization failed: {error}") from error
+    if combined_ids != prompt_ids + target_ids:
+        raise LogitProbeError(
+            "unsupported tokenization boundary: rendered context + target does not equal "
+            "context token IDs followed by target continuation IDs"
+        )
     combined = prompt_ids + target_ids
     try:
         logits = model(mx_module.array([combined]))

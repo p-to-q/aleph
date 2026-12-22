@@ -22,12 +22,15 @@ from search.pilot_a.controlled_synthetic_evaluator import (
     evaluate_receipt, evaluator_implementation_digest, predicate_digest,
 )
 from search.pilot_a.local_mlx_logit_probe import (
-    DEFAULT_PREFIXES, DEFAULT_TARGETS, _as_ints, _model_file_identity,
+    DEFAULT_PREFIXES, DEFAULT_TARGETS, GENERATION_PROMPT_TOKENIZATION,
+    TARGET_CONTINUATION_ENCODING, _as_ints,
+    _model_file_identity, encode_rendered_prompt, encode_text_continuation,
     render_and_tokenize, score_target,
 )
 
 LEGACY_SCHEMA_V2 = "aleph-local-mlx-paired-mechanism/0.2.0"
-SCHEMA = "aleph-local-mlx-paired-mechanism/0.3.0"
+LEGACY_SCHEMA_V3 = "aleph-local-mlx-paired-mechanism/0.3.0"
+SCHEMA = "aleph-local-mlx-paired-mechanism/0.4.0"
 SOURCE_IDENTITY_SCHEMA = "aleph-producer-source-identity/0.1.0"
 PRODUCER_SOURCE_FILES = (
     "search/pilot_a/local_mlx_paired_mechanism.py",
@@ -156,7 +159,10 @@ def run_grid(
             finish_reason = str(response_parts[-1].finish_reason) if response_parts else "no_response"
             if not response_parts:
                 raise PairedMechanismError("generation returned no response records")
-            output_ids = _as_ints(tokenizer.encode(generated_text)) if generated_text else []
+            row["adapterReportedPromptTokens"] = [
+                getattr(part, "prompt_tokens", None) for part in response_parts
+            ]
+            output_ids = encode_text_continuation(tokenizer, generated_text) if generated_text else []
             row.update({
                 "generationStatus": "completed", "generatedText": generated_text,
                 "normalizedOutput": " ".join(generated_text.strip().split()).casefold(),
@@ -201,7 +207,7 @@ def run_grid(
                 try:
                     context = row["candidatePrompt"]
                     rendered_context, context_ids = render_and_tokenize(tokenizer, context)
-                    target_ids = _as_ints(tokenizer.encode(spec["target"]))
+                    target_ids = encode_text_continuation(tokenizer, spec["target"])
                     row.update({"diagnosticContextPrompt": context,
                                 "diagnosticContextPromptDigest": digest({"prompt": context}),
                                 "diagnosticRenderedPromptDigest": digest({"renderedPrompt": rendered_context}),
@@ -209,7 +215,9 @@ def run_grid(
                                 "diagnosticContextTokenIds": context_ids,
                                 "diagnosticTargetTokenStart": len(context_ids),
                                 "diagnosticTargetTokenIds": target_ids})
-                    combined_ids = _as_ints(tokenizer.encode(rendered_context + spec["target"]))
+                    combined_ids = encode_rendered_prompt(
+                        tokenizer, rendered_context + spec["target"]
+                    )
                     if combined_ids != context_ids + target_ids:
                         raise PairedMechanismError(
                             "unsupported tokenization boundary: rendered context + target does not equal "
@@ -218,7 +226,12 @@ def run_grid(
                     teacher_forced_call_count = 1
                     diagnostics = score_target(model, tokenizer, context, spec["target"],
                                                mx_module=mx_module, nn_module=nn_module)
+                    if diagnostics["targetTokenIds"] != target_ids:
+                        raise PairedMechanismError(
+                            "diagnostic target token IDs differ from the declared continuation encoding"
+                        )
                     row.update({"diagnosticStatus": "completed",
+                                "diagnosticTargetEncodingPolicy": TARGET_CONTINUATION_ENCODING,
                                 "targetNll": diagnostics["targetNll"],
                                 "meanTargetNll": diagnostics["meanTargetNll"],
                                 "firstTokenRank": diagnostics["firstTokenRank"],
@@ -261,6 +274,10 @@ def run_grid(
                    "diagnosticPairs": sum(row.get("diagnosticStatus") == "completed" for row in rows),
                    "temperature": 0, "maxTokens": MAX_TOKENS,
                    "failureInclusive": True,
+                   "promptTokenization": GENERATION_PROMPT_TOKENIZATION,
+                   "targetContinuationEncoding": TARGET_CONTINUATION_ENCODING,
+                   "generationTokenIdsMeaning": "token IDs sampled and returned by each MLX GenerationResponse",
+                   "outputTokenIdsMeaning": "tokenizer re-encoding of the final detokenized generatedText; may differ from sampled token IDs",
                    "readouts": ["prompt-level generation", "target-evaluation pairs", "target-blind teacher-forced NLL and first-token rank"],
                    "interpretation": "descriptive prompt-level conditional sensitivity; evaluator pairs are not independent generation replicates; no causal or internal mechanism claim"},
         "evaluator": {"schema": EVALUATOR_SCHEMA,

@@ -16,10 +16,11 @@ from search.pilot_a.controlled_synthetic_evaluator import (
 )
 from search.pilot_a.local_mlx_logit_probe import DEFAULT_PREFIXES, DEFAULT_TARGETS
 from search.pilot_a.local_mlx_paired_mechanism import (
-    ARMS, LEGACY_SCHEMA_V2, MAX_TOKENS, NEUTRAL_PROMPT,
+    ARMS, LEGACY_SCHEMA_V2, LEGACY_SCHEMA_V3, MAX_TOKENS, NEUTRAL_PROMPT,
     PRODUCER_SOURCE_FILES, SCHEMA, SOURCE_IDENTITY_SCHEMA,
-    plan_design, producer_source_identity,
+    TARGET_CONTINUATION_ENCODING, plan_design, producer_source_identity,
 )
+from search.pilot_a.local_mlx_logit_probe import GENERATION_PROMPT_TOKENIZATION
 
 
 def _require(condition: bool, message: str) -> None:
@@ -42,7 +43,8 @@ def _is_digest(value: Any) -> bool:
 
 def verify_artifact(artifact: dict[str, Any]) -> None:
     schema = artifact.get("schema")
-    _require(schema in {SCHEMA, LEGACY_SCHEMA_V2}, "unexpected paired mechanism schema")
+    _require(schema in {SCHEMA, LEGACY_SCHEMA_V3, LEGACY_SCHEMA_V2},
+             "unexpected paired mechanism schema")
     _require(artifact.get("scientificUse") is False and artifact.get("syntheticOnly") is True,
              "artifact must be synthetic-only and scientificUse=false")
     _require(artifact.get("countsTowardScientificDenominator") is False,
@@ -57,7 +59,7 @@ def verify_artifact(artifact: dict[str, Any]) -> None:
              "model weight byte count is invalid")
     _require(_is_digest(artifact.get("modelFileSha256")), "model weight digest is invalid")
     producer_source = artifact.get("producerSource")
-    if schema == SCHEMA:
+    if schema in {SCHEMA, LEGACY_SCHEMA_V3}:
         _require(isinstance(producer_source, dict), "producer source identity is missing")
         _require(producer_source.get("schema") == SOURCE_IDENTITY_SCHEMA,
                  "producer source identity schema mismatch")
@@ -111,6 +113,17 @@ def verify_artifact(artifact: dict[str, Any]) -> None:
         "descriptive prompt-level conditional sensitivity; evaluator pairs are not independent "
         "generation replicates; no causal or internal mechanism claim"
     ), "interpretation boundary differs from the frozen design")
+    if schema == SCHEMA:
+        _require(design.get("promptTokenization") == GENERATION_PROMPT_TOKENIZATION,
+                 "prompt tokenization policy differs from the pinned generation path")
+        _require(design.get("targetContinuationEncoding") == TARGET_CONTINUATION_ENCODING,
+                 "target continuation tokenization policy differs from the frozen design")
+        _require(design.get("generationTokenIdsMeaning") ==
+                 "token IDs sampled and returned by each MLX GenerationResponse",
+                 "sampled generation token identity is not declared")
+        _require(design.get("outputTokenIdsMeaning") ==
+                 "tokenizer re-encoding of the final detokenized generatedText; may differ from sampled token IDs",
+                 "detokenized-text re-encoding identity is not declared")
     expected_generations, expected_pairs = plan_design()
 
     expected_evaluator = {
@@ -175,6 +188,13 @@ def verify_artifact(artifact: dict[str, Any]) -> None:
                      "completed generation missing adapter call")
             _require(isinstance(generation.get("promptTokens"), int) and generation["promptTokens"] >= 0,
                      "completed generation missing prompt token count")
+            if schema == SCHEMA:
+                reported_prompt_tokens = generation.get("adapterReportedPromptTokens")
+                _require(isinstance(reported_prompt_tokens, list) and reported_prompt_tokens
+                         and all(_is_nonnegative_int(value) for value in reported_prompt_tokens),
+                         "completed generation missing adapter-reported prompt token counts")
+                _require(all(value == generation["promptTokens"] for value in reported_prompt_tokens),
+                         "adapter-reported prompt token count differs from the recorded prompt")
             _require(isinstance(generation.get("generatedText"), str), "completed generation lacks text")
             _require(generation.get("normalizedOutput") == normalize_output(generation["generatedText"]),
                      "normalized generation output mismatch")
@@ -263,6 +283,9 @@ def verify_artifact(artifact: dict[str, Any]) -> None:
                 _require(context == row["candidatePrompt"], "diagnostic context differs from blind candidate")
                 _require(row.get("diagnosticContextPromptDigest") == digest({"prompt": context}),
                          "diagnostic context prompt digest mismatch")
+                if schema == SCHEMA:
+                    _require(row.get("diagnosticTargetEncodingPolicy") == TARGET_CONTINUATION_ENCODING,
+                             "diagnostic target continuation encoding policy mismatch")
                 _require(isinstance(row.get("diagnosticRenderedPromptDigest"), str),
                          "rendered diagnostic prompt digest missing")
                 context_ids = row.get("diagnosticContextTokenIds")
@@ -314,7 +337,7 @@ def verify_artifact(artifact: dict[str, Any]) -> None:
 
 def verify_artifact_source(artifact: dict[str, Any], repo_root: Path | None = None) -> None:
     """Compare a source-bound receipt to the current producer source files."""
-    _require(artifact.get("schema") == SCHEMA, "current-source check requires schema 0.3.0")
+    _require(artifact.get("schema") == SCHEMA, "current-source check requires schema 0.4.0")
     _require(artifact.get("producerSource") == producer_source_identity(repo_root),
              "producer source files differ from the receipt")
 

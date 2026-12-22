@@ -1,9 +1,19 @@
 import copy
+import hashlib
+import json
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from search.engine.canonical import digest
+from search.pilot_a.local_mlx_logit_probe import GENERATION_PROMPT_TOKENIZATION
+from search.pilot_a.verify_local_mlx_paired_grid import (
+    PairedGridError,
+    verify_grid as verify_paired_grid,
+)
 from search.pilot_a.local_mlx_paired_mechanism import (
     ARMS, NEUTRAL_PROMPT, PairedMechanismError, plan_design,
     producer_source_identity,
@@ -23,14 +33,22 @@ _TEST_RUNTIME = {
 
 
 class _Tokenizer:
-    def encode(self, text):
-        return [ord(char) for char in text]
+    bos_token = "<BOS>"
+
+    def encode(self, text, *, add_special_tokens=True):
+        ids = []
+        if text.startswith(self.bos_token):
+            ids.append(0)
+            text = text[len(self.bos_token):]
+        elif add_special_tokens:
+            ids.append(0)
+        return ids + [ord(char) for char in text]
 
     def decode(self, token_ids):
         return "".join(chr(token) for token in token_ids)
 
     def apply_chat_template(self, messages, **kwargs):
-        return messages[0]["content"]
+        return self.bos_token + messages[0]["content"]
 
 
 class _MlxLm:
@@ -41,7 +59,9 @@ class _MlxLm:
         self.calls += 1
         if self.calls == 4:
             raise RuntimeError("injected row failure")
-        yield SimpleNamespace(text="42", token=42, finish_reason="stop")
+        prompt_tokens = len(tokenizer.encode(prompt, add_special_tokens=False))
+        yield SimpleNamespace(text="42", token=42, finish_reason="stop",
+                              prompt_tokens=prompt_tokens)
 
 
 class LocalMlxPairedMechanismTests(unittest.TestCase):
@@ -67,7 +87,7 @@ class LocalMlxPairedMechanismTests(unittest.TestCase):
 
     def test_runtime_receipt_retains_failure_and_binds_evaluator(self):
         def fake_score(_model, tokenizer, _prompt, target, **_kwargs):
-            target_ids = tokenizer.encode(target)
+            target_ids = tokenizer.encode(target, add_special_tokens=False)
             return {"targetTokenIds": target_ids, "targetTokens": list(target),
                     "targetNll": [0.1] * len(target_ids), "meanTargetNll": 0.1,
                     "firstTokenRank": 1, "firstTokenTop5": []}
@@ -92,8 +112,25 @@ class LocalMlxPairedMechanismTests(unittest.TestCase):
                        and row["arm"] == "target-blind-prefix")
         self.assertEqual(success["targetId"], success["evaluatorReceipt"]["targetId"])
         self.assertEqual("completed", success["diagnosticStatus"])
+        self.assertEqual("tokenizer.encode(target, add_special_tokens=False)",
+                         success["diagnosticTargetEncodingPolicy"])
+        self.assertEqual(GENERATION_PROMPT_TOKENIZATION,
+                         artifact["design"]["promptTokenization"])
+        self.assertIn("may differ from sampled token IDs",
+                      artifact["design"]["outputTokenIdsMeaning"])
+        self.assertIn("sampled and returned by each MLX GenerationResponse",
+                      artifact["design"]["generationTokenIdsMeaning"])
         self.assertEqual(success["diagnosticContextTokenIds"] + success["diagnosticTargetTokenIds"],
-                         _Tokenizer().encode(success["diagnosticContextPrompt"] + success["target"]))
+                         _Tokenizer().encode(
+                             original_render_and_tokenize(
+                                 _Tokenizer(), success["diagnosticContextPrompt"]
+                             )[0] + success["target"],
+                             add_special_tokens=False,
+                         ))
+        completed_generation = next(row for row in artifact["generations"]
+                                    if row["generationStatus"] == "completed")
+        self.assertEqual([completed_generation["promptTokens"]],
+                         completed_generation["adapterReportedPromptTokens"])
         self.assertEqual(artifact["receiptSha256"], digest({k: v for k, v in artifact.items()
                                                              if k != "receiptSha256"}))
         self.assertEqual(producer_source_identity(), artifact["producerSource"])
@@ -156,7 +193,7 @@ class LocalMlxPairedMechanismTests(unittest.TestCase):
             return original_render_and_tokenize(tokenizer, prompt)
 
         def fake_score(_model, tokenizer, _prompt, target, **_kwargs):
-            ids = tokenizer.encode(target)
+            ids = tokenizer.encode(target, add_special_tokens=False)
             return {"targetTokenIds": ids, "targetTokens": list(target),
                     "targetNll": [0.1] * len(ids), "meanTargetNll": 0.1,
                     "firstTokenRank": 1, "firstTokenTop5": []}
@@ -176,7 +213,8 @@ class LocalMlxPairedMechanismTests(unittest.TestCase):
         self.assertEqual("failed", failed["diagnosticStatus"])
         self.assertIsNone(failed["diagnosticFailure"]["promptTokens"])
         self.assertEqual("completed", following["diagnosticStatus"])
-        self.assertEqual(len("a single token"), following["diagnosticPromptTokens"])
+        self.assertEqual(len(original_render_and_tokenize(_Tokenizer(), "a single token")[1]),
+                         following["diagnosticPromptTokens"])
         verify_artifact(artifact)
 
     def test_diagnostic_score_failure_keeps_started_adapter_call_in_denominator(self):
@@ -195,6 +233,51 @@ class LocalMlxPairedMechanismTests(unittest.TestCase):
         self.assertEqual(1, failed["diagnosticFailure"]["adapterTeacherForcedCallCount"])
         self.assertNotIn("targetNll", failed)
         verify_artifact(artifact)
+
+    def test_historical_v030_qwen_receipt_replays_without_current_source_claim(self):
+        path = Path(__file__).parent / "calibration" / "local-mlx-paired-mechanism-20261222" / "qwen3-1p7b-v4.json"
+        artifact = json.loads(path.read_text(encoding="utf-8"))
+        verify_artifact(artifact)
+        with self.assertRaisesRegex(ValueError, "current-source check requires schema 0.4.0"):
+            verify_artifact_source(artifact)
+
+    def test_current_six_model_grid_replays_all_source_bound_receipts(self):
+        path = Path(__file__).parent / "calibration" / "local-mlx-paired-mechanism-20261223-v040" / "grid.json"
+        raw = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        result = verify_paired_grid(path, expected_raw_sha256=raw, check_source=True)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["gridSha256"], "sha256:99e48891d68aa030c0c19c8ef0cba0b310d44b2ffffa1a01367eb5467555da61")
+        self.assertEqual(result["summary"], {
+            "modelCount": 6,
+            "generationUnits": 330,
+            "targetEvaluationPairs": 624,
+            "generationFailures": 0,
+            "evaluationFailures": 0,
+            "diagnosticFailures": 0,
+            "targetBlindExactMatches": 0,
+            "targetVisibleExactMatches": 11,
+        })
+
+    def test_paired_grid_rejects_rehashed_index_with_receipt_path_escape(self):
+        source = Path(__file__).parent / "calibration" / "local-mlx-paired-mechanism-20261223-v040"
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp) / "grid"
+            destination.mkdir()
+            for child in source.iterdir():
+                if child.is_file():
+                    shutil.copy2(child, destination / child.name)
+            path = destination / "grid.json"
+            aggregate = json.loads(path.read_text(encoding="utf-8"))
+            aggregate["receipts"][0]["path"] = "../escape.json"
+            aggregate["gridSha256"] = digest({key: value for key, value in aggregate.items()
+                                               if key != "gridSha256"})
+            path.write_text(json.dumps(aggregate, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            path.with_suffix(".json.sha256").write_text(
+                "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="ascii"
+            )
+            (destination.parent / "escape.json").write_text("{}\n", encoding="utf-8")
+            with self.assertRaisesRegex(PairedGridError, "escapes its receipt directory"):
+                verify_paired_grid(path, check_source=False)
 
 
 if __name__ == "__main__":

@@ -42,12 +42,16 @@ class _FakeNN:
 class _FakeTokenizer:
     vocabulary = {"4": 0, "2": 1, "red": 2, " ": 3, "<prompt>": 4}
 
+    def __init__(self):
+        self.encode_calls = []
+
     def apply_chat_template(self, messages, *, add_generation_prompt, tokenize, enable_thinking=False):
         del add_generation_prompt, enable_thinking
         text = "<prompt>" + messages[0]["content"]
         return self.encode(text) if tokenize else text
 
-    def encode(self, text):
+    def encode(self, text, *, add_special_tokens=True):
+        self.encode_calls.append((text, add_special_tokens))
         return [self.vocabulary.get(char, 4) for char in text]
 
     def decode(self, ids):
@@ -72,9 +76,10 @@ class _FakeModel:
 
 class LocalMlxLogitProbeTests(unittest.TestCase):
     def test_teacher_forced_score_keeps_token_level_evidence(self):
+        tokenizer = _FakeTokenizer()
         result = score_target(
             _FakeModel(),
-            _FakeTokenizer(),
+            tokenizer,
             "4",
             "42",
             mx_module=_FakeMX,
@@ -86,6 +91,7 @@ class LocalMlxLogitProbeTests(unittest.TestCase):
         self.assertEqual(result["firstTokenRank"], 1)
         self.assertEqual(len(result["targetNll"]), 2)
         self.assertEqual(len(result["firstTokenTop5"]), 5)
+        self.assertIn(("42", False), tokenizer.encode_calls)
         self.assertNotIn("_renderedPrompt", {key for key in result if not key.startswith("_")})
 
     def test_run_probe_retains_complete_grid_and_marks_design(self):

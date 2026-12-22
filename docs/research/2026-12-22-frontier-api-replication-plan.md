@@ -8,6 +8,30 @@ mechanism pre-experiment. It keeps the local white-box track and the hosted blac
 separate access tiers. A hosted run may supply external-validity evidence only after its receipts,
 budget, evaluator, and confirmation gates pass.
 
+## Local pre-experiment update, 2026-12-23
+
+The bounded local model inventory and six-checkpoint synthetic pre-experiment are now complete for
+the recorded stores. The corrected local grid retained 288 target-prompt rows with no exact
+target-blind matches. The six-model paired probe completed 55 generation units and 104 evaluator
+pairs per checkpoint, with no runtime, evaluator, or diagnostic failures. Across 30 fixed
+model-by-prefix contrasts, 27 showed lower target NLL for at least seven of the same eight
+synthetic strings relative to the suffix-only prompt. No target-blind paired generation exactly
+matched its assigned string, while the target-visible copy arm matched 11 of 288 rows. This is
+finite synthetic description and mechanism-hypothesis evidence, not a benchmark result, a model
+ranking, or independent-family inference. A repeatable Qwen3-1.7B single-pair activation
+interchange check remains an engineering feasibility observation because wrong-donor, permutation,
+layer, task-family, confirmation, and human-validity controls are still absent. Exact identities
+and limitations are in
+[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
+
+This local stage is a completed plumbing and descriptive pre-experiment. It does not satisfy the
+protected-cohort scientific gates and does not need to be enlarged by adding models to the current
+denominator. Any later open-model comparison should use frozen natural or legally cleared targets,
+independent family lineage, declared endpoints, a matched proposer/evaluator resource vector, and
+fresh confirmation. Hosted API models remain a separate access tier and may begin only with a
+synthetic-only calibration after account, retention, request logging, and spending limits have been
+checked and the request is specifically authorized.
+
 ## Decision
 
 Do not add a hosted model to the current local mechanism denominator. The six local MLX models

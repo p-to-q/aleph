@@ -232,3 +232,30 @@ The six-model receipts and aggregate are under
 `search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020/receipts/`.
 The Llama-3.2-3B same-source repeat is under
 `search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020-repeatability/receipts/`.
+
+## December 23 BOS-aware tokenization correction
+
+The `0.1.0` and `0.2.0` target-blind receipts above are preserved as historical artifacts. The
+likelihood, rank, top-five, and prompt-token diagnostics in those receipts used the previous
+tokenization helper. After cross-checking the local Llama and DeepSeek tokenizers against the
+mlx-lm 0.31.3 string-prompt path, the helper was corrected to avoid adding a second BOS token to
+rendered chat prompts that already begin with BOS. The corrected runner also encodes target
+continuations without adding a special-token prefix and checks the continuation boundary before
+scoring. Do not pool old likelihood diagnostics with the new run. The old generation text and exact
+predicate outcomes remain historical observations for their declared run; the corrected source-
+bound grid is the current diagnostic artifact.
+
+The corrected aggregate is schema `aleph-local-mlx-target-blind-grid/0.3.0`, with canonical digest
+`sha256:2bae57e7f5a84bc472f8ab8d4a78b067ad12006a9c017c1f1ec8bfc63f640522` and raw-file SHA-256
+`sha256:0aba58a05bbcfda0e9dba337f9ab3637581e6262f985d833a2184b9a4d2a8f0d`. It binds the six
+model receipts to source identity and records the prompt, continuation, and returned-text
+tokenization policies. All 288 target-prompt rows completed, all six snapshot digests were checked
+against the local inventory, and all 288 exact target checks were false. These outcomes describe
+this fixed synthetic grid only. The 48 rows per model reuse six target-blind prompt strings across
+eight target checks and are not 48 independent prompts.
+
+The new receipts are under
+`search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/`. The paired
+prompt-sensitivity receipts use the same corrected prompt and continuation tokenization and are
+documented in
+[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).

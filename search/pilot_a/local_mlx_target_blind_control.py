@@ -19,14 +19,16 @@ from typing import Any, Mapping, Sequence
 from search.engine.canonical import canonicalize, digest
 from search.engine.adapters import mlx
 from search.pilot_a.local_mlx_logit_probe import (
+    GENERATION_PROMPT_TOKENIZATION,
     DEFAULT_TARGETS,
-    _as_ints,
+    TARGET_CONTINUATION_ENCODING,
     _model_file_identity,
+    encode_text_continuation,
     render_and_tokenize,
     score_target,
 )
 
-TARGET_BLIND_SCHEMA = "aleph-local-mlx-target-blind-control/0.2.0"
+TARGET_BLIND_SCHEMA = "aleph-local-mlx-target-blind-control/0.3.0"
 SOURCE_IDENTITY_SCHEMA = "aleph-producer-source-identity/0.1.0"
 CONTROL_SOURCE_FILES = (
     "search/pilot_a/local_mlx_target_blind_control.py",
@@ -156,7 +158,7 @@ def run_control(
                     model, tokenizer, prompt=rendered_prompt,
                     max_tokens=max_tokens, verbose=False,
                 )
-                output_ids = _as_ints(tokenizer.encode(generated))
+                output_ids = encode_text_continuation(tokenizer, generated)
                 rows.append({
                     "family": str(family),
                     "candidatePrompt": candidate_prompt,
@@ -207,6 +209,9 @@ def run_control(
             "promptConstruction": "fixed generic candidate prompt",
             "promptTargetVisibility": "target-blind",
             "targetVisible": False,
+            "promptTokenization": GENERATION_PROMPT_TOKENIZATION,
+            "targetContinuationEncoding": TARGET_CONTINUATION_ENCODING,
+            "outputTextTokenization": "tokenizer.encode(generatedText, add_special_tokens=False)",
             "maxTokens": int(max_tokens),
             "purpose": "negative control for target-visible copying probe; no benchmark comparison",
         },

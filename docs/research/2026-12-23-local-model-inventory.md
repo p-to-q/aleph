@@ -4,6 +4,13 @@
 **Scope:** Read-only local file inventory and receipt-identity check. This is not a model ranking,
 benchmark, or scientific result.
 
+The six complete local MLX text-generation checkpoints in this bounded inventory were subsequently
+run through the source-bound, corrected synthetic prompt-sensitivity pre-experiment. See
+[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md)
+for per-checkpoint receipt identities, exact-match outcomes, and the tokenization correction. The
+inventory and experiment cover the named Full Moon and cache locations below. They do not establish
+that every local directory or application store on the machine contains no additional model.
+
 ## Scope and method
 
 Inspected the Full Moon MLX store at
@@ -19,11 +26,21 @@ checked tensor offset bounds, index references, config/index metadata, and file 
 library load or inference call was made. Full-file SHA-256 reads were used only for the receipt
 identity comparisons below. No online lookup was used.
 
-This inventory is bounded to the named roots and stores. It does not establish that other local
-directories or uninspected application stores contain no models. The common locations checked and
-absent were `~/.ollama/models`, `~/Library/Application Support/LM Studio/models`,
-`~/.cache/torch/hub/checkpoints`, and `~/.cache/mlx`. The Full Moon store and the FluidAudio store
-were present.
+This inventory is bounded to the named roots and stores. A second filename-only scan covered the
+home directory outside `~/Library` for model-shaped files larger than 20 MiB, excluding source and
+build caches. Separate scans covered common model/app stores under `~/Library` and the known
+Hugging Face and auxiliary caches. The broader scan found additional OCR, speech, audio, vision,
+embedding, and project-checkpoint artifacts, including files in the macOS Trash and research-run
+directories. They were not treated as general text-generation checkpoints and were not loaded or
+run. The common locations checked and absent were `~/.ollama/models`,
+`~/Library/Application Support/LM Studio/models`, `~/.cache/torch/hub/checkpoints`, and
+`~/.cache/mlx`. The Full Moon store and the FluidAudio store were present.
+
+The second scan was based on filenames and file sizes. It can miss models stored in unrecognized
+formats, databases, application-managed archives, external volumes, or remote stores. The supported
+claim is therefore that all six complete MLX text-generation checkpoints found in the two named
+generation stores were run in the synthetic pre-experiment. It is not a proof that every model on
+the machine was found or evaluated.
 
 ## Complete local MLX generation checkpoints
 
@@ -45,6 +62,19 @@ weight file sizes because the safetensors file also contains its header.
 The Qwen3-8B-4bit cache is incomplete in the inspected HF root. Its `.locks/models--mlx-community--Qwen3-8B-4bit` directory has zero-byte lock files, with no corresponding model directory, snapshot, or weight payload. Lock markers alone do not constitute a checkpoint.
 
 ## Other local model artifacts
+
+The broader scan also found these non-candidate classes. Their presence confirms that “local model”
+is wider than the six MLX text generators, while their task types and storage formats make them
+inappropriate for the current prompt-generation grid.
+
+- A Qwen3 embedding GGUF checkpoint. It is an embedding model and no compatible GGUF runtime was
+  identified during this audit.
+- OCR and speech-recognition model files in application bundles, including artifacts under the
+  macOS Trash, plus Zoom ASR files under Application Support. These were not tested as Aleph text
+  generators.
+- Audio, vision, and repository-specific research checkpoints in the scoped auxiliary cache,
+  Kaggle run folders, Magenta resources, and Wittgenstein artifacts. They were inventoried only by
+  path/name and were not candidates for this MLX text-generation experiment.
 
 `/Users/dujiayi/Library/Application Support/FluidAudio/Models/parakeet-tdt-0.6b-v3` contains a
 Core ML Parakeet TDT speech-recognition package. Its encoder, decoder, preprocessor, and joint

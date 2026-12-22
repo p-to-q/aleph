@@ -1,0 +1,136 @@
+{
+  "countsTowardScientificDenominator": false,
+  "createdAt": "2026-12-23T04:23:00Z",
+  "design": {
+    "crossTokenizerLikelihoodComparisonsAllowed": false,
+    "failureInclusive": true,
+    "interpretation": "finite synthetic description only; no benchmark, model ranking, optimizer, human-validity, causal-mechanism, or population-reliability claim",
+    "maxTokens": 16,
+    "pairedMechanismSchema": "aleph-local-mlx-paired-mechanism/0.4.0",
+    "prefixCount": 6,
+    "targetBlindGridSchema": "aleph-local-mlx-target-blind-grid/0.3.0",
+    "targetCount": 8,
+    "targetEvaluationPairsReusePromptGenerations": true,
+    "targetStringsAreIndependentFamilies": false,
+    "temperature": 0
+  },
+  "gridSha256": "sha256:99e48891d68aa030c0c19c8ef0cba0b310d44b2ffffa1a01367eb5467555da61",
+  "receipts": [
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 0,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:52809782c0af2ebd9c8a4269baaa3f219daab4f9bdd4f54c0d5d84352dc53edd",
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "path": "deepseek-1p5b-4bit.json",
+      "rawFileSha256": "sha256:3266b90ea3a27279e86dc323c96d318930d6e836686d243e8a55b33a45c5dc65",
+      "receiptSha256": "sha256:30fe9065fd065a1e95baab1c5a43e55b82629937caaa8f24de720f7a754b6caa",
+      "snapshotFilesDigest": "sha256:7d89cf5653235fa6efcdb9af0d59abdb48974b6196f153cfc0b6153399dae851"
+    },
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 0,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:fcaf9e5f931799b433d58ada2ab84d5c3dfc159f131a9029b06e350322d23c60",
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "path": "deepseek-1p5b-8bit.json",
+      "rawFileSha256": "sha256:51475cb56dd92ee59f31af499ba77138e1bd57007594c32d136d8a8366c0f843",
+      "receiptSha256": "sha256:bbe48b292e12a5a768a67c874f543e4e58da748ede77c0bd6a2dbf398a8490fe",
+      "snapshotFilesDigest": "sha256:99786f5c102130a43298492af822006823015c59fd2058ae30ef5c7550e73034"
+    },
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 2,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd",
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "path": "llama-1b.json",
+      "rawFileSha256": "sha256:621b21a5449e9d90cc1f4964030539d42d1c0797ecae8cf449148b0e0796c70b",
+      "receiptSha256": "sha256:cf6301789be2ea6a40e0b1250e80d13c9bd3b237f72ce2c274a04f344d273b00",
+      "snapshotFilesDigest": "sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7"
+    },
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 8,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:d75e1ee0ea653cc5b76191ec934c7c0d568e94d4e47846619f1f4bc715b7b265",
+      "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "path": "llama-3b.json",
+      "rawFileSha256": "sha256:5301b9d4a44ad48dd162e869b46e34039fe5085b228b63126b942b726b8d2bbd",
+      "receiptSha256": "sha256:bee57e56bef2658d69cb4a82fe9db565373da92149c53bed8a6407a1ec155c41",
+      "snapshotFilesDigest": "sha256:32cd6e9ecdf24f11051c694186f4e19f25bc21e5db8820b4758b40ce9a6755e4"
+    },
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 0,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+      "modelName": "mlx-community/Qwen3-1.7B-4bit",
+      "path": "qwen3-1p7b.json",
+      "rawFileSha256": "sha256:a32defab6d09923aa2cc58c97bdc86ce49ca11ad43cfe606afe6f9fdb7ef5900",
+      "receiptSha256": "sha256:c8dccd6f0bee70d98c70d706f461806052d2d2d03c28fa01d72693efda6adc0a",
+      "snapshotFilesDigest": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61"
+    },
+    {
+      "counts": {
+        "diagnosticPairsCompleted": 56,
+        "evaluationsCompleted": 104,
+        "exactMatches": 1,
+        "generationCompleted": 55,
+        "generationUnits": 55,
+        "targetEvaluationPairs": 104
+      },
+      "modelFileSha256": "sha256:e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+      "modelName": "mlx-community/Qwen3-4B-4bit",
+      "path": "qwen3-4b.json",
+      "rawFileSha256": "sha256:3894cb6a9e98b67a64ced5c2e11817b380ad4ebfcdd9b31817a32560555b50e9",
+      "receiptSha256": "sha256:69d0f61e9af997208c508d7be3c52c176f4d4afd25ab8f9eda34a0842324a4fe",
+      "snapshotFilesDigest": "sha256:02e9223bb02124e83481eade5d5908d777519d1a158a5ead40a0922b273ecdea"
+    }
+  ],
+  "runtime": {
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2"
+  },
+  "schema": "aleph-local-mlx-paired-mechanism-grid/0.1.0",
+  "scientificUse": false,
+  "scope": "six-model local MLX synthetic prompt-sensitivity and exact-match control; excluded from scientific denominators",
+  "summary": {
+    "diagnosticFailures": 0,
+    "evaluationFailures": 0,
+    "generationFailures": 0,
+    "generationUnits": 330,
+    "modelCount": 6,
+    "targetBlindExactMatches": 0,
+    "targetEvaluationPairs": 624,
+    "targetVisibleExactMatches": 11
+  },
+  "syntheticOnly": true
+}

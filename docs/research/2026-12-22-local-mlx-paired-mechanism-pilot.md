@@ -1,6 +1,6 @@
-# Local MLX paired mechanism pilot
+# Historical Qwen3-1.7B paired MLX prompt-sensitivity pilot
 
-This is a synthetic-only, prompt-level conditional sensitivity pilot for the pinned Qwen3-1.7B-4bit MLX runtime. It is excluded from every scientific denominator. The study does not establish a benchmark, model ranking, optimizer advantage, causal mechanism, internal representation claim, or population reliability claim.
+This note preserves the earlier single-model Qwen3-1.7B-4bit receipt sequence. Those artifacts are synthetic-only and excluded from every scientific denominator. The source-bound six-checkpoint rerun and tokenization correction are documented in [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md). The earlier 0.3.0 Qwen receipt remains valid for its historical producer source, but it is not a substitute for the corrected all-model 0.4.0 receipts.
 
 ## Design and units
 
@@ -73,8 +73,10 @@ python3 -m search.pilot_a.verify_local_mlx_paired_receipt \
   --check-source
 ```
 
-The fresh run itself used the pinned interpreter and local snapshot. The verifier does not load the
-model or recompute model scores.
+The fresh Qwen-only run used the pinned interpreter and local snapshot. The verifier does not load
+the model or recompute model scores. The later six-checkpoint pre-experiment binds a corrected
+BOS-aware prompt-tokenization rule and separately records sampled generation IDs and
+re-tokenized detokenized text IDs.
 
 The paired target checks do not increase the number of generation units, and local model
 diagnostics should not be compared numerically across different tokenizers or model families.

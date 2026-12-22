@@ -20,6 +20,10 @@ from search.pilot_a.local_mlx_target_blind_grid import (
     TargetBlindGridError,
     verify_grid_receipts,
 )
+from search.pilot_a.local_mlx_logit_probe import (
+    GENERATION_PROMPT_TOKENIZATION,
+    TARGET_CONTINUATION_ENCODING,
+)
 
 
 class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
@@ -95,7 +99,8 @@ class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
         )
         self.assertEqual(len(current), 6)
         self.assertEqual(sum(len(artifact["rows"]) for artifact in current), 288)
-        self.assertTrue(all(artifact["schema"] == TARGET_BLIND_SCHEMA for artifact in current))
+        self.assertTrue(all(artifact["schema"] == "aleph-local-mlx-target-blind-control/0.2.0"
+                            for artifact in current))
         self.assertTrue(all(artifact["design"]["generationInvocationCount"] == 48 for artifact in current))
         self.assertTrue(all(artifact["design"]["uniqueGenerationInputCount"] == 6 for artifact in current))
 
@@ -123,6 +128,42 @@ class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
                 "firstTokenTop5", "promptTokens",
             ):
                 self.assertEqual(original[field], replay[field], field)
+
+    def test_current_v030_grid_has_corrected_generation_and_continuation_tokenization(self):
+        root = Path(__file__).resolve().parents[2]
+        manifest = json.loads((self.BASE / "model-manifest.json").read_text(encoding="utf-8"))
+        receipt_dir = root / "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts"
+        aggregate = json.loads((receipt_dir / "grid.json").read_text(encoding="utf-8"))
+        artifacts = verify_grid_receipts(
+            aggregate,
+            receipts_dir=receipt_dir,
+            repository_root=root,
+            expected_model_names=[item["modelName"] for item in manifest["models"]],
+            expected_prompts=GENERIC_CANDIDATE_PROMPTS,
+            expected_targets=self.TARGETS,
+        )
+        self.assertEqual(aggregate["schema"], GRID_SCHEMA)
+        self.assertEqual(6, len(artifacts))
+        self.assertEqual(288, sum(len(item["rows"]) for item in artifacts))
+        self.assertTrue(all(item["design"]["promptTokenization"] == GENERATION_PROMPT_TOKENIZATION
+                            for item in artifacts))
+        self.assertTrue(all(item["design"]["targetContinuationEncoding"] == TARGET_CONTINUATION_ENCODING
+                            for item in artifacts))
+        self.assertTrue(all(item["design"]["outputTextTokenization"] ==
+                            "tokenizer.encode(generatedText, add_special_tokens=False)"
+                            for item in artifacts))
+        self.assertTrue(all(row["status"] == "completed" for artifact in artifacts for row in artifact["rows"]))
+        self.assertEqual(0, sum(bool(row.get("matched")) for artifact in artifacts for row in artifact["rows"]))
+        expected_snapshot_digests = {
+            "mlx-community/Qwen3-1.7B-4bit": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61",
+            "mlx-community/Qwen3-4B-4bit": "sha256:02e9223bb02124e83481eade5d5908d777519d1a158a5ead40a0922b273ecdea",
+            "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit": "sha256:7d89cf5653235fa6efcdb9af0d59abdb48974b6196f153cfc0b6153399dae851",
+            "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit": "sha256:99786f5c102130a43298492af822006823015c59fd2058ae30ef5c7550e73034",
+            "mlx-community/Llama-3.2-1B-Instruct-4bit": "sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7",
+            "mlx-community/Llama-3.2-3B-Instruct-4bit": "sha256:32cd6e9ecdf24f11051c694186f4e19f25bc21e5db8820b4758b40ce9a6755e4",
+        }
+        self.assertEqual({item["modelName"]: item["runtime"]["snapshotFilesDigest"] for item in artifacts},
+                         expected_snapshot_digests)
 
     def _copy_fixture_to_temp(self, root: Path):
         receipt_dir = root / "receipts"
@@ -213,9 +254,9 @@ class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
             })
         self.assertEqual(source["files"], records)
         self.assertEqual(source["filesSha256"], digest(records))
-        self.assertEqual(source["filesSha256"], "sha256:76ecbce8f40d3f43a704afc01b11b96afd6a2a952d649ed9456a4c36bd22b8a9")
+        self.assertEqual(source["filesSha256"], "sha256:55f131c79c9947b034bab08014223a72b812d54d2d68d4981bf4f4d2c9a2c428")
 
-        fake_tokenizer = SimpleNamespace(encode=lambda _text: [1])
+        fake_tokenizer = SimpleNamespace(encode=lambda _text, *, add_special_tokens=True: [1])
         fake_lm = SimpleNamespace(generate=lambda *_args, **_kwargs: "token")
         fake_score = {
             "targetTokenIds": [1],
@@ -235,12 +276,14 @@ class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
                 targets=(("synthetic", "42"),), producer_source=source,
             )
         self.assertEqual(artifact["schema"], TARGET_BLIND_SCHEMA)
-        self.assertEqual(TARGET_BLIND_SCHEMA, "aleph-local-mlx-target-blind-control/0.2.0")
+        self.assertEqual(TARGET_BLIND_SCHEMA, "aleph-local-mlx-target-blind-control/0.3.0")
         self.assertEqual(artifact["producerSource"], source)
         self.assertEqual(artifact["runtime"]["modelRevision"], "local-path-unpinned")
         self.assertEqual(artifact["runtime"]["tokenizerRevision"], "local-path-unpinned")
         self.assertEqual(artifact["design"]["uniqueGenerationInputCount"], 6)
         self.assertEqual(artifact["design"]["generationInvocationCount"], 6)
+        self.assertEqual(artifact["design"]["targetContinuationEncoding"],
+                         "tokenizer.encode(target, add_special_tokens=False)")
         self.assertEqual(
             artifact["design"]["rowUnit"],
             "target-prompt scoring pair; generation is invoked once per row",

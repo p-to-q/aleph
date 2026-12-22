@@ -16,8 +16,9 @@ from typing import Any, Mapping, Sequence
 from search.engine.adapters import mlx
 from search.engine.canonical import digest
 from search.pilot_a.local_mlx_logit_probe import _model_file_identity
-GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.2.0"
-LEGACY_GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.1.0"
+GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.3.0"
+LEGACY_GRID_SCHEMA_V1 = "aleph-local-mlx-target-blind-grid/0.1.0"
+LEGACY_GRID_SCHEMA_V2 = "aleph-local-mlx-target-blind-grid/0.2.0"
 GRID_PRODUCER_SOURCE_FILES = (
     "search/pilot_a/local_mlx_target_blind_grid.py",
     "search/pilot_a/local_mlx_target_blind_control.py",
@@ -48,7 +49,7 @@ def verify_grid_receipts(
     if not isinstance(aggregate, Mapping):
         raise TargetBlindGridError("grid aggregate must be an object")
     grid_schema = aggregate.get("schema")
-    if grid_schema not in {LEGACY_GRID_SCHEMA, GRID_SCHEMA}:
+    if grid_schema not in {LEGACY_GRID_SCHEMA_V1, LEGACY_GRID_SCHEMA_V2, GRID_SCHEMA}:
         raise TargetBlindGridError("unsupported grid aggregate schema")
     if aggregate.get("gridSha256") != digest(
         {key: value for key, value in aggregate.items() if key != "gridSha256"}
@@ -113,11 +114,11 @@ def verify_grid_receipts(
         if not isinstance(artifact, Mapping):
             raise TargetBlindGridError(f"receipt must be an object for {model_name}")
         artifact_schema = artifact.get("schema")
-        expected_receipt_schema = (
-            "aleph-local-mlx-target-blind-control/0.1.0"
-            if grid_schema == LEGACY_GRID_SCHEMA
-            else "aleph-local-mlx-target-blind-control/0.2.0"
-        )
+        expected_receipt_schema = {
+            LEGACY_GRID_SCHEMA_V1: "aleph-local-mlx-target-blind-control/0.1.0",
+            LEGACY_GRID_SCHEMA_V2: "aleph-local-mlx-target-blind-control/0.2.0",
+            GRID_SCHEMA: "aleph-local-mlx-target-blind-control/0.3.0",
+        }[grid_schema]
         if artifact_schema != expected_receipt_schema:
             raise TargetBlindGridError(f"receipt schema mismatch for {model_name}")
         receipt_digest = artifact.get("receiptSha256")
@@ -167,7 +168,7 @@ def verify_grid_receipts(
                 raise TargetBlindGridError(f"receipt prompt contains a declared target for {model_name}")
             if row.get("status") not in {"completed", "failed"}:
                 raise TargetBlindGridError(f"receipt row has an unsupported status for {model_name}")
-            if grid_schema == GRID_SCHEMA:
+            if grid_schema in {LEGACY_GRID_SCHEMA_V2, GRID_SCHEMA}:
                 attempted = row.get("generationAttempted")
                 if type(attempted) is not bool:
                     raise TargetBlindGridError(f"receipt row generationAttempted is malformed for {model_name}")
@@ -195,6 +196,16 @@ def verify_grid_receipts(
             expected_source = producer_source_identity(GRID_PRODUCER_SOURCE_FILES)
             if artifact.get("producerSource") != expected_source:
                 raise TargetBlindGridError(f"producer source identity mismatch for {model_name}")
+        if grid_schema == GRID_SCHEMA:
+            from search.pilot_a.local_mlx_logit_probe import (
+                GENERATION_PROMPT_TOKENIZATION, TARGET_CONTINUATION_ENCODING,
+            )
+            if design.get("promptTokenization") != GENERATION_PROMPT_TOKENIZATION:
+                raise TargetBlindGridError(f"prompt tokenization policy mismatch for {model_name}")
+            if design.get("targetContinuationEncoding") != TARGET_CONTINUATION_ENCODING:
+                raise TargetBlindGridError(f"target continuation policy mismatch for {model_name}")
+            if design.get("outputTextTokenization") != "tokenizer.encode(generatedText, add_special_tokens=False)":
+                raise TargetBlindGridError(f"generated-text tokenization policy mismatch for {model_name}")
         seen_names.add(model_name)
         seen_paths.add(resolved_path)
         verified.append(dict(artifact))

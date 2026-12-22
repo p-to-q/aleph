@@ -1,0 +1,41 @@
+{
+  "schema": "aleph-local-mlx-target-blind-grid/0.3.0",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "purpose": "target-blind negative-control grid; mechanism/calibration only",
+  "modelCount": 6,
+  "receipts": [
+    {
+      "modelName": "mlx-community/Qwen3-1.7B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-Qwen3-1.7B-4bit.json",
+      "receiptSha256": "sha256:57cc2a885b7fcf6c884f3d86103dec79a48ae253258133346538d9ceef74b6df"
+    },
+    {
+      "modelName": "mlx-community/Qwen3-4B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-Qwen3-4B-4bit.json",
+      "receiptSha256": "sha256:42b68391ef69e90ee3b1a85aa30f401fc4fde83a13e74dea27c16c71338254dd"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-4bit.json",
+      "receiptSha256": "sha256:158058794d24757851ee7f82b6fed48dfdfe1432bba86742d6fb9d431c4cb88a"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-8bit.json",
+      "receiptSha256": "sha256:6f4a8f4773c3b04bbcdd6db6412c3f5198143deac029de77b7c0fbc599ba4fab"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+      "receiptSha256": "sha256:fc5664af61f86622c10ee449f48c8a63a9f0b0f9932964357e05b49054abfbe4"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/mlx-community-Llama-3.2-3B-Instruct-4bit.json",
+      "receiptSha256": "sha256:d460601b22b7b7c1dde43ef8c0cfc61333087fc6dc4e23bf84e1803083d03489"
+    }
+  ],
+  "gridSha256": "sha256:2bae57e7f5a84bc472f8ab8d4a78b067ad12006a9c017c1f1ec8bfc63f640522"
+}
