@@ -18,10 +18,12 @@ model-by-prefix contrasts, 27 showed lower target NLL for at least seven of the 
 synthetic strings relative to the suffix-only prompt. No target-blind paired generation exactly
 matched its assigned string, while the target-visible copy arm matched 11 of 288 rows. This is
 finite synthetic description and mechanism-hypothesis evidence, not a benchmark result, a model
-ranking, or independent-family inference. A repeatable Qwen3-1.7B single-pair activation
-interchange check remains an engineering feasibility observation because wrong-donor, permutation,
-layer, task-family, confirmation, and human-validity controls are still absent. Exact identities
-and limitations are in
+ranking, or independent-family inference. Qwen3-1.7B also completed a 24-cell activation-interchange
+engineering screen over one arithmetic task family. Capture and no-op controls passed, while
+answer-margin changes were mixed and at most 0.25 in absolute value. The screen does not provide
+population evidence because it has no independent task families, permutation control, or held-out
+confirmation. The earlier repeatable single-pair `+0.375` result does not describe a stable
+direction across that finite screen. Exact identities and limitations are in
 [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
 
 This local stage is a completed plumbing and descriptive pre-experiment. It does not satisfy the

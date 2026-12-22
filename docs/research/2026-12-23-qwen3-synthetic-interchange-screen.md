@@ -11,9 +11,12 @@ does not support statistical inference, causal claims, or claims about model
 mechanisms. Six related arithmetic prompts are engineering checks, not six
 independent scientific units.
 
-This code-only slice uses an injected fake backend. It does not import MLX,
-load a checkpoint, download model files, or run the pinned Qwen3 model. Existing
-single-pair receipts and modules remain unchanged.
+The generic matrix harness is unit-tested with an injected fake backend. Its
+module can be imported without loading MLX. A separate explicit wrapper uses
+the already-cached, pinned Qwen3 snapshot for the live screen recorded below.
+That run performs model forward passes for activation capture and interchange.
+It makes no text-generation calls and does not resolve or download a model over
+the network.
 
 ## Frozen task family
 
@@ -73,15 +76,32 @@ counts, and both digests without importing MLX.
 
 ## Live engineering screen
 
-On 2026-12-23, the thin local wrapper reused the existing pinned Qwen3 MLX
-backend and the already-cached revision above. It made no generation calls and
-did not resolve or download a model over the network. All 24 planned rows
-completed with all capture-only and same-prompt no-op checks inside tolerance,
-using 168 total forwards. The receipt and raw-file digest are at
-`search/pilot_a/calibration/synthetic-qwen3-interchange-20261223/receipt.json`.
-This verifies one local execution path for this frozen screen. It does not
-establish a population effect, transport, causal mechanism, or benchmark
-validity. The six values of `a` share one arithmetic task family.
+On 2026-12-23, the thin local wrapper reused the cached Qwen3-1.7B-4bit
+revision `3b1b1768f8f8cf8351c712464f906e86c2b8269e` under MLX 0.31.2 and
+mlx-lm 0.31.3. All 24 planned rows completed with capture-only and same-prompt
+no-op checks inside the absolute tolerance `1e-5`, using 168 total forwards.
+The receipt records 48 ordinary, 48 capture-only, 48 no-op, and 24 interchange
+forwards. Its canonical digest is
+`sha256:510a7de78aed6645f2871b4aa935b62d09cee434b677f53a2062e1ec051f3229`,
+and its raw-file SHA-256 is
+`sha256:97e927e483d032871abb60980053f27ab8bc708a341e94e7dad97c9e10fe0316`.
+The local verifier replayed 24 completed rows, zero failed rows, and all 168
+forward counts. Independent recomputation matched the runner, matrix, backend,
+and tokenizer source digests in the receipt.
+
+The finite answer-minus-foil margin changes were small and mixed. At primary
+block 3, same-answer donors moved the margin positively for 2 of 6 values, left
+it unchanged for 3, and moved it negatively for 1. Wrong-answer donors moved
+the correct-answer margin positively for 1 of 6, left it unchanged for 2, and
+moved it negatively for 3. At control block 13, the corresponding counts were
+1 positive, 1 zero, and 4 negative for same-answer donors, and 2 positive and
+4 negative for wrong-answer donors. Every absolute change was at most 0.25.
+These are counts over six values in one arithmetic task family, with no
+sampling interpretation. The earlier single-pair `+0.375` result therefore
+does not describe a stable direction across this finite screen. The screen
+checks one local intervention path and yields a useful counterexample to
+reading a single successful swap as a robust effect. It does not establish a
+population effect, transport, causal mechanism, or benchmark validity.
 
 ## Red-team update: single-site results do not test transport
 

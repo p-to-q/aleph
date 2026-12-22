@@ -96,7 +96,7 @@ Both requested interpreters reported Python 3.13.2, MLX 0.31.2, and MLX-LM 0.31.
 Versions were queried through interpreter `--version` and `importlib.metadata`. No model was
 loaded in either environment.
 
-## Existing target-blind grid receipt identities
+## Historical December 22 target-blind grid receipt identities
 
 For each of the six receipts in
 `search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/`, the current
@@ -112,13 +112,22 @@ snapshot file records were read and canonicalized with the repository's `snapsho
 | Qwen3-1.7B-4bit | `56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61` | same | yes | yes |
 | Qwen3-4B-4bit | `02e9223bb02124e83481eade5d5908d777519d1a158a5ead40a0922b273ecdea` | same | yes | yes |
 
-Five of six complete snapshot digests match. For Llama-3.2-1B, the weight file's full-byte SHA-256
+These are the pre-correction December 22 receipts. Five of six complete snapshot digests match.
+For Llama-3.2-1B, the weight file's full-byte SHA-256
 matches its grid receipt, while the aggregate snapshot digest differs. The separately archived
 2026-12-23 refresh uses that different full snapshot digest and reports changed generated outputs
 and diagnostics relative to the old receipt. The refresh is therefore not a same-snapshot
 replication. The receipts do not identify which non-weight snapshot file accounts for the digest
 difference, and these descriptive differences support no causal or scientific claim.
 
-All grid and refresh observations remain synthetic target-blind control artifacts. This inventory
-does not interpret them as model quality, target accessibility, compression performance, or
-evidence for the Pilot-A scientific denominator.
+The corrected December 23 target-blind v0.3 run and paired v0.4 prompt-sensitivity run both bind
+the current six snapshot digests. All six full snapshot digests recomputed from the recorded local
+paths matched both source-bound artifact sets. The corrected target-blind grid records 288 rows,
+zero exact target matches, and no generation or diagnostic failures. The paired probe records 55
+generation units and 104 evaluator pairs per model. Its per-checkpoint digests and the activation
+screen boundaries are in
+[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
+
+All grid and paired-pilot observations remain synthetic-only controls and exploratory diagnostics.
+This inventory does not interpret them as model quality, target accessibility, compression
+performance, or evidence for the Pilot-A scientific denominator.

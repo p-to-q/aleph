@@ -104,12 +104,29 @@ direction. An exact rerun produced the identical planned pair, activation digest
 row. The second execution is a repeatability check of the same artifact path, not a new independent
 sample.
 
-The activation probe has no wrong-answer donor, within-family permutation, non-selected-layer
-control, independently sampled task family, held-out confirmation, or human validity assessment.
-It stores activation digests, shape, and dtype, but not raw activations. It demonstrates that the
-local intervention plumbing can capture and replace a hidden state with repeatable output under
-one toy pair. It does not identify a causal mechanism, a semantic circuit, or a transferable
-representation. The current live patch adapter supports the pinned Qwen3-1.7B structure only.
+A separate frozen 24-cell screen then used six operand values, block 3 and control block 13, and
+same-answer and wrong-answer donors. All 24 planned rows passed the capture-only and no-op checks.
+The run made 168 forwards and records activation shape, dtype, content digests, token IDs, margin
+values, and per-phase call counts. It made no text-generation or network-resolution calls. The
+receipt is `search/pilot_a/calibration/synthetic-qwen3-interchange-20261223/receipt.json`, with
+canonical digest `sha256:510a7de78aed6645f2871b4aa935b62d09cee434b677f53a2062e1ec051f3229` and raw-file
+SHA-256 `sha256:97e927e483d032871abb60980053f27ab8bc708a341e94e7dad97c9e10fe0316`. Replay, sidecar,
+runner, matrix, backend, and tokenizer digests pass independent recomputation. The four finite
+donor-by-layer summaries were mixed. At block 3, same-answer donor margins were positive for 2/6,
+zero for 3/6, and negative for 1/6 values. Wrong-answer donor margins were positive for 1/6, zero
+for 2/6, and negative for 3/6. At block 13, the same-answer counts were 1/6 positive, 1/6 zero,
+and 4/6 negative. Wrong-answer counts were 2/6 positive and 4/6 negative. Every absolute margin
+change was at most 0.25. This finite grid makes the single-pair `+0.375` observation look
+nonrepresentative within the same synthetic family. The six values remain one task family and do
+not estimate a population effect.
+
+The single-pair receipt has no wrong-answer donor, permutation, or layer control. The 24-cell screen
+adds a wrong-answer donor and a control layer, but it has no within-family donor permutation,
+independently sampled task family, held-out confirmation, or human validity assessment. Both
+screens store activation digests, shape, and dtype, but not raw activations. They demonstrate local
+intervention plumbing and record a mixed finite readout over one toy family. They do not identify a
+causal mechanism, a semantic circuit, or a transferable representation. The current live patch
+adapter supports the pinned Qwen3-1.7B structure only.
 
 ### Method boundary and next local screen
 
@@ -121,14 +138,15 @@ small screen because it preserves signed movement between the correct answer and
 causal-abstraction claim would first align a model representation with an explicit high-level task
 variable, then verify the predicted intervention pattern across matched cases.
 
-The next local mechanism screen is therefore preregistered as hypothesis generation only. It uses
-one primary site and one control layer, equal-length rendered prompts, same-answer and wrong-answer
-donors, same-state no-op replacements, and within-family donor permutations. It retains each prompt,
+The executed 24-cell screen is a first subset of that design. It has one primary site and one
+control layer, equal-length rendered prompts, same-answer and wrong-answer donors, same-state
+no-op replacements, and full row retention. It has no within-family donor-permutation arm, no
+second task family, and no untouched confirmation families. The next local step should freeze an
+expanded design before adding task families or inspecting new sites. It should retain each prompt,
 token IDs, answer/foil IDs, layer, position, margin before and after intervention, and all failed
-rows. Synthetic arithmetic remains one task/template family, so the rows are a finite engineering
-grid. No p-value, family-general effect, or transferable mechanism claim will be computed from them.
-Independent task and template lineage plus a fresh untouched family split would be needed before
-any population-level causal claim.
+rows. No p-value, family-general effect, or transferable mechanism claim is computed from the
+current screen. Independent task and template lineage plus a fresh untouched family split remain
+necessary before a population-level causal claim.
 
 Method references
 
@@ -184,19 +202,23 @@ The verifier needs no MLX runtime and does not regenerate model outputs or logit
 ## What this changes in the research plan
 
 The local pre-experiment is now a six-checkpoint, replayable prompt-sensitivity and exact-output
-control with one narrow, repeatable single-pair activation-interchange demonstration. It is
-stronger as engineering and hypothesis-generation evidence than the earlier one-model receipt. It
-still does not satisfy the protected Pilot-A gates for natural payload rights, independent
-source/template-family lineage, a powered confirmation cohort, or blinded human validity. It does
-not support the paper's benchmark claim, a causal mechanism claim, or any model superiority claim.
+control plus two Qwen3-only activation-interchange engineering screens. One screen checks a
+repeatable single pair. The broader 24-cell screen yields mixed, small finite changes within one
+arithmetic family. These are more useful instrument and hypothesis-generation evidence than the
+earlier one-model receipt. They still do not satisfy the protected Pilot-A gates for natural
+payload rights, independent source/template-family lineage, a powered confirmation cohort, or
+blinded human validity. They do not support the paper's benchmark claim, a causal mechanism claim,
+or any model superiority claim.
 
-The next defensible MLX mechanism step is to preregister a small, falsifiable intervention matrix
-before inspecting another layer or task: equal-position and answer-free prompts, true and wrong
-donors, same-state no-op, within-family permutation, an unselected-layer control, and independent
-task/template lineage blocks. For now, that requires a Qwen3-specific pilot with an explicit
-synthetic-only label. Cross-model mechanism work needs architecture-specific adapters and separately
-verified controls. A larger open-model leaderboard should wait for stable, legally releasable
-targets, frozen families and endpoints, matched baseline budgets, and fresh confirmation.
+The next defensible MLX mechanism step is to preregister an expanded family-blocked design before
+adding task families or selecting new sites. It should use equal-position and answer-free prompts,
+true and wrong donors, same-state no-op, within-family permutation, an unselected-layer control,
+and independent task/template lineage blocks. A four-corner interaction claim needs a separate
+design and a predeclared non-additive contrast. Any run remains synthetic-only until it has enough
+independent families and untouched confirmation to justify a population interpretation. Cross-model
+mechanism work needs architecture-specific adapters and separately verified controls. A larger
+open-model benchmark should wait for stable, legally releasable targets, frozen families and
+endpoints, matched baseline budgets, and fresh confirmation.
 
 Frontier API models belong in a separate black-box calibration and replication tier. They should
 not be added to the local mechanism denominator, and their hidden reasoning or inaccessible
