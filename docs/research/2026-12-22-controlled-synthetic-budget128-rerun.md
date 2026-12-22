@@ -32,6 +32,5 @@ selection.
 This artifact is a synthetic, feasibility-only runtime check. It does not
 establish an optimizer result, a benchmark score, a natural-task claim, a
 cross-model claim, or a scientific superiority claim. The failed rows and the
-small generated cohort must be reported as execution evidence only. Earlier
-fairness-invalid reruns are superseded and must not be cited as scientific
-results.
+small generated cohort must be reported as execution evidence only. The fairness-invalid rerun documented at commit `3ae755d` is superseded and must not be cited
+as a scientific result.
