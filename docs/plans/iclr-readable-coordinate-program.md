@@ -2,7 +2,7 @@
 
 - Status: proposed research program; no empirical claim is validated yet
 - Started: 2026-09-26
-- Last reviewed: 2026-09-27
+- Last reviewed: 2026-12-22
 - Owner role: research lead and engineering lead
 - Decision scope: the scientific mainline for Aleph after the current prototype
 
