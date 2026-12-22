@@ -38,6 +38,20 @@ class BaselineCalibrationError(ValueError):
     """Raised when a baseline calibration artifact cannot be bound fail-closed."""
 
 
+def _source_bundle_digest(source: Mapping[str, Any], target_id: str) -> str:
+    """Read historical bundle digest aliases without allowing conflicts."""
+    current = source.get("bundleDigest")
+    legacy = source.get("privateBundleDigest")
+    if current is None and legacy is None:
+        raise BaselineCalibrationError(f"source analysis row is missing bundle digest: {target_id}")
+    if current is not None and legacy is not None and current != legacy:
+        raise BaselineCalibrationError(f"source analysis row has conflicting bundle digests: {target_id}")
+    value = current if current is not None else legacy
+    if not isinstance(value, str):
+        raise BaselineCalibrationError(f"source analysis row has invalid bundle digest: {target_id}")
+    return value
+
+
 def _write_append_only(path: Path, payload: Mapping[str, Any]) -> None:
     serialized = json.dumps(canonicalize(dict(payload)), indent=2, sort_keys=True) + "\n"
     if path.exists():
@@ -125,7 +139,7 @@ def _oracle_rows(*, manifest, target_set, bundle, source_rows: Mapping[str, Mapp
             "ledgerDigestBefore": receipt.ledger_digest_before,
             "ledgerDigestAfter": receipt.ledger_digest_after,
             "sourceReceiptDigest": source["sourceReceiptDigest"],
-            "privateBundleDigest": source.get("bundleDigest", source.get("privateBundleDigest")),
+            "privateBundleDigest": _source_bundle_digest(source, target.target_id),
             "bundleMetadataDigest": bundle_metadata_digest,
             "scientificUse": False,
             "countsTowardScientificDenominator": False,
@@ -167,7 +181,7 @@ def run_stage1_baseline_calibration(
     if len(source_rows) != 16:
         raise BaselineCalibrationError("baseline calibration requires exactly 16 development source rows")
     for target_id, source in source_rows.items():
-        source_bundle_digest = source.get("bundleDigest", source.get("privateBundleDigest"))
+        source_bundle_digest = _source_bundle_digest(source, target_id)
         if source_bundle_digest != bundle.digest:
             raise BaselineCalibrationError(f"source analysis row is not bound to private bundle: {target_id}")
     stage1_receipt = run_e1_batch(
@@ -209,7 +223,7 @@ def run_stage1_baseline_calibration(
             "budget": record.budget.to_canonical(),
             "manifestDigest": record.manifest_digest,
             "sourceReceiptDigest": source["sourceReceiptDigest"],
-            "privateBundleDigest": source.get("bundleDigest", source.get("privateBundleDigest")),
+            "privateBundleDigest": _source_bundle_digest(source, record.target_id),
             "bundleMetadataDigest": metadata_bundle_digest,
             "scientificUse": False,
             "countsTowardScientificDenominator": False,
