@@ -15,17 +15,25 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Mapping
 
-from search.engine.canonical import canonicalize, digest, digest_bytes
+from search.engine.canonical import canonicalize, digest, digest_bytes, is_digest
 from search.engine.canary import run_canary
 from search.engine.fixtures import canary as canary_fixture
 from search.engine.ledger import Reservation, new_ledger
 
 from .baselines import BudgetUsage
 from .manifest import PilotManifest
+from .target_material import PrivateTargetBundle
+from .target_runner import (
+    TargetAwareMLXAdapter,
+    TargetPromptRenderer,
+    TargetRunnerResult,
+    run_target_material,
+)
 
 
 LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.2.0"
 LIVE_FAILURE_SCHEMA = "aleph-pilot-a-live-mlx-binding-failure/0.1.0"
+PARAMETERIZED_LIVE_SCHEMA = "aleph-pilot-a-parameterized-live-binding/0.1.0"
 EXPECTED_ADAPTER_ID = "aleph-mlx-canary/pinned-evaluator"
 
 
@@ -147,6 +155,131 @@ class LiveBindingFailureReceipt:
             "failureDetailDigest": self.failure_detail_digest,
             "createdAt": self.created_at,
         })
+
+    @property
+    def digest(self) -> str:
+        return digest(self.to_canonical())
+
+
+@dataclass(frozen=True)
+class ParameterizedLiveBindingReceipt:
+    """Receipt for an injected target-aware local adapter.
+
+    This wrapper extends the generic target-runner result with the model,
+    tokenizer, runtime, and resource-ledger identities declared by the Pilot-A
+    manifest.  It is intentionally not a scientific archive row.  The caller
+    must pass the result through the promotion gate before any denominator can
+    be written.
+    """
+
+    manifest_digest: str
+    bundle_digest: str
+    target_set_id: str
+    target_set_digest: str
+    target_id: str
+    target_split: str
+    target_digest: str
+    target_material_digest: str
+    method_id: str
+    adapter_id: str
+    model_id: str
+    model_revision: str
+    tokenizer_digest: str
+    runtime_digest: str
+    evaluator_protocol_digest: str
+    prompt_digest: str
+    source_receipt_digest: str | None
+    output_digest: str | None
+    evaluator_receipt_digest: str | None
+    ledger_digest_before: str
+    ledger_digest_after: str
+    status: str
+    scientific_use: bool
+    failure_code: str | None
+    failure_detail_digest: str | None
+    created_at: str
+
+    def __post_init__(self) -> None:
+        digest_fields = (
+            "manifest_digest",
+            "bundle_digest",
+            "target_set_digest",
+            "target_digest",
+            "target_material_digest",
+            "tokenizer_digest",
+            "runtime_digest",
+            "evaluator_protocol_digest",
+            "prompt_digest",
+            "ledger_digest_before",
+            "ledger_digest_after",
+        )
+        for name in digest_fields:
+            value = getattr(self, name)
+            if not isinstance(value, str) or not is_digest(value):
+                raise LiveBindingError(f"parameterized receipt.{name} must be a sha256 digest")
+        for name in (
+            "target_set_id",
+            "target_id",
+            "target_split",
+            "method_id",
+            "adapter_id",
+            "model_id",
+            "model_revision",
+            "created_at",
+        ):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value:
+                raise LiveBindingError(f"parameterized receipt.{name} must be a non-empty string")
+        if self.status not in ("completed", "blocked", "failed", "unsupported"):
+            raise LiveBindingError("parameterized receipt.status is unsupported")
+        if not isinstance(self.scientific_use, bool):
+            raise LiveBindingError("parameterized receipt.scientificUse must be boolean")
+        success_digests = (self.source_receipt_digest, self.output_digest, self.evaluator_receipt_digest)
+        if self.status == "completed":
+            if any(not isinstance(value, str) or not is_digest(value) for value in success_digests):
+                raise LiveBindingError("completed parameterized receipt requires three receipt digests")
+            if self.failure_code is not None or self.failure_detail_digest is not None:
+                raise LiveBindingError("completed parameterized receipt cannot carry failure fields")
+        else:
+            if any(value is not None for value in success_digests):
+                raise LiveBindingError("non-completed parameterized receipt cannot carry output digests")
+            if not isinstance(self.failure_code, str) or not self.failure_code:
+                raise LiveBindingError("non-completed parameterized receipt requires failureCode")
+            if not isinstance(self.failure_detail_digest, str) or not is_digest(self.failure_detail_digest):
+                raise LiveBindingError("non-completed parameterized receipt requires failureDetailDigest")
+
+    def to_canonical(self) -> dict[str, Any]:
+        return canonicalize(
+            {
+                "schema": PARAMETERIZED_LIVE_SCHEMA,
+                "manifestDigest": self.manifest_digest,
+                "bundleDigest": self.bundle_digest,
+                "targetSetId": self.target_set_id,
+                "targetSetDigest": self.target_set_digest,
+                "targetId": self.target_id,
+                "targetSplit": self.target_split,
+                "targetDigest": self.target_digest,
+                "targetMaterialDigest": self.target_material_digest,
+                "methodId": self.method_id,
+                "adapterId": self.adapter_id,
+                "model": {"id": self.model_id, "revision": self.model_revision},
+                "tokenizerDigest": self.tokenizer_digest,
+                "runtimeDigest": self.runtime_digest,
+                "evaluatorProtocolDigest": self.evaluator_protocol_digest,
+                "promptDigest": self.prompt_digest,
+                "sourceReceiptDigest": self.source_receipt_digest,
+                "outputDigest": self.output_digest,
+                "evaluatorReceiptDigest": self.evaluator_receipt_digest,
+                "ledgerDigestBefore": self.ledger_digest_before,
+                "ledgerDigestAfter": self.ledger_digest_after,
+                "status": self.status,
+                "scientificUse": self.scientific_use,
+                "countsTowardScientificDenominator": False,
+                "failureCode": self.failure_code,
+                "failureDetailDigest": self.failure_detail_digest,
+                "createdAt": self.created_at,
+            }
+        )
 
     @property
     def digest(self) -> str:
@@ -499,11 +632,163 @@ def run_development_canary(
     return receipt
 
 
+def run_parameterized_development_target(
+    *,
+    manifest: PilotManifest,
+    bundle: PrivateTargetBundle,
+    target_id: str,
+    method_id: str,
+    output_dir: Path,
+    created_at: str,
+    evaluator_predicate: str,
+    evaluator_protocol_digest: str,
+    renderer: TargetPromptRenderer | None,
+    adapter: TargetAwareMLXAdapter | None,
+    scientific_use: bool = False,
+) -> ParameterizedLiveBindingReceipt:
+    """Bind one arbitrary development target through an injected local adapter.
+
+    The legacy :func:`run_development_canary` remains pinned to target-42 and
+    keeps its existing engine bundle contract.  This function is the narrow
+    parameterized seam for a future real MLX adapter.  It records all declared
+    model/runtime/evaluator/target identities and the reservation ledger, but
+    never writes a scientific archive row.  Missing renderer, adapter, or
+    receipt material is returned as an explicit blocked result.
+    """
+
+    target = next((item for item in manifest.targets if item.target_id == target_id), None)
+    if target is None:
+        raise LiveBindingError(f"unknown targetId: {target_id!r}")
+    if target.split != "development":
+        raise LiveBindingError("parameterized MLX binding is limited to development targets")
+    if bundle.target_set_id != manifest.target_set_id:
+        raise LiveBindingError("private target bundle targetSetId does not match the Pilot-A manifest")
+    private_target = next((item for item in bundle.targets if item.target_id == target_id), None)
+    if private_target is None:
+        raise LiveBindingError(f"private target bundle has no targetId: {target_id!r}")
+    if private_target.target_digest != target.target_digest:
+        raise LiveBindingError("private target digest does not match the Pilot-A manifest")
+    method = next((item for item in manifest.methods if item.method_id == method_id), None)
+    if method is None:
+        raise LiveBindingError(f"unknown methodId: {method_id!r}")
+    if not method.adapter_id:
+        raise LiveBindingError("method adapter id must be non-empty")
+    if method.access_tier != "black_box":
+        raise LiveBindingError("parameterized MLX binding requires black_box access tier")
+    if not is_digest(evaluator_protocol_digest):
+        raise LiveBindingError("evaluator_protocol_digest must be a sha256 digest")
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    reservation_id = digest(
+        {
+            "manifest": manifest.digest,
+            "bundle": bundle.digest,
+            "target": target_id,
+            "method": method_id,
+            "createdAt": created_at,
+        }
+    )
+    pilot_ledger = new_ledger(
+        nesting_rule="t_dec_nested_in_w_search",
+        scheduler_model="pilot-a-parameterized-target-runner/0.1.0",
+        model_manifest={
+            "manifestDigest": manifest.digest,
+            "model": manifest.model_id,
+            "revision": manifest.model_revision,
+            "tokenizerDigest": manifest.tokenizer_digest,
+            "runtimeDigest": manifest.runtime_digest,
+            "targetSetDigest": bundle.target_set_digest,
+            "targetId": target_id,
+            "evaluatorProtocolDigest": evaluator_protocol_digest,
+        },
+    )
+    pilot_ledger.reserve(
+        Reservation(
+            reservation_id=reservation_id,
+            account="W_search",
+            stage="discovery",
+            event_id=f"pilot-a-parameterized:{target_id}:{method_id}",
+            limits={"budget": method.budget.to_canonical()},
+        )
+    )
+    ledger_before = pilot_ledger.ledger_digest
+    try:
+        result: TargetRunnerResult = run_target_material(
+            bundle=bundle,
+            expected_bundle_digest=bundle.digest,
+            target_id=target_id,
+            expected_target_digest=target.target_digest,
+            evaluator_predicate=evaluator_predicate,
+            evaluator_protocol_digest=evaluator_protocol_digest,
+            method_id=method_id,
+            renderer=renderer,
+            adapter=adapter,
+            scientific_use=scientific_use,
+        )
+    except Exception as error:
+        pilot_ledger.settle(reservation_id, "failed")
+        result = TargetRunnerResult(
+            bundle_digest=bundle.digest,
+            target_set_id=bundle.target_set_id,
+            target_set_digest=bundle.target_set_digest,
+            split=bundle.split,
+            target_id=target_id,
+            target_digest=target.target_digest,
+            material_digest=private_target.material_digest,
+            method_id=method_id,
+            evaluator_protocol_digest=evaluator_protocol_digest,
+            prompt_digest=digest(""),
+            status="blocked",
+            scientific_use=scientific_use,
+            failure_code="blocked_runner_exception",
+            failure_detail_digest=digest({"type": type(error).__name__, "message": str(error)}),
+        )
+    else:
+        pilot_ledger.settle(reservation_id, "committed" if result.status == "completed" else "failed")
+    ledger_after = pilot_ledger.ledger_digest
+    receipt = ParameterizedLiveBindingReceipt(
+        manifest_digest=manifest.digest,
+        bundle_digest=result.bundle_digest,
+        target_set_id=result.target_set_id,
+        target_set_digest=result.target_set_digest,
+        target_id=result.target_id,
+        target_split=target.split,
+        target_digest=result.target_digest,
+        target_material_digest=result.material_digest,
+        method_id=result.method_id,
+        adapter_id=method.adapter_id,
+        model_id=manifest.model_id,
+        model_revision=manifest.model_revision,
+        tokenizer_digest=manifest.tokenizer_digest,
+        runtime_digest=manifest.runtime_digest,
+        evaluator_protocol_digest=result.evaluator_protocol_digest,
+        prompt_digest=result.prompt_digest,
+        source_receipt_digest=result.source_receipt_digest,
+        output_digest=result.output_digest,
+        evaluator_receipt_digest=result.evaluator_receipt_digest,
+        ledger_digest_before=ledger_before,
+        ledger_digest_after=ledger_after,
+        status=result.status,
+        scientific_use=result.scientific_use,
+        failure_code=result.failure_code,
+        failure_detail_digest=result.failure_detail_digest,
+        created_at=created_at,
+    )
+    (output_dir / "pilot-a-parameterized-binding.json").write_text(
+        json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return receipt
+
+
 __all__ = [
     "EXPECTED_ADAPTER_ID",
     "LIVE_BINDING_SCHEMA",
     "LiveBindingError",
     "LiveBindingFailureReceipt",
     "LiveBindingReceipt",
+    "PARAMETERIZED_LIVE_SCHEMA",
+    "ParameterizedLiveBindingReceipt",
+    "run_parameterized_development_target",
     "run_development_canary",
 ]
