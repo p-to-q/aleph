@@ -37,6 +37,17 @@ This track is a controlled pilot. Its positive or negative results may inform me
 
 ## Current executable gate
 
-The checked-in cohort schema is a declaration layer. It contains target and template digests, but it does not contain generated target payloads, executable evaluator predicates, checkpoint receipts for each post-snapshot or post-selection run seed, or immutable proposal/confirmation run receipts. The `audit_controlled_study_readiness` gate therefore remains blocked until separate inputs provide all four artifacts. Its `ready` value must not be inferred from `validate_synthetic_cohort` or from the smoke-only `synthetic-calibration-v0.json` fixture.
+The checked-in cohort schema is a declaration layer. It contains target and template digests, but its
+`audit_controlled_study_readiness` gate is separate from the current run artifacts. The budget-compliant
+v3 run and its immutable execution wrapper now provide generated payloads, executable evaluator and
+post-freeze seed bindings, and proposal/confirmation receipts for this synthetic pilot. They do not make
+the declaration-only cohort artifact self-sufficient, and `ready` must not be inferred from
+`validate_synthetic_cohort` or from the smoke-only `synthetic-calibration-v0.json` fixture.
 
-The scientific readiness gate reports model-runtime evidence separately from cohort/evidence readiness. The adjacent pinned preflight environment at `/Users/dujiayi/code/aleph/search/.venv` is available and has passed `search/preflight.py` with `mlx_lm`, `mlx`, and the cached `mlx-community/Qwen3-1.7B-4bit` snapshot at revision `3b1b1768f8f8cf8351c712464f906e86c2b8269e`; the current anglerfish worktree has no local `search/.venv`, which caused the earlier path-specific blocked report. This runtime evidence does not open the scientific gate because generated target payloads, executable independent predicates, checkpoint receipts, and immutable proposal/confirmation receipts remain absent. No controlled synthetic scientific pilot is reported from this state. If the gate later opens, the inference scope remains limited to the pinned generator-defined distribution and model snapshot.
+The scientific readiness gate reports model-runtime evidence separately from cohort/evidence readiness.
+The current v3 artifact is a synthetic feasibility check on the pinned Qwen snapshot and remains
+excluded from natural-target and benchmark denominators. It does not open a broader scientific gate
+because protected target material, independent natural-task predicates, a second model, and powered
+confirmation are still absent. The fairness-invalid rerun documented at commit `3ae755d` is superseded. If the gate later
+opens, the inference scope remains limited to the pinned generator-defined distribution and model
+snapshot.

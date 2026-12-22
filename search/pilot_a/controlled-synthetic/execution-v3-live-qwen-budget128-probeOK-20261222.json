@@ -1,0 +1,52 @@
+{
+  "createdAt": "2026-12-22T11:23:30Z",
+  "evaluatorReceiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+  "executionId": "1e8a9b8a-8f5e-4c95-8f1e-463a57ef75bc",
+  "protectedNaturalDataUsed": false,
+  "receiptDigest": "sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf",
+  "runArtifact": {
+    "path": "search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json",
+    "rawSha256": "sha256:c470fe7742ca84c5bb7945511a2b98d102475fa0c8d6529d5296f0c15d804d99",
+    "runDigest": "sha256:ffe468f32423dc9424f279e16c4c19e903eb456ca8b73194ba103463cc184f08",
+    "schema": "aleph-pilot-a-controlled-synthetic-run/0.1.0"
+  },
+  "runDigest": "sha256:ffe468f32423dc9424f279e16c4c19e903eb456ca8b73194ba103463cc184f08",
+  "runtimeEvidence": {
+    "decoding": {
+      "maxTokens": 8,
+      "observationMode": "black_box",
+      "temperature": 0
+    },
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "model": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "snapshot": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+  },
+  "schema": "aleph-pilot-a-controlled-synthetic-execution-receipt/0.2.0",
+  "seedReceiptDigests": {
+    "discovery": [
+      "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+      "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb"
+    ],
+    "fresh_confirmation": [
+      "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+      "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011"
+    ]
+  },
+  "sourceCommit": "463a57ef75bc9a777d6e234fb943ea3fed7dd286",
+  "studyDigest": "sha256:df472c6454846425f36d02598c32564419e88165b20582404a502afa9c4af5a6",
+  "studyId": "pilot-a-controlled-synthetic-v1",
+  "syntheticOnly": true,
+  "verification": {
+    "budgetAccountingVerified": true,
+    "evaluatorReceiptBinding": true,
+    "failureInclusiveDenominator": true,
+    "holdoutExclusion": true,
+    "manifestBinding": true,
+    "rawArtifactDigestVerified": true,
+    "runReplayVerified": true,
+    "seedReceiptBinding": true,
+    "sourceCommitBound": true
+  }
+}

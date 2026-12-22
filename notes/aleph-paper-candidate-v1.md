@@ -22,20 +22,22 @@ protected evidence remains unavailable, use a protocol-development title and mak
 state: Aleph has development and promotion infrastructure, but Stage-1 is calibration-only and no
 protected scientific result or readiness claim is established.
 
-The corrected live synthetic receipt is feasibility evidence for the runnable protocol and its
-failure-inclusive accounting. The immutable artifact is
-`search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`, bound to source commit
-`c5327616fb9382cef4852d1d22d130281439d1d0`, execution ID
-`5d3b410f-07c3-41db-ad47-9ad2df66a950`, execution receipt digest
-`sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, run digest
-`sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`, evaluator receipt digest
-`sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751`, and study digest
-`sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5`. It contains 16 rows
+The `receipt-v2-live-20261222.json` artifact is retained as historical feasibility evidence for
+source commit `c5327616fb9382cef4852d1d22d130281439d1d0` and is not the current rerun. The fairness-invalid rerun documented at commit `3ae755d` is superseded and must not be cited.
+The current budget-compliant run is
+`search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json`, bound
+by the immutable execution wrapper
+`search/pilot_a/controlled-synthetic/execution-v3-live-qwen-budget128-probeOK-20261222.json` to
+source commit `463a57ef75bc9a777d6e234fb943ea3fed7dd286`. Its wrapper digest is
+`sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf`, raw run digest is
+`sha256:ffe468f32423dc9424f279e16c4c19e903eb456ca8b73194ba103463cc184f08`, and raw artifact digest is
+`sha256:c470fe7742ca84c5bb7945511a2b98d102475fa0c8d6529d5296f0c15d804d99`. It contains 16 rows,
 with 12 discovery rows and 4 fresh-confirmation holdout rows, all terminal `failed` under the exact
-predicate. The manifest, evaluator, seed, replay, and digest checks verify, while the confirmation gate
-is `closed-pilot-power-insufficient`; the study is marked `scientificUse=true` and `syntheticOnly=true`
-with owner-authored payloads and `protectedNaturalDataUsed=false`. This is no optimizer-performance,
-scientific, natural-task, population-reliability, cross-model, or human-validity claim.
+predicate. Replay, evaluator, seed, source-commit, and budget-accounting checks verify, while the
+confirmation gate is `closed-pilot-power-insufficient`; the study is marked `scientificUse=true` and
+`syntheticOnly=true` with owner-authored payloads and `protectedNaturalDataUsed=false`. This is no
+optimizer-performance, scientific, natural-task, population-reliability, cross-model, or human-validity
+claim.
 
 **Hypotheses** are that criterion changes may alter the observed target-first frontier and that
 frozen candidates may differ between discovery eligibility and independent fresh confirmation.
