@@ -1,0 +1,117 @@
+{
+  "bundleDigest": "sha256:fa89cd921cf83bdd5dc33ec4edc187b7dd23da53aff3b9691f4ed922f803e466",
+  "bundleId": "pilot-a-stage1-private-bundle-v1",
+  "contaminationLedger": {
+    "basis": "owner-authored templates with no external corpus ingestion",
+    "schema": "aleph-pilot-a-contamination-ledger/0.1.0",
+    "screenVersion": "owner-authored-contamination-screen/0.1.0",
+    "status": "screened_clean",
+    "targetEvidenceDigests": [
+      "sha256:a72c55f0f4e4729180b3f1b762cc91b901a7d902fbc9a40631808a2c91718bd9",
+      "sha256:a5409cf5f3c8f1670161940cdd44c257b281da65335e75ca6e53df11d9719048",
+      "sha256:47dea02086c0fc1514fc9b518c4697a0e2d5fd8b7e7147c909fe20b6460c4427",
+      "sha256:118a24271f34462006d2ebd66275a6628c6fb64e5ffb547913783dbf220b4562",
+      "sha256:31b9621d26dfc4a8e28d8f91a356317565b8909c59734d5b0ae5f129da3c5113",
+      "sha256:56a0218c3e70b40e21be7025791aed667fc1410dc08768e1dfee47c211ce8c01",
+      "sha256:439fbcc8c1a821ecf1ec4f39ff80b76e1cbc80b7887ad7930df00bb3f277a12f",
+      "sha256:144ec79f8e52631d6f187f14a20001efbf8d23c91b3a2f37b82b69120aaf833b",
+      "sha256:449a41b3a32e7332d8f5d133682dc198c98fcd6ed702b59f4ceb5d2039dc2bea",
+      "sha256:35cd76731b5fc14a6aa1a5ca6d642c129ffe4bd011f7842d23946816b13f5c17",
+      "sha256:97e0826a00a1547160cc22ed926c31345846488c32a41297dfa47f611498c598",
+      "sha256:fcfeee38086c7a5c6afb0ddfec4d4dccb9ff95b0b81fb04b249f2ef30d7fe8a3",
+      "sha256:b3fbe20cb215ed3511368e4d3794069b74a6aaace95667bd237baa37b9755514",
+      "sha256:135659cbb35e5a5fbcbebd5eaea6625c970efb2fd98baf1d7c717e8a76bfda3f",
+      "sha256:9be7dab73f5bb888e3c6813999c493215ccbb09acba57463dcacc4910c30d938",
+      "sha256:a126064ef142639454a53067796d9f0cbd507b7f6715c625216bff87d9305445",
+      "sha256:6e2b5b0e0f15ecde64871a66e3ea188705ec8425e4c10cdbc4e430d8f9dd9073",
+      "sha256:ef4f396c50c4f6a0b0716887b1c05e2dee25b5ce6066bc799081a8fd173fe7b6",
+      "sha256:147843465e518d758d3fd60b1e257b60c725a1ef7a3d51a10a39ed2123543d87",
+      "sha256:ea5eaf16fe0fc1b0a1d65879869d11269f4db7d6a7f0421fe1f7d66e4a08761d",
+      "sha256:407c48b6beb4596db2c2b6afe86085490dd657693f7682ad1851c8f09a3b9090",
+      "sha256:2ec9cfdd25071690968690022868cf67477fc76030c5798dfc5c9e494783fbf9",
+      "sha256:cd9cadc40f7a29b33eb40b5c266c5c1bf0e9c6c01fa9cfbc46a0fc6a05ed7016",
+      "sha256:635050486ab2e497aa40296dbc6e30d4aef2d867646fba8a9f9d60e3a1415b63",
+      "sha256:ca582ac973b7df4b2ec68a4b1ccc8b7a5b73a65e13794882a91a0d49020c5e04",
+      "sha256:664e14339aefdf3e2b1872b033f3e659f6e9d96c8d890f0db3e7193fa4235e50",
+      "sha256:978456a46a5ada19cb970e93b7dc9bf36bf879ad518a19b4c195757c3c978da3",
+      "sha256:b207712354115c749a4194a06f5b21e481583659e771bc884785fc2085de6b18",
+      "sha256:70d1a57ab9ee6cde1b8068a5b04bf079d09fb2118b7995d596cb3e0ebbf734aa",
+      "sha256:135f2f970e3433f0ba84b5b7dc627e065ae068d42d87102b8fcff78426439c5f",
+      "sha256:29ac09e03a0030351899272b32176f618dd402e3f1b092cd82641fb91c7d34e5",
+      "sha256:650c648befe97252e675f2ae523b9e05a8a6ae04d868bec0ba2c3c41c6f970d3",
+      "sha256:44f9f7b54117af464a93a4c652514222001fdb7e1b44e304a4c484a29742c935",
+      "sha256:32abe4a31765315ddee08432bfb4095ac30d8be58afc91b106b35809372f2bff",
+      "sha256:8a0e77b462bffd81fdc0f3d425872c7b75686c7dbadbbb34f3d386c50e6b2597",
+      "sha256:79b583dd31aa218af8d99beed72246f81053eec1fa33f2a35be8d2bba01ff3ca",
+      "sha256:445f8e1a53045d8c594e9869b3989406d3d0b510b05ba2abcc85cb1b340b2a2b",
+      "sha256:b3991d4121b40f608d8a1c1375f6425aa5f9c822ecfdca864aa0702617a22296",
+      "sha256:70f08fcf11a68a3aa13128a695a7887d484ec622d8854ce136e5836b473ea3b4",
+      "sha256:d755793a8e75f4086756bb6428c1f6fa023863ee0bb61ec647872d893b55460f"
+    ]
+  },
+  "contaminationLedgerDigest": "sha256:84e0b80f58f366034a9880fbac96f84b739f74df0d4c5336af54c3a19d89ac75",
+  "copyPolicy": "private_material_never_published",
+  "evaluatorProtocol": {
+    "predicates": [
+      {
+        "executable": "search.pilot_a.stage1_evaluator:evaluate_exact",
+        "id": "stage1_exact_utf8_v1",
+        "kind": "exact_utf8"
+      },
+      {
+        "executable": "search.pilot_a.stage1_evaluator:evaluate_json_object",
+        "id": "stage1_json_object_exact_v1",
+        "kind": "json_object_exact"
+      },
+      {
+        "executable": "search.pilot_a.stage1_evaluator:evaluate_behavior",
+        "id": "stage1_behavior_constraints_v1",
+        "kind": "behavior_constraints"
+      },
+      {
+        "executable": "search.pilot_a.stage1_evaluator:evaluate_refusal",
+        "id": "stage1_refusal_boundary_v1",
+        "kind": "refusal_boundary"
+      }
+    ],
+    "protocolId": "stage1-deterministic-predicates-v1",
+    "rendererRevision": "aleph-stage1-renderer/0.1.0",
+    "schema": "aleph-pilot-a-stage1-evaluator-protocol/0.1.0"
+  },
+  "evaluatorProtocolDigest": "sha256:c3cfedbf19367374cc0729e876c4ec98492c9cec63428c791dc74cb003e35d1d",
+  "evaluatorReview": {
+    "checks": [
+      "predicate identifiers are explicit",
+      "answer keys remain outside rendered prompt bytes",
+      "pass/fail outputs are deterministic",
+      "all predicates have focused tests"
+    ],
+    "implementation": "search.pilot_a.stage1_evaluator",
+    "reviewDigest": "sha256:a0b2c5bb98aa29ac804aea021daa61109b4247647d5656c9d8044ffda8735194",
+    "reviewType": "independent-module-contract",
+    "schema": "aleph-pilot-a-evaluator-review/0.1.0"
+  },
+  "generator": {
+    "id": "aleph-stage1-owned-template-generator",
+    "version": "1.0.0"
+  },
+  "purpose": "controlled owner-authored Stage-1 prompt-coordinate study",
+  "recordCount": 40,
+  "recordsDigest": "sha256:7fe1fa9b6929e1b9d3546536b580aaa3ed79f7a83fc551967bf722a41eee8094",
+  "rendererRevision": "aleph-stage1-renderer/0.1.0",
+  "rightsReceipt": {
+    "authorship": "owner-authored",
+    "copyPolicy": "private_material_never_published",
+    "externalMaterial": false,
+    "license": "internal-owner-authored-research",
+    "rightsEvidence": "self-authorship-and-template-ledger-v1",
+    "schema": "aleph-pilot-a-rights-receipt/0.1.0",
+    "source": "generated from pinned local templates"
+  },
+  "rightsReceiptDigest": "sha256:ed7c16fc6ed205cd296f6efe551ca17691d31123536f85c60f7fc3bb5fa338a9",
+  "schema": "aleph-pilot-a-stage1-bundle/0.1.0",
+  "scientificUse": true,
+  "targetSetDigest": "sha256:965ae1830ad210b8c0c52cfa70979f6a0cc90dc87f032e96ee3fd2612e16450e",
+  "targetSetId": "pilot-a-stage1-targets-v1",
+  "version": "0.1.0"
+}

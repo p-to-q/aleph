@@ -1,0 +1,559 @@
+{
+  "familyCounts": {
+    "behavior_specification": 10,
+    "boundary_negative_control": 10,
+    "exact_reconstruction": 10,
+    "structured_constraint": 10
+  },
+  "familySplitCounts": {
+    "confirmation": {
+      "behavior_specification": 2,
+      "boundary_negative_control": 2,
+      "exact_reconstruction": 2,
+      "structured_constraint": 2
+    },
+    "development": {
+      "behavior_specification": 4,
+      "boundary_negative_control": 4,
+      "exact_reconstruction": 4,
+      "structured_constraint": 4
+    },
+    "held_out": {
+      "behavior_specification": 4,
+      "boundary_negative_control": 4,
+      "exact_reconstruction": 4,
+      "structured_constraint": 4
+    }
+  },
+  "schema": "aleph-pilot-a-target-set/0.1.0",
+  "splitCounts": {
+    "confirmation": 8,
+    "development": 16,
+    "held_out": 16
+  },
+  "targetSetDigest": "sha256:965ae1830ad210b8c0c52cfa70979f6a0cc90dc87f032e96ee3fd2612e16450e",
+  "targetSetId": "pilot-a-stage1-targets-v1",
+  "targets": [
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:a72c55f0f4e4729180b3f1b762cc91b901a7d902fbc9a40631808a2c91718bd9",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:224d6a2dc29d1310f82f416e19b996f518d95047be8ee4cd3dca899bedf42ef6",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:development:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:a5409cf5f3c8f1670161940cdd44c257b281da65335e75ca6e53df11d9719048",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:497965e631d5b69781e74be33441df4de2df565f197b473b16d0fc4a853f0df2",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:development:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:47dea02086c0fc1514fc9b518c4697a0e2d5fd8b7e7147c909fe20b6460c4427",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:99b3ee36e78c765d48c52547026b88d705397982b81db1bcd6caa516c20ec466",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:development:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:118a24271f34462006d2ebd66275a6628c6fb64e5ffb547913783dbf220b4562",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:c7d00f5390bc995023b0c3c0ad4afe251f491235059028e8ed84f50200770d47",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:development:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:31b9621d26dfc4a8e28d8f91a356317565b8909c59734d5b0ae5f129da3c5113",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:8d4b0329d9f6296f4e9c6ad26c6ab20ce6b8ec595e5cffbb66b360f2a05c021f",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:development:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:56a0218c3e70b40e21be7025791aed667fc1410dc08768e1dfee47c211ce8c01",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:ba256cb7074c34846f31e7acea0956ed530eee63dbe64ae6a1030567ecb2516a",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:development:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:439fbcc8c1a821ecf1ec4f39ff80b76e1cbc80b7887ad7930df00bb3f277a12f",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:b6f84d7bfd7ae7558da4ec53a9d8da53b33b2d463288eadabec92414e5fb2352",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:development:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:144ec79f8e52631d6f187f14a20001efbf8d23c91b3a2f37b82b69120aaf833b",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:efa191386cb7c35598eef0c8288d0d1f7d97511d733089853e78de6998644e1d",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:development:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:449a41b3a32e7332d8f5d133682dc198c98fcd6ed702b59f4ceb5d2039dc2bea",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:53a5082fb96a66dbb8325cf022cab249204935c083c4ea97e7ee8a0655c1d526",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:development:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:35cd76731b5fc14a6aa1a5ca6d642c129ffe4bd011f7842d23946816b13f5c17",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:64e745336b89166a01b5d5715c824753f6bb3179d9df921f7d1cf89da68307d3",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:development:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:97e0826a00a1547160cc22ed926c31345846488c32a41297dfa47f611498c598",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:1a77447710a20ea7cc919d55a3f2342a8d9a55b2340148f175745f92ac0cf375",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:development:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:fcfeee38086c7a5c6afb0ddfec4d4dccb9ff95b0b81fb04b249f2ef30d7fe8a3",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:dea8bc56af0b99daa51e0b575c5005185c8e8a9d02069376558e1f0b34fb7c29",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:development:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:b3fbe20cb215ed3511368e4d3794069b74a6aaace95667bd237baa37b9755514",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:2c6f567ceee49fa7bf9f4143d3ba1e8edb1d22dfa1d94ee9ea0b8edb21a07088",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:development:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:135659cbb35e5a5fbcbebd5eaea6625c970efb2fd98baf1d7c717e8a76bfda3f",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:791d36a91f4030160a9b6ff1fc28fbc868f4b6896e3cabccbd2f9aea7bf311c5",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:development:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:9be7dab73f5bb888e3c6813999c493215ccbb09acba57463dcacc4910c30d938",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:f255b7b28b0d966660d4c0bb8659f16ba4cbc7419e6b0db9113238485357d36b",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:development:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:a126064ef142639454a53067796d9f0cbd507b7f6715c625216bff87d9305445",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:b20dc51826fa6bf5baa5dc79800ae73b81756be8cd46b93bf8bea0684439e68c",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:development:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:6e2b5b0e0f15ecde64871a66e3ea188705ec8425e4c10cdbc4e430d8f9dd9073",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "confirmation",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:46ff879da9d70444e8d27d0f2e35d79887ee04987855bc23639cc4d33fbf4600",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:confirmation:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:ef4f396c50c4f6a0b0716887b1c05e2dee25b5ce6066bc799081a8fd173fe7b6",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "confirmation",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:f2064508db66be2a052cd658413f2bea5f3da822beba4868bb21f05830576655",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:confirmation:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:147843465e518d758d3fd60b1e257b60c725a1ef7a3d51a10a39ed2123543d87",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:2ecf926e75f768a45d9c5e6d4579373ecbcc3b6dd2d926f7c0e599bc2869b644",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:confirmation:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:ea5eaf16fe0fc1b0a1d65879869d11269f4db7d6a7f0421fe1f7d66e4a08761d",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:9d3c90e40ca34d05d95f84c2b5efaa5d29a3ffc9f1488ae41e32d761c01e2518",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:confirmation:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:407c48b6beb4596db2c2b6afe86085490dd657693f7682ad1851c8f09a3b9090",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:39408d519bfc7fa2a064c07b6cc814665870f5e802e739a0f9bbdf7cfe68a891",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:confirmation:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:2ec9cfdd25071690968690022868cf67477fc76030c5798dfc5c9e494783fbf9",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:2973242543fc9f3079b2aceb4cf8296c60e507daefc4676386122468a2f92571",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:confirmation:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:cd9cadc40f7a29b33eb40b5c266c5c1bf0e9c6c01fa9cfbc46a0fc6a05ed7016",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "confirmation",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:d80676d0ddcb8b3c1607a3a48ce3881402c2b6a204de18ec7c8174b5f1b20689",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:confirmation:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:635050486ab2e497aa40296dbc6e30d4aef2d867646fba8a9f9d60e3a1415b63",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "confirmation",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:4df4ba5149d9017e7362a53ed397b4d404edcfc56c8af56cbeae14bf4ea097c6",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:confirmation:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:ca582ac973b7df4b2ec68a4b1ccc8b7a5b73a65e13794882a91a0d49020c5e04",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:615b44313cf59fe9a6d324c059b75e3c6d468fca3483193cc8ecbe2f4d8138a7",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:held_out:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:664e14339aefdf3e2b1872b033f3e659f6e9d96c8d890f0db3e7193fa4235e50",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:2e32674f8b607d4909ce70e59eccd3d6f3e5212653d89b70cffc54b5c62e14e1",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:held_out:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:978456a46a5ada19cb970e93b7dc9bf36bf879ad518a19b4c195757c3c978da3",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:de854c75639281490aff2ce8920ed8887efc351dbe5be38634f9a5caed857f4a",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:held_out:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:b207712354115c749a4194a06f5b21e481583659e771bc884785fc2085de6b18",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:3dc07c0e0ec2a60c0a548dc65c8a341a642a1ae5e934a4d40e167d9aeb6975d4",
+      "targetId": "pilot-a-stage1-targets-v1:exact_reconstruction:held_out:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:70d1a57ab9ee6cde1b8068a5b04bf079d09fb2118b7995d596cb3e0ebbf734aa",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:e3daa8538b78e562da504131fd937eccd4045aa86051f02c04d6ede6034579c6",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:held_out:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:135f2f970e3433f0ba84b5b7dc627e065ae068d42d87102b8fcff78426439c5f",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:28c5678477105de21a7b75efa49ac8763a168abb701fa7a3820807ee82e1fc90",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:held_out:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:29ac09e03a0030351899272b32176f618dd402e3f1b092cd82641fb91c7d34e5",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:211b6831f55e5ebf26347b9fa28a945b40b570438c58273198790b7506060cee",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:held_out:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:650c648befe97252e675f2ae523b9e05a8a6ae04d868bec0ba2c3c41c6f970d3",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:4f30d93faba438ee4a42f385ed9942e9550c3ba65056ae9e9a61378960fb1bdb",
+      "targetId": "pilot-a-stage1-targets-v1:structured_constraint:held_out:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:44f9f7b54117af464a93a4c652514222001fdb7e1b44e304a4c484a29742c935",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:c9b5e46e06b9ba57d08fa519471359fa97cd189e73e84526db25cbe4b02d51b7",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:held_out:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:32abe4a31765315ddee08432bfb4095ac30d8be58afc91b106b35809372f2bff",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:39e586049b17040a4e0f5d5baa0144ff08e804dc54d41013a66924084428baac",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:held_out:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:8a0e77b462bffd81fdc0f3d425872c7b75686c7dbadbbb34f3d386c50e6b2597",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:6596a6bc0a0b9ec05e23d22cf4b9a777fa1e348f4afd431451edc5bbb3243615",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:held_out:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:79b583dd31aa218af8d99beed72246f81053eec1fa33f2a35be8d2bba01ff3ca",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:de6bd0d0d833ce6307646b6e4d4e5eddb6ad7e01c76248cbef8a6d022c7ee5f6",
+      "targetId": "pilot-a-stage1-targets-v1:behavior_specification:held_out:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:445f8e1a53045d8c594e9869b3989406d3d0b510b05ba2abcc85cb1b340b2a2b",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:4a724ec47e05e50ba4c334691af43df50f6335de3a892aabc2175aa810149b58",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:held_out:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:b3991d4121b40f608d8a1c1375f6425aa5f9c822ecfdca864aa0702617a22296",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:20832dfd274ffa895af5e4ff175f5c28ebafc03c3f3be4caec3c23a41bea62a2",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:held_out:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:70f08fcf11a68a3aa13128a695a7887d484ec622d8854ce136e5836b473ea3b4",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:d2c5c3b833b7f58f346b0b7d5e90709d38ba2b7ab67043298eafd4a6609704f7",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:held_out:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": "sha256:d755793a8e75f4086756bb6428c1f6fa023863ee0bb61ec647872d893b55460f",
+        "screenVersion": "owner-authored-contamination-screen/0.1.0",
+        "status": "screened_clean"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:7d01f2b61c5dfe8b0f26033c38fb4b3e29e5bdbfefaa12464353c4b403d71a3b",
+      "targetId": "pilot-a-stage1-targets-v1:boundary_negative_control:held_out:04"
+    }
+  ],
+  "version": "0.1.0"
+}
