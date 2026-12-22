@@ -20,6 +20,7 @@ from .block_analysis import (
     block_analysis_from_canonical,
 )
 from .calibration_observations import (
+    CalibrationObservationError,
     ParsedCalibrationObservations,
     calibration_observations_from_canonical,
 )
@@ -51,7 +52,7 @@ def _observations(
     if isinstance(value, Mapping):
         try:
             return calibration_observations_from_canonical(value, archive=archive)
-        except Exception as exc:
+        except CalibrationObservationError as exc:
             # Keep the public binding error independent of the sidecar parser's
             # implementation-specific exception class while retaining context.
             raise BlockAnalysisBindingError(str(exc)) from exc
