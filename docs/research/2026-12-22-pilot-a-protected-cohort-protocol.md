@@ -235,6 +235,8 @@ illustration applies only to an explicitly hypothetical binary independent
 pair model and is not a recommendation for this protected protocol. Do not
 select a cohort size until the actual family-level primary estimator and
 failure rule are implemented and simulated under declared sensitivity ranges.
+The calculation and its assumptions are documented in the
+[power and cohort-size audit](2026-12-22-pilot-a-power-cohort-audit.md).
 
 ## PR #189 field audit and blockers
 
