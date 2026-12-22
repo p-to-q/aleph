@@ -28,6 +28,7 @@ from search.pilot_a.local_mlx_target_blind_control import (
 )
 
 QUERY_TRACE_SCHEMA = "aleph-local-mlx-query-trace/0.1.0"
+QUERY_TRACE_SOURCE_FILES = CONTROL_SOURCE_FILES + ("search/pilot_a/local_mlx_query_trace.py",)
 
 
 class QueryTraceError(ValueError):
@@ -136,7 +137,7 @@ def run_query_trace(
                 })
             except Exception as error:
                 rows.append(_row_failure(prompt=prompt, target=target, error=error))
-    source = producer_source or producer_source_identity(CONTROL_SOURCE_FILES)
+    source = producer_source or producer_source_identity(QUERY_TRACE_SOURCE_FILES)
     return build_receipt(
         model_name=model_name,
         model_path=model_path,

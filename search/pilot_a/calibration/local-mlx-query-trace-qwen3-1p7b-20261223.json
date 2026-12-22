@@ -1,7 +1,7 @@
 {
-  "receiptSha256": "sha256:13a8c298bc0f469c2e515ba0bd83f47f358643554f7fe1e5236cbf25c6c61d5a",
+  "receiptSha256": "sha256:f0e13cfef1ef1638540beb06a3b0d550d5a29d180b622c851a80f74311edfe3e",
   "countsTowardScientificDenominator": false,
-  "createdAt": "2026-12-22T22:40:44Z",
+  "createdAt": "2026-12-22T22:42:45Z",
   "design": {
     "promptCount": 6,
     "promptTargetVisibility": "target-blind",
@@ -30,9 +30,14 @@
         "bytes": 13722,
         "path": "search/pilot_a/local_mlx_logit_probe.py",
         "sha256": "sha256:c209a5db3556a7df2c60e8923e5b9eaa5645849a3058105d615f41dec746169e"
+      },
+      {
+        "bytes": 9093,
+        "path": "search/pilot_a/local_mlx_query_trace.py",
+        "sha256": "sha256:cd08efdeb60398b259818282bbead52a035e6f253b226048633562dd9cb3504f"
       }
     ],
-    "filesSha256": "sha256:978f16fea6da8493b8862b267fcbced2912e59ab825b742acb40ad358e99d7f3",
+    "filesSha256": "sha256:33a8bbabe60c7911613907a10e88d96825bd7fdae1bce5137127aee68f2cf233",
     "schema": "aleph-producer-source-identity/0.1.0"
   },
   "python": "3.13.2",
