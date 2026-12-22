@@ -129,15 +129,77 @@ def validate_study_inputs(study: Mapping[str, Any], evaluator_receipt: Mapping[s
 
 
 def _resource(result: Mapping[str, Any]) -> tuple[int, int, float]:
-    try:
-        input_tokens = int(result.get("inputTokens", 0))
-        output_tokens = int(result.get("outputTokens", 0))
-        wall_seconds = float(result.get("wallTimeSeconds", 0.0))
-    except (TypeError, ValueError) as error:
-        raise ControlledStudyRunnerError("executor resource fields are malformed") from error
+    input_value = result.get("inputTokens", 0)
+    output_value = result.get("outputTokens", 0)
+    wall_value = result.get("wallTimeSeconds", 0.0)
+    if isinstance(input_value, bool) or not isinstance(input_value, int):
+        raise ControlledStudyRunnerError("executor resource fields are malformed")
+    if isinstance(output_value, bool) or not isinstance(output_value, int):
+        raise ControlledStudyRunnerError("executor resource fields are malformed")
+    if isinstance(wall_value, bool) or not isinstance(wall_value, (int, float)):
+        raise ControlledStudyRunnerError("executor resource fields are malformed")
+    input_tokens = input_value
+    output_tokens = output_value
+    wall_seconds = float(wall_value)
     if input_tokens < 0 or output_tokens < 0 or not math.isfinite(wall_seconds) or wall_seconds < 0:
         raise ControlledStudyRunnerError("executor resource fields are malformed")
     return input_tokens, output_tokens, wall_seconds
+
+
+def _reset_proposer_telemetry(proposer: ProposalFn) -> None:
+    """Clear optional instrumentation before invoking a proposer.
+
+    Existing proposers expose only ``_last_proposal_usage``. Instrumented
+    proposers may expose ``_proposal_calls`` as a list of per-request records.
+    The runner accepts both so historical injected proposers remain replayable
+    while multi-call adapters cannot silently report only their final call.
+    """
+    if hasattr(proposer, "_proposal_calls"):
+        setattr(proposer, "_proposal_calls", [])
+    if hasattr(proposer, "_proposal_calls") and hasattr(proposer, "_last_proposal_usage"):
+        setattr(proposer, "_last_proposal_usage", None)
+
+
+def _collect_proposer_usage(proposer: ProposalFn, study: Mapping[str, Any]) -> tuple[int, int, int, float, list[int]]:
+    calls = getattr(proposer, "_proposal_calls", None)
+    if calls is not None:
+        if not isinstance(calls, list) or not calls:
+            raise ControlledStudyRunnerError("instrumented proposer did not record a proposal call")
+        records = calls
+    else:
+        usage = getattr(proposer, "_last_proposal_usage", None)
+        if usage is None:
+            raise ControlledStudyRunnerError("proposer did not provide proposal usage")
+        records = [usage]
+
+    total_input = total_output = 0
+    total_wall = 0.0
+    call_count = 0
+    requested_tokens: list[int] = []
+    for record in records:
+        if not isinstance(record, Mapping):
+            raise ControlledStudyRunnerError("instrumented proposer usage is malformed")
+        requested = record.get("maxTokens", PROPOSAL_MAX_TOKENS)
+        if isinstance(requested, bool) or not isinstance(requested, int) or requested < 0:
+            raise ControlledStudyRunnerError("instrumented proposer max_tokens is malformed")
+        if requested > _budget_limit(study, "outputTokens"):
+            raise _BudgetExceeded(
+                "budget_request_exceeds_output_tokens",
+                f"proposal max_tokens={requested} exceeds outputTokens cap {_budget_limit(study, 'outputTokens'):g}",
+                {
+                    "proposalCalls": call_count + 1,
+                    "proposalInputTokens": total_input,
+                    "proposalOutputTokens": total_output,
+                    "proposalWallTimeSeconds": total_wall,
+                },
+            )
+        requested_tokens.append(requested)
+        input_tokens, output_tokens, wall_seconds = _resource(record)
+        call_count += 1
+        total_input += input_tokens
+        total_output += output_tokens
+        total_wall += wall_seconds
+    return len(records), total_input, total_output, total_wall, requested_tokens
 
 
 def _budget_limit(study: Mapping[str, Any], key: str) -> int | float:
@@ -220,6 +282,7 @@ def _run_cell(
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
+        "proposalRequestMaxTokens": [],
     }
     freeze: dict[str, Any] | None = None
     selection_source = "budget-failed"
@@ -248,6 +311,7 @@ def _run_cell(
             "proposalInputTokens": usage["proposalInputTokens"],
             "proposalOutputTokens": usage["proposalOutputTokens"],
             "proposalWallTimeSeconds": round(float(usage["proposalWallTimeSeconds"]), 6),
+            "proposalRequestMaxTokens": usage["proposalRequestMaxTokens"],
             "sampleCount": usage["sampleCount"],
             "inputTokens": usage["inputTokens"],
             "outputTokens": usage["outputTokens"],
@@ -312,9 +376,11 @@ def _run_cell(
         else:
             if run_seed is None or proposer is None:
                 raise ControlledStudyRunnerError("discovery target requires a proposer and discovery seed")
+            _reset_proposer_telemetry(proposer)
             proposals = proposer(target, run_seed)
-            proposal_usage = getattr(proposer, "_last_proposal_usage", None)
-            if proposal_usage is None:
+            if hasattr(proposer, "_proposal_calls"):
+                proposal_calls, proposal_input, proposal_output, proposal_seconds, requested_tokens = _collect_proposer_usage(proposer, study)
+            elif getattr(proposer, "_last_proposal_usage", None) is None:
                 _check_request_budget(
                     study,
                     phase="target-blind proposal",
@@ -327,12 +393,17 @@ def _run_cell(
                     seed=run_seed,
                     max_tokens=PROPOSAL_MAX_TOKENS,
                 )
-            proposal_input, proposal_output, proposal_seconds = _resource(proposal_usage)
+                proposal_calls = 1
+                proposal_input, proposal_output, proposal_seconds = _resource(proposal_usage)
+                requested_tokens = [PROPOSAL_MAX_TOKENS]
+            else:
+                proposal_calls, proposal_input, proposal_output, proposal_seconds, requested_tokens = _collect_proposer_usage(proposer, study)
             usage.update({
-                "proposalCalls": 1,
+                "proposalCalls": proposal_calls,
                 "proposalInputTokens": proposal_input,
                 "proposalOutputTokens": proposal_output,
                 "proposalWallTimeSeconds": proposal_seconds,
+                "proposalRequestMaxTokens": requested_tokens,
                 "inputTokens": proposal_input,
                 "outputTokens": proposal_output,
                 "wallTimeSeconds": proposal_seconds,
@@ -340,9 +411,12 @@ def _run_cell(
             _check_usage_budget(study, usage, started=started)
             if not proposals:
                 raise ControlledStudyRunnerError(f"{method}: proposer returned no candidates")
+            allowed_prompts = set(enumerate_prompt_grammar(expected))
             for prompt in proposals:
-                if not isinstance(prompt, str) or not prompt:
-                    continue
+                if not isinstance(prompt, str) or not prompt or prompt not in allowed_prompts:
+                    raise ControlledStudyRunnerError(
+                        f"{method}: proposer returned candidate outside declared finite grammar"
+                    )
                 if usage["evaluatorCalls"] >= _budget_limit(study, "evaluatorCalls"):
                     raise _BudgetExceeded(
                         "budget_evaluatorCalls_exceeded",
@@ -444,6 +518,7 @@ def _run_cell(
             "proposalInputTokens": usage["proposalInputTokens"],
             "proposalOutputTokens": usage["proposalOutputTokens"],
             "proposalWallTimeSeconds": round(float(usage["proposalWallTimeSeconds"]), 6),
+            "proposalRequestMaxTokens": usage["proposalRequestMaxTokens"],
             "sampleCount": len(confirmation), "inputTokens": usage["inputTokens"],
             "outputTokens": usage["outputTokens"],
             "wallTimeSeconds": round(max(float(usage["wallTimeSeconds"]), monotonic() - started), 6),

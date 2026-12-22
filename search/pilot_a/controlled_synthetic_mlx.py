@@ -55,14 +55,20 @@ class ExistingAlephProposer:
     """Use Aleph's existing local proposer, constrained to the finite grammar."""
     def __init__(self, executor: PinnedQwenExecutor) -> None:
         from search.aleph_search import Proposer
-        self._last_proposal_usage = {"inputTokens": 0, "outputTokens": 0, "wallTimeSeconds": 0.0}
+        self._last_proposal_usage = None
+        self._proposal_calls: list[dict[str, Any]] = []
         class _Theta:
             def __init__(self, adapter, owner):
                 self.adapter = adapter
                 self.owner = owner
             def gen(self, prompt, max_tokens, temp=0.0):
                 result = self.adapter.generate(prompt, seed=0, max_tokens=max_tokens)
-                self.owner._last_proposal_usage = {key: result.get(key, 0) for key in ("inputTokens", "outputTokens", "wallTimeSeconds")}
+                usage = {
+                    "maxTokens": max_tokens,
+                    **{key: result.get(key, 0) for key in ("inputTokens", "outputTokens", "wallTimeSeconds")},
+                }
+                self.owner._proposal_calls.append(usage)
+                self.owner._last_proposal_usage = usage
                 return result["text"]
         self._proposer = Proposer(_Theta(executor, self))
 

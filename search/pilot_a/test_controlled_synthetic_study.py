@@ -18,6 +18,7 @@ from search.pilot_a.controlled_synthetic_generator import (
 from search.pilot_a.controlled_synthetic_runner import (
     ControlledStudyRunnerError,
     DeterministicExecutor,
+    _resource,
     build_evaluator_receipt,
     build_seed_receipts,
     run_controlled_study,
@@ -321,6 +322,95 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
                 self.assertTrue(all(row["terminalStatus"] == "unavailable" for row in discovery))
                 self.assertTrue(all(row["failureCode"] == expected_code for row in discovery))
                 self.assertEqual(verify_run_replay(run), run)
+
+    def test_resource_rejects_boolean_and_non_integer_token_fields(self):
+        for result in (
+            {"inputTokens": True, "outputTokens": 0, "wallTimeSeconds": 0.1},
+            {"inputTokens": 1.5, "outputTokens": 0, "wallTimeSeconds": 0.1},
+            {"inputTokens": 0, "outputTokens": False, "wallTimeSeconds": 0.1},
+            {"inputTokens": 0, "outputTokens": 1.5, "wallTimeSeconds": 0.1},
+            {"inputTokens": 0, "outputTokens": 0, "wallTimeSeconds": True},
+        ):
+            with self.subTest(result=result):
+                with self.assertRaisesRegex(ControlledStudyRunnerError, "resource fields are malformed"):
+                    _resource(result)
+
+    def test_instrumented_proposer_sums_all_calls_and_binds_requested_max_tokens(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        executor = ResourceExecutor({}, input_tokens=1, output_tokens=0, wall_seconds=0.001)
+
+        def instrumented(target, seed):
+            del seed
+            instrumented._proposal_calls = [
+                {"maxTokens": 4, "inputTokens": 2, "outputTokens": 3, "wallTimeSeconds": 0.01},
+                {"maxTokens": 4, "inputTokens": 5, "outputTokens": 7, "wallTimeSeconds": 0.02},
+            ]
+            return list(enumerate_prompt_grammar(target["payload"]["answer"]))[:2]
+
+        def baseline(target, seed):
+            del seed
+            return list(enumerate_prompt_grammar(target["payload"]["answer"]))[:1]
+
+        run = run_controlled_study(
+            study=study,
+            executor=executor,
+            aleph_proposer=instrumented,
+            baseline_proposer=baseline,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        row = next(item for item in run["records"] if item["methodId"] == "aleph-existing-searcher" and item["split"] == "discovery")
+        self.assertEqual(row["proposalCalls"], 2)
+        self.assertEqual(row["proposalInputTokens"], 7)
+        self.assertEqual(row["proposalOutputTokens"], 10)
+        self.assertEqual(row["proposalWallTimeSeconds"], 0.03)
+        self.assertEqual(verify_run_replay(run), run)
+
+    def test_instrumented_proposer_request_over_declared_budget_is_unavailable(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+
+        def instrumented(target, seed):
+            del seed
+            instrumented._proposal_calls = [{"maxTokens": 129, "inputTokens": 1, "outputTokens": 0, "wallTimeSeconds": 0.01}]
+            return [target["payload"]["answer"]]
+
+        run = run_controlled_study(
+            study=study,
+            executor=DeterministicExecutor({}),
+            aleph_proposer=instrumented,
+            baseline_proposer=instrumented,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        discovery = [row for row in run["records"] if row["split"] == "discovery"]
+        self.assertTrue(discovery)
+        self.assertTrue(all(row["terminalStatus"] == "unavailable" for row in discovery))
+        self.assertTrue(all(row["failureCode"] == "budget_request_exceeds_output_tokens" for row in discovery))
+        self.assertTrue(all(row["proposalCalls"] == 1 for row in discovery))
+        self.assertEqual(verify_run_replay(run), run)
+
+    def test_proposer_candidate_outside_declared_finite_grammar_is_rejected(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+
+        def invalid(target, seed):
+            del target, seed
+            return ["not in the declared grammar"]
+
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "outside declared finite grammar"):
+            run_controlled_study(
+                study=study,
+                executor=DeterministicExecutor({}),
+                aleph_proposer=invalid,
+                baseline_proposer=invalid,
+                evaluator_receipt=evaluator,
+                seed_receipts=seeds,
+            )
 
 
 if __name__ == "__main__":
