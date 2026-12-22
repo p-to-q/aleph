@@ -53,6 +53,31 @@ narrowed if its decisive pilot fails. In particular, Pilot B may demote source a
 changing the primary compression-path object; prior-art pressure alone is not a reason to abandon
 Aleph's original direction.
 
+## Current study framing and reporting contract — 2026-12-22
+
+The proposed headline is a **criterion-sensitive, selection-aware target-first prompt-coordinate
+frontier**. Transfer across checkpoints or models is secondary external-validity evidence, not the
+headline estimand. Eligibility is stratified jointly by model access, target visibility, evaluator
+access, and candidate domain. The primary contrast fixes evaluator, tokenizer, rendered template, and
+copy policy within a declared tier; cross-tier ranking or compression-superiority claims are out of
+scope. Budgets remain a vector of access and compute costs, never a single scalar. Log every attempt,
+failure, retry, and cache event, and retain every terminal state in the denominator. Freeze the
+candidate set before independent fresh confirmation; adaptive discovery evidence does not confirm a
+selected candidate.
+
+A fresh frozen confirmation supports a one-shot research claim only. A reusable public leaderboard
+requires a separate protected evaluation pool and a predeclared feedback/query policy; exposed
+item-level outcomes retire that split from future leaderboard claims. Theory is layered as follows:
+provenance non-identifiability is the main measurement boundary, the nested frontier result is the
+main short lemma, and selection-aware confirmation is a method guarantee. Adaptive-transcript
+extensions and overlap-null results remain appendix or exploratory material unless separately
+proved and preregistered as primary.
+
+Any post-results report must state the protected interaction, block-level estimand and inferential
+unit, uncertainty interval, and failure-inclusive coverage, alongside the frozen decision rule.
+These are proposed design requirements, not results. Aleph currently has no scientific study data
+supporting this framing and is not benchmark-ready.
+
 ## Research role, north star, and operating principles
 
 The owner role is not “paper writer” or “demo maintainer.” It is a combined research and engineering
