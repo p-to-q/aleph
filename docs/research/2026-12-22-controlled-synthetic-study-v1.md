@@ -101,3 +101,11 @@ both methods and use the same predeclared finite-oracle candidate.
 The finite oracle is reported separately as an upper bound. Because this run is
 underpowered and every row failed the exact predicate, it provides no evidence
 of optimizer advantage.
+
+## Corrected live feasibility-pilot receipt
+
+The corrected runner at PR #189 exact head `c5327616fb9382cef4852d1d22d130281439d1d0` was executed with the pinned adjacent runtime and the synthetic-only manifest. The immutable receipt is `search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`. It records `executionId` `5d3b410f-07c3-41db-ad47-9ad2df66a950`, execution `receiptDigest` `sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, and bound `runDigest` `sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`.
+
+The receipt contains 16 rows, with 12 discovery rows and 4 fresh-confirmation holdout rows. All 16 rows have terminal status `failed` under the exact predicate. The execution charged 12 proposal calls and 56 evaluator calls, recorded 1,546 input tokens and 1,507 output tokens, and 35.878783 summed row wall-clock seconds. The baseline proposal budget is charged, and holdout rows have no discovery proposer calls or discovery seed.
+
+The manifest, evaluator receipt, seed receipts, persisted run replay, and execution digest all verify. The run remains a feasibility pilot with `confirmationGate` `closed-pilot-power-insufficient`. It uses `scientificUse=true` and `syntheticOnly=true` owner-authored payloads only, records `protectedNaturalDataUsed=false`, and supports no optimizer-performance, natural-task, or population-reliability claim.
