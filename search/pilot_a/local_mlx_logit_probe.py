@@ -177,9 +177,10 @@ def _summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     nll = [float(row["meanTargetNll"]) for row in rows]
     ranks = sorted(int(row["firstTokenRank"]) for row in rows)
     top1 = sum(int(row["firstTokenRank"]) == 1 for row in rows)
-    median = ranks[(len(ranks) - 1) // 2] if ranks else None
-    if len(ranks) % 2 == 0 and ranks:
-        median = (ranks[len(ranks) // 2 - 1] + ranks[len(ranks) // 2]) // 2
+    # The archive rule is the upper middle order statistic for an even cell.
+    # This keeps the declared summary deterministic without inventing a
+    # half-rank that cannot be observed in a token distribution.
+    median = ranks[len(ranks) // 2] if ranks else None
     return {
         "rows": len(rows),
         "firstTokenTop1": top1,

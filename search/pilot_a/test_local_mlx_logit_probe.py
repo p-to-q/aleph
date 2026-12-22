@@ -110,6 +110,17 @@ class LocalMlxLogitProbeTests(unittest.TestCase):
         self.assertTrue(artifact["artifactSha256"].startswith("sha256:"))
         self.assertEqual(artifact["artifactSha256"], digest({key: value for key, value in artifact.items() if key != "artifactSha256"}))
 
+    def test_even_rank_summary_uses_upper_middle_order_statistic(self):
+        artifact = build_artifact(
+            model_name="fake", model_path="/tmp/fake",
+            model_file_sha256="sha256:" + "c" * 64, model_file_bytes=1,
+            runtime={"mode": "teacher_forced_target_logit_probe"},
+            rows=[
+                {"family": "exact", "prefix": "", "target": "a", "prompt": "a", "promptTokens": 1, "targetTokenIds": [1], "targetTokens": ["a"], "targetNll": [1.0], "meanTargetNll": 1.0, "firstTokenRank": 2, "firstTokenTop5": []},
+                {"family": "exact", "prefix": "b", "target": "a", "prompt": "b a", "promptTokens": 1, "targetTokenIds": [1], "targetTokens": ["a"], "targetNll": [1.0], "meanTargetNll": 1.0, "firstTokenRank": 4, "firstTokenTop5": []},
+            ], created_at="2026-12-22T00:00:00Z")
+        self.assertEqual(artifact["summary"]["medianFirstTokenRank"], 4)
+
     def test_artifact_digest_is_self_excluding(self):
         artifact = build_artifact(
             model_name="fake",
