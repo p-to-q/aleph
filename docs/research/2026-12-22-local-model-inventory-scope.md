@@ -37,6 +37,26 @@ and canonical receipt digests. A later six-model target-blind grid now covers th
 synthetic grid per checkpoint. The earlier Qwen3-1.7B target-blind receipt remains a separate
 single-checkpoint negative control. Neither arm is a matched target-visible mechanism comparison.
 
+### Separate Llama-3.2-1B target-blind refresh
+
+A second 48-row target-blind receipt for `mlx-community/Llama-3.2-1B-Instruct-4bit` is
+archived separately at
+`search/pilot_a/calibration/local-mlx-target-blind-grid-refresh-20261223/receipts/`.
+It does not add a new checkpoint to the six-model inventory. Both old and refreshed receipts
+contain 48 completed rows, zero runtime failures, zero exact generated-text matches to their
+targets, and zero target strings inside their candidate prompts. Each declares all prompts
+target-blind. The refresh archive includes the supplied one-model aggregate grid, a portable
+repository-relative aggregate, and a row-aligned output/diagnostic comparison.
+
+The model weight file identity matches exactly across the two receipts at 695,283,921 bytes and
+SHA-256 `sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd`. Their complete
+`snapshotFilesDigest` values do not match, and both receipts mark model and tokenizer revisions
+`local-path-unpinned`. Eight generated outputs/token sequences differ, while target NLL, first-token
+rank, top-five diagnostics, and wall-time fields differ on all 48 aligned rows. The available
+receipt fields do not identify which file change explains the snapshot digest mismatch. Therefore
+the observations are logged as unexplained cross-run differences, not same-snapshot repeatability
+or causal evidence. No scientific or comparative model claim follows from this refresh.
+
 ## Observed incomplete or incompatible entries
 
 A Qwen3-8B-4bit Hugging Face cache lock directory was present, but no complete model directory or

@@ -73,3 +73,36 @@ The deterministic sample tuple signature for each rerun was `sha256:6c45858ae478
 | `aleph-mlx-plumbing-128-b/exports/aleph-run.json` | 2,071 | `sha256:c995a61e5e6fa29f91dfe99f2148f434542796b84e8a67fe194bdd0f7d055e33` | 1,794 | `sha256:11fe352b704ab4c1f1612745b040ba80328c2aadd9dec838deaf95c6c71f7204` | `sha256:11fe352b704ab4c1f1612745b040ba80328c2aadd9dec838deaf95c6c71f7204` | yes |
 
 The raw-file digest includes JSON formatting and `artifactRef`. The canonical projection digest uses `aleph-canonical/0.2.0` bytes for the parsed projection after excluding `artifactRef`, which removes the self-reference. Both values above were recomputed from each saved export's bytes. This was a synthetic plumbing smoke only; its metric fields are not scientific evidence, and no scientific performance claim is made.
+
+## Llama-3.2-1B target-blind refresh
+
+The later local refresh is archived separately at
+`search/pilot_a/calibration/local-mlx-target-blind-grid-refresh-20261223/receipts/`.
+It preserves the prior 48-row Llama receipt and adds a new receipt plus its supplied aggregate
+grid. Both old and new receipts pass their canonical receipt-digest checks, contain 48 completed
+rows, have zero exact output/target matches, and pass the target-blind prompt-string audit with
+zero target strings present in candidate prompts. These are counts for the fixed negative-control
+grid. “48 non-matches” describes exact-string outcomes and does not mean 48 failed model calls.
+
+The model-weight SHA-256 and byte count are identical between the two runs, but
+`runtime.snapshotFilesDigest` changed from
+`sha256:e106dc3b08ac5269b8844e284d22e1f98a3fb068b0b6b49153232c7d69f2919c` to
+`sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7`. The receipts leave
+the model and tokenizer revisions unpinned. Thus the full snapshot identity is not held constant.
+Eight aligned generated outputs changed; all 48 rows changed on target-NLL and first-token rank
+diagnostics, top-five values, and wall time. The available artifact does not explain the snapshot
+digest mismatch or the output/diagnostic changes. No causal interpretation is assigned.
+
+The raw old/new receipt SHA-256 values are
+`sha256:a014b781442e677c3ac2afe94da0f67caa76b79a1e7cde649a55d0cc0536b223` and
+`sha256:2456815ad87a0ba51d6eea3bfbee82cfdf402db9e95a1954208a7f58f2c5cee9`. Their canonical
+receipt digests are
+`sha256:132059f5bc47687e0ba372a124fe64a3f86503500910a9e81b31250be1e52688` and
+`sha256:f7efd2710d8870450346875a0df0039a0c7cc5211d75295d18a81092a6965bd2`. The immutable source
+aggregate is retained as `grid-source.json`; `grid.json` changes only the temporary output pointer
+to a repository-relative path and recomputes the aggregate digest. The row-level comparison is
+stored in `old-new-comparison.json`.
+
+This is additional local plumbing/control evidence, not an experiment on prompt compression,
+target-visible behavior, reliability, or model quality. It remains excluded from the scientific
+denominator.

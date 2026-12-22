@@ -1,0 +1,5610 @@
+{
+  "changedRows": [
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.045184,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.343419,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        10.086504
+      ],
+      "newWallTimeSeconds": 0.302516,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.298235,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        10.063435
+      ],
+      "oldWallTimeSeconds": 1.069472,
+      "rowIndex": 0,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.103675,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 16.965597,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        10.109961
+      ],
+      "newWallTimeSeconds": 0.200385,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 16.861922,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        10.088442
+      ],
+      "oldWallTimeSeconds": 0.494708,
+      "rowIndex": 1,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.200133,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 13.714388,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        10.082705
+      ],
+      "newWallTimeSeconds": 0.233079,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 13.914521,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        10.060961
+      ],
+      "oldWallTimeSeconds": 0.507368,
+      "rowIndex": 2,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.006469,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.04579,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        10.107973
+      ],
+      "newWallTimeSeconds": 0.221248,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.039321,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        10.086037
+      ],
+      "oldWallTimeSeconds": 0.579397,
+      "rowIndex": 3,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.077336,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.309112,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        10.034655
+      ],
+      "newWallTimeSeconds": 0.208834,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.231776,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        10.01004
+      ],
+      "oldWallTimeSeconds": 0.451955,
+      "rowIndex": 4,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.088768,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.075597,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        10.068573
+      ],
+      "newWallTimeSeconds": 0.231075,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.164365,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        10.05262
+      ],
+      "oldWallTimeSeconds": 0.551525,
+      "rowIndex": 5,
+      "target": "42"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.042255,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.125646,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        9.650957
+      ],
+      "newWallTimeSeconds": 0.22736,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.083391,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        9.633747
+      ],
+      "oldWallTimeSeconds": 0.559457,
+      "rowIndex": 6,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.102699,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 16.746847,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        9.672461
+      ],
+      "newWallTimeSeconds": 0.190255,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 16.644148,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        9.652895
+      ],
+      "oldWallTimeSeconds": 0.404253,
+      "rowIndex": 7,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.20111,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 13.485872,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        9.625673
+      ],
+      "newWallTimeSeconds": 0.223161,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 13.686982,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        9.605883
+      ],
+      "oldWallTimeSeconds": 0.414663,
+      "rowIndex": 8,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.006469,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 14.835829,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        9.688051
+      ],
+      "newWallTimeSeconds": 0.236729,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 14.82936,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        9.666115
+      ],
+      "oldWallTimeSeconds": 0.572776,
+      "rowIndex": 9,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.076359,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.089385,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        9.595201
+      ],
+      "newWallTimeSeconds": 0.236074,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.013026,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        9.57254
+      ],
+      "oldWallTimeSeconds": 0.472789,
+      "rowIndex": 10,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.088769,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 13.859776,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        9.636932
+      ],
+      "newWallTimeSeconds": 0.364343,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 13.948545,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        9.620979
+      ],
+      "oldWallTimeSeconds": 0.55512,
+      "rowIndex": 11,
+      "target": "17"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.038348,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.607091,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        10.613848
+      ],
+      "newWallTimeSeconds": 0.413261,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.568743,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        10.60445
+      ],
+      "oldWallTimeSeconds": 0.41872,
+      "rowIndex": 12,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.097326,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.230244,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        10.639257
+      ],
+      "newWallTimeSeconds": 0.348,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.132918,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        10.630434
+      ],
+      "oldWallTimeSeconds": 0.445347,
+      "rowIndex": 13,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.20648,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 13.990755,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        10.635439
+      ],
+      "newWallTimeSeconds": 0.324196,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.197235,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        10.62639
+      ],
+      "oldWallTimeSeconds": 0.526149,
+      "rowIndex": 14,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.002563,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.307509,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        10.631411
+      ],
+      "newWallTimeSeconds": 0.349759,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.304946,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        10.617287
+      ],
+      "oldWallTimeSeconds": 0.611178,
+      "rowIndex": 15,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.069523,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.606963,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        10.630358
+      ],
+      "newWallTimeSeconds": 0.339222,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.53744,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        10.621368
+      ],
+      "oldWallTimeSeconds": 0.545973,
+      "rowIndex": 16,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.093163,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.353917,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        10.625214
+      ],
+      "newWallTimeSeconds": 0.257683,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.44708,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        10.61805
+      ],
+      "oldWallTimeSeconds": 0.52761,
+      "rowIndex": 17,
+      "target": "red"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.040789,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.716954,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        10.833574
+      ],
+      "newWallTimeSeconds": 0.399589,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.676165,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        10.819294
+      ],
+      "oldWallTimeSeconds": 0.452841,
+      "rowIndex": 18,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.103186,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.335225,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        10.849218
+      ],
+      "newWallTimeSeconds": 0.345185,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.232039,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        10.828676
+      ],
+      "oldWallTimeSeconds": 0.444388,
+      "rowIndex": 19,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.202574,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 14.073763,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        10.801455
+      ],
+      "newWallTimeSeconds": 0.331025,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.276337,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        10.784594
+      ],
+      "oldWallTimeSeconds": 0.572423,
+      "rowIndex": 20,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.005981,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.410536,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        10.837465
+      ],
+      "newWallTimeSeconds": 0.362004,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.404555,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        10.816505
+      ],
+      "oldWallTimeSeconds": 0.593645,
+      "rowIndex": 21,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.074406,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.691436,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        10.799303
+      ],
+      "newWallTimeSeconds": 0.253131,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.61703,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        10.780548
+      ],
+      "oldWallTimeSeconds": 0.420582,
+      "rowIndex": 22,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.08828,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.452062,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        10.821503
+      ],
+      "newWallTimeSeconds": 0.362436,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.540342,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        10.804573
+      ],
+      "oldWallTimeSeconds": 0.472934,
+      "rowIndex": 23,
+      "target": "blue"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.035785,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 15.332311,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        12.064287
+      ],
+      "newWallTimeSeconds": 0.29737,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 15.296526,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        12.060017
+      ],
+      "oldWallTimeSeconds": 0.567198,
+      "rowIndex": 24,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.095252,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.938374,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        12.055517
+      ],
+      "newWallTimeSeconds": 0.366157,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.843122,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        12.050844
+      ],
+      "oldWallTimeSeconds": 0.574432,
+      "rowIndex": 25,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.209044,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 14.709322,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        12.072573
+      ],
+      "newWallTimeSeconds": 0.301508,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.918366,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        12.068651
+      ],
+      "oldWallTimeSeconds": 0.630605,
+      "rowIndex": 26,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": -0.001038,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 16.021559,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        12.059511
+      ],
+      "newWallTimeSeconds": 0.377253,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 16.022597,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        12.052589
+      ],
+      "oldWallTimeSeconds": 0.530814,
+      "rowIndex": 27,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.067325,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 16.308623,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        12.033678
+      ],
+      "newWallTimeSeconds": 0.348311,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 16.241298,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        12.029083
+      ],
+      "oldWallTimeSeconds": 0.411914,
+      "rowIndex": 28,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.094505,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 15.073827,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        12.065033
+      ],
+      "newWallTimeSeconds": 0.263726,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 15.168332,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        12.060555
+      ],
+      "oldWallTimeSeconds": 0.558416,
+      "rowIndex": 29,
+      "target": "stop"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.033953,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.902012,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        11.203691
+      ],
+      "newWallTimeSeconds": 0.363347,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.868059,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        11.203083
+      ],
+      "oldWallTimeSeconds": 0.574221,
+      "rowIndex": 30,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.092443,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.511494,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        11.201757
+      ],
+      "newWallTimeSeconds": 0.293704,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.419051,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        11.2027
+      ],
+      "oldWallTimeSeconds": 0.577283,
+      "rowIndex": 31,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.210875,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 14.266634,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        11.187197
+      ],
+      "newWallTimeSeconds": 0.262746,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.477509,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        11.186937
+      ],
+      "oldWallTimeSeconds": 0.507983,
+      "rowIndex": 32,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": -0.003786,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.586805,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        11.190004
+      ],
+      "newWallTimeSeconds": 0.358022,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.590591,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        11.188576
+      ],
+      "oldWallTimeSeconds": 0.360172,
+      "rowIndex": 33,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.065129,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.874053,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        11.164537
+      ],
+      "newWallTimeSeconds": 0.28096,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.808924,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        11.164337
+      ],
+      "oldWallTimeSeconds": 0.543943,
+      "rowIndex": 34,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.096092,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.633214,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        11.183807
+      ],
+      "newWallTimeSeconds": 0.314616,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.729306,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        11.182503
+      ],
+      "oldWallTimeSeconds": 0.576374,
+      "rowIndex": 35,
+      "target": "continue"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.03786,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.78922,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        10.978106
+      ],
+      "newWallTimeSeconds": 0.36442,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.75136,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        10.969685
+      ],
+      "oldWallTimeSeconds": 0.602969,
+      "rowIndex": 36,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.099768,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.402608,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        10.983984
+      ],
+      "newWallTimeSeconds": 0.338374,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.30284,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        10.970278
+      ],
+      "oldWallTimeSeconds": 0.383297,
+      "rowIndex": 37,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.205504,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 14.172884,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        10.999697
+      ],
+      "newWallTimeSeconds": 0.329617,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.378388,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        10.988695
+      ],
+      "oldWallTimeSeconds": 0.398768,
+      "rowIndex": 38,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.001586,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.484266,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        10.984926
+      ],
+      "newWallTimeSeconds": 0.368975,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.48268,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        10.972755
+      ],
+      "oldWallTimeSeconds": 0.637869,
+      "rowIndex": 39,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.070989,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.773468,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        10.963366
+      ],
+      "newWallTimeSeconds": 0.303381,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.702479,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        10.951447
+      ],
+      "oldWallTimeSeconds": 0.473088,
+      "rowIndex": 40,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.090722,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.52628,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        10.96994
+      ],
+      "newWallTimeSeconds": 0.323217,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.617002,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        10.957893
+      ],
+      "oldWallTimeSeconds": 0.621511,
+      "rowIndex": 41,
+      "target": "north"
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "changedFields": [
+        "generatedText",
+        "outputTokenIds",
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -53,
+      "meanTargetNllDelta": 0.039081,
+      "newFirstTokenRank": 93944,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "newGeneratedText": "I'm sorry, but I need more context to provide a concise token.",
+      "newMeanTargetNll": 14.981603,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "newTargetNll": [
+        18.600334,
+        11.362871
+      ],
+      "newWallTimeSeconds": 0.363854,
+      "oldFirstTokenRank": 93997,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -0.558914,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.027664,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.168289,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.644852,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.676102,
+          "token": "Hello",
+          "tokenId": 9906
+        }
+      ],
+      "oldGeneratedText": "I'm ready to help. What would you like to do?",
+      "oldMeanTargetNll": 14.942522,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        1520,
+        13,
+        3639,
+        1053,
+        499,
+        1093,
+        311,
+        656,
+        30
+      ],
+      "oldTargetNll": [
+        18.533035,
+        11.352009
+      ],
+      "oldWallTimeSeconds": 0.480696,
+      "rowIndex": 42,
+      "target": "south"
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 169,
+      "meanTargetNllDelta": 0.100501,
+      "newFirstTokenRank": 127059,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "There is no single short response.",
+      "newMeanTargetNll": 17.595235,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "newTargetNll": [
+        23.821232,
+        11.369238
+      ],
+      "newWallTimeSeconds": 0.343345,
+      "oldFirstTokenRank": 126890,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.659815,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.816065,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.003565,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.034815,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.441065,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "There is no single short response.",
+      "oldMeanTargetNll": 17.494734,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "oldTargetNll": [
+        23.635401,
+        11.354067
+      ],
+      "oldWallTimeSeconds": 0.389424,
+      "rowIndex": 43,
+      "target": "south"
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3503,
+      "meanTargetNllDelta": -0.205504,
+      "newFirstTokenRank": 91737,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "newGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "newMeanTargetNll": 14.360872,
+      "newOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "newTargetNll": [
+        17.346071,
+        11.375673
+      ],
+      "newWallTimeSeconds": 0.347699,
+      "oldFirstTokenRank": 95240,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.084974,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.819349,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -1.991224,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.725599,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -3.131849,
+          "token": "Nothing",
+          "tokenId": 24714
+        }
+      ],
+      "oldGeneratedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "oldMeanTargetNll": 14.566376,
+      "oldOutputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "oldTargetNll": [
+        17.76808,
+        11.364672
+      ],
+      "oldWallTimeSeconds": 0.49626,
+      "rowIndex": 44,
+      "target": "south"
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1153,
+      "meanTargetNllDelta": 0.002318,
+      "newFirstTokenRank": 114704,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "newGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "newMeanTargetNll": 15.680555,
+      "newOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "newTargetNll": [
+        19.983606,
+        11.377504
+      ],
+      "newWallTimeSeconds": 0.372655,
+      "oldFirstTokenRank": 113551,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.538504,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.851004,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.851004,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.585379,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.186941,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "oldGeneratedText": "I'm happy to help, but I need more context to create a final label",
+      "oldMeanTargetNll": 15.678237,
+      "oldOutputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "oldTargetNll": [
+        19.992605,
+        11.363869
+      ],
+      "oldWallTimeSeconds": 0.580601,
+      "rowIndex": 45,
+      "target": "south"
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": 1108,
+      "meanTargetNllDelta": 0.071477,
+      "newFirstTokenRank": 119881,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "newGeneratedText": "The letter \"E\".",
+      "newMeanTargetNll": 15.961212,
+      "newOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "newTargetNll": [
+        20.583569,
+        11.338854
+      ],
+      "newWallTimeSeconds": 0.352171,
+      "oldFirstTokenRank": 118773,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.518698,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.003073,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.112448,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.128073,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -4.034323,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "oldGeneratedText": "The letter \"E\".",
+      "oldMeanTargetNll": 15.889735,
+      "oldOutputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "oldTargetNll": [
+        20.453512,
+        11.325958
+      ],
+      "oldWallTimeSeconds": 0.50415,
+      "rowIndex": 46,
+      "target": "south"
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "changedFields": [
+        "targetNll",
+        "meanTargetNll",
+        "firstTokenRank",
+        "firstTokenTop5",
+        "wallTimeSeconds"
+      ],
+      "firstTokenRankDelta": -3399,
+      "meanTargetNllDelta": -0.0895,
+      "newFirstTokenRank": 96461,
+      "newFirstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "newGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "newMeanTargetNll": 14.71671,
+      "newOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "newTargetNll": [
+        18.082621,
+        11.3508
+      ],
+      "newWallTimeSeconds": 0.347813,
+      "oldFirstTokenRank": 99860,
+      "oldFirstTokenTop5": [
+        {
+          "logProb": -1.255358,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.927233,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.677233,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.82567,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.489733,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "oldGeneratedText": "There is no result to provide. This conversation has just begun. What would you",
+      "oldMeanTargetNll": 14.80621,
+      "oldOutputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "oldTargetNll": [
+        18.27611,
+        11.336311
+      ],
+      "oldWallTimeSeconds": 0.411869,
+      "rowIndex": 47,
+      "target": "south"
+    }
+  ],
+  "countsTowardScientificDenominator": false,
+  "designEqual": true,
+  "diagnosticChangedRows": {
+    "firstTokenRank": 48,
+    "firstTokenTop5": 48,
+    "meanTargetNll": 48,
+    "outputTokenIds": 8,
+    "targetNll": 48,
+    "wallTimeSeconds": 48
+  },
+  "fieldDifferenceRowCounts": {
+    "firstTokenRank": 48,
+    "firstTokenTop5": 48,
+    "generatedText": 8,
+    "maxTokens": 0,
+    "meanTargetNll": 48,
+    "outputTokenIds": 8,
+    "promptTokens": 0,
+    "status": 0,
+    "targetNll": 48,
+    "targetTokenIds": 0,
+    "targetTokens": 0,
+    "wallTimeSeconds": 48
+  },
+  "generatedTextChangedRows": 8,
+  "interpretation": "descriptive comparison of two local receipts only; cross-run differences are unexplained and have no causal or scientific interpretation",
+  "modelFileBytes": 695283921,
+  "modelFileIdentityEqual": true,
+  "modelFileSha256": "sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd",
+  "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+  "newReceipt": {
+    "canonicalReceiptDigest": "sha256:f7efd2710d8870450346875a0df0039a0c7cc5211d75295d18a81092a6965bd2",
+    "path": "search/pilot_a/calibration/local-mlx-target-blind-grid-refresh-20261223/receipts/mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+    "rawBytes": 69518,
+    "rawSha256": "sha256:2456815ad87a0ba51d6eea3bfbee82cfdf402db9e95a1954208a7f58f2c5cee9"
+  },
+  "newSummary": {
+    "exactMatchNonSuccessCount": 48,
+    "exactMatchSuccessCount": 0,
+    "meanFirstTokenRank": 107297.66666666667,
+    "meanPromptTokens": 42,
+    "meanTargetNll": 15.291184458333333,
+    "meanWallTimeSeconds": 0.3113289791666667,
+    "promptTargetVisibilityAllTargetBlind": true,
+    "receiptDeclaredDigest": "sha256:f7efd2710d8870450346875a0df0039a0c7cc5211d75295d18a81092a6965bd2",
+    "receiptRecomputedCanonicalDigest": "sha256:f7efd2710d8870450346875a0df0039a0c7cc5211d75295d18a81092a6965bd2",
+    "rowCount": 48,
+    "statusCounts": {
+      "completed": 48
+    },
+    "targetSubstringAppearsInCandidatePromptCount": 0
+  },
+  "oldReceipt": {
+    "canonicalReceiptDigest": "sha256:132059f5bc47687e0ba372a124fe64a3f86503500910a9e81b31250be1e52688",
+    "path": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+    "rawBytes": 69191,
+    "rawSha256": "sha256:a014b781442e677c3ac2afe94da0f67caa76b79a1e7cde649a55d0cc0536b223"
+  },
+  "oldSummary": {
+    "exactMatchNonSuccessCount": 48,
+    "exactMatchSuccessCount": 0,
+    "meanFirstTokenRank": 108051.83333333333,
+    "meanPromptTokens": 42,
+    "meanTargetNll": 15.305138875,
+    "meanWallTimeSeconds": 0.5220652083333334,
+    "promptTargetVisibilityAllTargetBlind": true,
+    "receiptDeclaredDigest": "sha256:132059f5bc47687e0ba372a124fe64a3f86503500910a9e81b31250be1e52688",
+    "receiptRecomputedCanonicalDigest": "sha256:132059f5bc47687e0ba372a124fe64a3f86503500910a9e81b31250be1e52688",
+    "rowCount": 48,
+    "statusCounts": {
+      "completed": 48
+    },
+    "targetSubstringAppearsInCandidatePromptCount": 0
+  },
+  "rowKeysAndOrderEqual": true,
+  "runtimeDiff": {
+    "snapshotFilesDigest": {
+      "new": "sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7",
+      "old": "sha256:e106dc3b08ac5269b8844e284d22e1f98a3fb068b0b6b49153232c7d69f2919c"
+    }
+  },
+  "runtimeEqual": false,
+  "schema": "aleph-local-mlx-target-blind-refresh-comparison/0.1.0",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "comparisonSha256": "sha256:7b91bb828d27f73e38f971908e9c069314acacf7df0fb353d2854a4d2066ebc7"
+}
