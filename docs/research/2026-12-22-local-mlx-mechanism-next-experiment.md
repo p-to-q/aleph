@@ -1,7 +1,7 @@
 # Local MLX mechanism next experiment
 
 **Date:** 2026-12-22  
-**Status:** preserved preregistration. The paired synthetic pre-experiment ran on 2026-12-23 and established no scientific result.
+**Status:** the preregistration is preserved at commit `abca7d345fe5ed43293a1ddb79f453ad8a9a4029`. This context update records that the paired synthetic pre-experiment ran on 2026-12-23 and established no scientific result.
 
 At the time of this preregistration, the six-model probe was target-visible because each prompt was
 rendered as `prefix + target`. A separate target-blind Qwen control served as a leakage negative
