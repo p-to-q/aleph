@@ -44,9 +44,11 @@ primary empirical claim and its raw frontier is an essential comparator. Counter
 attribution is the interpretive and causal layer that prevents “short” from being mistaken for “the
 model supplied the information.” None replaces the others.
 
-Working title:
+Historical proposal title:
 
 > **Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases**
+
+The current paper title is maintained in [`notes/aleph-final-positioning-v1.md`](../../notes/aleph-final-positioning-v1.md): *Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases*.
 
 This plan is deliberately a claim boundary, not a claim of success. Either evidence program may be
 narrowed if its decisive pilot fails. In particular, Pilot B may demote source attribution without
