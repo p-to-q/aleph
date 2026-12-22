@@ -84,6 +84,24 @@ class ScientificPromotionGateTests(unittest.TestCase):
         self.assertEqual(result.to_canonical()["status"], "blocked")
         self.assertEqual(result.to_canonical()["artifactDigest"], result.artifact_digest)
 
+    def test_scientific_bundle_rejects_historical_v01_manifest(self):
+        bundle = {
+            "schema": "aleph-pilot-a-private-bundle/0.1.0",
+            "bundleId": "private-v0",
+            "version": "0.1.0",
+            "scientificUse": True,
+            "targetSetDigest": digest({"targets": "private"}),
+            "records": [],
+        }
+        bundle["bundleDigest"] = digest({key: value for key, value in bundle.items()})
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(manifest=self.manifest.to_canonical(), bundle=bundle)
+        )
+        self.assertIn(
+            "manifest.targetSetDigest",
+            {block.path for block in result.blocks},
+        )
+
     def test_empty_input_fails_closed_without_defaults(self):
         result = check_scientific_promotion_gate(PromotionGateInput())
         self.assertFalse(result.eligible)
