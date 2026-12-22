@@ -56,16 +56,26 @@ authorization to make a paid call.
 
 | Candidate | Exact API model ID | Published standard text price per MTok | Design consequence |
 |---|---|---:|---|
-| Claude Opus 5.6 | `claude-opus-5-6` | $4 input / $20 output | Adaptive thinking is always on, with effort control. Treat reported usage and hidden reasoning behavior as provider-specific and do not equate it with local MLX forward passes. |
+| Claude Fable 5.2 | `claude-fable-5-2` | $8 input / $40 output | Claude candidate for demanding reasoning and long-horizon work. Adaptive thinking is always on. It requires 30-day data retention unless Anthropic expressly authorizes an exception. |
+| Claude Opus 5.6 | `claude-opus-5-6` | $4 input / $20 output | Lower-cost current Claude candidate for long-running knowledge work. Adaptive thinking is always on, with effort control. It also requires 30-day retention unless the organization is eligible for an approved exception. |
 | GPT-6.3 Astra | `gpt-6.3-astra` | $8 input / $40 output | Freeze reasoning effort and endpoint. The provider documents separate cached-input, cache-write, batch, and long-context rates, so the run must avoid accidental tier changes or record them explicitly. |
 | Claude Sonnet 5.6, optional cost control | `claude-sonnet-5-6` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
 | GPT-6.2 Sol, optional cost control | `gpt-6.2-sol` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
 
-Prices and model availability can change. Recheck the live provider pages immediately before any
-future budget freeze. The Opus 5.6 documentation also states a 30-day data-retention requirement
-unless the organization is eligible for zero data retention. OpenAI's API documentation describes
-up to 30-day default abuse-monitoring retention and says zero-retention controls require approval.
-Those documented defaults are not evidence of this project's account settings or eligibility.
+The shortest strong cross-provider pilot is one current specialist from each provider, Claude
+Fable 5.2 and GPT-6.3 Astra. Claude Opus 5.6 is a useful lower-cost within-provider comparison if
+the design needs to separate provider from model-version differences. Do not add all five
+candidates to the first calibration. Keep the local MLX arms separate and compare hosted
+models through the same frozen synthetic request set, evaluator, denominator, and disclosed
+provider-specific budgets.
+
+Prices, model availability, and retention settings can change. Recheck the live provider pages
+immediately before any future budget freeze. Anthropic classifies Fable 5.2 and Opus 5.6 as
+Covered Models requiring 30-day retention unless the organization qualifies for an approved
+exception. Fable 5.2 is unavailable under legacy zero data retention without express
+authorization. OpenAI documents up to 30-day default abuse-monitoring retention and says
+zero-retention controls require approval. These public rules do not establish this project's
+account settings, entitlement, or eligibility. No provider call is authorized by this shortlist.
 
 The next hosted step, if separately authorized, is a no-protected-data synthetic calibration. Before
 even that request, verify the project account, endpoint entitlement, billing state, spend cap, current
@@ -188,9 +198,10 @@ renaming the receipt or by adding more models.
 
 ## Provider references checked 2026-12-23 Asia/Shanghai (2026-12-22 UTC)
 
+- Anthropic, [Claude Fable 5.2 model card and API specification](https://platform.claude.com/docs/en/models/fable-5-2/overview), including model ID, standard price, adaptive-thinking behavior, and retention requirement.
 - Anthropic, [Claude Opus 5.6 model card and API specification](https://platform.claude.com/docs/en/models/opus-5-6/overview), including model ID, release date, adaptive-thinking behavior, price, and retention requirement.
 - Anthropic, [Claude Sonnet 5.6 model card](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), for the optional same-provider cost control.
-- Anthropic, [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), for provider retention conditions.
+- Anthropic, [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), for Covered Model retention conditions and exceptions.
 - OpenAI, [GPT-6.3 Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra), including model ID, standard price, reasoning-effort options, and rate-tier notes.
 - OpenAI, [GPT-6.2 Sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), for the optional same-provider cost control.
 - OpenAI, [API data controls](https://developers.openai.com/api/docs/guides/your-data), for default abuse-monitoring retention and approval-gated retention controls.

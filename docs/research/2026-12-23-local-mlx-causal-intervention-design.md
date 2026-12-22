@@ -143,6 +143,17 @@ Each planned source, destination, intervention, and control row records the foll
 
 Retain only the activation positions and components required by the frozen intervention. If raw activation tensors are retained, store them in a separate local artifact with a manifest digest and explicit dtype. The summary receipt still binds the tensor artifact without copying large tensors into every row.
 
+The default retention policy is summary-first. Preserve rendered prompts, token IDs, model and
+runtime identities, answer/foil logits, generated text, evaluator results, activation shape and
+dtype, and self-excluding activation-content digests in the portable receipt. Keep raw activation
+arrays only for a predeclared subset needed to audit an intervention or rerun a representation
+analysis, in a separate local artifact with explicit tensor layout, dtype, serialization format,
+and access controls. Do not retain hidden chain-of-thought, provider-private traces, or arbitrary
+full-model dumps. A raw tensor archive is an audit aid, not a scientific result by itself. Any
+inspection of query strings, attention maps, logits, or token ranks must be timestamped as a
+discovery diagnostic and excluded from confirmation selection unless the field was frozen in the
+protocol.
+
 ## Claim boundary
 
 A successful held-out intervention can support a narrow causal statement about how a specified internal activation exchange affects answer preference on the frozen synthetic task and pinned checkpoint. It does not identify a complete circuit. A high-level variable interpretation requires an explicit causal model and alignment, followed by intervention agreement on combinations not used to propose that alignment.
