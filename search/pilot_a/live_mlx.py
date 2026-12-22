@@ -297,7 +297,7 @@ def run_development_canary(
     method_id: str,
     output_dir: Path,
     created_at: str,
-    canary_runner: Callable[..., dict[str, Any]] = run_canary,
+    canary_runner: Callable[..., Any] = run_canary,
 ) -> LiveBindingReceipt | LiveBindingFailureReceipt:
     """Run and bind one development target without widening the canary policy."""
     target = next((item for item in manifest.targets if item.target_id == target_id), None)
