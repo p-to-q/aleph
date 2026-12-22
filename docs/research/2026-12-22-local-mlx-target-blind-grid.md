@@ -26,9 +26,12 @@ result, a model ranking, or a scientific denominator. Every receipt declares
 ## Observed runtime outcome
 
 All six checkpoints loaded and completed all 48 rows. There were 288 completed
-rows and zero runtime failures in this control. The model-specific mean target
-NLL summaries are diagnostic only because tokenization and chat templates differ
-across model families. They must not be read as cross-model performance scores.
+rows and zero runtime failures in this control. No generated output exactly
+matched its target in any of the six 48-row grids. That zero-match observation is
+a property of this fixed generic-prompt synthetic control only. The
+model-specific mean target NLL summaries are diagnostic only because tokenization
+and chat templates differ across model families. They must not be read as
+cross-model performance scores or hidden-target failure rates.
 
 | checkpoint | weight bytes | completed rows | mean target NLL |
 | --- | ---: | ---: | ---: |
