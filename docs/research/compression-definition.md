@@ -5,6 +5,13 @@ shortest-found upper bounds. It does not estimate strict Kolmogorov complexity.
 
 For a fixed model `theta`, decoding strategy `d`, metric `m`, target output `y`, and allowed distortion `epsilon`:
 
+Unless a study declares another unit, `|p|` is the number of coordinate tokens under the pinned
+tokenizer. Formal cross-interface comparisons may use the separately defined typed prefix-code
+cost `C_{tau,iota}(p)` in the research program, but must name that cost explicitly. Fixed system
+and chat-template tokens are part of the interface and are reported separately; a study may include
+them in a separately named rendered-prompt length. Character and UTF-8 byte counts are distinct
+measurements. Every reported length binds the tokenizer and prompt serialization used to compute it.
+
 ```text
 rho(p; y, epsilon) =
   Pr_{Z ~ M_{theta,d}(. | p)}[m(Z, y) >= 1 - epsilon]
@@ -23,6 +30,11 @@ L_hat_{A,B,omega}(y; epsilon, beta) = min |p|
   over prompts actually observed by that run
   whose protected confirmation supports rho(p; y, epsilon) >= 1 - beta
 ```
+
+Set `L_hat = infinity` when no observed candidate passes the predeclared
+confirmation rule. A protected-confirmed candidate is an upper bound on `L*`
+only on the simultaneous-coverage event; finite-sample confirmation can
+otherwise produce a false-positive certification.
 
 The search budget belongs to `L_hat`, not `L*`. An exact checker establishes feasibility directly.
 Otherwise, conditional on the declared simultaneous-coverage event, a protected-confirmed candidate
