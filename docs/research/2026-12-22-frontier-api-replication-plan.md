@@ -8,63 +8,6 @@ mechanism pre-experiment. It keeps the local white-box track and the hosted blac
 separate access tiers. A hosted run may supply external-validity evidence only after its receipts,
 budget, evaluator, and confirmation gates pass.
 
-## Local pre-experiment update, 2026-12-23
-
-The bounded local model inventory and six-checkpoint synthetic pre-experiment are now complete for
-the recorded stores. The corrected local grid retained 288 target-prompt rows with no exact
-target-blind matches. The six-model paired probe completed 55 generation units and 104 evaluator
-pairs per checkpoint, with no runtime, evaluator, or diagnostic failures. Across 30 fixed
-model-by-prefix contrasts, 27 showed lower target NLL for at least seven of the same eight
-synthetic strings relative to the suffix-only prompt. No target-blind paired generation exactly
-matched its assigned string, while the target-visible copy arm matched 11 of 288 rows. This is
-finite synthetic description and mechanism-hypothesis evidence, not a benchmark result, a model
-ranking, or independent-family inference. Qwen3-1.7B also completed a 24-cell activation-interchange
-engineering screen over one arithmetic task family. Capture and no-op controls passed, while
-answer-margin changes were mixed and at most 0.25 in absolute value. The screen does not provide
-population evidence because it has no independent task families, permutation control, or held-out
-confirmation. The earlier repeatable single-pair `+0.375` result does not describe a stable
-direction across that finite screen. A separate Qwen3-1.7B teacher-forced query trace completed 48
-fixed prompt-target diagnostics, recording target token IDs, token-level NLL, first-token ranks, and
-top-five next-token log-probabilities. The target ranked first in one row. It excludes hidden
-activations and chain-of-thought and remains discovery-only diagnostic evidence. Exact identities
-and limitations are in
-[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
-The post hoc first-token-down/second-token-up pattern appears in all ten two-target-by-prefix cells
-for Qwen3-1.7B, but only one of ten for DeepSeek 1.5B 8-bit and none for Qwen3-4B or DeepSeek 1.5B
-4-bit. The two Llama tokenizers represent every target in this grid as one token, so those rows
-cannot test a second-position contrast. The observed pattern is checkpoint- and tokenizer-conditional
-and should not be presented as a local-model-wide mechanism.
-
-A later follow-up froze a separate 64-string, four-family tokenizer-conditioned target map and ran
-all six checkpoints against one reference query and five fixed prefixes. All 2,304 rows completed,
-with no generation or diagnostic failures, and the exact-match evaluator returned
-0/2,304 matches. Two-position target NLL and deterministic top-five token traces were retained for
-each row. The first-down/second-up direction occurred in 25 to 86 of 320 fixed target-by-prefix cells per
-checkpoint. It appeared in every checkpoint but at different frequencies, so these counts do not
-support a uniform model-level pattern. The generated strings were not
-lexically screened, so the set is not described as verified nonwords. The full receipt and limits
-are in
-[`2026-12-23-local-mlx-position-followup.md`](2026-12-23-local-mlx-position-followup.md). This
-adds token-level exploratory visibility but no hidden-state, causal, or compression-mechanism
-evidence.
-
-A separate six-checkpoint semantic-cue grid completed 144 synthetic rows. It produced five exact
-association matches among 48, 32/48 literal-copy matches, and 0/48 neutral matches. A Qwen-only
-visible-output replay reproduced the earlier raw-output digests for all 24 rows and showed why
-exact and semantic endpoints must remain separately specified: five nonmatching association
-outputs contain the target with additional formatting or explanation, while two stop before the
-target at the 16-token cap. This is post hoc diagnostic evidence, not a semantic score or
-independent replication. The local stage therefore has useful output- and logit-level hypotheses,
-but no supported mechanism, benchmark, or frontier-model comparison result.
-
-This local stage is a completed plumbing and descriptive pre-experiment. It does not satisfy the
-protected-cohort scientific gates and does not need to be enlarged by adding models to the current
-denominator. Any later open-model comparison should use frozen natural or legally cleared targets,
-independent family lineage, declared endpoints, a matched proposer/evaluator resource vector, and
-fresh confirmation. Hosted API models remain a separate access tier and may begin only with a
-synthetic-only calibration after account, retention, request logging, and spending limits have been
-checked and the request is specifically authorized.
-
 ## Decision
 
 Do not add a hosted model to the current local mechanism denominator. The six local MLX models
@@ -78,32 +21,24 @@ exercise the receipt path, failure mapping, usage accounting, retry handling, an
 independence before any protected target is submitted. The calibration is not a benchmark score and
 does not enter the scientific denominator.
 
-## Dated candidate shortlist
+## Hosted experimental roles
 
-The following are concrete provider-documentation examples checked on 2026-12-23 Asia/Shanghai
-(2026-12-22 UTC). They are
-shortlist entries only. They do not establish account access, quota, contractual eligibility, or
-authorization to make a paid call.
+The first replication question should treat the hosted model as the **target decoder**. The proposer
+and candidate-selection procedure stay frozen and local, and a separately implemented deterministic
+evaluator scores the frozen output. This isolates whether the target model changes behavior under the
+same candidate-generation policy. The hosted model must not both propose and uniquely judge its own
+candidate.
 
-| Candidate | Exact API model ID | Published standard text price per MTok | Design consequence |
-|---|---|---:|---|
-| Claude Opus 5.6 | `claude-opus-5-6` | $4 input / $20 output | Adaptive thinking is always on, with effort control. Treat reported usage and hidden reasoning behavior as provider-specific and do not equate it with local MLX forward passes. |
-| GPT-6.3 Astra | `gpt-6.3-astra` | $8 input / $40 output | Freeze reasoning effort and endpoint. The provider documents separate cached-input, cache-write, batch, and long-context rates, so the run must avoid accidental tier changes or record them explicitly. |
-| Claude Sonnet 5.6, optional cost control | `claude-sonnet-5-6` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
-| GPT-6.2 Sol, optional cost control | `gpt-6.2-sol` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
+A hosted proposer is a separate experiment. It may be compared with a frozen local proposer only when
+candidate access, target visibility, evaluator visibility, and per-target proposal and confirmation
+budgets are recorded independently. Results from proposer and target-decoder roles must not be pooled
+into one model score. A provider model used as evaluator is a third role and requires an independent
+reference evaluator plus its own agreement study.
 
-Prices and model availability can change. Recheck the live provider pages immediately before any
-future budget freeze. The Opus 5.6 documentation also states a 30-day data-retention requirement
-unless the organization is eligible for zero data retention. OpenAI's API documentation describes
-up to 30-day default abuse-monitoring retention and says zero-retention controls require approval.
-Those documented defaults are not evidence of this project's account settings or eligibility.
-
-The next hosted step, if separately authorized, is a no-protected-data synthetic calibration. Before
-even that request, verify the project account, endpoint entitlement, billing state, spend cap, current
-price schedule, retention settings, and request logging in the provider console. Do not enable
-billing or send a paid request from this plan. Protected or natural payloads remain barred from
-provider transfer until legal rights, provider-specific retention, account controls, and an explicit
-protected-data release protocol are independently cleared.
+The intended primary black-box endpoint is the failure-inclusive exact-evaluator outcome for a
+candidate frozen before a fresh confirmation request. Prompt-token length, provider-reported usage,
+latency, refusals, and stop state are separate secondary measurements. Hidden reasoning or provider
+internal token counts are not observable unless returned in the request receipt.
 
 ## Access-tier contract
 
@@ -123,6 +58,11 @@ resolution cannot silently rewrite a historical receipt. If the provider does no
 revision, the receipt records the exact model identifier, request timestamp, endpoint, and provider
 response metadata, and the arm is conditional on that provider state.
 
+The exact Opus or GPT model identifiers available to the account, their immutable revision support,
+current price, quota, and endpoint limits remain unverified. Resolve these from the provider's current
+official account surface immediately before a planned run. Record both the requested and returned
+model identifiers. A friendly product label alone does not pin a model revision.
+
 ## Matched budget
 
 A single request count is not a matched compute measure. Use the existing access-tier budget vector
@@ -140,17 +80,34 @@ an explicit proposer allowance. A local logits arm and a hosted black-box arm ar
 tradeoffs unless a declared token-equivalent mapping is frozen before comparison. Unknown compute or
 provider-side caching stays `unknown`, not an imputed FLOPs value.
 
+The per-cell cap also fixes maximum requests, retries, input and output tokens, wall time, and a cost
+ceiling when billing is available. Cached, reasoning, image, or other provider-specific token fields
+are retained separately. When two providers expose different usage definitions, report the fields
+side by side and label the arms incomparable on that dimension. Do not translate local MLX forward
+passes or memory use into hosted tokens.
+
 ## Receipt requirements
 
-Every request gets a request identity and an immutable receipt containing:
+Every request gets a logical-cell identity and an immutable receipt for each physical attempt. Keep
+the logical cell distinct from the transport attempts that may have been needed to resolve it. Each
+attempt receipt contains:
 
-1. target, prompt, candidate, evaluator and phase digests
-2. model and provider identity, request parameters, seed and output cap
-3. request/response status, stop reason, retry count, timeout or refusal state
-4. raw returned text, normalized text used by the evaluator, token usage as returned by the provider,
-   latency, and billed usage when available
-5. failure-inclusive terminal state and the reason a row was excluded from any later selection
-6. a self-excluding canonical digest plus a raw-file digest
+1. Logical-cell and physical-attempt IDs
+2. Target, prompt, candidate, evaluator, phase, and exact serialized request-body digests
+3. Model and provider identity, provider API version, request parameters, seed, and output cap
+4. Provider request/response IDs, request timestamp, HTTP or transport status, returned model ID,
+   finish reason, refusal state, timeout phase, and partial-response state
+5. Raw returned text or a protected-store reference, normalized evaluator input, every usage field
+   returned by the provider, latency, and billed usage when available
+6. Retry policy and attempt number, with idempotency-key digest when supported
+7. Failure-inclusive terminal state and the reason a row was excluded from any later selection
+8. A self-excluding canonical digest plus a raw-file digest
+
+Every retry is a new physical-attempt receipt and is charged to the declared budget. Disable
+transparent SDK retries where possible. If the client times out after sending a request and cannot
+establish whether the provider executed it, mark the attempt and logical cell `indeterminate`, keep
+usage and cost unknown, and do not silently retry it as a zero-cost failure. A retry after an
+indeterminate attempt needs a predeclared idempotency policy and remains a distinct attempt.
 
 The run manifest binds the full target map, evaluator identity, budget declaration, split, seed map,
 and model identity. A verifier must replay all digest and denominator checks without contacting the
@@ -171,6 +128,24 @@ by the local probe, while keeping provider-specific fields visible. The calibrat
 
 A calibration may identify plumbing defects or mechanism hypotheses. It cannot establish model
 ranking, cross-model transfer, population reliability, or a protected-study result.
+
+## Staged execution gates
+
+| Gate | Work | Exit condition |
+| --- | --- | --- |
+| G0, offline adapter | Use a fake provider to exercise success, refusal, rate limit, server error, timeout before send, timeout after send, partial response, missing usage, duplicate callback, and explicit retry paths. | All physical attempts, logical-cell terminal states, budgets, and receipts replay without a provider call or bill. |
+| G1, connectivity calibration | Make a small, bounded set of synthetic requests for each selected exact model ID. | Serialization, returned model ID, request IDs, usage fields, output caps, and receipt replay are verified. These rows are plumbing only. |
+| G2, synthetic grid | Freeze the shared 8-target × 6-prefix synthetic grid, evaluator, prompts, output cap, and a predeclared replicate count for each model. Record seed support or the absence of a seed. | Full failure-inclusive grid and attempt receipts replay. Results remain outside scientific denominators and are not promoted as a leaderboard. |
+| G3, protected confirmation | Use rights-cleared payloads, source/template-family IDs, independent evaluator receipts, separate discovery and confirmation namespaces, and the frozen primary analysis. | Rights, contamination, family clustering, budget, power, fresh confirmation, and blinded validity gates all pass. Otherwise stop before protected requests. |
+
+Do not begin G1 until the offline adapter passes. Do not begin G2 until the exact model identity and
+cost ceiling have been verified. G3 is not currently authorized by the existence of this plan.
+
+Before any paid hosted request, estimate the maximum calls, output cap, retry exposure, and cost from
+the provider's current pricing and account quota. Set a hard cost ceiling and stop at it. No API call,
+quota-consuming request, or protected-payload transfer is part of this planning change. Protected
+content remains local until rights, privacy, retention, and provider-use conditions have been checked
+and the specific external transfer has been authorized.
 
 ## Promotion to protected cohort
 
@@ -210,21 +185,14 @@ renaming the receipt or by adding more models.
 
 1. Freeze the local exploratory analysis and its synthetic-only boundary.
 2. Implement and test the hosted receipt adapter against a fake provider before using a paid endpoint.
-3. Run one small synthetic calibration for each selected hosted model and preserve all failures.
-4. Independently review the evaluator, budget manifest, and request receipts.
-5. Acquire and freeze protected payload rights, lineage, contamination, and family map.
-6. Run the preregistered matched-budget discovery and fresh confirmation study.
-7. Report local mechanism diagnostics, hosted black-box replication, and protected confirmation as
+3. Verify exact provider model identifiers, endpoint behavior, current price, quotas, and a hard cost
+   ceiling before a bounded synthetic request.
+4. Run G1 and then G2 separately for each selected model, preserving all failures and attempts.
+5. Independently review the evaluator, budget manifest, and request receipts.
+6. Acquire and freeze protected payload rights, lineage, contamination, and family map.
+7. Run the preregistered matched-budget discovery and fresh confirmation study only after G3 gates pass.
+8. Report local mechanism diagnostics, hosted black-box replication, and protected confirmation as
    separate result families.
-
-## Provider references checked 2026-12-23 Asia/Shanghai (2026-12-22 UTC)
-
-- Anthropic, [Claude Opus 5.6 model card and API specification](https://platform.claude.com/docs/en/models/opus-5-6/overview), including model ID, release date, adaptive-thinking behavior, price, and retention requirement.
-- Anthropic, [Claude Sonnet 5.6 model card](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), for the optional same-provider cost control.
-- Anthropic, [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), for provider retention conditions.
-- OpenAI, [GPT-6.3 Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra), including model ID, standard price, reasoning-effort options, and rate-tier notes.
-- OpenAI, [GPT-6.2 Sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), for the optional same-provider cost control.
-- OpenAI, [API data controls](https://developers.openai.com/api/docs/guides/your-data), for default abuse-monitoring retention and approval-gated retention controls.
 
 The provisional working title can remain result-contingent. This plan does not create a benchmark
 claim, a model ranking, or a population reliability claim.
