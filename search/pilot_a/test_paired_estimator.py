@@ -11,17 +11,24 @@ from search.pilot_a.test_block_analysis import ARCHIVE_DIGEST, MANIFEST_DIGEST, 
 
 
 class PairedEstimatorTests(unittest.TestCase):
-    def _coverage(self, *, complete=True, manifest_digest=MANIFEST_DIGEST, archive_digest=ARCHIVE_DIGEST):
+    def _coverage(
+        self,
+        *,
+        complete=True,
+        expected_records=12,
+        manifest_digest=MANIFEST_DIGEST,
+        archive_digest=ARCHIVE_DIGEST,
+    ):
         return ArchiveCoverageResult(
             manifest_digest=manifest_digest,
             archive_digest=archive_digest,
             coverage_digest=MANIFEST_DIGEST,
             split="development",
-            expected_records=12,
-            observed_records=12 if complete else 11,
+            expected_records=expected_records,
+            observed_records=expected_records if complete else expected_records - 1,
             missing_keys=() if complete else (("method-a", "block-6", "seed-1"),),
             extra_keys=(),
-            by_status={status: (12 if status == "completed" else 0) for status in RUN_STATUSES},
+            by_status={status: (expected_records if status == "completed" else 0) for status in RUN_STATUSES},
         )
 
     def _six_blocks(self, differences):
@@ -53,6 +60,12 @@ class PairedEstimatorTests(unittest.TestCase):
         artifact = self._six_blocks((0.0,) * 6)
         with self.assertRaisesRegex(PairedEstimatorError, "must be complete"):
             estimate_paired_blocks(artifact, self._coverage(complete=False), independent_units_attested=True)
+        with self.assertRaisesRegex(PairedEstimatorError, "two records per paired block"):
+            estimate_paired_blocks(
+                self._six_blocks((0.0,) * 5),
+                self._coverage(),
+                independent_units_attested=True,
+            )
         with self.assertRaisesRegex(PairedEstimatorError, "archive digest"):
             estimate_paired_blocks(
                 artifact,
@@ -80,11 +93,15 @@ class PairedEstimatorTests(unittest.TestCase):
 
     def test_independence_and_sample_size_limit_are_explicit(self):
         artifact = _artifact(*(_pair(block_id=f"b-{i}") for i in range(5)))
-        assumption_result = estimate_paired_blocks(artifact, self._coverage(), independent_units_attested=False)
+        assumption_result = estimate_paired_blocks(
+            artifact, self._coverage(expected_records=10), independent_units_attested=False
+        )
         self.assertEqual(assumption_result.state, "inconclusive")
         self.assertEqual(assumption_result.reason, "independence_assumption_not_attested")
 
-        small_sample = estimate_paired_blocks(artifact, self._coverage(), independent_units_attested=True)
+        small_sample = estimate_paired_blocks(
+            artifact, self._coverage(expected_records=10), independent_units_attested=True
+        )
         self.assertEqual(small_sample.state, "inconclusive")
         self.assertAlmostEqual(small_sample.paired_effect, 0.2)
         self.assertIsNone(small_sample.interval)

@@ -139,6 +139,10 @@ def estimate_paired_blocks(
         raise PairedEstimatorError("coverage manifest digest does not bind block analysis")
     if coverage.archive_digest != artifact.archive_digest:
         raise PairedEstimatorError("coverage archive digest does not bind block analysis")
+    if coverage.expected_records != 2 * len(artifact.pairs):
+        raise PairedEstimatorError(
+            "complete archive coverage record count must equal two records per paired block"
+        )
     if artifact.uncertainty_method != SUPPORTED_UNCERTAINTY_METHOD:
         raise PairedEstimatorError(f"unsupported uncertainty method {artifact.uncertainty_method!r}")
     if not isinstance(independent_units_attested, bool):
