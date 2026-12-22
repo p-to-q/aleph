@@ -33,4 +33,10 @@ A one-target smoke is sufficient to validate plumbing, not to support a scientif
 
 The complete batch needs the frozen 16/8/16 target layout, exact private material for every required split, source-group/member-role layout and contamination evidence, all declared methods and matched budgets, separate discovery candidate freeze, untouched confirmation and held-out material, fixed confirmation sample-set digest, per-run randomness identity, evaluator protocol and receipts, renderer visibility mapping, failure-inclusive archive records for every method-target-seed cell, and replay plus manifest/target-material digest bindings. Discovery may inspect only its allowed split. Confirmation must use a fresh precommitted sample set. Held-out material must remain inaccessible until its registered evaluation phase.
 
+## Review-head status (2026-12-22)
+
+The isolated review head `9b29886` includes `b06fbdb` and adds a fail-closed paired-block estimator. It accepts a block-analysis artifact only with complete archive coverage, matching manifest and archive digests, exactly two archive records per declared paired block, and an explicit independent-unit attestation. Its median paired difference and exact sign interval are protocol outputs. They do not supply a scientific denominator or result, and the estimator is not itself a paper-level scientific contribution.
+
+Archive-aware row validation and receipt binding remain required before an analysis artifact can be treated as admissible input. The repository still lacks the legal private target payloads and evaluator predicates needed for a real-data run. Public synthetic fixtures remain readiness-only, so this integration does not satisfy the Pilot-A advance conditions or establish benchmark readiness. It does not change the manuscript's proposed contribution framing or its existing experiment gates.
+
 Until these inputs exist and the promotion gate returns `eligible=true`, Aleph must report the run as blocked or readiness-only. In particular, the public synthetic fixture cannot be converted into a benchmark score by adding a receipt or by relabelling its denominator.
