@@ -228,3 +228,15 @@ __all__ += [
     "check_archive_coverage",
     "validate_archive_coverage",
 ]
+
+from .archive_writer import (
+    ARCHIVE_WRITER_SCHEMA,
+    ArchiveWriterError,
+    ScientificArchiveWriter,
+)
+
+__all__ += [
+    "ARCHIVE_WRITER_SCHEMA",
+    "ArchiveWriterError",
+    "ScientificArchiveWriter",
+]
