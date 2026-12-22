@@ -231,6 +231,35 @@ __all__ += [
     "validate_archive_coverage",
 ]
 
+from .protected_store import (
+    ACCESS_STATUSES,
+    PHASES,
+    STORE_SPLITS,
+    PHASE_RELEASE_SCHEMA,
+    PRIVATE_STORE_SCHEMA,
+    SELECTION_FREEZE_SCHEMA,
+    STORE_ACCESS_SCHEMA,
+    ProtectedStoreError,
+    PrivateStoreManifest,
+    SelectionFreeze,
+    StoreAccessReceipt,
+    PhaseRelease,
+    private_store_from_canonical,
+    selection_freeze_from_canonical,
+    store_access_from_canonical,
+    phase_release_from_canonical,
+    validate_phase_access,
+)
+
+__all__ += [
+    "ACCESS_STATUSES", "PHASES", "STORE_SPLITS", "PHASE_RELEASE_SCHEMA",
+    "PRIVATE_STORE_SCHEMA", "SELECTION_FREEZE_SCHEMA", "STORE_ACCESS_SCHEMA",
+    "ProtectedStoreError", "PrivateStoreManifest", "SelectionFreeze",
+    "StoreAccessReceipt", "PhaseRelease", "private_store_from_canonical",
+    "selection_freeze_from_canonical", "store_access_from_canonical",
+    "phase_release_from_canonical", "validate_phase_access",
+]
+
 from .archive_writer import (
     ARCHIVE_WRITER_SCHEMA,
     ArchiveWriterError,

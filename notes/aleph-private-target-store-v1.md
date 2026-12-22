@@ -135,17 +135,23 @@ The loader or promotion gate must reject a run when any of these checks fail.
 ## Current implementation gaps
 
 The existing `target_material.py` validates record shape, split coverage, target
-digests, and material digests, but it has no store manifest, access receipt, or
-phase-release enforcement. Historical `PilotManifest/0.1.0` records bind only
+digests, and material digests. `search/pilot_a/protected_store.py` now adds
+strict append-only parsers for the private-store manifest, selection-freeze,
+store-access receipt, and phase-release declaration. Store `split=development`
+maps to access `phase=discovery`, while `confirmation` and `held_out` retain
+their names. The validator requires v2 manifest target-set identity, exact
+store/bundle bindings, a granted access receipt, and freeze/release identities
+for confirmation and held-out reads. Historical `PilotManifest/0.1.0` records bind only
 `targetSetId` and remain replayable without modification. New scientific runs
 should use `PilotManifest/0.2.0`, which requires an explicit top-level
 `targetSetDigest` copied from the independent target-set artifact. The parser
 never infers this digest from the manifest's target rows, and a 0.1 record must
 not be upgraded in place because that would change its canonical digest and
 invalidate historical receipts. The promotion gate accepts digest-bearing
-mappings for private material and freeze artifacts, but it does not yet enforce
-the store/access sequence above. These are the minimum code slices before a
-real fresh-confirmation run can be called protected.
+mappings for private material and freeze artifacts. The new validator does not
+load payloads or execute predicates, and it does not itself create a scientific
+denominator. These are the minimum code slices before a real fresh-confirmation
+run can be called protected.
 
 The current Stage-1 run remains useful as a model-free development calibration.
 It does not satisfy this store contract, establish a protected denominator, or
