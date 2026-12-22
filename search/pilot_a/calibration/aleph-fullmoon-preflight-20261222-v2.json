@@ -1,0 +1,226 @@
+{
+  "schema": "aleph-fullmoon-model-preflight/0.2.0",
+  "createdAt": "2026-12-22",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "models": [
+    {
+      "name": "Qwen3-4B-4bit",
+      "path": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Qwen3-4B-4bit",
+      "exists": true,
+      "files": [
+        {
+          "name": "added_tokens.json",
+          "bytes": 707
+        },
+        {
+          "name": "config.json",
+          "bytes": 937
+        },
+        {
+          "name": "merges.txt",
+          "bytes": 1671853
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 2263022529
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 63924
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 613
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 11422654
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 9706
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 2776833
+        }
+      ],
+      "totalBytes": 2278969756,
+      "loadStatus": "loaded",
+      "loadSeconds": 1.115,
+      "generationStatus": "completed",
+      "generationSeconds": 1.261,
+      "output": ", south, east, west, or center. The user will then ask a",
+      "tokenizerClass": "TokenizerWrapper",
+      "mlx": null,
+      "mlxLm": "0.31.3",
+      "generateSignature": "(model: mlx.nn.layers.base.Module, tokenizer: Union[transformers.tokenization_python.PythonBackend, mlx_lm.tokenizer_utils.TokenizerWrapper], prompt: Union[str, List[int]], verbose: bool = False, **kwargs) -> str"
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "path": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 885
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 999901724
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 51710
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 485
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 11422778
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 6764
+        }
+      ],
+      "totalBytes": 1011384346,
+      "loadStatus": "loaded",
+      "loadSeconds": 1.29,
+      "generationStatus": "completed",
+      "generationSeconds": 2.951,
+      "output": ", south, east, west, northeast, northwest, southeast, southwest, or",
+      "tokenizerClass": "TokenizerWrapper",
+      "mlx": null,
+      "mlxLm": "0.31.3",
+      "generateSignature": "(model: mlx.nn.layers.base.Module, tokenizer: Union[transformers.tokenization_python.PythonBackend, mlx_lm.tokenizer_utils.TokenizerWrapper], prompt: Union[str, List[int]], verbose: bool = False, **kwargs) -> str"
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "path": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 885
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 1888373967
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 51711
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 485
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 11422778
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 6764
+        }
+      ],
+      "totalBytes": 1899856590,
+      "loadStatus": "loaded",
+      "loadSeconds": 1.501,
+      "generationStatus": "completed",
+      "generationSeconds": 1.061,
+      "output": ", south, east, west, or none of the options.\n<think>\nOkay",
+      "tokenizerClass": "TokenizerWrapper",
+      "mlx": null,
+      "mlxLm": "0.31.3",
+      "generateSignature": "(model: mlx.nn.layers.base.Module, tokenizer: Union[transformers.tokenization_python.PythonBackend, mlx_lm.tokenizer_utils.TokenizerWrapper], prompt: Union[str, List[int]], verbose: bool = False, **kwargs) -> str"
+    },
+    {
+      "name": "Llama-3.2-3B-Instruct-4bit",
+      "path": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 1122
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 1807496278
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 45720
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 296
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 17209920
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 54558
+        }
+      ],
+      "totalBytes": 1824807894,
+      "loadStatus": "loaded",
+      "loadSeconds": 2.649,
+      "generationStatus": "completed",
+      "generationSeconds": 1.457,
+      "output": "The answer is: north\nThe answer is: north\nThe answer is",
+      "tokenizerClass": "TokenizerWrapper",
+      "mlx": null,
+      "mlxLm": "0.31.3",
+      "generateSignature": "(model: mlx.nn.layers.base.Module, tokenizer: Union[transformers.tokenization_python.PythonBackend, mlx_lm.tokenizer_utils.TokenizerWrapper], prompt: Union[str, List[int]], verbose: bool = False, **kwargs) -> str"
+    },
+    {
+      "name": "Llama-3.2-1B-Instruct-4bit",
+      "path": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 1121
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 695283921
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 26159
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 296
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 17209920
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 54558
+        }
+      ],
+      "totalBytes": 712575975,
+      "loadStatus": "loaded",
+      "loadSeconds": 1.41,
+      "generationStatus": "completed",
+      "generationSeconds": 0.447,
+      "output": "It seems like you're trying to get me to respond with a word that",
+      "tokenizerClass": "TokenizerWrapper",
+      "mlx": null,
+      "mlxLm": "0.31.3",
+      "generateSignature": "(model: mlx.nn.layers.base.Module, tokenizer: Union[transformers.tokenization_python.PythonBackend, mlx_lm.tokenizer_utils.TokenizerWrapper], prompt: Union[str, List[int]], verbose: bool = False, **kwargs) -> str"
+    }
+  ],
+  "artifactSha256": "sha256:5a694f3a55ac5a0ebf4711c78fb2bbbc8e58edd11d730ec99d01da52817ebf76"
+}
