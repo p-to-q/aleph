@@ -23,7 +23,11 @@ engineering screen over one arithmetic task family. Capture and no-op controls p
 answer-margin changes were mixed and at most 0.25 in absolute value. The screen does not provide
 population evidence because it has no independent task families, permutation control, or held-out
 confirmation. The earlier repeatable single-pair `+0.375` result does not describe a stable
-direction across that finite screen. Exact identities and limitations are in
+direction across that finite screen. A separate Qwen3-1.7B teacher-forced query trace completed 48
+fixed prompt-target diagnostics, recording target token IDs, token-level NLL, first-token ranks, and
+top-five next-token log-probabilities. The target ranked first in one row. It excludes hidden
+activations and chain-of-thought and remains discovery-only diagnostic evidence. Exact identities
+and limitations are in
 [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
 
 This local stage is a completed plumbing and descriptive pre-experiment. It does not satisfy the
