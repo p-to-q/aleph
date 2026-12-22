@@ -22,7 +22,7 @@ from .archive_coverage import (
     archive_coverage_from_canonical,
     validate_archive_coverage,
 )
-from .manifest import PilotManifest, PilotManifestError, manifest_from_canonical
+from .manifest import MANIFEST_SCHEMA_V2, PilotManifest, PilotManifestError, manifest_from_canonical
 from .paired import PairedArchive, PairedArchiveError, paired_archive_from_canonical
 from .structured_feasibility import StructuredFeasibilityError, structured_feasibility_from_canonical
 
@@ -247,6 +247,27 @@ def check_scientific_promotion_gate(
                         "bundle is explicitly excluded from the scientific denominator",
                     )
                 _block(blocks, "invalid_bundle", "bundle", str(exc))
+
+    # A scientific bundle must use the manifest schema that carries the
+    # independent target-set identity.  Historical 0.1 manifests remain
+    # replayable, but they cannot open a new scientific denominator because a
+    # targetSetId alone is not an integrity binding.
+    if scientific_bundle and manifest is not None:
+        if manifest.schema_version != MANIFEST_SCHEMA_V2:
+            _block(
+                blocks,
+                "digest_binding_missing",
+                "manifest.targetSetDigest",
+                "scientific promotion requires manifest schema 0.2.0 with targetSetDigest",
+            )
+        elif isinstance(evidence.bundle, Mapping) and _required_digest(evidence.bundle, "targetSetDigest"):
+            if manifest.target_set_digest != evidence.bundle["targetSetDigest"]:
+                _block(
+                    blocks,
+                    "digest_binding_missing",
+                    "manifest.targetSetDigest",
+                    "manifest and scientific bundle bind different target-set digests",
+                )
 
     # Private target material must be explicit and digest-bound.  Public
     # feasibility payloads never satisfy this check by construction.

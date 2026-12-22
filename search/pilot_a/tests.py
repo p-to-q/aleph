@@ -4,6 +4,7 @@ from search.engine.canonical import digest
 from search.pilot_a.manifest import (
     BUDGET_SCHEMA,
     MANIFEST_SCHEMA,
+    MANIFEST_SCHEMA_V2,
     TARGET_SCHEMA,
     PilotManifestError,
     canonical_manifest,
@@ -97,6 +98,48 @@ class PilotManifestTests(unittest.TestCase):
         value = make_manifest()
         value["model"]["tokenizerDigest"] = "sha256:not-a-digest"
         with self.assertRaises(PilotManifestError):
+            manifest_from_canonical(value)
+
+    def test_v01_replay_does_not_gain_target_set_digest(self):
+        value = make_manifest()
+        parsed = manifest_from_canonical(value)
+        self.assertEqual(parsed.schema_version, MANIFEST_SCHEMA)
+        self.assertIsNone(parsed.target_set_digest)
+        self.assertNotIn("targetSetDigest", parsed.to_canonical())
+        self.assertEqual(parsed.to_canonical(), canonical_manifest(value))
+
+    def test_v02_requires_and_round_trips_target_set_digest(self):
+        value = make_manifest()
+        value["schema"] = MANIFEST_SCHEMA_V2
+        target_set_digest = digest({"targetSet": value["targetSetId"], "version": "v0"})
+        value["targetSetDigest"] = target_set_digest
+        parsed = manifest_from_canonical(value)
+        self.assertEqual(parsed.schema_version, MANIFEST_SCHEMA_V2)
+        self.assertEqual(parsed.target_set_digest, target_set_digest)
+        replayed = parsed.to_canonical()
+        self.assertEqual(replayed["schema"], MANIFEST_SCHEMA_V2)
+        self.assertEqual(replayed["targetSetDigest"], target_set_digest)
+        self.assertEqual(parsed.digest, manifest_from_canonical(replayed).digest)
+
+    def test_v02_rejects_missing_or_malformed_target_set_digest(self):
+        value = make_manifest()
+        value["schema"] = MANIFEST_SCHEMA_V2
+        with self.assertRaisesRegex(PilotManifestError, "targetSetDigest"):
+            manifest_from_canonical(value)
+        value["targetSetDigest"] = "sha256:not-a-digest"
+        with self.assertRaisesRegex(PilotManifestError, "targetSetDigest"):
+            manifest_from_canonical(value)
+
+    def test_v01_rejects_unexpected_target_set_digest(self):
+        value = make_manifest()
+        value["targetSetDigest"] = digest({"targetSet": "unexpected-v01-field"})
+        with self.assertRaisesRegex(PilotManifestError, "unknown field"):
+            manifest_from_canonical(value)
+
+    def test_rejects_unknown_manifest_schema(self):
+        value = make_manifest()
+        value["schema"] = "aleph-pilot-a-manifest/9.9.9"
+        with self.assertRaisesRegex(PilotManifestError, "manifest.schema"):
             manifest_from_canonical(value)
         value = make_manifest()
         value["methods"][0]["budget"]["proposalCalls"] = -1

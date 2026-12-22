@@ -13,7 +13,7 @@ from search.pilot_a.structured_renderer import (
     render_structured_prompt,
 )
 from search.pilot_a.tests import make_manifest
-from search.pilot_a.manifest import manifest_from_canonical
+from search.pilot_a.manifest import MANIFEST_SCHEMA_V2, manifest_from_canonical
 from search.pilot_a.paired import MethodFacade, PairedArchive
 
 
@@ -168,11 +168,29 @@ class ScientificPromotionGateTests(unittest.TestCase):
             "materialDigest": digest({"payload": "x"}),
             "evaluatorProtocolDigest": digest({"protocol": 1}),
         }
-        archive_obj, coverage = self.complete_development_archive_and_coverage()
+        scientific_manifest_value = dict(self.manifest_value)
+        scientific_manifest_value["schema"] = MANIFEST_SCHEMA_V2
+        scientific_manifest_value["targetSetDigest"] = bundle["targetSetDigest"]
+        scientific_manifest = manifest_from_canonical(scientific_manifest_value)
+        facade = MethodFacade(scientific_manifest, "aleph")
+        record = facade.record(
+            "dev-1",
+            "seed-1",
+            "blocked",
+            request_payload={"request": "fixture"},
+            failure_code="fixture_blocked",
+        )
+        archive_obj = PairedArchive.for_manifest(scientific_manifest).append(record)
+        coverage = ArchiveCoverageSpec.for_manifest(
+            scientific_manifest,
+            split="development",
+            method_ids=("aleph",),
+            seeds=("seed-1",),
+        )
         archive = archive_obj.to_canonical()
         replay = archive_obj.replay()
         evidence = PromotionGateInput(
-            manifest=self.manifest.to_canonical(),
+            manifest=scientific_manifest.to_canonical(),
             bundle=bundle,
             renderer=renderer,
             archive=archive,
@@ -244,7 +262,26 @@ class ScientificPromotionGateTests(unittest.TestCase):
         self.assertIn("archive_coverage_incomplete", {block.code for block in result.blocks})
 
     def test_blocked_only_archive_satisfies_declared_denominator(self):
-        archive, coverage = self.complete_development_archive_and_coverage()
+        target_set_digest = digest({"targets": "private"})
+        manifest_value = dict(self.manifest_value)
+        manifest_value["schema"] = MANIFEST_SCHEMA_V2
+        manifest_value["targetSetDigest"] = target_set_digest
+        scientific_manifest = manifest_from_canonical(manifest_value)
+        facade = MethodFacade(scientific_manifest, "aleph")
+        record = facade.record(
+            "dev-1",
+            "seed-1",
+            "blocked",
+            request_payload={"request": "fixture"},
+            failure_code="fixture_blocked",
+        )
+        archive = PairedArchive.for_manifest(scientific_manifest).append(record)
+        coverage = ArchiveCoverageSpec.for_manifest(
+            scientific_manifest,
+            split="development",
+            method_ids=("aleph",),
+            seeds=("seed-1",),
+        )
         self.assertEqual(archive.records[0].status, "blocked")
         self.assertTrue(
             check_scientific_promotion_gate(
@@ -269,9 +306,14 @@ class ScientificPromotionGateTests(unittest.TestCase):
             },
             "bundleDigest",
         )
+        manifest_value = dict(self.manifest_value)
+        manifest_value["schema"] = MANIFEST_SCHEMA_V2
+        manifest_value["targetSetDigest"] = bundle["targetSetDigest"]
+        scientific_manifest = manifest_from_canonical(manifest_value)
+        self.assertEqual(archive_obj.manifest_digest, scientific_manifest.digest)
         protocol_digest = digest({"protocol": 1})
         return PromotionGateInput(
-            manifest=self.manifest.to_canonical(),
+            manifest=scientific_manifest.to_canonical(),
             bundle=bundle,
             renderer={
                 "scientificUse": True,

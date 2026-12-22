@@ -8,6 +8,7 @@ share one digest-bound study identity.
 from .manifest import (
     BUDGET_SCHEMA,
     MANIFEST_SCHEMA,
+    MANIFEST_SCHEMA_V2,
     TARGET_SCHEMA,
     BudgetVector,
     Contamination,
@@ -34,6 +35,7 @@ from .statistics import (
 __all__ = [
     "BUDGET_SCHEMA",
     "MANIFEST_SCHEMA",
+    "MANIFEST_SCHEMA_V2",
     "TARGET_SCHEMA",
     "BudgetVector",
     "Contamination",

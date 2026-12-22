@@ -15,6 +15,7 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 MANIFEST_SCHEMA = "aleph-pilot-a-manifest/0.1.0"
+MANIFEST_SCHEMA_V2 = "aleph-pilot-a-manifest/0.2.0"
 TARGET_SCHEMA = "aleph-pilot-a-target/0.1.0"
 BUDGET_SCHEMA = "aleph-pilot-a-budget/0.1.0"
 
@@ -180,10 +181,24 @@ class PilotManifest:
     contamination_ledger_version: str
     targets: tuple[TargetSpec, ...]
     methods: tuple[MethodSpec, ...]
+    # ``schema_version`` keeps historical 0.1 manifests byte-for-byte
+    # replayable.  The target-set digest is an external artifact identity and
+    # is therefore only emitted by the explicit 0.2 schema.
+    schema_version: str = MANIFEST_SCHEMA
+    target_set_digest: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.schema_version not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V2):
+            raise PilotManifestError(f"manifest.schema: unsupported schema {self.schema_version!r}")
+        if self.schema_version == MANIFEST_SCHEMA_V2:
+            if self.target_set_digest is None or not is_digest(self.target_set_digest):
+                raise PilotManifestError("manifest.targetSetDigest: expected a sha256:<64 hex> digest")
+        elif self.target_set_digest is not None:
+            raise PilotManifestError("manifest.targetSetDigest is only valid for schema 0.2.0")
 
     def to_canonical(self) -> dict[str, Any]:
-        return {
-            "schema": MANIFEST_SCHEMA,
+        value = {
+            "schema": self.schema_version,
             "studyId": self.study_id,
             "version": self.version,
             "createdAt": self.created_at,
@@ -199,6 +214,9 @@ class PilotManifest:
             "targets": [target.to_canonical() for target in self.targets],
             "methods": [method.to_canonical() for method in self.methods],
         }
+        if self.schema_version == MANIFEST_SCHEMA_V2:
+            value["targetSetDigest"] = self.target_set_digest
+        return value
 
     @property
     def digest(self) -> str:
@@ -302,6 +320,11 @@ def _method_from_canonical(value: Any, position: int) -> MethodSpec:
 def manifest_from_canonical(value: Any) -> PilotManifest:
     """Strictly parse and validate a Pilot A declaration."""
     mapping = _mapping(value, "manifest")
+    schema = _string(mapping, "schema", "manifest")
+    if schema not in (MANIFEST_SCHEMA, MANIFEST_SCHEMA_V2):
+        raise PilotManifestError(
+            f"manifest.schema: expected one of {(MANIFEST_SCHEMA, MANIFEST_SCHEMA_V2)!r}"
+        )
     required = (
         "schema",
         "studyId",
@@ -314,9 +337,9 @@ def manifest_from_canonical(value: Any) -> PilotManifest:
         "targets",
         "methods",
     )
+    if schema == MANIFEST_SCHEMA_V2:
+        required = (*required, "targetSetDigest")
     _fields(mapping, required, "manifest")
-    if mapping["schema"] != MANIFEST_SCHEMA:
-        raise PilotManifestError(f"manifest.schema: expected {MANIFEST_SCHEMA!r}")
     model = _mapping(mapping["model"], "manifest.model")
     _fields(model, ("id", "revision", "tokenizerDigest", "runtimeDigest"), "manifest.model")
     targets_raw = _list(mapping, "targets", "manifest")
@@ -344,6 +367,8 @@ def manifest_from_canonical(value: Any) -> PilotManifest:
         contamination_ledger_version=_string(mapping, "contaminationLedgerVersion", "manifest"),
         targets=targets,
         methods=methods,
+        schema_version=schema,
+        target_set_digest=_digest(mapping, "targetSetDigest", "manifest") if schema == MANIFEST_SCHEMA_V2 else None,
     )
 
 
