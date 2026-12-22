@@ -372,3 +372,17 @@ __all__ += [
     "CONTROLLED_SYNTHETIC_RUN_SCHEMA", "CONTROLLED_SYNTHETIC_RECEIPT_SCHEMA",
     "build_evaluator_receipt", "build_seed_receipts", "run_controlled_study", "verify_run_replay",
 ]
+
+from .stage2_family_map import (
+    FAMILY_MAP_SCHEMA,
+    Stage2FamilyMapError,
+    FamilyMapMember,
+    Stage2FamilyMap,
+    build_stage2_family_map,
+    validate_stage2_family_map,
+)
+
+__all__ += [
+    "FAMILY_MAP_SCHEMA", "Stage2FamilyMapError", "FamilyMapMember",
+    "Stage2FamilyMap", "build_stage2_family_map", "validate_stage2_family_map",
+]

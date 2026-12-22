@@ -1,9 +1,11 @@
 """Fail-closed paired block estimator for archive-bound Pilot-A artifacts.
 
-The point estimate is the median paired difference. Uncertainty uses the
+Target/seed paired differences are first summarized within each Stage-2 family.
+The point estimate is the median family aggregate. Uncertainty uses the
 registered exact sign interval for the population median, with a fixed 95%
-confidence level. No result is emitted unless archive coverage is validated,
-all declared pairs are observed, and the caller attests to independent blocks.
+confidence level. No estimate is emitted unless archive coverage, the canonical
+family map, the exact target/seed grid, and the caller's independence
+attestation all pass.
 """
 
 from __future__ import annotations
@@ -29,14 +31,20 @@ from .block_analysis_bindings import (
 from .calibration_observations import ParsedCalibrationObservations
 from .manifest import PilotManifest
 from .paired import PairedArchive
+from .stage2_bundle import Stage2BundleManifest
+from .stage2_family_map import (
+    Stage2FamilyMap,
+    Stage2FamilyMapError,
+    validate_stage2_family_map,
+)
 
 ESTIMATOR_SCHEMA = "aleph-pilot-a-paired-estimator/0.1.0"
 SUPPORTED_UNCERTAINTY_METHOD = "paired-sign-interval-v1"
 CONFIDENCE_LEVEL = 0.95
 ASSUMPTION = (
-    "each declared target_block or tetrad is one independent family/seed unit; "
-    "paired differences are IID across units; repeated targets from one template family "
-    "must not be represented as separate units"
+    "paired target/seed differences are aggregated by the Stage-2 generator family; "
+    "family-level aggregates are the independent units and are assumed IID; "
+    "tetrads and repeated targets within one family are not independent units"
 )
 
 
@@ -77,6 +85,8 @@ class PairedEstimatorArtifact:
     manifest_digest: str
     archive_digest: str
     independent_unit: str
+    family_map_digest: str | None
+    independent_unit_count: int
     metric_id: str
     method_a: str
     method_b: str
@@ -105,6 +115,8 @@ class PairedEstimatorArtifact:
             "manifestDigest": self.manifest_digest,
             "archiveDigest": self.archive_digest,
             "independentUnit": self.independent_unit,
+            "familyMapDigest": self.family_map_digest,
+            "independentUnitCount": self.independent_unit_count,
             "metricId": self.metric_id,
             "methodA": self.method_a,
             "methodB": self.method_b,
@@ -140,18 +152,18 @@ def _estimate_paired_blocks_validated(
     coverage_spec: ArchiveCoverageSpec,
     *,
     independent_units_attested: bool = False,
+    family_unit_by_block: Mapping[str, str] | None = None,
+    family_map_digest: str | None = None,
 ) -> PairedEstimatorArtifact:
     """Compute an estimate from inputs already validated by the public entry point.
 
     `coverage_spec` must be the declaration validated into `coverage`. It
     may include additional methods, but must cover both compared methods and
     exactly one declared row per pair for each target/seed combination.
-    `independent_units_attested` is an explicit caller assertion that each
-    target_block or tetrad represents one independent family/seed unit, with
-    no repeated target rows from a template family counted separately. The
-    current schema has no family identifier or cluster aggregation, so callers
-    must resolve family membership upstream. False produces an inconclusive
-    receipt rather than an estimate.
+    When `family_unit_by_block` is provided, block differences are first
+    aggregated by Stage-2 family and the median family aggregate is estimated.
+    Family membership is bound by `family_map_digest`. Missing caller
+    attestation or missing family mapping produces an inconclusive receipt.
     """
     if not isinstance(artifact, BlockAnalysisArtifact):
         raise PairedEstimatorError("artifact must be a BlockAnalysisArtifact")
@@ -179,11 +191,27 @@ def _estimate_paired_blocks_validated(
         raise PairedEstimatorError(f"unsupported uncertainty method {artifact.uncertainty_method!r}")
     if not isinstance(independent_units_attested, bool):
         raise PairedEstimatorError("independent_units_attested must be a boolean")
+    if family_unit_by_block is not None:
+        if set(family_unit_by_block) != {pair.block_id for pair in artifact.pairs}:
+            raise PairedEstimatorError("family map must bind every analysis block exactly once")
+        if not family_map_digest:
+            raise PairedEstimatorError("family map digest is required for family-level inference")
+        if artifact.family_map_digest != family_map_digest:
+            raise PairedEstimatorError("analysis familyMapDigest does not bind supplied family map")
 
     all_pairs = artifact.pairs
-    included = tuple(pair for pair in all_pairs if pair.included)
-    numerator = len(included)
-    denominator = len(all_pairs)
+    pair_groups: dict[str, list[PairedOutcome]] = {}
+    if family_unit_by_block is None:
+        pair_groups = {pair.block_id: [pair] for pair in all_pairs}
+    else:
+        for pair in all_pairs:
+            pair_groups.setdefault(family_unit_by_block[pair.block_id], []).append(pair)
+    complete_groups = {
+        unit_id: pairs for unit_id, pairs in pair_groups.items()
+        if all(pair.included for pair in pairs)
+    }
+    numerator = len(complete_groups)
+    denominator = len(pair_groups)
     paired_coverage = numerator / denominator
     assumptions = (ASSUMPTION,)
     reason: str | None = None
@@ -192,13 +220,18 @@ def _estimate_paired_blocks_validated(
     interval: tuple[float, float] | None = None
     equivalence = "not_assessed"
 
-    if not independent_units_attested:
+    if family_unit_by_block is None:
+        state, reason = "inconclusive", "independent_family_identity_unavailable"
+    elif not independent_units_attested:
         state, reason = "inconclusive", "independence_assumption_not_attested"
     elif numerator != denominator:
         state, reason = "inconclusive", "failure_inclusive_paired_coverage_below_100_percent"
     else:
         sign = 1.0 if artifact.effect_sign == "a_minus_b" else -1.0
-        differences = tuple(sign * (pair.outcome_a - pair.outcome_b) for pair in included)  # type: ignore[operator]
+        differences = tuple(
+            _median(tuple(sign * (pair.outcome_a - pair.outcome_b) for pair in pairs))  # type: ignore[operator]
+            for pairs in complete_groups.values()
+        )
         effect = _median(differences)
         interval = _median_interval(differences)
         if interval is None:
@@ -214,7 +247,11 @@ def _estimate_paired_blocks_validated(
         analysis_digest=artifact.analysis_digest,
         manifest_digest=artifact.manifest_digest,
         archive_digest=artifact.archive_digest,
-        independent_unit=artifact.independent_unit,
+        independent_unit=(
+            "stage2_generator_family" if family_unit_by_block is not None else "stage2_generator_family_unresolved"
+        ),
+        family_map_digest=family_map_digest,
+        independent_unit_count=denominator if family_unit_by_block is not None else 0,
         metric_id=artifact.metric_id,
         method_a=artifact.method_a,
         method_b=artifact.method_b,
@@ -244,6 +281,8 @@ def estimate_paired_blocks(
     observations: ParsedCalibrationObservations | Mapping[str, Any],
     coverage_spec: ArchiveCoverageSpec,
     *,
+    stage2_bundle: Stage2BundleManifest | Mapping[str, Any] | None = None,
+    family_map: Stage2FamilyMap | Mapping[str, Any] | None = None,
     independent_units_attested: bool = False,
 ) -> PairedEstimatorArtifact:
     """Validate the full archive/provenance/coverage boundary, then estimate.
@@ -251,7 +290,9 @@ def estimate_paired_blocks(
     This is the public estimator entry point. It validates every analysis row
     against the supplied archive and observation sidecar, validates complete
     archive coverage against the manifest and exact coverage specification,
-    and confirms the compared pair grid covers every declared target/seed.
+    binds the Stage-2 family map digest into the analysis, and confirms the
+    compared pair grid covers every declared target/seed before family-level
+    aggregation.
     """
     if not isinstance(archive, PairedArchive):
         raise PairedEstimatorError("archive must be a PairedArchive")
@@ -288,11 +329,54 @@ def estimate_paired_blocks(
             "paired analysis rows must cover exactly the declared target/seed grid"
         )
 
+    if stage2_bundle is None or family_map is None:
+        raise PairedEstimatorError("validated Stage-2 family map is required for estimation")
+    try:
+        bound_family_map = validate_stage2_family_map(
+            family_map,
+            stage2_bundle,
+            split=coverage_spec.split,
+        )
+    except Stage2FamilyMapError as exc:
+        raise PairedEstimatorError(f"Stage-2 family-map validation failed: {exc}") from exc
+    bundle = stage2_bundle if isinstance(stage2_bundle, Stage2BundleManifest) else None
+    if bundle is None:
+        # The map validator already parsed canonical mappings, but preserve the
+        # exact object/digest check without accepting unparsed bundle fields.
+        from .stage2_bundle import stage2_bundle_from_canonical
+        bundle = stage2_bundle_from_canonical(dict(stage2_bundle))  # type: ignore[arg-type]
+    if manifest.target_set_digest != bundle.target_set_digest:
+        raise PairedEstimatorError("Stage-2 target-set digest does not bind supplied Pilot-A manifest")
+    manifest_targets = {target.target_id for target in manifest.targets if target.split == coverage_spec.split}
+    if manifest_targets != set(bound_family_map.target_ids):
+        raise PairedEstimatorError("Stage-2 family map targets do not match manifest split")
+    if set(coverage_spec.target_ids) != set(bound_family_map.target_ids):
+        raise PairedEstimatorError("coverage targetIds do not match Stage-2 family map")
+    if bound_artifact.family_map_digest != bound_family_map.digest:
+        raise PairedEstimatorError("analysis familyMapDigest does not bind supplied Stage-2 family map")
+
+    if not bound_family_map.has_independent_family_ids:
+        return _estimate_paired_blocks_validated(
+            bound_artifact,
+            coverage,
+            coverage_spec,
+            independent_units_attested=False,
+            family_map_digest=bound_family_map.digest,
+        )
+
+    family_by_target = bound_family_map.family_by_target
+    family_unit_by_block = {
+        pair.block_id: family_by_target[archive_by_id[pair.source_record_digest_a].target_id]
+        for pair in bound_artifact.pairs
+    }
+
     return _estimate_paired_blocks_validated(
         bound_artifact,
         coverage,
         coverage_spec,
         independent_units_attested=independent_units_attested,
+        family_unit_by_block=family_unit_by_block,
+        family_map_digest=bound_family_map.digest,
     )
 
 

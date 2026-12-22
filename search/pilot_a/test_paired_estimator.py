@@ -51,6 +51,7 @@ class PairedEstimatorTests(unittest.TestCase):
         method_ids=("method-a", "method-b"),
         independent_units_attested=True,
         archive_digest=ARCHIVE_DIGEST,
+        family_ids=None,
     ):
         coverage, coverage_spec = self._coverage(
             pair_count=len(artifact.pairs),
@@ -58,11 +59,18 @@ class PairedEstimatorTests(unittest.TestCase):
             method_ids=method_ids,
             archive_digest=archive_digest,
         )
+        family_unit_by_block = family_ids or {
+            pair.block_id: f"family-{index}" for index, pair in enumerate(artifact.pairs)
+        }
+        from search.engine.canonical import digest
+        artifact = replace(artifact, family_map_digest=digest(family_unit_by_block))
         return _estimate_paired_blocks_validated(
             artifact,
             coverage,
             coverage_spec,
             independent_units_attested=independent_units_attested,
+            family_unit_by_block=family_unit_by_block,
+            family_map_digest=artifact.family_map_digest,
         )
 
     def _six_blocks(self, differences):
@@ -81,6 +89,7 @@ class PairedEstimatorTests(unittest.TestCase):
         value = result.to_canonical()
         self.assertEqual(value["schema"], ESTIMATOR_SCHEMA)
         self.assertEqual(value["targetBlockCount"], 6)
+        self.assertEqual(value["independentUnitCount"], 6)
         self.assertEqual(value["pairedCoverage"], 1.0)
         self.assertAlmostEqual(value["pairedEffect"], 0.005)
         self.assertAlmostEqual(value["interval"][0], -0.02)
@@ -121,14 +130,44 @@ class PairedEstimatorTests(unittest.TestCase):
         self.assertEqual(assumption_result.state, "inconclusive")
         self.assertEqual(assumption_result.reason, "independence_assumption_not_attested")
         self.assertIsNone(assumption_result.paired_effect)
-        self.assertIn("one independent family/seed unit", assumption_result.assumptions[0])
-        self.assertIn("repeated targets from one template family", assumption_result.assumptions[0])
+        self.assertIn("aggregated by the Stage-2 generator family", assumption_result.assumptions[0])
+        self.assertIn("tetrads and repeated targets within one family are not independent", assumption_result.assumptions[0])
 
         small_sample = self._estimate(artifact)
         self.assertEqual(small_sample.state, "inconclusive")
         self.assertAlmostEqual(small_sample.paired_effect, 0.2)
         self.assertIsNone(small_sample.interval)
         self.assertEqual(small_sample.practical_equivalence, "inconclusive")
+
+    def test_family_aggregation_helper_groups_repeated_target_rows(self):
+        artifact = self._six_blocks((0.0, 0.01, 0.02, 0.2, 0.3, 0.4))
+        family_ids = {
+            pair.block_id: ("family-a" if index < 3 else "family-b")
+            for index, pair in enumerate(artifact.pairs)
+        }
+        result = self._estimate(artifact, family_ids=family_ids)
+        self.assertEqual(result.target_block_count, 6)
+        self.assertEqual(result.independent_unit_count, 2)
+        self.assertEqual(result.paired_coverage_denominator, 2)
+        self.assertAlmostEqual(result.paired_effect, 0.155)
+        self.assertIsNone(result.interval)
+        self.assertEqual(result.state, "inconclusive")
+        self.assertEqual(result.reason, "insufficient_blocks_for_95_percent_exact_sign_interval")
+
+    def test_target_level_attestation_without_family_map_stays_inconclusive(self):
+        artifact = self._six_blocks((0.0,) * 6)
+        coverage, coverage_spec = self._coverage(pair_count=6)
+        result = _estimate_paired_blocks_validated(
+            artifact,
+            coverage,
+            coverage_spec,
+            independent_units_attested=True,
+        )
+        self.assertEqual(result.state, "inconclusive")
+        self.assertEqual(result.reason, "independent_family_identity_unavailable")
+        self.assertEqual(result.independent_unit, "stage2_generator_family_unresolved")
+        self.assertEqual(result.independent_unit_count, 0)
+        self.assertIsNone(result.paired_effect)
 
 
     def test_public_entry_point_rejects_incomplete_pair_grid_and_stale_coverage(self):

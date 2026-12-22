@@ -249,6 +249,7 @@ class BlockAnalysisArtifact:
     manifest_digest: str
     archive_digest: str
     pairs: tuple[PairedOutcome, ...]
+    family_map_digest: str | None = None
 
     def __post_init__(self) -> None:
         for name in ("analysis_id", "metric_id", "method_a", "method_b", "uncertainty_method"):
@@ -264,6 +265,8 @@ class BlockAnalysisArtifact:
             raise BlockAnalysisError("uncertainty_digest must be a sha256 digest")
         if not is_digest(self.manifest_digest) or not is_digest(self.archive_digest):
             raise BlockAnalysisError("manifest_digest and archive_digest must be sha256 digests")
+        if self.family_map_digest is not None and not is_digest(self.family_map_digest):
+            raise BlockAnalysisError("family_map_digest must be null or a sha256 digest")
         if not self.pairs:
             raise BlockAnalysisError("pairs must not be empty")
         seen_blocks: set[str] = set()
@@ -305,6 +308,8 @@ class BlockAnalysisArtifact:
             "archiveDigest": self.archive_digest,
             "pairs": [pair.to_canonical() for pair in self.pairs],
         }
+        if self.family_map_digest is not None:
+            value["familyMapDigest"] = self.family_map_digest
         if include_digest:
             value["analysisDigest"] = digest(value)
         return canonicalize(value)
@@ -369,15 +374,13 @@ def paired_outcome_from_canonical(value: Any) -> PairedOutcome:
 
 def block_analysis_from_canonical(value: Any) -> BlockAnalysisArtifact:
     mapping = _mapping(value, "blockAnalysis")
-    _fields(
-        mapping,
-        (
-            "schema", "analysisId", "independentUnit", "metricId", "methodA", "methodB",
-            "effectSign", "equivalenceMargin", "uncertaintyMethod", "uncertaintyDigest",
-            "denominatorPolicy", "manifestDigest", "archiveDigest", "pairs", "analysisDigest",
-        ),
-        "blockAnalysis",
-    )
+    required_fields = {
+        "schema", "analysisId", "independentUnit", "metricId", "methodA", "methodB",
+        "effectSign", "equivalenceMargin", "uncertaintyMethod", "uncertaintyDigest",
+        "denominatorPolicy", "manifestDigest", "archiveDigest", "pairs", "analysisDigest",
+    }
+    if set(mapping) not in (required_fields, required_fields | {"familyMapDigest"}):
+        _fields(mapping, tuple(sorted(required_fields)), "blockAnalysis")
     if mapping["schema"] != BLOCK_ANALYSIS_SCHEMA:
         raise BlockAnalysisError(f"blockAnalysis.schema must be {BLOCK_ANALYSIS_SCHEMA!r}")
     raw_pairs = mapping["pairs"]
@@ -397,6 +400,11 @@ def block_analysis_from_canonical(value: Any) -> BlockAnalysisArtifact:
         manifest_digest=_digest(mapping, "manifestDigest", "blockAnalysis"),
         archive_digest=_digest(mapping, "archiveDigest", "blockAnalysis"),
         pairs=tuple(paired_outcome_from_canonical(item) for item in raw_pairs),
+        family_map_digest=(
+            _digest(mapping, "familyMapDigest", "blockAnalysis")
+            if mapping.get("familyMapDigest") is not None
+            else None
+        ),
     )
     declared = _digest(mapping, "analysisDigest", "blockAnalysis")
     if declared != artifact.analysis_digest:

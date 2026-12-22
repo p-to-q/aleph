@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from search.engine.canonical import digest
 from search.pilot_a.block_analysis import (
@@ -83,6 +84,15 @@ class BlockAnalysisTests(unittest.TestCase):
         parsed = block_analysis_from_canonical(value)
         self.assertEqual(parsed, artifact)
         self.assertEqual(parsed.to_canonical(), value)
+
+    def test_family_map_digest_is_bound_by_analysis_digest(self):
+        artifact = replace(_artifact(), family_map_digest=digest({"families": ["family-a"]}))
+        value = artifact.to_canonical()
+        self.assertEqual(value["familyMapDigest"], artifact.family_map_digest)
+        self.assertEqual(block_analysis_from_canonical(value), artifact)
+        value["familyMapDigest"] = digest({"families": ["family-b"]})
+        with self.assertRaisesRegex(BlockAnalysisError, "analysisDigest does not bind"):
+            block_analysis_from_canonical(value)
 
     def test_missing_independent_unit_is_rejected(self):
         value = _artifact().to_canonical()

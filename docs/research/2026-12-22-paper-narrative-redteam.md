@@ -142,16 +142,15 @@ A Best-Paper-level pitch requires more than polished infrastructure. The minimum
 The exported paired-estimator entry point performs archive-aware row and receipt
 validation, exact archive coverage validation against its manifest and declared
 coverage specification, and exact target/seed pair-grid validation before
-computing an estimate. The arithmetic helper accepts validated inputs only and
-is private. Synthetic rehearsal fixtures remain plumbing tests and are not
-scientific results. The estimate still requires the caller's explicit IID-unit
-attestation and retains the exact sign interval for the median paired effect.
-The current pair schema has no generator/template-family identifier or cluster
-aggregation field. Each retained pair must therefore already represent one
-independent family/seed unit, and repeated targets from one family must not be
-counted as separate pairs. Without that caller attestation the result remains
-inconclusive. Fewer than six independent pairs also yields no 95% exact sign
-interval and remains inconclusive.
+computing an estimate. A canonical Stage-2 cohort map binds tetrad and
+construct-family assignments to the frozen bundle and analysis digest. Those
+construct-family values are categorical strata, not generator/template-family
+identifiers. The current Stage-2 schema therefore cannot establish which
+targets share a generation lineage, and the public estimator returns an
+inconclusive state with no paired effect even when a caller attests IID. A
+separately frozen generator/template-family identifier and mapping contract is
+a hard gate before family-level estimation. Synthetic rehearsal fixtures
+remain plumbing tests and are not scientific results.
 
 If the last item is absent, the paper can still be a strong systems/measurement paper, but the abstract should say “benchmark instrument” rather than imply a field-changing empirical law.
 

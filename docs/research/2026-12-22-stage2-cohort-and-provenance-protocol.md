@@ -54,7 +54,12 @@ All compared methods receive the same vector budget `(proposal_calls, evaluator_
 | literature baseline | external comparison when contract is compatible | same target access tier and budget, otherwise `unsupported` |
 | finite exact oracle | calibration only on bounded grammar | exhaustive feasible set, never mixed with open-model score |
 
-Primary comparison is paired within target, seed, model, and criterion. Extra methods may be archived, but the declared pair set is fixed by an `ArchiveCoverageSpec` digest.
+Primary comparison is paired within target, seed, model, and criterion. A canonical map derived from the frozen Stage-2 bundle binds every target, tetrad, construct family, source kind, and split. The Stage-2 `family` field is a construct category and does not identify generator/template lineage. A separate frozen family-membership map must identify all targets generated from the same template/source family before family-level inference. Until that field and map are present and validated, analysis remains inconclusive. Extra methods may be archived, but the declared pair set is fixed by an `ArchiveCoverageSpec` digest.
+
+The `sourceGroup` field used by structured-feasibility and factorial-design
+contracts is a separate identifier. Stage-2 independent-family mapping uses the
+explicit Stage-2 `family` and `tetradId` fields and does not infer a link to
+`sourceGroup`.
 
 ## Model tiers
 
@@ -85,7 +90,7 @@ The parser rejects missing fields, inconsistent digests, duplicate target IDs, s
 
 ## Denominator and stop rules
 
-For each declared target block, exactly one terminal row is required per method/seed/cell. Terminal states are `completed`, `failed`, `unavailable`, or `unsupported`. Missing rows fail closed. The primary paired estimand is the median target-level difference in confirmed success, with the exact sign interval and the predeclared minimum of six complete blocks. Results with incomplete coverage, fewer than six blocks, or absent evaluator receipts are `inconclusive`.
+For each declared target block, exactly one terminal row is required per method/seed/cell. Terminal states are `completed`, `failed`, `unavailable`, or `unsupported`. Missing rows fail closed. Once generator-family membership is represented, take the median paired target/seed difference within each family, then the median across family-level aggregates. Compute the exact sign interval across independent family units. Results with incomplete family coverage, fewer than six independent families, a missing or stale family map, or absent evaluator receipts are `inconclusive`. The current Stage-2 schema does not provide the required generator-family IDs, so target-level IID inference is not confirmed and estimation remains inconclusive.
 
 Stop the scientific run if any of the following occurs:
 
