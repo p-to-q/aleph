@@ -10,6 +10,7 @@ from search.pilot_a.live_mlx import (
 )
 from search.pilot_a.manifest import manifest_from_canonical
 from search.pilot_a.stage1_receipts import replay_stage1_sidecars
+from search.pilot_a.stage1_receipts import Stage1ReceiptError
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
 from search.pilot_a.tests import make_manifest
 
@@ -89,6 +90,36 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             replay = replay_stage1_sidecars(Path(tmp))
             self.assertEqual(replay["targetId"], "dev-1")
             self.assertEqual(set(replay["sidecars"]), {"source", "output", "evaluator"})
+
+    def test_sidecar_replay_rejects_each_envelope_identity_mismatch(self):
+        identity_fields = (
+            "targetSetDigest",
+            "targetDigest",
+            "targetMaterialDigest",
+            "evaluatorProtocolDigest",
+            "sourceMaterialDigest",
+        )
+        for field in identity_fields:
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
+                manifest, bundle = _manifest_and_bundle()
+                run_parameterized_development_target(
+                    manifest=manifest,
+                    bundle=bundle,
+                    target_id="dev-1",
+                    method_id="aleph",
+                    output_dir=Path(tmp),
+                    created_at="2026-12-22T00:00:00Z",
+                    evaluator_predicate="exact_match_v0",
+                    evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                    renderer=Renderer(),
+                    adapter=Adapter(),
+                )
+                sidecar = Path(tmp) / "stage1-source-receipt.json"
+                envelope = json.loads(sidecar.read_text(encoding="utf-8"))
+                envelope[field] = digest({"tampered": field})
+                sidecar.write_text(json.dumps(envelope), encoding="utf-8")
+                with self.assertRaisesRegex(Stage1ReceiptError, field):
+                    replay_stage1_sidecars(Path(tmp))
 
     def test_missing_adapter_is_blocked_without_output_receipts(self):
         manifest, bundle = _manifest_and_bundle()

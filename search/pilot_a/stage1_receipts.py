@@ -108,6 +108,16 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
             raise Stage1ReceiptError(f"{kind} sidecar binding mismatch")
         if payload.get("targetId") != binding.target_id or payload.get("phase") != binding.target_split:
             raise Stage1ReceiptError(f"{kind} sidecar target/phase mismatch")
+        expected_identities = {
+            "targetSetDigest": binding.target_set_digest,
+            "targetDigest": binding.target_digest,
+            "targetMaterialDigest": binding.target_material_digest,
+            "evaluatorProtocolDigest": binding.evaluator_protocol_digest,
+            "sourceMaterialDigest": binding.target_material_digest,
+        }
+        for field, expected in expected_identities.items():
+            if payload.get(field) != expected:
+                raise Stage1ReceiptError(f"{kind} sidecar {field} mismatch")
         if payload.get("scientificUse") is not False or payload.get("countsTowardScientificDenominator") is not False:
             raise Stage1ReceiptError(f"{kind} sidecar scientific flags are unsafe")
         inner = payload.get("payload")

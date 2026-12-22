@@ -15,6 +15,7 @@ from search.engine.canonical import canonicalize, digest, is_digest
 
 from .stage1_evaluator import PREDICATES
 from .stage1_receipts import replay_stage1_sidecars
+from .stage1_bundle import build_stage1_target_set
 from .target_material import load_private_target_bundle
 from .target_set import target_set_from_canonical
 
@@ -228,6 +229,9 @@ def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
         raise Stage1AnalysisError("analysis artifact schema mismatch")
     if payload.get("scientificUse") is not False or payload.get("countsTowardScientificDenominator") is not False:
         raise Stage1AnalysisError("analysis artifact scientific flags are unsafe")
+    for field in ("targetSetDigest", "privateBundleDigest", "bundleMetadataDigest", "runBoundBundleDigest"):
+        if not is_digest(payload.get(field)):
+            raise Stage1AnalysisError(f"analysis artifact has invalid {field}")
     rows = payload.get("rows")
     if not isinstance(rows, list) or not rows:
         raise Stage1AnalysisError("analysis artifact has no rows")
@@ -246,6 +250,13 @@ def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
             raise Stage1AnalysisError(f"analysis row {target_id} has invalid status")
     if len(target_ids) != len(set(target_ids)):
         raise Stage1AnalysisError("analysis artifact contains duplicate targetId")
+    expected_ids = {
+        target.target_id
+        for target in build_stage1_target_set().targets
+        if target.split == "development"
+    }
+    if payload.get("schema") == ANALYSIS_SCHEMA and (len(target_ids) != 16 or set(target_ids) != expected_ids):
+        raise Stage1AnalysisError("Stage-1 development analysis must cover exactly the 16 development target IDs")
     expected_archive_digest = digest(
         {
             "targetSetDigest": payload.get("targetSetDigest"),

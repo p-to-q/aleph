@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from search.pilot_a.stage1_bundle import build_stage1_records, build_stage1_target_set
+from search.engine.canonical import digest
 from search.pilot_a.stage1_development_analysis import (
     Stage1AnalysisError,
     _finite_oracle,
@@ -118,6 +119,70 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
         self.assertIs(summary["scientificUse"], False)
         self.assertIs(summary["countsTowardScientificDenominator"], False)
         self.assertEqual(len(summary["rows"]), 16)
+
+    def _valid_replay_report(self):
+        targets = [target for target in build_stage1_target_set().targets if target.split == "development"]
+        rows = [
+            {
+                "targetId": target.target_id,
+                "targetDigest": target.target_digest,
+                "materialDigest": digest({"material": target.target_id}),
+                "bundleDigest": digest({"bundle": "private"}),
+                "evaluatorProtocolDigest": digest({"protocol": "stage1"}),
+                "sourceReceiptDigest": digest({"source": target.target_id}),
+                "outputDigest": digest({"output": target.target_id}),
+                "evaluatorReceiptDigest": digest({"evaluator": target.target_id}),
+                "runnerStatus": "completed",
+                "evaluatorStatus": "pass",
+            }
+            for target in targets
+        ]
+        report = {
+            "schema": "aleph-pilot-a-stage1-development-analysis/0.1.0",
+            "scientificUse": False,
+            "countsTowardScientificDenominator": False,
+            "targetSetDigest": digest({"targetSet": "stage1"}),
+            "privateBundleDigest": digest({"bundle": "private"}),
+            "bundleMetadataDigest": digest({"metadata": "full"}),
+            "runBoundBundleDigest": digest({"bundle": "private"}),
+            "rows": rows,
+        }
+        report["archiveDigest"] = digest({
+            "targetSetDigest": report["targetSetDigest"],
+            "privateBundleDigest": report["privateBundleDigest"],
+            "rows": rows,
+        })
+        return report
+
+    def test_stage1_replay_requires_all_top_level_identity_digests(self):
+        for field in ("targetSetDigest", "privateBundleDigest", "bundleMetadataDigest", "runBoundBundleDigest"):
+            with self.subTest(field=field), TemporaryDirectory() as temporary:
+                report = self._valid_replay_report()
+                report[field] = "not-a-digest"
+                path = Path(temporary) / "analysis.json"
+                write_stage1_development_analysis(report, path)
+                with self.assertRaisesRegex(Stage1AnalysisError, field):
+                    replay_stage1_development_analysis(path)
+
+    def test_stage1_replay_requires_exact_development_target_coverage(self):
+        report = self._valid_replay_report()
+        for description, mutate, expected_error in (
+            ("omission", lambda rows: rows.pop(), "exactly the 16 development target IDs"),
+            ("duplicate", lambda rows: rows.__setitem__(-1, dict(rows[0])), "duplicate targetId"),
+            ("foreign id", lambda rows: rows.__setitem__(-1, {**rows[-1], "targetId": "foreign"}), "exactly the 16 development target IDs"),
+        ):
+            with self.subTest(description=description), TemporaryDirectory() as temporary:
+                tampered = json.loads(json.dumps(report))
+                mutate(tampered["rows"])
+                tampered["archiveDigest"] = digest({
+                    "targetSetDigest": tampered["targetSetDigest"],
+                    "privateBundleDigest": tampered["privateBundleDigest"],
+                    "rows": tampered["rows"],
+                })
+                path = Path(temporary) / "analysis.json"
+                write_stage1_development_analysis(tampered, path)
+                with self.assertRaisesRegex(Stage1AnalysisError, expected_error):
+                    replay_stage1_development_analysis(path)
 
 
 if __name__ == "__main__":
