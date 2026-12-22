@@ -24,17 +24,18 @@ Six complete generation checkpoints were found and used on the fixed synthetic g
 
 | Checkpoint | Store | Synthetic behavioral rows | Teacher-forced logit rows | Target-blind control |
 |---|---|---:|---:|---:|
-| Qwen3-1.7B-4bit | Hugging Face cache, pinned snapshot | 48 | 48 | 48 |
-| Qwen3-4B-4bit | Full Moon | 48 | 48 | — |
-| DeepSeek-R1-Distill-Qwen-1.5B-4bit | Full Moon | 48 | 48 | — |
-| DeepSeek-R1-Distill-Qwen-1.5B-8bit | Full Moon | 48 | 48 | — |
-| Llama-3.2-1B-Instruct-4bit | Full Moon | 48 | 48 | — |
-| Llama-3.2-3B-Instruct-4bit | Full Moon | 48 | 48 | — |
+| Qwen3-1.7B-4bit | Hugging Face cache, pinned snapshot | 48 | 48 | 48 + grid |
+| Qwen3-4B-4bit | Full Moon | 48 | 48 | 48 grid |
+| DeepSeek-R1-Distill-Qwen-1.5B-4bit | Full Moon | 48 | 48 | 48 grid |
+| DeepSeek-R1-Distill-Qwen-1.5B-8bit | Full Moon | 48 | 48 | 48 grid |
+| Llama-3.2-1B-Instruct-4bit | Full Moon | 48 | 48 | 48 grid |
+| Llama-3.2-3B-Instruct-4bit | Full Moon | 48 | 48 | 48 grid |
 
 The six-model behavioral and logit artifacts retain model-file identities, tokenizer/runtime
 metadata, generated text and token IDs, per-token target NLL, first-token rank, top-five logits,
-and canonical receipt digests. The target-blind arm currently covers only Qwen3-1.7B and is a
-synthetic negative control. It is not a matched six-model comparison.
+and canonical receipt digests. A later six-model target-blind grid now covers the same 48-row
+synthetic grid per checkpoint. The earlier Qwen3-1.7B target-blind receipt remains a separate
+single-checkpoint negative control. Neither arm is a matched target-visible mechanism comparison.
 
 ## Observed incomplete or incompatible entries
 
