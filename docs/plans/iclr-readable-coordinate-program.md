@@ -1,4 +1,4 @@
-# Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases
+# Research Program: Typed Inverse Access and Target-First Prompt Coordinates
 
 - Status: proposed research program; no empirical claim is validated yet
 - Started: 2026-09-26
@@ -84,6 +84,16 @@ analysis now replays after the private-record and full-metadata bundle
 identities were bound separately. No denominator-complete comparison, fresh
 confirmation, or held-out result supports this framing yet, and Aleph is not
 benchmark-ready.
+
+## Literature recheck and claim boundary — 2026-12-22
+
+The primary-source recheck is recorded in [`docs/research/prior-art.md`](../research/prior-art.md). It distinguishes direct overlap with ACR/MiniPrompt (NeurIPS 2024) and Prompting Complexity (arXiv:2607.06145) from adjacent scope in The Value of a Prompt (arXiv:2608.16438), GACC-Bench (arXiv:2610.21893), CAVEWOMAN (EMNLP 2026, Anthology 2026.emnlp-main.1235), ProCut (EMNLP Industry 2025, Anthology 2025.emnlp-industry.20), and benchmark reuse under richer feedback (arXiv:2609.32109). Preserve those links and identifiers in any paper draft.
+
+Do not use “first prompt-compression benchmark.” A tightly defined subcategory is only discussable if the category is operationally specified and a documented search supports the distinction. The present literature map does not establish such priority.
+
+Separate the status of claims explicitly. **Established facts** are the constructs and study scopes stated by the primary sources, plus Aleph's current documented infrastructure and calibration-only status. **Hypotheses** include criterion-sensitive frontiers and discovery-to-confirmation changes. **Unknowns** include whether either effect exists on protected targets, whether any result changes interpretation relative to matched baselines, and whether the evidence supports any benchmark contribution. Do not convert the hypotheses or infrastructure into results or readiness claims.
+
+The candidate title is result-contingent. Retain a measurement title only if the typed distinctions are exercised in a complete protected study; name a specific empirical contrast only after its predeclared analysis passes; use a protocol-development title if protected evidence remains unavailable; and use a calibrated-null title only if a complete, sufficiently precise interval excludes the declared practical effect.
 
 ## Research role, north star, and operating principles
 
