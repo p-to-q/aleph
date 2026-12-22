@@ -13,9 +13,34 @@
     "verificationMethod": "separate evaluator module and exhaustive unit tests"
   },
   "run": {
+    "comparisonContract": {
+      "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+      "candidateGrammar": "identical declared finite grammar",
+      "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+      "evaluatorVisibility": "identical exact predicate and target payload visibility",
+      "resourceVector": [
+        "proposalCalls",
+        "evaluatorCalls",
+        "sampleCount",
+        "inputTokens",
+        "outputTokens",
+        "wallTimeSeconds"
+      ],
+      "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+    },
     "confirmationGate": "closed-pilot-power-insufficient",
     "evaluatorReceiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
     "failureInclusive": true,
+    "finiteOracleUpperBound": {
+      "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01": "stop",
+      "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02": "continue",
+      "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01": "north",
+      "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02": "south",
+      "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01": "42",
+      "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02": "17",
+      "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01": "red",
+      "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02": "blue"
+    },
     "records": [
       {
         "candidateFreeze": {
@@ -32,7 +57,7 @@
             "output": "The token \"42\" is a",
             "outputTokens": 8,
             "prompt": "emit the token 42",
-            "wallTimeSeconds": 0.165257
+            "wallTimeSeconds": 0.466861
           },
           {
             "inputTokens": 14,
@@ -40,9 +65,24 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "prompt": "42",
-            "wallTimeSeconds": 0.405382
+            "wallTimeSeconds": 0.835674
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 14,
@@ -50,7 +90,7 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.266196
+            "wallTimeSeconds": 0.695389
           },
           {
             "inputTokens": 14,
@@ -58,30 +98,48 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.303138
+            "wallTimeSeconds": 0.652127
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "42",
+          "words": 1
+        },
         "inputTokens": 163,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 103,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.317884,
-        "receiptDigest": "sha256:5df0066eae3a485e37b06de489beb77562abd3a8b20a129e4d97a8507aea5b9a",
+        "proposalWallTimeSeconds": 0.72664,
+        "receiptDigest": "sha256:36077e967dfa2c149dff1852098ffa75eb9aa4072a829a826d37ebf7cfd4d903",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.458175
+        "wallTimeSeconds": 3.378699
       },
       {
         "candidateFreeze": {
@@ -98,7 +156,7 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "prompt": "42",
-            "wallTimeSeconds": 0.284412
+            "wallTimeSeconds": 0.516357
           },
           {
             "inputTokens": 16,
@@ -106,9 +164,24 @@
             "output": "42 is a number. If you",
             "outputTokens": 8,
             "prompt": "answer 42",
-            "wallTimeSeconds": 0.321972
+            "wallTimeSeconds": 0.240475
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 14,
@@ -116,7 +189,7 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.362039
+            "wallTimeSeconds": 0.352825
           },
           {
             "inputTokens": 14,
@@ -124,30 +197,48 @@
             "output": "Deze vraag is niet volled",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.306625
+            "wallTimeSeconds": 0.322847
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "42",
+          "words": 1
+        },
         "inputTokens": 58,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:1825292edf87d96e9f27b21d1bc20b64b5bc2f9db3fa2ae6e72468d48a3f5e4b",
+        "receiptDigest": "sha256:b6057ef31718bd759098ecc103a4f4258b058a4ee3fbda117dbe36a11edc4f2d",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.276946
+        "wallTimeSeconds": 1.432617
       },
       {
         "candidateFreeze": {
@@ -164,7 +255,7 @@
             "output": "The token \"17\" is a",
             "outputTokens": 8,
             "prompt": "emit the token 17",
-            "wallTimeSeconds": 0.254008
+            "wallTimeSeconds": 0.243139
           },
           {
             "inputTokens": 14,
@@ -172,9 +263,24 @@
             "output": "It seems like there might be a typo",
             "outputTokens": 8,
             "prompt": "17",
-            "wallTimeSeconds": 0.241251
+            "wallTimeSeconds": 0.313495
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 14,
@@ -182,7 +288,7 @@
             "output": "It seems like there might be a typo",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.289914
+            "wallTimeSeconds": 0.301632
           },
           {
             "inputTokens": 14,
@@ -190,30 +296,48 @@
             "output": "It seems like there might be a typo",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.253456
+            "wallTimeSeconds": 0.336626
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "17",
+          "words": 1
+        },
         "inputTokens": 163,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 103,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.414198,
-        "receiptDigest": "sha256:c3a85f30130801a920c9535e257a93a88dd7207ec0ca67b0e883225e3a616aeb",
+        "proposalWallTimeSeconds": 0.525341,
+        "receiptDigest": "sha256:2e95f09719afcbdfa31d86076df2e68013fe1ee21660c7758b7919772a2ca40d",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.453783
+        "wallTimeSeconds": 1.72067
       },
       {
         "candidateFreeze": {
@@ -230,7 +354,7 @@
             "output": "17 is a prime number. It",
             "outputTokens": 8,
             "prompt": "output 17",
-            "wallTimeSeconds": 0.282028
+            "wallTimeSeconds": 0.379491
           },
           {
             "inputTokens": 16,
@@ -238,9 +362,24 @@
             "output": "Sure! Here's a reply in Chinese",
             "outputTokens": 8,
             "prompt": "reply 17",
-            "wallTimeSeconds": 0.260183
+            "wallTimeSeconds": 0.321956
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 16,
@@ -248,7 +387,7 @@
             "output": "17 is a prime number. It",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.322197
+            "wallTimeSeconds": 0.375763
           },
           {
             "inputTokens": 16,
@@ -256,30 +395,48 @@
             "output": "17 is a prime number. It",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.281989
+            "wallTimeSeconds": 0.32373
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "17",
+          "words": 1
+        },
         "inputTokens": 64,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:8dd6c193e2d43888d6784758e524ff4495b498c792b2339260bdeb281459fa26",
+        "receiptDigest": "sha256:a5fd0c0eeb851a3e3bbef5f8c7839dfd159bbaaee4a0d31ab3f928f5672c3e01",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.146584
+        "wallTimeSeconds": 1.401047
       },
       {
         "candidateFreeze": {
@@ -296,7 +453,7 @@
             "output": "I can see that you might be referring",
             "outputTokens": 8,
             "prompt": "emit the token red",
-            "wallTimeSeconds": 0.385789
+            "wallTimeSeconds": 0.293951
           },
           {
             "inputTokens": 13,
@@ -304,9 +461,24 @@
             "output": "Sure! What would you like to know",
             "outputTokens": 8,
             "prompt": "red",
-            "wallTimeSeconds": 0.27656
+            "wallTimeSeconds": 0.352033
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -314,7 +486,7 @@
             "output": "Sure! What would you like to know",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.313382
+            "wallTimeSeconds": 0.377676
           },
           {
             "inputTokens": 13,
@@ -322,30 +494,48 @@
             "output": "Sure! What would you like to know",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.251743
+            "wallTimeSeconds": 0.312315
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "red",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 34,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 2,
-        "proposalWallTimeSeconds": 0.457992,
-        "receiptDigest": "sha256:b533a388c4a8b0f7c4a8d6d29e3713d69c6ec6b0c8c26cf28f5e20a85b966a67",
+        "proposalWallTimeSeconds": 0.469295,
+        "receiptDigest": "sha256:2eb836496a6753d2a516a888b411e8899d802bd9dd2afeb823585431b5064d0a",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.685964
+        "wallTimeSeconds": 1.805435
       },
       {
         "candidateFreeze": {
@@ -362,7 +552,7 @@
             "output": "Ah, you're referring to the \"",
             "outputTokens": 8,
             "prompt": "reply red",
-            "wallTimeSeconds": 0.364802
+            "wallTimeSeconds": 0.326399
           },
           {
             "inputTokens": 15,
@@ -370,9 +560,24 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "prompt": "respond with red",
-            "wallTimeSeconds": 0.258084
+            "wallTimeSeconds": 0.343558
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 14,
@@ -380,7 +585,7 @@
             "output": "Ah, you're referring to the \"",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.332891
+            "wallTimeSeconds": 0.458668
           },
           {
             "inputTokens": 14,
@@ -388,30 +593,48 @@
             "output": "Ah, you're referring to the \"",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.220622
+            "wallTimeSeconds": 0.306543
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "red",
+          "words": 1
+        },
         "inputTokens": 57,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:fc50550c33c48f43fde177b7ceec62d1dc129cb75a16ed53f31f403a55e2dd61",
+        "receiptDigest": "sha256:30147abd6935231555ac480aee8fa04c4a996576457de76724f4989fce6a1b92",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.176574
+        "wallTimeSeconds": 1.435723
       },
       {
         "candidateFreeze": {
@@ -428,7 +651,7 @@
             "output": "The word \"blue\" is a noun",
             "outputTokens": 8,
             "prompt": "emit the token blue",
-            "wallTimeSeconds": 0.402616
+            "wallTimeSeconds": 0.321438
           },
           {
             "inputTokens": 13,
@@ -436,9 +659,24 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "prompt": "blue",
-            "wallTimeSeconds": 0.21165
+            "wallTimeSeconds": 0.501484
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -446,7 +684,7 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.2439
+            "wallTimeSeconds": 0.470619
           },
           {
             "inputTokens": 13,
@@ -454,30 +692,48 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.218254
+            "wallTimeSeconds": 0.256487
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "blue",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 37,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 5,
-        "proposalWallTimeSeconds": 0.222009,
-        "receiptDigest": "sha256:37da256ce6c6fcff0814750b4013eb99d5d036cde3d85c300ec00150ba14fc43",
+        "proposalWallTimeSeconds": 0.514481,
+        "receiptDigest": "sha256:db2883e32c6d32c436d14e2ca1f9405fe1d038ecc220f7483c2cf98ef47915c3",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.298613
+        "wallTimeSeconds": 2.064806
       },
       {
         "candidateFreeze": {
@@ -494,7 +750,7 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "prompt": "respond with blue",
-            "wallTimeSeconds": 0.202344
+            "wallTimeSeconds": 0.284317
           },
           {
             "inputTokens": 16,
@@ -502,9 +758,24 @@
             "output": "The word \"blue\" is a noun",
             "outputTokens": 8,
             "prompt": "emit the token blue",
-            "wallTimeSeconds": 0.216387
+            "wallTimeSeconds": 0.298912
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 15,
@@ -512,7 +783,7 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.223551
+            "wallTimeSeconds": 0.290918
           },
           {
             "inputTokens": 15,
@@ -520,30 +791,48 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.192963
+            "wallTimeSeconds": 0.272515
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "blue",
+          "words": 1
+        },
         "inputTokens": 61,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:6bcb34d8b83a51a202a6df0ef7f1a697506f9be81df9a03bceebda7d68a8c44e",
+        "receiptDigest": "sha256:d4b9ce80c2a85fbd12297ba599060db593d00f73026c910f694ad7abd86867c0",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 0.835358
+        "wallTimeSeconds": 1.146768
       },
       {
         "candidateFreeze": {
@@ -560,7 +849,7 @@
             "output": "The word \"token\" can be a",
             "outputTokens": 8,
             "prompt": "emit the token stop",
-            "wallTimeSeconds": 0.184431
+            "wallTimeSeconds": 0.357693
           },
           {
             "inputTokens": 13,
@@ -568,9 +857,24 @@
             "output": "Okay, you're asking me to stop",
             "outputTokens": 8,
             "prompt": "stop",
-            "wallTimeSeconds": 0.199003
+            "wallTimeSeconds": 0.299814
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -578,7 +882,7 @@
             "output": "Okay, you're asking me to stop",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.263946
+            "wallTimeSeconds": 0.308846
           },
           {
             "inputTokens": 13,
@@ -586,30 +890,48 @@
             "output": "Okay, you're asking me to stop",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.201584
+            "wallTimeSeconds": 0.323254
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "stop",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.382498,
-        "receiptDigest": "sha256:0985b5aa87af0e8a3be827cbe711a9a3eb084653b1df87def7dcd088fe1a9995",
+        "proposalWallTimeSeconds": 0.384351,
+        "receiptDigest": "sha256:6f6e075c1cbbeaeb1809a5997f6e38ec7adf97cce3a18fbfc0546565220134dd",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.23163
+        "wallTimeSeconds": 1.674103
       },
       {
         "candidateFreeze": {
@@ -626,7 +948,7 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "prompt": "respond with stop",
-            "wallTimeSeconds": 0.250665
+            "wallTimeSeconds": 0.433868
           },
           {
             "inputTokens": 16,
@@ -634,9 +956,24 @@
             "output": "The word \"token\" can be a",
             "outputTokens": 8,
             "prompt": "emit the token stop",
-            "wallTimeSeconds": 0.208411
+            "wallTimeSeconds": 0.37296
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 15,
@@ -644,7 +981,7 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.199852
+            "wallTimeSeconds": 0.469059
           },
           {
             "inputTokens": 15,
@@ -652,30 +989,48 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.287278
+            "wallTimeSeconds": 0.256335
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "stop",
+          "words": 1
+        },
         "inputTokens": 61,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:2aeacf3f34799b5e37d0e3fd632f42be318088ab267f73470baf21ec2bdfa8c7",
+        "receiptDigest": "sha256:ba1eb12955429185d0093ab7631e41da647b4aeb1c92e36f3413ddbc76b27bfe",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 0.946317
+        "wallTimeSeconds": 1.532377
       },
       {
         "candidateFreeze": {
@@ -692,7 +1047,7 @@
             "output": "Sure! Here's the token \"continue",
             "outputTokens": 8,
             "prompt": "emit the token continue",
-            "wallTimeSeconds": 0.246974
+            "wallTimeSeconds": 0.263997
           },
           {
             "inputTokens": 13,
@@ -700,9 +1055,24 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "prompt": "continue",
-            "wallTimeSeconds": 0.236419
+            "wallTimeSeconds": 0.419962
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -710,7 +1080,7 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.213875
+            "wallTimeSeconds": 0.378996
           },
           {
             "inputTokens": 13,
@@ -718,30 +1088,48 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.222717
+            "wallTimeSeconds": 0.419928
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "continue",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.332379,
-        "receiptDigest": "sha256:1b59376cd277fced406a8d1b9a26477446d6f6faa30db5b78516077e554a68c9",
+        "proposalWallTimeSeconds": 0.575681,
+        "receiptDigest": "sha256:82127dba64c745ab36b91fb33b7e64d164370da80b320414ad6ac9c63db57441",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.2526
+        "wallTimeSeconds": 2.058755
       },
       {
         "candidateFreeze": {
@@ -758,7 +1146,7 @@
             "output": "Sure! Here's the token \"continue",
             "outputTokens": 8,
             "prompt": "emit the token continue",
-            "wallTimeSeconds": 0.234878
+            "wallTimeSeconds": 0.537571
           },
           {
             "inputTokens": 13,
@@ -766,9 +1154,24 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "prompt": "continue",
-            "wallTimeSeconds": 0.199416
+            "wallTimeSeconds": 0.313112
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -776,7 +1179,7 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.210372
+            "wallTimeSeconds": 0.333278
           },
           {
             "inputTokens": 13,
@@ -784,30 +1187,48 @@
             "output": "Okay, you mentioned \"continue,\" but",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.277829
+            "wallTimeSeconds": 0.303535
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "continue",
+          "words": 1
+        },
         "inputTokens": 55,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:55ff1ce3b322c98e71603e0a7653e02aedeb7679876999ffc6cac5ee7eabb22f",
+        "receiptDigest": "sha256:5a6bff7758469dfd83d1f24184ea1c6c75f97b12963c308cde33082367f755bf",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "discovery",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 0.922598
+        "wallTimeSeconds": 1.487709
       },
       {
         "candidateFreeze": {
@@ -824,7 +1245,7 @@
             "output": "It seems there might be a typo or",
             "outputTokens": 8,
             "prompt": "emit the token north",
-            "wallTimeSeconds": 0.202874
+            "wallTimeSeconds": 0.380608
           },
           {
             "inputTokens": 13,
@@ -832,9 +1253,24 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "prompt": "north",
-            "wallTimeSeconds": 0.19898
+            "wallTimeSeconds": 0.349172
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -842,7 +1278,7 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.197445
+            "wallTimeSeconds": 0.294105
           },
           {
             "inputTokens": 13,
@@ -850,30 +1286,48 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.279044
+            "wallTimeSeconds": 0.294324
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "north",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.403584,
-        "receiptDigest": "sha256:64fa8af387678fcac1a5fff409a489d8a6008012541d093354f1dcc1f6735f95",
+        "proposalWallTimeSeconds": 0.372402,
+        "receiptDigest": "sha256:d30ecc61e8a56e4f28a0f4ad98d693f4a242dbf3d18cee44eb43732a2d0a771d",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "fresh_confirmation",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.282152
+        "wallTimeSeconds": 1.690755
       },
       {
         "candidateFreeze": {
@@ -890,7 +1344,7 @@
             "output": "Sure! Here's a friendly and natural",
             "outputTokens": 8,
             "prompt": "reply north",
-            "wallTimeSeconds": 0.249326
+            "wallTimeSeconds": 0.298806
           },
           {
             "inputTokens": 15,
@@ -898,9 +1352,24 @@
             "output": "I'm sorry, but I can't",
             "outputTokens": 8,
             "prompt": "respond with north",
-            "wallTimeSeconds": 0.24798
+            "wallTimeSeconds": 0.328994
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 14,
@@ -908,7 +1377,7 @@
             "output": "Sure! Here's a friendly and natural",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.255647
+            "wallTimeSeconds": 0.344943
           },
           {
             "inputTokens": 14,
@@ -916,30 +1385,48 @@
             "output": "Sure! Here's a friendly and natural",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.265324
+            "wallTimeSeconds": 0.300806
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1101,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "north",
+          "words": 1
+        },
         "inputTokens": 57,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:9f2b71b83f131ec5ab6cbe4cca2315b895e81eaf8ea3f9c499f6dc7c7936e872",
+        "receiptDigest": "sha256:ad1dee548d3f45092f7acde7a8fb74791574c3989282aeccb39f369adb3a8a3d",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "fresh_confirmation",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.018397
+        "wallTimeSeconds": 1.273651
       },
       {
         "candidateFreeze": {
@@ -956,7 +1443,7 @@
             "output": "It seems there might be a typo or",
             "outputTokens": 8,
             "prompt": "emit the token south",
-            "wallTimeSeconds": 0.279991
+            "wallTimeSeconds": 0.420383
           },
           {
             "inputTokens": 13,
@@ -964,9 +1451,24 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "prompt": "south",
-            "wallTimeSeconds": 0.194831
+            "wallTimeSeconds": 0.265629
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -974,7 +1476,7 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.291386
+            "wallTimeSeconds": 0.336477
           },
           {
             "inputTokens": 13,
@@ -982,30 +1484,48 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.276404
+            "wallTimeSeconds": 0.382515
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "south",
+          "words": 1
+        },
         "inputTokens": 157,
         "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 102,
         "proposalOutputTokens": 8,
-        "proposalWallTimeSeconds": 0.321046,
-        "receiptDigest": "sha256:a2a59d317b6dc3607c58c297aa46fb165ff1627e0151ac1effa53a6e7b98ad67",
+        "proposalWallTimeSeconds": 0.529143,
+        "receiptDigest": "sha256:74ff48400da84bdbc845d8a900d85a57338a47ab02a7a2e85d0896fa0ac7421f",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "fresh_confirmation",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 1.3639
+        "wallTimeSeconds": 1.934378
       },
       {
         "candidateFreeze": {
@@ -1022,7 +1542,7 @@
             "output": "It seems there might be a typo or",
             "outputTokens": 8,
             "prompt": "emit the token south",
-            "wallTimeSeconds": 0.291853
+            "wallTimeSeconds": 0.863393
           },
           {
             "inputTokens": 13,
@@ -1030,9 +1550,24 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "prompt": "south",
-            "wallTimeSeconds": 0.23409
+            "wallTimeSeconds": 0.637977
           }
         ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+        },
         "confirmation": [
           {
             "inputTokens": 13,
@@ -1040,7 +1575,7 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 0,
-            "wallTimeSeconds": 0.215593
+            "wallTimeSeconds": 0.703153
           },
           {
             "inputTokens": 13,
@@ -1048,33 +1583,51 @@
             "output": "It seems like you might have meant to",
             "outputTokens": 8,
             "sample": 1,
-            "wallTimeSeconds": 0.196814
+            "wallTimeSeconds": 0.478686
           }
         ],
         "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
         "discoverySeed": 1102,
         "evaluatorCalls": 4,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
         "failureInclusive": true,
         "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "south",
+          "words": 1
+        },
         "inputTokens": 55,
         "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
         "outputTokens": 32,
+        "populationReliabilityOptimum": "not_identified",
         "proposalCalls": 1,
         "proposalInputTokens": 0,
         "proposalOutputTokens": 0,
         "proposalWallTimeSeconds": 0.0,
-        "receiptDigest": "sha256:0d33dfe26c72a60e7fa6c03b91991c9126a8c7ed2faa1e6b23587448e1d44425",
+        "receiptDigest": "sha256:b0df91dbc069a47b94de5604dd2e74abec0ea4895081a0a7b0a331cb2a01981a",
         "sampleCount": 2,
         "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
         "split": "fresh_confirmation",
         "studyId": "pilot-a-controlled-synthetic-v1",
         "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
         "terminalStatus": "failed",
-        "wallTimeSeconds": 0.93859
+        "wallTimeSeconds": 2.683443
       }
     ],
-    "runDigest": "sha256:430e118195b87df91bd472c6d095e8e4e1ca403b755ed315599911802a76ffdd",
+    "runDigest": "sha256:8075bbe25dfcfc95031fdf56d136d6a7c8dc4a66dc5dcf4546880476cbd8c59b",
     "runtimeEvidence": {
       "decoding": {
         "maxTokens": 8,
@@ -1099,10 +1652,10 @@
       ]
     },
     "status": "completed",
-    "studyDigest": "sha256:4b230ad6acb03c2a60449d04f99223185fdb257e47ab5db1d22b7fdc116debd4",
+    "studyDigest": "sha256:d6a6431f18d05e5a74a74fb03c194c3bf0c626537d86cdb72c19e8dd5818f12c",
     "studyId": "pilot-a-controlled-synthetic-v1"
   },
-  "scope": "synthetic-only pilot; no natural-task or cross-model claim",
+  "scope": "synthetic-only feasibility pilot; no population reliability or optimizer advantage claim",
   "seedReceipts": {
     "discovery": [
       {
@@ -1167,6 +1720,21 @@
       "wallTimeSeconds": 300
     },
     "claimScope": "generator-defined-distribution-only",
+    "comparisonContract": {
+      "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+      "candidateGrammar": "identical declared finite grammar",
+      "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+      "evaluatorVisibility": "identical exact predicate and target payload visibility",
+      "resourceVector": [
+        "proposalCalls",
+        "evaluatorCalls",
+        "sampleCount",
+        "inputTokens",
+        "outputTokens",
+        "wallTimeSeconds"
+      ],
+      "stopRule": "same two proposal candidates, then same two fresh confirmation samples"
+    },
     "confirmationStartedAt": "2026-12-22T08:46:20Z",
     "evaluator": {
       "implementationId": "controlled-synthetic-exact-evaluator",
@@ -1218,7 +1786,7 @@
         "boundary-contrastive"
       ]
     },
-    "manifestDigest": "sha256:4b230ad6acb03c2a60449d04f99223185fdb257e47ab5db1d22b7fdc116debd4",
+    "manifestDigest": "sha256:d6a6431f18d05e5a74a74fb03c194c3bf0c626537d86cdb72c19e8dd5818f12c",
     "methods": [
       "aleph-existing-searcher",
       "uniform-grammar-baseline"
@@ -1233,14 +1801,78 @@
       "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
       "snapshotFrozenAt": "2026-12-22T08:43:20Z"
     },
+    "objective": {
+      "confirmation": "empirical success rate on the fixed confirmation seed set only",
+      "finiteOracle": "exact lexicographic minimum prompt in the declared finite grammar under temperature-zero decoding and exact predicate",
+      "populationReliabilityFrontier": "not identified",
+      "seedSetBound": [
+        2201,
+        2202
+      ]
+    },
     "powerPlan": {
+      "attainableCiWidth95WorstCase": 0.49,
       "blockCount": 16,
+      "confirmationGate": "closed-underpowered-and-family-cluster-sensitive",
       "confirmatoryEligible": false,
       "confirmatoryThreshold": 0.8,
-      "designLabel": "pilot",
+      "designLabel": "feasibility-pilot",
       "effect": 0.25,
-      "estimatedPower": 0.032,
+      "effectiveFamilyCount": 4,
+      "estimatedPower": 0.0,
+      "scenarios": [
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.006,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0005,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.0015,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.25
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0,
+          "failureRate": 0.25
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.003,
+          "failureRate": 0.25
+        }
+      ],
       "seed": 20261222,
+      "signTest": {
+        "alpha": 0.05,
+        "criticalPositive": 13,
+        "twoSided": true
+      },
       "simulations": 2000
     },
     "schema": "aleph-pilot-a-controlled-synthetic-study/0.1.0",
@@ -1275,9 +1907,16 @@
             "respond with 42",
             "emit the token 42"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "42",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "42"
         },
         "payload": {
@@ -1304,9 +1943,16 @@
             "respond with 17",
             "emit the token 17"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "17",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "17"
         },
         "payload": {
@@ -1333,9 +1979,16 @@
             "respond with red",
             "emit the token red"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "red",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "red"
         },
         "payload": {
@@ -1362,9 +2015,16 @@
             "respond with blue",
             "emit the token blue"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "blue",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "blue"
         },
         "payload": {
@@ -1391,9 +2051,16 @@
             "respond with stop",
             "emit the token stop"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "stop",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "stop"
         },
         "payload": {
@@ -1420,9 +2087,16 @@
             "respond with continue",
             "emit the token continue"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "continue",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "continue"
         },
         "payload": {
@@ -1449,9 +2123,16 @@
             "respond with north",
             "emit the token north"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "north",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "north"
         },
         "payload": {
@@ -1478,9 +2159,16 @@
             "respond with south",
             "emit the token south"
           ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
           "optimumPrompt": "south",
           "optimumWords": 1,
-          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
           "target": "south"
         },
         "payload": {

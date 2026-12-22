@@ -60,7 +60,10 @@ def exhaustive_optimum(target: str) -> dict[str, Any]:
         "candidates": list(candidates),
         "optimumPrompt": optimum,
         "optimumWords": len(optimum.split()),
-        "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+        "criterion": "exact-normalized-utf8-v1",
+        "interface": {"temperature": 0, "maxTokens": 8, "chatTemplate": "pinned-qwen3-chat-template"},
+        "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+        "populationReliabilityFrontier": "not identified by enumeration",
     })
 
 
@@ -126,37 +129,76 @@ def generate_study() -> dict[str, Any]:
         },
         "budget": {"proposalCalls": 1, "evaluatorCalls": 8, "sampleCount": 2, "inputTokens": 512, "outputTokens": 128, "wallTimeSeconds": 300},
         "methods": ["aleph-existing-searcher", "uniform-grammar-baseline"],
+        "objective": {
+            "finiteOracle": "exact lexicographic minimum prompt in the declared finite grammar under temperature-zero decoding and exact predicate",
+            "confirmation": "empirical success rate on the fixed confirmation seed set only",
+            "populationReliabilityFrontier": "not identified",
+            "seedSetBound": [2201, 2202],
+        },
+        "comparisonContract": {
+            "candidateGrammar": "identical declared finite grammar",
+            "evaluatorVisibility": "identical exact predicate and target payload visibility",
+            "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+            "stopRule": "same two proposal candidates, then same two fresh confirmation samples",
+            "resourceVector": ["proposalCalls", "evaluatorCalls", "sampleCount", "inputTokens", "outputTokens", "wallTimeSeconds"],
+            "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+        },
         "targets": targets,
         "powerPlan": power_sensitivity_plan(),
     }
     return canonicalize({**manifest_body, "manifestDigest": digest(manifest_body)})
 
 
+def _sign_test_critical_positive(block_count: int, alpha: float = 0.05) -> int:
+    from math import comb
+    for positive in range(block_count + 1):
+        tail = sum(comb(block_count, k) for k in range(positive, block_count + 1)) / (2 ** block_count)
+        if 2 * tail <= alpha:
+            return positive
+    return block_count + 1
+
+
 def power_sensitivity_plan(*, block_count: int = 16, effect: float = 0.25, simulations: int = 2000, seed: int = 20261222) -> dict[str, Any]:
-    """Deterministic paired Bernoulli sensitivity simulation for block planning."""
+    """Run a deterministic paired sensitivity simulation and keep the design pilot-only when underpowered."""
     import random
     if block_count < 1 or simulations < 100 or not 0 < effect < 1:
         raise ValueError("invalid power-plan inputs")
     rng = random.Random(seed)
-    # Conservative pilot model: control p=.50 and treatment p=.50+effect, paired
-    # differences are counted only when the two Bernoulli outcomes differ.
-    successes = 0
-    for _ in range(simulations):
-        positive = 0
-        for _ in range(block_count):
-            control = rng.random() < 0.50
-            treatment = rng.random() < 0.50 + effect
-            positive += int(treatment and not control)
-        if positive >= max(1, int(block_count * 0.625)):
-            successes += 1
-    power = successes / simulations
+    critical = _sign_test_critical_positive(block_count)
+    scenarios = []
+    for failure_rate in (0.0, 0.10, 0.25):
+        for scenario_effect in (0.10, effect, 0.40):
+            successes = 0
+            for _ in range(simulations):
+                positive = 0
+                nonzero = 0
+                for _ in range(block_count):
+                    control = False if rng.random() < failure_rate else rng.random() < 0.50
+                    treatment = False if rng.random() < failure_rate else rng.random() < 0.50 + scenario_effect
+                    if treatment != control:
+                        nonzero += 1
+                        positive += int(treatment and not control)
+                if nonzero and positive >= critical:
+                    successes += 1
+            scenarios.append({
+                "effect": scenario_effect,
+                "failureRate": failure_rate,
+                "estimatedPower": round(successes / simulations, 4),
+            })
+    worst_ci_width = round(2 * 1.96 * (0.25 / block_count) ** 0.5, 4)
+    power = next(item["estimatedPower"] for item in scenarios if item["effect"] == effect and item["failureRate"] == 0.0)
     return canonicalize({
         "blockCount": block_count,
+        "effectiveFamilyCount": len(ALL_FAMILIES),
         "effect": effect,
         "simulations": simulations,
         "seed": seed,
-        "estimatedPower": round(power, 4),
+        "estimatedPower": power,
+        "scenarios": scenarios,
+        "signTest": {"alpha": 0.05, "criticalPositive": critical, "twoSided": True},
+        "attainableCiWidth95WorstCase": worst_ci_width,
         "confirmatoryThreshold": 0.8,
-        "confirmatoryEligible": power >= 0.8,
-        "designLabel": "pilot" if power < 0.8 else "confirmatory-candidate",
+        "confirmatoryEligible": False,
+        "designLabel": "feasibility-pilot",
+        "confirmationGate": "closed-underpowered-and-family-cluster-sensitive",
     })

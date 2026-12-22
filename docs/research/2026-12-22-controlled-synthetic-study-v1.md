@@ -56,8 +56,38 @@ Qwen3-1.7B-4bit snapshot at the exact pinned revision. It compared
 `aleph-existing-searcher` against `uniform-grammar-baseline` over 8 generated
 targets and 16 method rows, with 80 total model calls, 64 evaluator calls,
 2,303 recorded input/output tokens across proposal and evaluation paths, and
-19.288 recorded wall-clock seconds. All 16 rows are explicit `failed`
+28.721 recorded wall-clock seconds. All 16 rows are explicit `failed`
 terminal rows under the exact-match predicate, so this is an execution and
 failure-denominator receipt only. It is not a positive or negative scientific
 claim, and the confirmation gate remains closed because the power plan is
 pilot-only and no row reached confirmed success.
+
+## Finite oracle versus reliability
+
+Exhaustive grammar enumeration identifies the lexicographic minimum prompt for
+the exact normalized-UTF-8 predicate under the declared temperature-zero model,
+chat template, and maximum-token interface. This finite oracle is a statement
+about the enumerated grammar and deterministic interface. It does not identify
+a population success-probability frontier under stochastic decoding.
+
+Fresh confirmation stores an empirical success rate on the explicitly bound
+seed set `{2201, 2202}`. Discovery selection and fresh-confirmation uncertainty
+remain separate. A sampled-rate minimum is never labeled an exact true
+reliability optimum, and the run receipts carry
+`populationReliabilityOptimum=not_identified`.
+
+The prespecified sensitivity grid covers effects `0.10`, `0.25`, and `0.40`
+with failure rates `0%`, `10%`, and `25%` over 2,000 simulations per cell.
+For 16 paired blocks the exact two-sided sign-test cutoff is 13 positive
+nonzero differences at alpha 0.05, and the worst-case approximate 95% rate CI
+width is 0.49. Family clustering can reduce the effective block count from 16
+toward four, so the design remains a feasibility pilot. Seeds were fixed in the
+manifest before execution and were not increased after observing outcomes.
+
+
+The baseline comparison is promotion-gated. Both methods use the identical
+finite candidate grammar, exact evaluator visibility, target-copy policy, two
+proposal calls, two confirmation samples, and failure-inclusive denominator.
+The finite oracle is reported separately as an upper bound. Because this run is
+underpowered and every row failed the exact predicate, it provides no evidence
+of optimizer advantage.

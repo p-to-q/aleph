@@ -36,7 +36,8 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         optimum = exhaustive_optimum("42")
         self.assertEqual(optimum["candidateCount"], 6)
         self.assertEqual(optimum["optimumPrompt"], "42")
-        self.assertIn("pinned model and decoding interface", optimum["scope"])
+        self.assertIn("finite grammar exact optimum", optimum["scope"])
+        self.assertEqual(optimum["populationReliabilityFrontier"], "not identified by enumeration")
 
     def test_independent_evaluator_is_exact_and_digest_bound(self):
         self.assertTrue(evaluate_exact(expected="Red", observed=" red "))
@@ -48,7 +49,10 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
     def test_power_plan_keeps_small_design_as_pilot(self):
         plan = power_sensitivity_plan(block_count=16, simulations=500)
         self.assertFalse(plan["confirmatoryEligible"])
-        self.assertEqual(plan["designLabel"], "pilot")
+        self.assertEqual(plan["designLabel"], "feasibility-pilot")
+        self.assertEqual(plan["signTest"]["criticalPositive"], 13)
+        self.assertGreater(plan["attainableCiWidth95WorstCase"], 0.4)
+        self.assertEqual(len(plan["scenarios"]), 9)
 
     def test_runner_freezes_candidates_and_keeps_failures(self):
         study = generate_study()
@@ -71,6 +75,12 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         self.assertEqual(len(run["records"]), len(study["targets"]) * 2)
         self.assertTrue(all(record["candidateFreeze"]["frozenBeforeConfirmation"] for record in run["records"]))
         self.assertTrue(all(record["terminalStatus"] in {"completed", "failed"} for record in run["records"]))
+        self.assertEqual(run["comparisonContract"]["candidateGrammar"], "identical declared finite grammar")
+        self.assertEqual(run["comparisonContract"]["baseline"], "uniform non-adaptive grammar search with deterministic rotation")
+        for target_id in {record["targetId"] for record in run["records"]}:
+            rows = [record for record in run["records"] if record["targetId"] == target_id]
+            self.assertEqual({row["proposalCalls"] for row in rows}, {1})
+            self.assertEqual({row["sampleCount"] for row in rows}, {2})
         self.assertEqual(verify_run_replay(run), run)
 
     def test_runner_rejects_tampered_receipt_and_confirmatory_power(self):

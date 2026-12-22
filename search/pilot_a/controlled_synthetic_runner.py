@@ -168,7 +168,16 @@ def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: st
         "wallTimeSeconds": round(monotonic() - started, 6), "candidateFreeze": freeze,
         "candidates": candidates, "confirmation": confirmation,
         "failureInclusive": True,
-        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "objective": {
+            "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+            "confirmation": "fixed-seed empirical success rate",
+            "populationReliabilityFrontier": "not identified",
+        },
+        "comparisonContract": study["comparisonContract"],
+        "finiteOracleUpperBound": {"prompt": target["grammar"]["optimumPrompt"], "words": target["grammar"]["optimumWords"]},
+        "decoder": {"temperature": 0, "maxTokens": study["modelSnapshot"]["decoding"]["maxTokens"], "chatTemplate": study["modelSnapshot"]["decoding"]["chatTemplate"]},
+        "confirmationSeedSet": [confirmation_seed + index for index in range(study["budget"]["sampleCount"])],
+        "populationReliabilityOptimum": "not_identified",
     }
     receipt = canonicalize({**body, "receiptDigest": digest(body)})
     return receipt, selected["prompt"]
@@ -190,6 +199,8 @@ def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor
         "evaluatorReceiptDigest": evaluator_receipt["receiptDigest"],
         "seedReceiptDigests": {phase: [item["receiptDigest"] for item in rows] for phase, rows in seed_receipts.items()},
         "records": records, "failureInclusive": True,
+        "comparisonContract": study["comparisonContract"],
+        "finiteOracleUpperBound": {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]},
         "runtimeEvidence": canonicalize(dict(runtime_evidence)) if runtime_evidence is not None else None,
         "status": "completed" if records and all(item["terminalStatus"] in TERMINAL_STATUSES for item in records) else "failed",
         "confirmationGate": "closed-pilot-power-insufficient",
