@@ -77,8 +77,13 @@ proved and preregistered as primary.
 
 Any post-results report must state the protected interaction, block-level estimand and inferential
 unit, uncertainty interval, and failure-inclusive coverage, alongside the frozen decision rule.
-These are proposed design requirements, not results. Aleph currently has no scientific study data
-supporting this framing and is not benchmark-ready.
+These are proposed design requirements, not results. Aleph has a 16-target,
+owner-authored development calibration on one pinned local model. The run is
+explicitly excluded from the scientific denominator. Its model-free aggregate
+analysis now replays after the private-record and full-metadata bundle
+identities were bound separately. No denominator-complete comparison, fresh
+confirmation, or held-out result supports this framing yet, and Aleph is not
+benchmark-ready.
 
 ## Research role, north star, and operating principles
 

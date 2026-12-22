@@ -3,9 +3,10 @@
 Last reviewed: 2026-12-22
 
 This note tests two materially different theory framings for the current Aleph
-program. It is deliberately conservative. The repository has protocol
-infrastructure and proposed estimands, but no scientific target bundle or
-multi-model observations yet.
+program. It is deliberately conservative. The repository now has one
+owner-authored Stage-1 target bundle with deterministic predicates and a
+single-model development calibration, but no denominator-complete scientific
+comparison, fresh confirmation, held-out result, or multi-model observations.
 
 ## Framing A: typed measurement of a criterion-sensitive frontier
 

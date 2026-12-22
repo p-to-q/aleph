@@ -39,4 +39,9 @@ verified all completed target directories during the run.
 These are descriptive observations of this owner-authored controlled bundle.
 They do not establish model quality, a compression advantage, a benchmark
 ranking, transfer, or natural-task performance. Confirmation and held-out
-splits were not run.
+splits were not run. The analysis contract now binds the private-record digest
+and the distinct full-metadata digest as separate identities, so the existing
+append-only receipts produce a replayable model-free development analysis at
+`/private/tmp/aleph-pilot-a-stage1-development-001/stage1-development-analysis.json`.
+The analysis remains explicitly non-scientific and cannot substitute for fresh
+confirmation, matched baselines, or held-out evaluation.

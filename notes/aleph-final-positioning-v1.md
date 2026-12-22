@@ -71,12 +71,16 @@ Keep the theory layer small and measurement-facing.
 
 ## Current evidence boundary
 
-The repository currently has declaration, replay, promotion, synthetic
-calibration, and one-target local-model smoke machinery. It has no legal private
-scientific bundle, executable evaluator, denominator-complete real archive,
-fresh confirmation, or held-out result. Therefore no empirical headline,
-benchmark score, method ranking, transfer effect, readability effect, provenance
-explanation, or calibrated null is available yet.
+The repository currently has declaration, replay, promotion, an owner-authored
+Stage-1 bundle with deterministic executable predicates, and a 16-target
+development-only local-model calibration run. That run is explicitly excluded
+from the scientific denominator. The analysis now binds the private-record
+digest and the distinct full-metadata digest as separate identities, and the
+model-free development report replays successfully. The repository still has no
+denominator-complete method comparison, fresh confirmation, or held-out result.
+Therefore no empirical headline, benchmark score, method ranking, transfer
+effect, readability effect, provenance explanation, or calibrated null is
+available yet.
 
 The December 2026 literature refresh also rules out presenting human-readable
 prompt optimization, generic prompt transfer, or a continuously reusable public

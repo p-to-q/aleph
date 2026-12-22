@@ -21,3 +21,16 @@ confirmation, archive/replay validation, and the promotion gate.
 
 Validation currently covers bundle shape, digest binding, private-loader split
 binding, answer-key hiding, and all four executable predicates.
+
+## Review status (2026-12-22)
+
+The bundle is checked into this review branch, including the confirmation and
+held-out JSONL records. That makes it suitable for local plumbing and
+development calibration, but it is not a protected held-out split or a
+reusable public benchmark artifact. A publishable study needs a separately
+controlled private material store, fresh split identities, and an access policy
+that keeps confirmation and held-out material unavailable to discovery and
+public leaderboard users. The completed development sidecars are explicitly
+`scientificUse=false`. Their model-free aggregate analysis now replays after
+the private-record and full-metadata bundle identities were bound separately,
+but this does not open the scientific denominator.
