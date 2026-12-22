@@ -1,4 +1,4 @@
-# ICLR Research Program: Aleph Coordinates and Source Attribution
+# Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases
 
 - Status: proposed research program; no empirical claim is validated yet
 - Started: 2026-09-26
@@ -46,7 +46,7 @@ model supplied the information.” None replaces the others.
 
 Working title:
 
-> **When Is a Prompt a Coordinate? Readable Prompt Complexity and Counterfactual Source Attribution**
+> **Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases**
 
 This plan is deliberately a claim boundary, not a claim of success. Either evidence program may be
 narrowed if its decisive pilot fails. In particular, Pilot B may demote source attribution without
