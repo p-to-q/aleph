@@ -22,6 +22,21 @@ protected evidence remains unavailable, use a protocol-development title and mak
 state: Aleph has development and promotion infrastructure, but Stage-1 is calibration-only and no
 protected scientific result or readiness claim is established.
 
+The corrected live synthetic receipt is feasibility evidence for the runnable protocol and its
+failure-inclusive accounting. The immutable artifact is
+`search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`, bound to source commit
+`c5327616fb9382cef4852d1d22d130281439d1d0`, execution ID
+`5d3b410f-07c3-41db-ad47-9ad2df66a950`, execution receipt digest
+`sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, run digest
+`sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`, evaluator receipt digest
+`sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751`, and study digest
+`sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5`. It contains 16 rows
+with 12 discovery rows and 4 fresh-confirmation holdout rows, all terminal `failed` under the exact
+predicate. The manifest, evaluator, seed, replay, and digest checks verify, while the confirmation gate
+is `closed-pilot-power-insufficient`; the study is marked `scientificUse=true` and `syntheticOnly=true`
+with owner-authored payloads and `protectedNaturalDataUsed=false`. This is no optimizer-performance,
+scientific, natural-task, population-reliability, cross-model, or human-validity claim.
+
 **Hypotheses** are that criterion changes may alter the observed target-first frontier and that
 frozen candidates may differ between discovery eligibility and independent fresh confirmation.
 These remain untested claims.
@@ -33,6 +48,12 @@ narrow benchmark category is novel.
 Reject “first prompt-compression benchmark” as a paper claim. A narrower category would require a
 written operational definition plus a documented literature search that justifies the distinction.
 Current evidence does not justify one.
+
+Before any empirical headline or benchmark claim, the next stage must add natural legal
+payloads with rights and contamination records, a second pinned model or model family, powered fresh
+confirmation with preregistered independent samples and uncertainty, and blinded human validity for
+surface readability and target-link constructs. The live synthetic receipt does not satisfy any of
+those external-validity or construct-validity gates.
 
 ## Abstract-level framing
 

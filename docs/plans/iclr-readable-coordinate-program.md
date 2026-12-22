@@ -78,12 +78,24 @@ proved and preregistered as primary.
 Any post-results report must state the protected interaction, block-level estimand and inferential
 unit, uncertainty interval, and failure-inclusive coverage, alongside the frozen decision rule.
 These are proposed design requirements, not results. Aleph has a 16-target,
-owner-authored development calibration on one pinned local model. The run is
-explicitly excluded from the scientific denominator. Its model-free aggregate
-analysis now replays after the private-record and full-metadata bundle
-identities were bound separately. No denominator-complete comparison, fresh
-confirmation, or held-out result supports this framing yet, and Aleph is not
-benchmark-ready.
+owner-authored development calibration on one pinned local model. The corrected live
+feasibility receipt is now an additional bounded artifact at
+`search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`, bound to source
+commit `c5327616fb9382cef4852d1d22d130281439d1d0`, execution ID
+`5d3b410f-07c3-41db-ad47-9ad2df66a950`, receipt digest
+`sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, run digest
+`sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`, evaluator receipt digest
+`sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751`, and study digest
+`sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5`. It contains 16
+failure-inclusive rows, 12 discovery and 4 fresh-confirmation holdout rows, all `failed` under the
+exact predicate. The checks verify the manifest, evaluator, seeds, replay, and digests, but the gate
+remains `closed-pilot-power-insufficient`; this supports feasibility and accounting only, with no
+optimizer or scientific performance claim. The study is synthetic-only owner-authored material with
+`protectedNaturalDataUsed=false`, so it does not open the natural-task, population, or human-validity
+scope. Advancement requires natural legal payloads with rights and contamination records, a second
+pinned model or model family, powered fresh confirmation with preregistered uncertainty, and blinded
+human validity for the surface and target-link constructs. The run remains explicitly excluded from
+any headline scientific denominator, and Aleph is not benchmark-ready.
 
 ## Literature recheck and claim boundary — 2026-12-22
 
