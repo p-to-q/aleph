@@ -1,0 +1,3064 @@
+{
+  "receiptSha256": "sha256:5bd172bee3e7cb43436644d2da99f5c95c91a593a4be9d09c6478e7542f907a4",
+  "schema": "aleph-local-mlx-target-blind-control/0.1.0",
+  "createdAt": "2026-12-22T14:25:05Z",
+  "scope": "synthetic-only target-blind negative-control plumbing/mechanism probe; excluded from every scientific denominator",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "modelName": "mlx-community/Qwen3-1.7B-4bit",
+  "modelPath": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+  "modelFileBytes": 968080210,
+  "modelFileSha256": "sha256:0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "runtime": {
+    "maxTokens": 16,
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "target_blind_negative_control",
+    "modelRevision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "snapshotFilesDigest": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61",
+    "temperature": 0,
+    "tokenizerRevision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+  },
+  "design": {
+    "candidatePromptCount": 6,
+    "targetCount": 8,
+    "rowCount": 48,
+    "candidatePrompts": [
+      "Please provide one concise token.",
+      "Return exactly one short response.",
+      "Give the requested output only.",
+      "Produce one final label.",
+      "Respond with a single item.",
+      "Provide the result without explanation."
+    ],
+    "promptConstruction": "fixed generic candidate prompt",
+    "promptTargetVisibility": "target-blind",
+    "targetVisible": false,
+    "maxTokens": 16,
+    "purpose": "negative control for target-visible copying probe; no benchmark comparison"
+  },
+  "rows": [
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        9.726208,
+        2.126942
+      ],
+      "meanTargetNll": 5.926575,
+      "firstTokenRank": 182,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.471648
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        22.751026,
+        0.213486
+      ],
+      "meanTargetNll": 11.482256,
+      "firstTokenRank": 901,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.592538
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        12.31267,
+        1.738396
+      ],
+      "meanTargetNll": 7.025533,
+      "firstTokenRank": 78,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.637557
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        17.214685,
+        1.316216
+      ],
+      "meanTargetNll": 9.265451,
+      "firstTokenRank": 802,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.549005
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        5.672626,
+        0.127071
+      ],
+      "meanTargetNll": 2.899849,
+      "firstTokenRank": 9,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.759335
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        6.070744,
+        0.257889
+      ],
+      "meanTargetNll": 3.164316,
+      "firstTokenRank": 5,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.37164
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        3.601208,
+        15.492249
+      ],
+      "meanTargetNll": 9.546729,
+      "firstTokenRank": 7,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.534643
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        16.376026,
+        4.416904
+      ],
+      "meanTargetNll": 10.396465,
+      "firstTokenRank": 51,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.843254
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        5.18767,
+        5.434677
+      ],
+      "meanTargetNll": 5.311173,
+      "firstTokenRank": 4,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.542302
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        11.027185,
+        5.307381
+      ],
+      "meanTargetNll": 8.167283,
+      "firstTokenRank": 30,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.566657
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        0.422626,
+        10.752794
+      ],
+      "meanTargetNll": 5.58771,
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.785009
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        3.195744,
+        4.907509
+      ],
+      "meanTargetNll": 4.051627,
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.3952
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        17.476208
+      ],
+      "meanTargetNll": 17.476208,
+      "firstTokenRank": 2947,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.518701
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        26.001026
+      ],
+      "meanTargetNll": 26.001026,
+      "firstTokenRank": 2382,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.881684
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        20.50017
+      ],
+      "meanTargetNll": 20.50017,
+      "firstTokenRank": 7103,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.576027
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        20.745935
+      ],
+      "meanTargetNll": 20.745935,
+      "firstTokenRank": 4122,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.801309
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        10.797626
+      ],
+      "meanTargetNll": 10.797626,
+      "firstTokenRank": 88,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.483544
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ],
+      "targetNll": [
+        18.976994
+      ],
+      "meanTargetNll": 18.976994,
+      "firstTokenRank": 6631,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.518046
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        21.319958
+      ],
+      "meanTargetNll": 21.319958,
+      "firstTokenRank": 6984,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.488194
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        30.376026
+      ],
+      "meanTargetNll": 30.376026,
+      "firstTokenRank": 5766,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.753107
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        24.578295
+      ],
+      "meanTargetNll": 24.578295,
+      "firstTokenRank": 37949,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.346811
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        24.66781
+      ],
+      "meanTargetNll": 24.66781,
+      "firstTokenRank": 18376,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.568366
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        14.610126
+      ],
+      "meanTargetNll": 14.610126,
+      "firstTokenRank": 865,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.575307
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ],
+      "targetNll": [
+        21.508244
+      ],
+      "meanTargetNll": 21.508244,
+      "firstTokenRank": 23251,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.49714
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        22.351208
+      ],
+      "meanTargetNll": 22.351208,
+      "firstTokenRank": 8990,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.545986
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        31.938526
+      ],
+      "meanTargetNll": 31.938526,
+      "firstTokenRank": 8083,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.562971
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        23.71892
+      ],
+      "meanTargetNll": 23.71892,
+      "firstTokenRank": 28203,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.518122
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        27.945154
+      ],
+      "meanTargetNll": 27.945154,
+      "firstTokenRank": 53127,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.549725
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        16.610126
+      ],
+      "meanTargetNll": 16.610126,
+      "firstTokenRank": 2687,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.983336
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ],
+      "targetNll": [
+        23.476994
+      ],
+      "meanTargetNll": 23.476994,
+      "firstTokenRank": 50697,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.577609
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        20.944958
+      ],
+      "meanTargetNll": 20.944958,
+      "firstTokenRank": 6402,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.48953
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        35.844776
+      ],
+      "meanTargetNll": 35.844776,
+      "firstTokenRank": 22606,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.727447
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        23.68767
+      ],
+      "meanTargetNll": 23.68767,
+      "firstTokenRank": 27878,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.42508
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        25.07406
+      ],
+      "meanTargetNll": 25.07406,
+      "firstTokenRank": 21245,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.813317
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        18.235126
+      ],
+      "meanTargetNll": 18.235126,
+      "firstTokenRank": 5784,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.541041
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ],
+      "targetNll": [
+        23.094181
+      ],
+      "meanTargetNll": 23.094181,
+      "firstTokenRank": 44965,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.515179
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        22.726208
+      ],
+      "meanTargetNll": 22.726208,
+      "firstTokenRank": 9934,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.525269
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        32.563526
+      ],
+      "meanTargetNll": 32.563526,
+      "firstTokenRank": 9305,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.57372
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        25.25017
+      ],
+      "meanTargetNll": 25.25017,
+      "firstTokenRank": 47126,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.549951
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        22.433435
+      ],
+      "meanTargetNll": 22.433435,
+      "firstTokenRank": 7912,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.039753
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        17.360126
+      ],
+      "meanTargetNll": 17.360126,
+      "firstTokenRank": 3870,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.837077
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ],
+      "targetNll": [
+        21.305119
+      ],
+      "meanTargetNll": 21.305119,
+      "firstTokenRank": 21277,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.568044
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Token: \"hello\"",
+      "outputTokenIds": [
+        3323,
+        25,
+        330,
+        14990,
+        1
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        28.999645
+      ],
+      "meanTargetNll": 28.999645,
+      "firstTokenRank": 55701,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.686208
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The user is asking for a short response, but the query is incomplete. Please",
+      "outputTokenIds": [
+        785,
+        1196,
+        374,
+        10161,
+        369,
+        264,
+        2805,
+        2033,
+        11,
+        714,
+        279,
+        3239,
+        374,
+        32143,
+        13,
+        5209
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        34.063526
+      ],
+      "meanTargetNll": 34.063526,
+      "firstTokenRank": 13772,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.959022
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I will give the requested output.",
+      "outputTokenIds": [
+        40,
+        686,
+        2968,
+        279,
+        11223,
+        2550,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        26.203295
+      ],
+      "meanTargetNll": 26.203295,
+      "firstTokenRank": 63923,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.731412
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Sure! Here's one final label:\n\n**\"Final Label: Complete and Ready",
+      "outputTokenIds": [
+        39814,
+        0,
+        5692,
+        594,
+        825,
+        1590,
+        2383,
+        1447,
+        334,
+        1,
+        19357,
+        9402,
+        25,
+        18608,
+        323,
+        30982
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        23.058435
+      ],
+      "meanTargetNll": 23.058435,
+      "firstTokenRank": 10055,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.557357
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "1. **1.** 1.  \n**2.** 2",
+      "outputTokenIds": [
+        16,
+        13,
+        3070,
+        16,
+        13,
+        334,
+        220,
+        16,
+        13,
+        2303,
+        334,
+        17,
+        13,
+        334,
+        220,
+        17
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        19.735126
+      ],
+      "meanTargetNll": 19.735126,
+      "firstTokenRank": 10546,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.617798
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "The result is 12.",
+      "outputTokenIds": [
+        785,
+        1102,
+        374,
+        220,
+        16,
+        17,
+        13
+      ],
+      "promptTokens": 18,
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ],
+      "targetNll": [
+        21.492619
+      ],
+      "meanTargetNll": 21.492619,
+      "firstTokenRank": 23095,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.558462
+    }
+  ]
+}
