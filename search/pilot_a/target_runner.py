@@ -10,7 +10,7 @@ to a scientific archive.  Missing or malformed receipts fail closed.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from search.engine.canonical import canonicalize, digest, is_digest
@@ -135,6 +135,12 @@ class TargetRunnerResult:
     evaluator_receipt_digest: str | None = None
     failure_code: str | None = None
     failure_detail_digest: str | None = None
+    # Retained in-memory so the live wrapper can persist append-only sidecars.
+    # These fields are excluded from the canonical result identity because the
+    # digest fields above remain the protocol-level binding.
+    source_receipt: Mapping[str, Any] | None = field(default=None, repr=False, compare=False)
+    output_payload: Mapping[str, Any] | None = field(default=None, repr=False, compare=False)
+    evaluator_receipt: Mapping[str, Any] | None = field(default=None, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         for name in (
@@ -162,6 +168,16 @@ class TargetRunnerResult:
                     raise TargetRunnerError(f"completed result requires {name}")
             if self.failure_code is not None or self.failure_detail_digest is not None:
                 raise TargetRunnerError("completed result cannot carry failure fields")
+            for name in ("source_receipt", "output_payload", "evaluator_receipt"):
+                value = getattr(self, name)
+                if not isinstance(value, Mapping):
+                    raise TargetRunnerError(f"completed result requires {name} payload")
+            if digest(dict(self.source_receipt)) != self.source_receipt_digest:
+                raise TargetRunnerError("source receipt payload does not match sourceReceiptDigest")
+            if digest(dict(self.output_payload)) != self.output_digest:
+                raise TargetRunnerError("output payload does not match outputDigest")
+            if digest(dict(self.evaluator_receipt)) != self.evaluator_receipt_digest:
+                raise TargetRunnerError("evaluator receipt payload does not match evaluatorReceiptDigest")
         else:
             if any(getattr(self, name) is not None for name in ("source_receipt_digest", "output_digest", "evaluator_receipt_digest")):
                 raise TargetRunnerError("non-completed result cannot carry receipt digests")
@@ -169,6 +185,8 @@ class TargetRunnerResult:
                 raise TargetRunnerError("non-completed result requires failureCode")
             if not is_digest(self.failure_detail_digest):
                 raise TargetRunnerError("non-completed result requires failureDetailDigest")
+            if any(getattr(self, name) is not None for name in ("source_receipt", "output_payload", "evaluator_receipt")):
+                raise TargetRunnerError("non-completed result cannot carry receipt payloads")
 
     def to_canonical(self) -> dict[str, Any]:
         return canonicalize(
@@ -429,6 +447,9 @@ def run_target_material(
         source_receipt_digest=source_receipt_digest,
         output_digest=output_digest,
         evaluator_receipt_digest=evaluator_receipt_digest,
+        source_receipt=dict(output["sourceReceipt"]),
+        output_payload=dict(output["output"]),
+        evaluator_receipt=dict(output["evaluatorReceipt"]),
     )
 
 

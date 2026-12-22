@@ -645,6 +645,7 @@ def run_parameterized_development_target(
     renderer: TargetPromptRenderer | None,
     adapter: TargetAwareMLXAdapter | None,
     scientific_use: bool = False,
+    seed: str = "pilot-a-stage1-development-v1",
 ) -> ParameterizedLiveBindingReceipt:
     """Bind one arbitrary development target through an injected local adapter.
 
@@ -775,9 +776,15 @@ def run_parameterized_development_target(
         failure_detail_digest=result.failure_detail_digest,
         created_at=created_at,
     )
-    (output_dir / "pilot-a-parameterized-binding.json").write_text(
-        json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    binding_path = output_dir / "pilot-a-parameterized-binding.json"
+    binding_text = json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n"
+    if binding_path.exists() and binding_path.read_text(encoding="utf-8") != binding_text:
+        raise LiveBindingError("append-only binding receipt already exists with different content")
+    binding_path.write_text(binding_text, encoding="utf-8")
+    if receipt.status == "completed":
+        from .stage1_receipts import write_stage1_sidecars
+
+        write_stage1_sidecars(output_dir, binding=receipt, result=result, seed=seed)
     return receipt
 
 

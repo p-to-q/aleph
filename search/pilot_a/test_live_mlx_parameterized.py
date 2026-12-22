@@ -9,6 +9,7 @@ from search.pilot_a.live_mlx import (
     run_parameterized_development_target,
 )
 from search.pilot_a.manifest import manifest_from_canonical
+from search.pilot_a.stage1_receipts import replay_stage1_sidecars
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
 from search.pilot_a.tests import make_manifest
 
@@ -85,6 +86,9 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             self.assertEqual(artifact["schema"], "aleph-pilot-a-parameterized-live-binding/0.1.0")
             self.assertFalse(artifact["countsTowardScientificDenominator"])
             self.assertEqual(artifact["targetId"], "dev-1")
+            replay = replay_stage1_sidecars(Path(tmp))
+            self.assertEqual(replay["targetId"], "dev-1")
+            self.assertEqual(set(replay["sidecars"]), {"source", "output", "evaluator"})
 
     def test_missing_adapter_is_blocked_without_output_receipts(self):
         manifest, bundle = _manifest_and_bundle()
