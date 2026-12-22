@@ -44,6 +44,32 @@ The Qwen3-1.7B snapshot is pinned by revision `3b1b1768f8f8cf8351c712464f906e86c
 The other five paths are local Full Moon model directories. Their local paths
 and file hashes are part of the artifact identity. No model files were changed.
 
+## Receipt schema compatibility and promotion boundary
+
+The six retained files use `aleph-local-mlx-mechanism-probe/0.1.0`. That legacy
+schema predates the Stage-1 promotion fields, so it does not repeat
+`modelRevision`, `scientificUse`, `syntheticOnly`, or
+`countsTowardScientificDenominator` as top-level keys. Their binding is explicit
+in this register and is checked as follows:
+
+- model identity is the pair `(modelPath, modelFileSha256)` plus the Qwen
+  snapshot revision recorded above when applicable;
+- runtime identity is Python `3.13.2`, MLX-LM `0.31.3`, the fixed chat-template
+  invocation, temperature `0`, and `maxTokens=16`;
+- the design purpose is exactly
+  `mechanism-oriented local pre-experiment; synthetic-only; no benchmark denominator`;
+- every row belongs to the same synthetic probe and has no protected payload,
+  independent evaluator, or scientific denominator membership.
+
+These bindings are sufficient for replaying and auditing the retained
+pre-experiment, but they are not a substitute for the explicit promotion
+fields. No receipt is rewritten because changing its payload would invalidate
+its stored `artifactSha256`. Any future mechanism receipt intended for a
+promotion-aware pipeline must use a new schema revision and include
+`modelRevision`, `scientificUse=false`, `syntheticOnly=true`, and
+`countsTowardScientificDenominator=false` as fail-closed fields. The current
+six receipts therefore remain calibration artifacts only.
+
 ## What this can teach us
 
 The artifacts make several **hypotheses** testable in a larger study. Prefixes
