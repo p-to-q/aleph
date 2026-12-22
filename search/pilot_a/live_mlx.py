@@ -218,8 +218,16 @@ def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -
         raise LiveBindingError("resource ledger D_crit must be a mapping")
     if not isinstance(verification_account, Mapping):
         raise LiveBindingError("resource ledger V_verify must be a mapping")
-    work = search_account.get("components", {})
-    stages = decoder_account.get("byStage", {})
+    for account, key, name in (
+        (search_account, "components", "W_search.components"),
+        (decoder_account, "byStage", "T_dec.byStage"),
+        (critical_account, "longestDependencyPath", "D_crit.longestDependencyPath"),
+        (verification_account, "freshSamples", "V_verify.freshSamples"),
+    ):
+        if key not in account:
+            raise LiveBindingError(f"resource ledger missing required field {name}")
+    work = search_account["components"]
+    stages = decoder_account["byStage"]
     if not isinstance(work, Mapping) or not isinstance(stages, Mapping):
         raise LiveBindingError("resource ledger lacks mapping W_search.components or T_dec.byStage")
     _nonnegative_int(work.get("proposedCandidates", 0), "W_search.components.proposedCandidates")
@@ -239,8 +247,8 @@ def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -
             stage.get("providerReportedTokens", 0),
             f"T_dec.byStage.{stage_name}.providerReportedTokens",
         )
-    critical_path = critical_account.get("longestDependencyPath", 0)
-    fresh_samples = verification_account.get("freshSamples", 0)
+    critical_path = critical_account["longestDependencyPath"]
+    fresh_samples = verification_account["freshSamples"]
     _nonnegative_int(critical_path, "D_crit.longestDependencyPath")
     _nonnegative_int(fresh_samples, "V_verify.freshSamples")
     return BudgetUsage(
