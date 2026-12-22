@@ -278,3 +278,23 @@ becomes portability evidence only after output retrieval, checksum validation, a
 is not a mathematical oracle, a scientific definition, or an official benchmark result by itself.
 GitHub and Hugging Face are durable code/data/publication surfaces; all three must point to the same
 versioned scientific artifacts rather than maintain independent truths.
+
+## December 2026 positioning refresh
+
+This bounded refresh rechecked the primary texts for [ACR/MiniPrompt](https://arxiv.org/abs/2404.15146),
+[Prompting Complexity](https://arxiv.org/abs/2607.06145), [The Value of a Prompt](https://arxiv.org/abs/2608.16438),
+and [iPOE](https://aclanthology.org/2026.emnlp-main.1631/). The current boundary remains appropriate:
+ACR/MiniPrompt is the direct empirical predecessor, Prompting Complexity the direct formal neighbor,
+and The Value of a Prompt adjacent probability/computation-aware prompt-value work. iPOE studies
+explanation-guided optimization and human judgments of annotation-guideline contribution, which
+does not measure Aleph's target-conditioned shortest-coordinate construct. Aleph should avoid broad
+claims to prompt interpretability or human-readable prompt optimization and retain only its specified
+surface-intelligibility and target-link constructs, conditional on independent validation.
+
+The [Reusable Holdout](https://arxiv.org/abs/1506.02629) and the 2026 preprint
+[How Reusable Are Benchmarks with Richer Feedback?](https://arxiv.org/abs/2609.32109) make adaptive
+reuse and the granularity of released feedback part of the evaluation protocol. This does not
+invalidate a frozen one-shot research confirmation. It does mean that full public per-item Pareto
+and provenance outputs retire that split from future leaderboard claims. Any ongoing public reuse
+needs a separately declared feedback/query policy; frozen thresholds alone do not make a revealed
+test split reusable.

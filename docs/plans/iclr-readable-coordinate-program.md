@@ -197,6 +197,7 @@ The practical implication is a strengthening of the original line:
 | [Language Model Inversion / logit2prompt](https://arxiv.org/abs/2311.13647), [output2prompt](https://aclanthology.org/2024.emnlp-main.819/), and [Reverse Prompt Engineering](https://aclanthology.org/2025.emnlp-main.1333/) | Recovering an original or semantically similar hidden prompt from logits or multiple observed outputs, including black-box transfer | Finding any shorter coordinate for a declared target rather than recovering its historical prompt; inversion methods remain explicit neighboring baselines on compatible synthetic tasks |
 | [GEPA](https://arxiv.org/abs/2507.19457) and [TextGrad](https://arxiv.org/abs/2406.07496) | Strong general prompt optimization procedures | A source-attribution objective, adversarial leakage tests, and target-specific reverse-search evidence |
 | [FluentPrompt](https://aclanthology.org/2023.findings-emnlp.733/), [MePO](https://aclanthology.org/2026.eacl-long.38/), and [BayesPrompt](https://arxiv.org/abs/2608.17866) | Fluency-constrained or merit-guided optimization and LM-prior notions of natural prompts | Independent human measurement of surface intelligibility and target-link legibility; LM probability or an LLM judge remains only a discovery surrogate |
+| [iPOE: Interpretable Prompt Optimization via Explanations](https://aclanthology.org/2026.emnlp-main.1631/) | Explanation-guided optimization of annotation instructions and human/LLM judgments about guideline contributions | Aleph's target-conditioned shortest-coordinate estimand and separate surface-intelligibility and target-link tests; do not claim general prompt interpretability or human-readable prompt optimization as new |
 | [What Makes a Good Natural Language Prompt?](https://aclanthology.org/2025.acl-long.292/) | A broad taxonomy of prompt properties and an attempted judge calibration | A narrow, behaviorally observable construct with a declared reader population, reference-game outcome, uncertainty, and frozen certification use |
 | [RG-PT](https://papers.neurips.cc/paper_files/paper/2025/hash/38853020527b0f84187870114ff7a686-Abstract-Conference.html), Pareto Testing, and Learn-Then-Test | Selection of short/reliable members from a finite prompt-template family with formal false-discovery control and a reliability graph | Open variable-length discovery followed by a frozen finite selection problem; Aleph must reuse or compare valid multiple-testing selection rather than claim reliable shortest-prompt selection as new |
 | [Probing for Knowledge Attribution](https://arxiv.org/abs/2602.22787) | Hidden-state probes for context-versus-weight knowledge attribution | Black-box-compatible interventions, known randomized assignment, and reverse-search integration |
@@ -2328,6 +2329,15 @@ Research validity and public portability share artifacts but have different gate
 and portability runs while the research protocols mature. It must not promote those runs into an
 official scientific ranking until the corresponding target, prompt, scorer, and analysis release is
 frozen. Kaggle job completion is runtime evidence; it is not by itself a benchmark result.
+
+The paper's fresh, frozen confirmation supports a one-shot research claim. It does not automatically
+support an ongoing public leaderboard on the same targets. If a released study publishes item-level
+outcomes, Pareto views, or provenance profiles, retire that split from future leaderboard claims.
+Persistent reuse needs its own sealed evaluation pool and a predeclared feedback/query policy whose
+adaptive-reuse properties match the outputs exposed; the ordinary frozen-threshold procedure is not
+a reusable-holdout guarantee. See the [Reusable Holdout](https://arxiv.org/abs/1506.02629),
+[How Reusable Are Benchmarks with Richer Feedback?](https://arxiv.org/abs/2609.32109), and the
+positioning note in [`prior-art.md`](../research/prior-art.md).
 
 The implementation survey yields a compositional design rather than a repository to copy wholesale:
 
