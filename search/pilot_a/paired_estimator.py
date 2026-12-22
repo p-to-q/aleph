@@ -14,7 +14,7 @@ from typing import Any
 
 from search.engine.canonical import canonicalize, digest
 
-from .archive_coverage import ArchiveCoverageResult
+from .archive_coverage import ArchiveCoverageResult, ArchiveCoverageSpec
 from .block_analysis import BlockAnalysisArtifact
 
 ESTIMATOR_SCHEMA = "aleph-pilot-a-paired-estimator/0.1.0"
@@ -120,11 +120,15 @@ class PairedEstimatorArtifact:
 def estimate_paired_blocks(
     artifact: BlockAnalysisArtifact,
     coverage: ArchiveCoverageResult,
+    coverage_spec: ArchiveCoverageSpec,
     *,
     independent_units_attested: bool = False,
 ) -> PairedEstimatorArtifact:
     """Estimate only from an artifact bound to a complete archive check.
 
+    `coverage_spec` must be the declaration validated into `coverage`. It
+    may include additional methods, but must cover both compared methods and
+    exactly one declared row per pair for each target/seed combination.
     `independent_units_attested` is an explicit caller assertion that blocks
     (or tetrads) are independent analysis units. False produces an
     inconclusive receipt rather than an estimate.
@@ -133,16 +137,24 @@ def estimate_paired_blocks(
         raise PairedEstimatorError("artifact must be a BlockAnalysisArtifact")
     if not isinstance(coverage, ArchiveCoverageResult):
         raise PairedEstimatorError("coverage must be a validated ArchiveCoverageResult")
+    if not isinstance(coverage_spec, ArchiveCoverageSpec):
+        raise PairedEstimatorError("coverage_spec must be an ArchiveCoverageSpec")
+    if coverage.coverage_digest != coverage_spec.digest:
+        raise PairedEstimatorError("coverage result does not bind the supplied coverage specification")
+    if coverage.expected_records != coverage_spec.expected_count:
+        raise PairedEstimatorError("coverage result count disagrees with the supplied coverage specification")
+    if coverage.split != coverage_spec.split:
+        raise PairedEstimatorError("coverage result split disagrees with the supplied coverage specification")
+    if not {artifact.method_a, artifact.method_b}.issubset(set(coverage_spec.method_ids)):
+        raise PairedEstimatorError("coverage specification must include both compared methods")
+    if len(coverage_spec.target_ids) * len(coverage_spec.seeds) != len(artifact.pairs):
+        raise PairedEstimatorError("coverage target/seed grid must have exactly one pair per declared unit")
     if not coverage.complete:
         raise PairedEstimatorError("archive coverage must be complete before estimation")
     if coverage.manifest_digest != artifact.manifest_digest:
         raise PairedEstimatorError("coverage manifest digest does not bind block analysis")
     if coverage.archive_digest != artifact.archive_digest:
         raise PairedEstimatorError("coverage archive digest does not bind block analysis")
-    if coverage.expected_records != 2 * len(artifact.pairs):
-        raise PairedEstimatorError(
-            "complete archive coverage record count must equal two records per paired block"
-        )
     if artifact.uncertainty_method != SUPPORTED_UNCERTAINTY_METHOD:
         raise PairedEstimatorError(f"unsupported uncertainty method {artifact.uncertainty_method!r}")
     if not isinstance(independent_units_attested, bool):
