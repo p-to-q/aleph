@@ -3,13 +3,16 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from search.pilot_a.stage1_bundle import build_stage1_records, build_stage1_target_set, write_stage1_bundle
+from search.pilot_a.stage1_bundle import build_stage1_records, build_stage1_target_set
 from search.pilot_a.stage1_development_analysis import (
     Stage1AnalysisError,
     _finite_oracle,
     _quantiles,
     analyze_stage1_development,
+    replay_stage1_development_analysis,
+    write_stage1_development_analysis,
 )
+from search.pilot_a.target_material import PrivateTargetBundleError
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -33,17 +36,74 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
         self.assertTrue(result["expectedPass"])
         self.assertTrue(result["modelPass"])
 
-    def test_real_archive_rejects_unbound_current_bundle_metadata(self):
+    def test_real_archive_uses_two_bound_bundle_identities(self):
         if not REAL_OUTPUT_ROOT.is_dir():
             self.skipTest("canonical local Stage-1 development archive is not present")
+        bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
+        report = analyze_stage1_development(
+            REAL_OUTPUT_ROOT,
+            target_set_path=TARGET_SET_PATH,
+            records_path=bundle_root / "records-development.jsonl",
+            bundle_metadata_path=bundle_root / "bundle.json",
+        )
+        self.assertEqual(report["runBoundBundleDigest"], "sha256:aeb8f9d6c653c6b33763ba58fc2282594ed0c78f16788c72572af7182906175e")
+        self.assertEqual(report["bundleMetadataDigest"], "sha256:fa89cd921cf83bdd5dc33ec4edc187b7dd23da53aff3b9691f4ed922f803e466")
+        self.assertIs(report["scientificUse"], False)
+        self.assertIs(report["countsTowardScientificDenominator"], False)
+        self.assertEqual(report["finiteOracle"]["modelPass"], 7)
+
         with TemporaryDirectory() as temporary:
-            bundle_root = Path(temporary)
-            write_stage1_bundle(bundle_root)
-            with self.assertRaisesRegex(Stage1AnalysisError, "exact historical bundle metadata is required"):
+            report_path = Path(temporary) / "analysis.json"
+            write_stage1_development_analysis(report, report_path)
+            replayed = replay_stage1_development_analysis(report_path)
+            self.assertEqual(replayed["archiveDigest"], report["archiveDigest"])
+
+    def test_analysis_replay_rejects_tampered_archive_digest(self):
+        if not REAL_OUTPUT_ROOT.is_dir():
+            self.skipTest("canonical local Stage-1 development archive is not present")
+        bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
+        report = analyze_stage1_development(
+            REAL_OUTPUT_ROOT,
+            target_set_path=TARGET_SET_PATH,
+            records_path=bundle_root / "records-development.jsonl",
+            bundle_metadata_path=bundle_root / "bundle.json",
+        )
+        with TemporaryDirectory() as temporary:
+            report_path = Path(temporary) / "analysis.json"
+            report["archiveDigest"] = "sha256:" + "0" * 64
+            write_stage1_development_analysis(report, report_path)
+            with self.assertRaisesRegex(Stage1AnalysisError, "archiveDigest"):
+                replay_stage1_development_analysis(report_path)
+
+    def test_tampered_full_metadata_fails_closed(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
+            metadata = json.loads((bundle_root / "bundle.json").read_text(encoding="utf-8"))
+            metadata["purpose"] = "tampered"
+            metadata_path = root / "bundle.json"
+            metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1AnalysisError, "bundleDigest does not match"):
                 analyze_stage1_development(
                     REAL_OUTPUT_ROOT,
                     target_set_path=TARGET_SET_PATH,
                     records_path=bundle_root / "records-development.jsonl",
+                    bundle_metadata_path=metadata_path,
+                )
+
+    def test_tampered_private_records_fail_closed(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
+            records = [json.loads(line) for line in (bundle_root / "records-development.jsonl").read_text(encoding="utf-8").splitlines()]
+            records[0]["payload"]["instruction"] = "tampered"
+            records_path = root / "records-development.jsonl"
+            records_path.write_text("\n".join(json.dumps(record) for record in records) + "\n", encoding="utf-8")
+            with self.assertRaises(PrivateTargetBundleError):
+                analyze_stage1_development(
+                    REAL_OUTPUT_ROOT,
+                    target_set_path=TARGET_SET_PATH,
+                    records_path=records_path,
                     bundle_metadata_path=bundle_root / "bundle.json",
                 )
 

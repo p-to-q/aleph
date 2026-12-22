@@ -11,7 +11,7 @@ import math
 from pathlib import Path
 from typing import Any, Mapping
 
-from search.engine.canonical import canonicalize, digest
+from search.engine.canonical import canonicalize, digest, is_digest
 
 from .stage1_evaluator import PREDICATES
 from .stage1_receipts import replay_stage1_sidecars
@@ -81,6 +81,15 @@ def analyze_stage1_development(
     metadata = json.loads(Path(bundle_metadata_path).read_text(encoding="utf-8"))
     if metadata.get("targetSetDigest") != target_set.digest:
         raise Stage1AnalysisError("bundle metadata targetSetDigest does not match target set")
+    metadata_bundle_digest = metadata.get("bundleDigest")
+    if not isinstance(metadata_bundle_digest, str):
+        raise Stage1AnalysisError("bundle metadata is missing bundleDigest")
+    metadata_without_digest = dict(metadata)
+    metadata_without_digest.pop("bundleDigest", None)
+    if digest(metadata_without_digest) != metadata_bundle_digest:
+        raise Stage1AnalysisError("bundle metadata bundleDigest does not match metadata contents")
+    if metadata.get("evaluatorProtocolDigest") != digest(metadata.get("evaluatorProtocol")):
+        raise Stage1AnalysisError("bundle metadata evaluatorProtocolDigest does not match protocol")
     expected = {target.target_id: target for target in target_set.targets if target.split == "development"}
     materials = {item.target_id: item for item in bundle.targets}
     summary_path = output_root / "run-summary.json"
@@ -129,11 +138,11 @@ def analyze_stage1_development(
             }
             if any(payload_binding.get(field) != value for field, value in expected_binding.items()):
                 raise Stage1AnalysisError(f"payload binding mismatch for {target_id}")
-        if binding["bundleDigest"] != metadata.get("bundleDigest"):
+        if binding["bundleDigest"] != bundle.digest:
             raise Stage1AnalysisError(
                 "bundle digest mismatch for "
-                f"{target_id}: run-bound {binding['bundleDigest']} != supplied metadata "
-                f"{metadata.get('bundleDigest')}; exact historical bundle metadata is required"
+                f"{target_id}: run-bound {binding['bundleDigest']} != private material "
+                f"digest {bundle.digest}"
             )
         if binding["evaluatorProtocolDigest"] != metadata.get("evaluatorProtocolDigest"):
             raise Stage1AnalysisError(f"evaluator protocol digest mismatch for {target_id}")
@@ -189,7 +198,8 @@ def analyze_stage1_development(
         "targetSetId": target_set.target_set_id,
         "targetSetDigest": target_set.digest,
         "privateBundleDigest": bundle.digest,
-        "bundleMetadataDigest": metadata["bundleDigest"],
+        "runBoundBundleDigest": bundle.digest,
+        "bundleMetadataDigest": metadata_bundle_digest,
         "model": summary.get("model"),
         "seed": summary.get("seed"),
         "rows": analyzed,
@@ -211,4 +221,47 @@ def write_stage1_development_analysis(report: Mapping[str, Any], path: Path) -> 
     path.write_text(json.dumps(canonicalize(dict(report)), indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-__all__ = ["ANALYSIS_SCHEMA", "Stage1AnalysisError", "analyze_stage1_development", "write_stage1_development_analysis"]
+def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
+    """Independently verify a saved model-free analysis artifact."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, Mapping) or payload.get("schema") != ANALYSIS_SCHEMA:
+        raise Stage1AnalysisError("analysis artifact schema mismatch")
+    if payload.get("scientificUse") is not False or payload.get("countsTowardScientificDenominator") is not False:
+        raise Stage1AnalysisError("analysis artifact scientific flags are unsafe")
+    rows = payload.get("rows")
+    if not isinstance(rows, list) or not rows:
+        raise Stage1AnalysisError("analysis artifact has no rows")
+    target_ids: list[str] = []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise Stage1AnalysisError("analysis row must be an object")
+        target_id = row.get("targetId")
+        if not isinstance(target_id, str) or not target_id:
+            raise Stage1AnalysisError("analysis row has invalid targetId")
+        target_ids.append(target_id)
+        for field in ("targetDigest", "materialDigest", "bundleDigest", "evaluatorProtocolDigest", "sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest"):
+            if not is_digest(row.get(field)):
+                raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
+        if row.get("runnerStatus") != "completed" or row.get("evaluatorStatus") not in {"pass", "fail"}:
+            raise Stage1AnalysisError(f"analysis row {target_id} has invalid status")
+    if len(target_ids) != len(set(target_ids)):
+        raise Stage1AnalysisError("analysis artifact contains duplicate targetId")
+    expected_archive_digest = digest(
+        {
+            "targetSetDigest": payload.get("targetSetDigest"),
+            "privateBundleDigest": payload.get("privateBundleDigest"),
+            "rows": rows,
+        }
+    )
+    if payload.get("archiveDigest") != expected_archive_digest:
+        raise Stage1AnalysisError("analysis archiveDigest does not match rows")
+    return canonicalize(dict(payload))
+
+
+__all__ = [
+    "ANALYSIS_SCHEMA",
+    "Stage1AnalysisError",
+    "analyze_stage1_development",
+    "replay_stage1_development_analysis",
+    "write_stage1_development_analysis",
+]
