@@ -45,6 +45,14 @@ confirmation gate is `closed-pilot-power-insufficient`; the study is marked `sci
 optimizer-performance, scientific, natural-task, population-reliability, cross-model, or human-validity
 claim.
 
+The bounded local MLX pre-experiment also covers six complete checkpoint variants across three
+base-model families. Their corrected synthetic target-blind grid has 288 completed rows and zero
+exact matches; paired prompt-sensitivity receipts have 330 generation units and 624 completed
+evaluator pairs. A Qwen3-1.7B query trace adds 48 completed teacher-forced target-blind diagnostics,
+with first-token target rank 1 in one row. It retains target token IDs and token-level scores while
+omitting hidden activations and chain-of-thought. These fixed-grid observations remain exploratory
+and outside the protected scientific denominator.
+
 **Hypotheses** are that criterion changes may alter the observed target-first frontier and that
 frozen candidates may differ between discovery eligibility and independent fresh confirmation.
 These remain untested claims.

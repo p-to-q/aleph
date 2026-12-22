@@ -127,6 +127,13 @@ screen estimates no independent-family effect and retains no raw activation tens
 as a bounded instrument check and hypothesis screen, with no mechanism, circuit, benchmark, or
 cross-model claim.
 
+A separate Qwen3-1.7B teacher-forced query trace covers six fixed generic prompts crossed with eight
+synthetic strings. All 48 rows completed. It records target token IDs, per-token negative
+log-likelihood, first-token target rank, and top-five next-token log-probabilities. The target had
+first-token rank 1 in one of the 48 rows. The source-bound receipt excludes hidden activations and
+chain-of-thought. This is a finite query diagnostic for discovery; it does not provide an
+intervention-based mechanism result.
+
 These local model experiments do not alter the primary accessibility estimand or the protected
 scientific denominator. The next mechanism step is a separately frozen, family-blocked Qwen design
 with same-answer and wrong-answer donors, permutation and sham controls, a predeclared site and
