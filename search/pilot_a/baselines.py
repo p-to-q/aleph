@@ -406,6 +406,12 @@ class BaselineFacade:
             ledger.require_open(reservation_id)
         except Exception as exc:
             raise BaselineError(str(exc)) from exc
+        effective_fairness = fairness or synthetic_fairness_contract(tokenizer_digest=self.manifest.tokenizer_digest)
+        expected_split = "development" if effective_fairness.phase == "discovery" else "confirmation"
+        if effective_fairness.scientific_use and targets[0].split != expected_split:
+            raise BaselineError(
+                f"fairness.phase {effective_fairness.phase!r} requires target split {expected_split!r}"
+            )
         return BaselineRequest(
             manifest_digest=self.manifest.digest,
             method_id=self.method_id,
@@ -422,7 +428,7 @@ class BaselineFacade:
             reservation_id=reservation_id,
             ledger_digest=ledger.ledger_digest,
             payload_digest=digest(request_payload),
-            fairness=fairness or synthetic_fairness_contract(tokenizer_digest=self.manifest.tokenizer_digest),
+            fairness=effective_fairness,
         )
 
     def receipt(
