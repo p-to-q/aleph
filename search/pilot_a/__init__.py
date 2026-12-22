@@ -240,3 +240,13 @@ __all__ += [
     "ArchiveWriterError",
     "ScientificArchiveWriter",
 ]
+
+from .block_analysis_bindings import (
+    BlockAnalysisBindingError,
+    validate_archive_aware_block_analysis,
+)
+
+__all__ += [
+    "BlockAnalysisBindingError",
+    "validate_archive_aware_block_analysis",
+]
