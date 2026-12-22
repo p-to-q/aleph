@@ -34,3 +34,9 @@ All estimands are conditional on the pinned model snapshot, generator version, t
 - superiority over literature baselines that were not run with matched access and vector budgets
 
 This track is a controlled pilot. Its positive or negative results may inform method mechanics and protocol design. It cannot be pooled with the protected natural-target denominator or described as the natural-target benchmark result.
+
+## Current executable gate
+
+The checked-in cohort schema is a declaration layer. It contains target and template digests, but it does not contain generated target payloads, executable evaluator predicates, checkpoint receipts for each post-snapshot or post-selection run seed, or immutable proposal/confirmation run receipts. The `audit_controlled_study_readiness` gate therefore remains blocked until separate inputs provide all four artifacts. Its `ready` value must not be inferred from `validate_synthetic_cohort` or from the smoke-only `synthetic-calibration-v0.json` fixture.
+
+The current repository also has no installed MLX runtime or verified local Qwen3-1.7B-4bit execution receipt. No controlled synthetic scientific pilot is reported from this state. If the gate later opens, the inference scope remains limited to the pinned generator-defined distribution and model snapshot.

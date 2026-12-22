@@ -196,6 +196,9 @@ from .synthetic_controlled import (
     seal_terminal_denominator,
     validate_synthetic_cohort,
     validate_terminal_denominator,
+    READINESS_SCHEMA,
+    READINESS_BLOCKERS,
+    audit_controlled_study_readiness,
 )
 
 __all__ += [
@@ -207,6 +210,9 @@ __all__ += [
     "seal_terminal_denominator",
     "validate_synthetic_cohort",
     "validate_terminal_denominator",
+    "READINESS_SCHEMA",
+    "READINESS_BLOCKERS",
+    "audit_controlled_study_readiness",
 ]
 
 from .scientific_promotion_gate import (

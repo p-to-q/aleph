@@ -4,6 +4,8 @@ import unittest
 from search.engine.canonical import digest
 from search.pilot_a.synthetic_controlled import (
     CLAIM_SCOPE,
+    READINESS_SCHEMA,
+    audit_controlled_study_readiness,
     SYNTHETIC_COHORT_SCHEMA,
     SyntheticCohortError,
     seal_synthetic_cohort,
@@ -114,6 +116,20 @@ class ControlledSyntheticCohortTests(unittest.TestCase):
         denominator = seal_terminal_denominator(cohort, rows)
         self.assertEqual(validate_terminal_denominator(cohort, denominator), denominator)
         self.assertEqual(sum(row["terminalStatus"] == "failed" for row in denominator["records"]), 8)
+
+    def test_readiness_gate_reports_missing_executable_inputs(self):
+        result = audit_controlled_study_readiness(self.cohort())
+        self.assertEqual(result["schema"], READINESS_SCHEMA)
+        self.assertFalse(result["ready"])
+        self.assertEqual(
+            {block["code"] for block in result["blocks"]},
+            {
+                "missing_target_payloads",
+                "missing_independent_evaluator_receipt",
+                "missing_checkpoint_seed_receipts",
+                "missing_run_receipts",
+            },
+        )
 
     def test_missing_or_duplicate_denominator_cells_fail_closed(self):
         cohort = self.cohort()

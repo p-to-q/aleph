@@ -277,3 +277,114 @@ def seal_terminal_denominator(cohort_value: Any, records: list[dict[str, Any]]) 
     body = {"schema": SYNTHETIC_DENOMINATOR_SCHEMA, "cohortDigest": cohort["bundleDigest"], "records": records}
     body["denominatorDigest"] = digest(body)
     return validate_terminal_denominator(cohort, body)
+
+READINESS_SCHEMA = "aleph-pilot-a-controlled-synthetic-readiness/0.1.0"
+READINESS_BLOCKERS = (
+    "missing_target_payloads",
+    "missing_independent_evaluator_receipt",
+    "missing_checkpoint_seed_receipts",
+    "missing_run_receipts",
+    "invalid_target_payloads",
+    "invalid_evaluator_receipt",
+    "invalid_checkpoint_seed_receipts",
+    "invalid_run_receipts",
+)
+
+
+def _readiness_block(code: str, detail: str) -> dict[str, str]:
+    return {"code": code, "detail": detail}
+
+
+def audit_controlled_study_readiness(
+    cohort_value: Any,
+    *,
+    target_payloads: Mapping[str, Mapping[str, Any]] | None = None,
+    evaluator_receipt: Mapping[str, Any] | None = None,
+    checkpoint_seed_receipts: Mapping[str, list[Mapping[str, Any]]] | None = None,
+    run_receipts: Mapping[str, list[Mapping[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Audit executable-study inputs without creating payloads or scores."""
+    blocks: list[dict[str, str]] = []
+    try:
+        cohort = validate_synthetic_cohort(cohort_value)
+    except SyntheticCohortError as error:
+        return canonicalize({"schema": READINESS_SCHEMA, "ready": False, "blocks": [_readiness_block("invalid_cohort", str(error))]})
+
+    targets = {item["targetId"]: item for item in cohort["targets"]}
+    if target_payloads is None:
+        blocks.append(_readiness_block("missing_target_payloads", "generated target payloads are not supplied"))
+    elif set(target_payloads) != set(targets):
+        blocks.append(_readiness_block("invalid_target_payloads", "payload store target IDs do not match cohort targets"))
+    else:
+        for target_id, record in target_payloads.items():
+            if not isinstance(record, Mapping) or "payload" not in record or not isinstance(record.get("payloadDigest"), str):
+                blocks.append(_readiness_block("invalid_target_payloads", f"{target_id}: payload and payloadDigest are required"))
+                continue
+            if not is_digest(record["payloadDigest"]) or record["payloadDigest"] != targets[target_id]["materialDigest"]:
+                blocks.append(_readiness_block("invalid_target_payloads", f"{target_id}: payloadDigest does not match cohort materialDigest"))
+            elif digest(record["payload"]) != record["payloadDigest"]:
+                blocks.append(_readiness_block("invalid_target_payloads", f"{target_id}: payloadDigest does not match payload"))
+
+    if evaluator_receipt is None:
+        blocks.append(_readiness_block("missing_independent_evaluator_receipt", "independent executable evaluator receipt is not supplied"))
+    else:
+        required = {"protocolDigest", "implementationDigest", "predicateDigest", "independenceVerified", "verificationDigest"}
+        if not required <= set(evaluator_receipt):
+            blocks.append(_readiness_block("invalid_evaluator_receipt", "evaluator receipt lacks executable and independence verification fields"))
+        elif (
+            evaluator_receipt["protocolDigest"] != cohort["evaluator"]["protocolDigest"]
+            or evaluator_receipt["predicateDigest"] != cohort["evaluator"]["predicateDigest"]
+            or not is_digest(evaluator_receipt["implementationDigest"])
+            or evaluator_receipt["implementationDigest"] == cohort["generator"]["codeDigest"]
+            or evaluator_receipt["independenceVerified"] is not True
+            or not is_digest(evaluator_receipt["verificationDigest"])
+        ):
+            blocks.append(_readiness_block("invalid_evaluator_receipt", "evaluator executable or independent verification does not bind the cohort"))
+
+    if checkpoint_seed_receipts is None:
+        blocks.append(_readiness_block("missing_checkpoint_seed_receipts", "post-snapshot and post-selection seed checkpoint receipts are not supplied"))
+    elif set(checkpoint_seed_receipts) != set(PHASES):
+        blocks.append(_readiness_block("invalid_checkpoint_seed_receipts", "seed receipts must cover discovery and fresh_confirmation"))
+    else:
+        snapshot_frozen = _time(cohort["modelSnapshot"], "snapshotFrozenAt", "modelSnapshot")
+        selection_frozen = _time(cohort, "selectionFrozenAt", "cohort")
+        for phase in PHASES:
+            expected = set(cohort["runSeeds"][phase])
+            seen: set[int] = set()
+            for receipt in checkpoint_seed_receipts[phase]:
+                if not isinstance(receipt, Mapping) or not isinstance(receipt.get("runSeed"), int) or not isinstance(receipt.get("generatedAt"), str) or not is_digest(receipt.get("checkpointDigest", "")) or not is_digest(receipt.get("commitmentDigest", "")):
+                    blocks.append(_readiness_block("invalid_checkpoint_seed_receipts", f"{phase}: malformed seed checkpoint receipt"))
+                    continue
+                seed_value = receipt["runSeed"]
+                seen.add(seed_value)
+                generated_at = _time(receipt, "generatedAt", f"{phase} seed receipt")
+                minimum = selection_frozen if phase == "fresh_confirmation" else snapshot_frozen
+                if generated_at <= minimum:
+                    blocks.append(_readiness_block("invalid_checkpoint_seed_receipts", f"{phase}:{seed_value}: seed was not generated after its freeze boundary"))
+            if seen != expected:
+                blocks.append(_readiness_block("invalid_checkpoint_seed_receipts", f"{phase}: seed receipts do not cover declared run seeds"))
+
+    if run_receipts is None:
+        blocks.append(_readiness_block("missing_run_receipts", "proposal and fresh-confirmation run receipts are not supplied"))
+    elif set(run_receipts) != set(PHASES):
+        blocks.append(_readiness_block("invalid_run_receipts", "run receipts must cover discovery and fresh_confirmation"))
+    else:
+        expected_budget = digest(cohort["budget"])
+        expected = {(target["targetId"], method, seed, target["split"]) for target in cohort["targets"] for method in cohort["methods"] for seed in cohort["runSeeds"][target["split"]]}
+        seen: set[tuple[str, str, int, str]] = set()
+        for phase in PHASES:
+            for row in run_receipts[phase]:
+                required = {"targetId", "methodId", "runSeed", "phase", "terminalStatus", "proposalBudgetDigest", "confirmationBudgetDigest", "receiptDigest"}
+                if not isinstance(row, Mapping) or not required <= set(row):
+                    blocks.append(_readiness_block("invalid_run_receipts", f"{phase}: receipt lacks budget and immutable receipt fields"))
+                    continue
+                key = (row["targetId"], row["methodId"], row["runSeed"], row["phase"])
+                if row["phase"] != phase or row["terminalStatus"] not in TERMINAL_STATUSES or row["proposalBudgetDigest"] != expected_budget or row["confirmationBudgetDigest"] != expected_budget or not is_digest(row["receiptDigest"]):
+                    blocks.append(_readiness_block("invalid_run_receipts", f"{phase}: receipt phase, status, budget, or digest is invalid"))
+                if key in seen:
+                    blocks.append(_readiness_block("invalid_run_receipts", f"{phase}: duplicate terminal cell"))
+                seen.add(key)
+        if seen != expected:
+            blocks.append(_readiness_block("invalid_run_receipts", f"run receipts do not cover all declared target/method/seed cells: missing={len(expected-seen)} extra={len(seen-expected)}"))
+
+    return canonicalize({"schema": READINESS_SCHEMA, "ready": not blocks, "blocks": blocks, "cohortDigest": cohort["bundleDigest"]})
