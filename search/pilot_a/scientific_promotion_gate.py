@@ -17,6 +17,11 @@ from typing import Any, Mapping
 
 from search.engine.canonical import canonicalize, digest, is_digest
 
+from .archive_coverage import (
+    ArchiveCoverageError,
+    archive_coverage_from_canonical,
+    validate_archive_coverage,
+)
 from .manifest import PilotManifest, PilotManifestError, manifest_from_canonical
 from .paired import PairedArchive, PairedArchiveError, paired_archive_from_canonical
 from .structured_feasibility import StructuredFeasibilityError, structured_feasibility_from_canonical
@@ -47,6 +52,9 @@ BLOCK_REASON_CODES = (
     "missing_archive",
     "invalid_archive",
     "archive_manifest_mismatch",
+    "missing_archive_coverage",
+    "invalid_archive_coverage",
+    "archive_coverage_incomplete",
     "missing_replay_boundary",
     "invalid_replay_boundary",
     "digest_binding_missing",
@@ -120,6 +128,7 @@ class PromotionGateInput:
     bundle: Mapping[str, Any] | None = None
     renderer: Mapping[str, Any] | None = None
     archive: Mapping[str, Any] | None = None
+    coverage: Mapping[str, Any] | None = None
     replay: Mapping[str, Any] | None = None
     private_material: Mapping[str, Any] | None = None
     evaluator_protocol: Mapping[str, Any] | None = None
@@ -188,6 +197,8 @@ def check_scientific_promotion_gate(
     checked: list[str] = []
     manifest: PilotManifest | None = None
     archive: PairedArchive | None = None
+    coverage = None
+    scientific_bundle = isinstance(evidence.bundle, Mapping) and evidence.bundle.get("scientificUse") is True
 
     if evidence.manifest is None:
         _block(blocks, "missing_manifest", "manifest", "manifest declaration is required")
@@ -361,6 +372,30 @@ def check_scientific_promotion_gate(
         except (PairedArchiveError, TypeError, ValueError) as exc:
             _block(blocks, "invalid_archive", "archive", str(exc))
 
+    # A scientific bundle must carry an explicit denominator declaration.  The
+    # readiness path may omit it because no scientific denominator is opened.
+    # When supplied, coverage is parsed and checked against the same manifest
+    # and archive that the gate already validated.
+    if scientific_bundle and evidence.coverage is None:
+        _block(
+            blocks,
+            "missing_archive_coverage",
+            "coverage",
+            "scientific promotion requires an explicit method/target/seed denominator",
+        )
+    elif evidence.coverage is not None:
+        checked.append("coverage")
+        try:
+            coverage = archive_coverage_from_canonical(evidence.coverage)
+        except ArchiveCoverageError as exc:
+            _block(blocks, "invalid_archive_coverage", "coverage", str(exc))
+        else:
+            if manifest is not None and archive is not None:
+                try:
+                    validate_archive_coverage(archive, manifest, coverage)
+                except ArchiveCoverageError as exc:
+                    _block(blocks, "archive_coverage_incomplete", "coverage", str(exc))
+
     if evidence.replay is None:
         _block(blocks, "missing_replay_boundary", "replay", "archive replay identity is required")
     else:
@@ -384,6 +419,7 @@ def check_scientific_promotion_gate(
             "bundle": evidence.bundle,
             "renderer": evidence.renderer,
             "archive": evidence.archive,
+            "coverage": evidence.coverage,
             "replay": evidence.replay,
             "privateMaterial": evidence.private_material,
             "evaluatorProtocol": evidence.evaluator_protocol,

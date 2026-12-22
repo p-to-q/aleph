@@ -27,6 +27,18 @@ class ArchiveCoverageError(ValueError):
     """Raised when a scientific archive is partial or outside its declaration."""
 
 
+def _coverage_mapping(value: Any, where: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ArchiveCoverageError(f"{where} must be a mapping")
+    return value
+
+
+def _coverage_strings(value: Any, where: str) -> tuple[str, ...]:
+    if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value):
+        raise ArchiveCoverageError(f"{where} must be a list of non-empty strings")
+    return tuple(value)
+
+
 def _nonempty_unique(values: tuple[str, ...], where: str) -> tuple[str, ...]:
     if not values or any(not isinstance(value, str) or not value for value in values):
         raise ArchiveCoverageError(f"{where} must contain non-empty strings")
@@ -95,6 +107,42 @@ class ArchiveCoverageSpec:
     @property
     def digest(self) -> str:
         return digest(self.to_canonical(include_digest=False))
+
+
+def archive_coverage_from_canonical(value: Any) -> ArchiveCoverageSpec:
+    """Parse and verify a canonical denominator declaration.
+
+    The promotion gate uses this parser so a coverage declaration cannot be
+    treated as an opaque digest.  The parser validates the self-digest and
+    rejects unknown or reordered fields through canonical round-tripping.
+    """
+
+    mapping = _coverage_mapping(value, "coverage")
+    required = {"schema", "split", "targetIds", "methodIds", "seeds", "coverageDigest"}
+    unknown = sorted(set(mapping) - required)
+    missing = sorted(required - set(mapping))
+    if unknown:
+        raise ArchiveCoverageError(f"coverage has unknown field(s): {', '.join(unknown)}")
+    if missing:
+        raise ArchiveCoverageError(f"coverage is missing field(s): {', '.join(missing)}")
+    if mapping["schema"] != ARCHIVE_COVERAGE_SCHEMA:
+        raise ArchiveCoverageError(f"coverage.schema must be {ARCHIVE_COVERAGE_SCHEMA!r}")
+    if not isinstance(mapping["split"], str):
+        raise ArchiveCoverageError("coverage.split must be a string")
+    spec = ArchiveCoverageSpec(
+        split=mapping["split"],
+        target_ids=_coverage_strings(mapping["targetIds"], "coverage.targetIds"),
+        method_ids=_coverage_strings(mapping["methodIds"], "coverage.methodIds"),
+        seeds=_coverage_strings(mapping["seeds"], "coverage.seeds"),
+    )
+    declared = mapping["coverageDigest"]
+    if not isinstance(declared, str) or not is_digest(declared):
+        raise ArchiveCoverageError("coverage.coverageDigest must be a sha256 digest")
+    if declared != spec.digest:
+        raise ArchiveCoverageError("coverage.coverageDigest does not bind the declaration")
+    if canonicalize(mapping) != spec.to_canonical():
+        raise ArchiveCoverageError("coverage is not in canonical form")
+    return spec
 
 
 @dataclass(frozen=True)
@@ -211,6 +259,7 @@ __all__ = [
     "ArchiveCoverageError",
     "ArchiveCoverageSpec",
     "ArchiveCoverageResult",
+    "archive_coverage_from_canonical",
     "check_archive_coverage",
     "validate_archive_coverage",
 ]

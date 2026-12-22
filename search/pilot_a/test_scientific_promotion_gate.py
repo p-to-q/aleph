@@ -7,13 +7,14 @@ from search.pilot_a.scientific_promotion_gate import (
     check_scientific_promotion_gate,
 )
 from search.pilot_a.structured_feasibility import build_structured_feasibility_bundle
+from search.pilot_a.archive_coverage import ArchiveCoverageSpec
 from search.pilot_a.structured_renderer import (
     build_render_request,
     render_structured_prompt,
 )
 from search.pilot_a.tests import make_manifest
 from search.pilot_a.manifest import manifest_from_canonical
-from search.pilot_a.paired import PairedArchive
+from search.pilot_a.paired import MethodFacade, PairedArchive
 
 
 class ScientificPromotionGateTests(unittest.TestCase):
@@ -36,6 +37,24 @@ class ScientificPromotionGateTests(unittest.TestCase):
         )
         self.envelope = render_structured_prompt(self.bundle, request)
         self.archive = PairedArchive.for_manifest(self.manifest)
+
+    def complete_development_archive_and_coverage(self):
+        facade = MethodFacade(self.manifest, "aleph")
+        record = facade.record(
+            "dev-1",
+            "seed-1",
+            "blocked",
+            request_payload={"request": "fixture"},
+            failure_code="fixture_blocked",
+        )
+        archive = self.archive.append(record)
+        coverage = ArchiveCoverageSpec.for_manifest(
+            self.manifest,
+            split="development",
+            method_ids=("aleph",),
+            seeds=("seed-1",),
+        )
+        return archive, coverage
 
     def synthetic_evidence(self):
         return PromotionGateInput(
@@ -149,14 +168,16 @@ class ScientificPromotionGateTests(unittest.TestCase):
             "materialDigest": digest({"payload": "x"}),
             "evaluatorProtocolDigest": digest({"protocol": 1}),
         }
-        archive = self.archive.to_canonical()
-        replay = self.archive.replay()
+        archive_obj, coverage = self.complete_development_archive_and_coverage()
+        archive = archive_obj.to_canonical()
+        replay = archive_obj.replay()
         evidence = PromotionGateInput(
             manifest=self.manifest.to_canonical(),
             bundle=bundle,
             renderer=renderer,
             archive=archive,
             replay=replay,
+            coverage=coverage.to_canonical(),
             private_material={"visibility": "private", "materialDigest": digest({"payload": "x"})},
             evaluator_protocol={"evaluatorProtocolDigest": renderer["evaluatorProtocolDigest"]},
             candidate_freeze=with_digest({"candidateIds": ["c1"]}, "candidateSetDigest"),
@@ -167,6 +188,50 @@ class ScientificPromotionGateTests(unittest.TestCase):
         result = check_scientific_promotion_gate(evidence)
         self.assertTrue(result.eligible, [block.to_canonical() for block in result.blocks])
         self.assertEqual(result.blocks, ())
+
+    def test_scientific_bundle_requires_explicit_coverage(self):
+        evidence = self.synthetic_evidence()
+        bundle = {
+            "schema": "aleph-pilot-a-private-bundle/0.1.0",
+            "bundleId": "private-v0",
+            "version": "0.1.0",
+            "scientificUse": True,
+            "targetSetDigest": digest({"targets": "private"}),
+            "records": [{"targetId": "private:1", "materialDigest": digest({"payload": "x"})}],
+        }
+        bundle["bundleDigest"] = digest({key: value for key, value in bundle.items()})
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(**{**evidence.__dict__, "bundle": bundle})
+        )
+        self.assertIn("missing_archive_coverage", {block.code for block in result.blocks})
+
+    def test_partial_coverage_is_blocked_after_parsing(self):
+        archive, coverage = self.complete_development_archive_and_coverage()
+        evidence = self.synthetic_evidence()
+        bundle = {
+            "schema": "aleph-pilot-a-private-bundle/0.1.0",
+            "bundleId": "private-v0",
+            "version": "0.1.0",
+            "scientificUse": True,
+            "targetSetDigest": digest({"targets": "private"}),
+            "records": [{"targetId": "private:1", "materialDigest": digest({"payload": "x"})}],
+        }
+        bundle["bundleDigest"] = digest({key: value for key, value in bundle.items()})
+        partial = dict(coverage.to_canonical())
+        partial["methodIds"] = ["aleph", "missing-method"]
+        partial["coverageDigest"] = digest({key: value for key, value in partial.items() if key != "coverageDigest"})
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(
+                **{
+                    **evidence.__dict__,
+                    "bundle": bundle,
+                    "archive": archive.to_canonical(),
+                    "replay": archive.replay(),
+                    "coverage": partial,
+                }
+            )
+        )
+        self.assertIn("archive_coverage_incomplete", {block.code for block in result.blocks})
 
     def test_complete_declarations_require_cross_artifact_digest_bindings(self):
         def with_digest(payload, key):

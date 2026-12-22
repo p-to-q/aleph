@@ -3,6 +3,7 @@ import unittest
 from search.pilot_a.archive_coverage import (
     ArchiveCoverageError,
     ArchiveCoverageSpec,
+    archive_coverage_from_canonical,
     check_archive_coverage,
     validate_archive_coverage,
 )
@@ -81,6 +82,16 @@ class ArchiveCoverageTests(unittest.TestCase):
         ).to_canonical()
         self.assertEqual(first, second)
         self.assertEqual(first["targetIds"], ["dev-1"])
+
+    def test_canonical_parser_binds_digest_and_rejects_tampering(self):
+        value = self.coverage.to_canonical()
+        parsed = archive_coverage_from_canonical(value)
+        self.assertEqual(parsed, self.coverage)
+
+        tampered = dict(value)
+        tampered["seeds"] = ["seed-1", "seed-3"]
+        with self.assertRaisesRegex(ArchiveCoverageError, "does not bind"):
+            archive_coverage_from_canonical(tampered)
 
 
 if __name__ == "__main__":
