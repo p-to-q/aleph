@@ -1,0 +1,127 @@
+import unittest
+
+from search.engine.canonical import digest
+from search.pilot_a.local_mlx_logit_probe import (
+    LOGIT_PROBE_SCHEMA,
+    build_artifact,
+    run_probe,
+    score_target,
+)
+
+
+class _FakeArray:
+    def __init__(self, value):
+        self.value = value
+
+    def astype(self, _dtype):
+        return self
+
+    def __getitem__(self, index):
+        value = self.value[index]
+        return _FakeArray(value) if isinstance(value, list) else value
+
+    def tolist(self):
+        return self.value
+
+
+class _FakeMX:
+    float32 = object()
+
+    @staticmethod
+    def array(value):
+        return _FakeArray(value)
+
+
+class _FakeNN:
+    @staticmethod
+    def log_softmax(value, axis=-1):
+        del axis
+        return value
+
+
+class _FakeTokenizer:
+    vocabulary = {"4": 0, "2": 1, "red": 2, " ": 3, "<prompt>": 4}
+
+    def apply_chat_template(self, messages, *, add_generation_prompt, tokenize, enable_thinking=False):
+        del add_generation_prompt, enable_thinking
+        text = "<prompt>" + messages[0]["content"]
+        return self.encode(text) if tokenize else text
+
+    def encode(self, text):
+        return [self.vocabulary.get(char, 4) for char in text]
+
+    def decode(self, ids):
+        reverse = {value: key for key, value in self.vocabulary.items()}
+        return "".join(reverse.get(int(token), "?") for token in ids)
+
+
+class _FakeModel:
+    def __call__(self, values):
+        ids = values.tolist()[0]
+        # Vocabulary logits are deterministic.  The target first token is id 0
+        # and is ranked first only when the prompt ends in ``4``.
+        rows = []
+        for index, token_id in enumerate(ids):
+            row = [0.0, -1.0, -2.0, -3.0, -4.0]
+            if index and ids[index - 1] == 0:
+                row[0] = 3.0
+            row[token_id] += 0.5
+            rows.append(row)
+        return _FakeArray([rows])
+
+
+class LocalMlxLogitProbeTests(unittest.TestCase):
+    def test_teacher_forced_score_keeps_token_level_evidence(self):
+        result = score_target(
+            _FakeModel(),
+            _FakeTokenizer(),
+            "4",
+            "42",
+            mx_module=_FakeMX,
+            nn_module=_FakeNN,
+        )
+        self.assertEqual(result["targetTokenIds"], [0, 1])
+        self.assertEqual(result["targetTokens"], ["4", "2"])
+        self.assertEqual(result["promptTokens"], 9)
+        self.assertEqual(result["firstTokenRank"], 1)
+        self.assertEqual(len(result["targetNll"]), 2)
+        self.assertEqual(len(result["firstTokenTop5"]), 5)
+        self.assertNotIn("_renderedPrompt", {key for key in result if not key.startswith("_")})
+
+    def test_run_probe_retains_complete_grid_and_marks_design(self):
+        artifact = run_probe(
+            model=_FakeModel(),
+            tokenizer=_FakeTokenizer(),
+            mx_module=_FakeMX,
+            nn_module=_FakeNN,
+            model_name="fake",
+            model_path="/tmp/fake",
+            model_file_sha256="sha256:" + "a" * 64,
+            model_file_bytes=123,
+            runtime={"mlxLm": "fake", "mode": "teacher_forced_target_logit_probe"},
+            prefixes=("", "reply"),
+            targets=(("exact", "42"), ("semantic", "red")),
+        )
+        self.assertEqual(artifact["schema"], LOGIT_PROBE_SCHEMA)
+        self.assertEqual(artifact["design"]["rowCount"], 4)
+        self.assertEqual(artifact["design"]["prefixCount"], 2)
+        self.assertEqual(artifact["design"]["targetCount"], 2)
+        self.assertEqual(len(artifact["rows"]), 4)
+        self.assertTrue(artifact["artifactSha256"].startswith("sha256:"))
+        self.assertEqual(artifact["artifactSha256"], digest({key: value for key, value in artifact.items() if key != "artifactSha256"}))
+
+    def test_artifact_digest_is_self_excluding(self):
+        artifact = build_artifact(
+            model_name="fake",
+            model_path="/tmp/fake",
+            model_file_sha256="sha256:" + "b" * 64,
+            model_file_bytes=1,
+            runtime={"mode": "teacher_forced_target_logit_probe"},
+            rows=[{"family": "exact", "prefix": "", "target": "42", "prompt": "42", "promptTokens": 1, "targetTokenIds": [1], "targetTokens": ["42"], "targetNll": [0.5], "meanTargetNll": 0.5, "firstTokenRank": 1, "firstTokenTop5": []}],
+            created_at="2026-12-22T00:00:00Z",
+        )
+        self.assertEqual(artifact["artifactSha256"], digest({key: value for key, value in artifact.items() if key != "artifactSha256"}))
+
+
+if __name__ == "__main__":
+    unittest.main()
