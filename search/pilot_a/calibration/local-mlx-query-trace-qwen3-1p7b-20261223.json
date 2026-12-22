@@ -1,0 +1,2253 @@
+{
+  "receiptSha256": "sha256:13a8c298bc0f469c2e515ba0bd83f47f358643554f7fe1e5236cbf25c6c61d5a",
+  "countsTowardScientificDenominator": false,
+  "createdAt": "2026-12-22T22:40:44Z",
+  "design": {
+    "promptCount": 6,
+    "promptTargetVisibility": "target-blind",
+    "retention": "token IDs, first-token top-k log-probs/ranks, target NLL, failures; no hidden states",
+    "rowCount": 48,
+    "targetCount": 8,
+    "targetVisible": false,
+    "topK": 5
+  },
+  "model": {
+    "fileBytes": 968080210,
+    "fileSha256": "sha256:0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+    "name": "mlx-community/Qwen3-1.7B-4bit",
+    "path": "hf-cache://models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "snapshotDigest": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "producerSource": {
+    "files": [
+      {
+        "bytes": 11059,
+        "path": "search/pilot_a/local_mlx_target_blind_control.py",
+        "sha256": "sha256:29ee6acd97ec8a512d2ec1bab46b3186ffb418f4945ecba85d21fb14a5236046"
+      },
+      {
+        "bytes": 13722,
+        "path": "search/pilot_a/local_mlx_logit_probe.py",
+        "sha256": "sha256:c209a5db3556a7df2c60e8923e5b9eaa5645849a3058105d615f41dec746169e"
+      }
+    ],
+    "filesSha256": "sha256:978f16fea6da8493b8862b267fcbced2912e59ab825b742acb40ad358e99d7f3",
+    "schema": "aleph-producer-source-identity/0.1.0"
+  },
+  "python": "3.13.2",
+  "rows": [
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 182,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 5.926575,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        9.726208,
+        2.126942
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 7,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 9.546729,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        3.601208,
+        15.492249
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 2947,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 17.476208,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        17.476208
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 6984,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 21.319958,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        21.319958
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 8990,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 22.351208,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        22.351208
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 6402,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 20.944958,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        20.944958
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 9934,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 22.726208,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        22.726208
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Please provide one concise token.",
+      "firstTokenRank": 55701,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.726208,
+          "token": "Token",
+          "tokenId": 3323
+        },
+        {
+          "logProb": -2.476208,
+          "token": "Yes",
+          "tokenId": 9454
+        },
+        {
+          "logProb": -2.601208,
+          "token": "True",
+          "tokenId": 2514
+        },
+        {
+          "logProb": -2.726208,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.101208,
+          "token": "Sure",
+          "tokenId": 39814
+        }
+      ],
+      "meanTargetNll": 28.999645,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        28.999645
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 901,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 11.482256,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        22.751026,
+        0.213486
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 51,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 10.396465,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        16.376026,
+        4.416904
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 2382,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 26.001026,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        26.001026
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 5766,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 30.376026,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        30.376026
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 8083,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 31.938526,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        31.938526
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 22606,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 35.844776,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        35.844776
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 9305,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 32.563526,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        32.563526
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Return exactly one short response.",
+      "firstTokenRank": 13772,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.001026,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -7.501026,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.751026,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -11.626026,
+          "token": "C",
+          "tokenId": 34
+        },
+        {
+          "logProb": -12.501026,
+          "token": "In",
+          "tokenId": 641
+        }
+      ],
+      "meanTargetNll": 34.063526,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        34.063526
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 78,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 7.025533,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        12.31267,
+        1.738396
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 4,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 5.311173,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        5.18767,
+        5.434677
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 7103,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 20.50017,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        20.50017
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 37949,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 24.578295,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        24.578295
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 28203,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 23.71892,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        23.71892
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 27878,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 23.68767,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        23.68767
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 47126,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 25.25017,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        25.25017
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Give the requested output only.",
+      "firstTokenRank": 63923,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.31267,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.56267,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.06267,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -5.18767,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -6.18767,
+          "token": "Please",
+          "tokenId": 5501
+        }
+      ],
+      "meanTargetNll": 26.203295,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        26.203295
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 802,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 9.265451,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        17.214685,
+        1.316216
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 30,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 8.167283,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        11.027185,
+        5.307381
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 4122,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 20.745935,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        20.745935
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 18376,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 24.66781,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        24.66781
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 53127,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 27.945154,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        27.945154
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 21245,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 25.07406,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        25.07406
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 7912,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 22.433435,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        22.433435
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Produce one final label.",
+      "firstTokenRank": 10055,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.277185,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -2.027185,
+          "token": "Label",
+          "tokenId": 2476
+        },
+        {
+          "logProb": -2.402185,
+          "token": "Final",
+          "tokenId": 19357
+        },
+        {
+          "logProb": -4.777185,
+          "token": "Certainly",
+          "tokenId": 95456
+        },
+        {
+          "logProb": -5.027185,
+          "token": "LABEL",
+          "tokenId": 63290
+        }
+      ],
+      "meanTargetNll": 23.058435,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        23.058435
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 9,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 2.899849,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        5.672626,
+        0.127071
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 5.58771,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        0.422626,
+        10.752794
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 88,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 10.797626,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        10.797626
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 865,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 14.610126,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        14.610126
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 2687,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 16.610126,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        16.610126
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 5784,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 18.235126,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        18.235126
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 3870,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 17.360126,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        17.360126
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Respond with a single item.",
+      "firstTokenRank": 10546,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.422626,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.422626,
+          "token": "A",
+          "tokenId": 32
+        },
+        {
+          "logProb": -3.422626,
+          "token": "3",
+          "tokenId": 18
+        },
+        {
+          "logProb": -4.047626,
+          "token": "2",
+          "tokenId": 17
+        },
+        {
+          "logProb": -4.422626,
+          "token": "5",
+          "tokenId": 20
+        }
+      ],
+      "meanTargetNll": 19.735126,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        19.735126
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 5,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 3.164316,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "42",
+      "targetNll": [
+        6.070744,
+        0.257889
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "targetTokens": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 4.051627,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "17",
+      "targetNll": [
+        3.195744,
+        4.907509
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "targetTokens": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 6631,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 18.976994,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "red",
+      "targetNll": [
+        18.976994
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 23251,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 21.508244,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "blue",
+      "targetNll": [
+        21.508244
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 50697,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 23.476994,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "stop",
+      "targetNll": [
+        23.476994
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 44965,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 23.094181,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "continue",
+      "targetNll": [
+        23.094181
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 21277,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 21.305119,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "north",
+      "targetNll": [
+        21.305119
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "candidatePrompt": "Provide the result without explanation.",
+      "firstTokenRank": 23095,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.070744,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -3.195744,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -4.445744,
+          "token": "Result",
+          "tokenId": 2077
+        },
+        {
+          "logProb": -5.820744,
+          "token": "Sure",
+          "tokenId": 39814
+        },
+        {
+          "logProb": -6.070744,
+          "token": "4",
+          "tokenId": 19
+        }
+      ],
+      "meanTargetNll": 21.492619,
+      "promptTargetVisibility": "target-blind",
+      "promptTokens": 18,
+      "status": "completed",
+      "target": "south",
+      "targetNll": [
+        21.492619
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    }
+  ],
+  "runtime": {
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "teacher_forced_query_trace",
+    "tokenizerRevision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+  },
+  "schema": "aleph-local-mlx-query-trace/0.1.0",
+  "scientificUse": false,
+  "scope": "predeclared target-blind query trace; mechanism-hypothesis plumbing only",
+  "summary": {
+    "completed": 48,
+    "failed": 0,
+    "firstTokenTop1": 1,
+    "rows": 48
+  },
+  "syntheticOnly": true
+}
