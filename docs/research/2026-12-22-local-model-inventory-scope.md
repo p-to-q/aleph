@@ -1,0 +1,59 @@
+# Local model inventory scope and experiment coverage
+
+**Date:** 2026-12-22  
+**Status:** inventory and synthetic-only coverage note. This is not a model ranking or
+benchmark result.
+
+## Inventory boundary
+
+The inventory covers the two local stores that were inspected for this pre-experiment:
+
+1. Full Moon's MLX Hugging Face directory at
+   `/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community`.
+2. The local Hugging Face cache, including the pinned Qwen3-1.7B snapshot at
+   `/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e`.
+
+“Complete local inventory” means all complete MLX generation checkpoints found in those
+inspected locations and loadable under the recorded MLX-LM 0.31.3 preflight. It does not mean
+that every model that could exist elsewhere on the machine or could be downloaded from a model
+hub has been searched or used.
+
+## Complete checkpoints and coverage
+
+Six complete generation checkpoints were found and used on the fixed synthetic grid.
+
+| Checkpoint | Store | Synthetic behavioral rows | Teacher-forced logit rows | Target-blind control |
+|---|---|---:|---:|---:|
+| Qwen3-1.7B-4bit | Hugging Face cache, pinned snapshot | 48 | 48 | 48 |
+| Qwen3-4B-4bit | Full Moon | 48 | 48 | — |
+| DeepSeek-R1-Distill-Qwen-1.5B-4bit | Full Moon | 48 | 48 | — |
+| DeepSeek-R1-Distill-Qwen-1.5B-8bit | Full Moon | 48 | 48 | — |
+| Llama-3.2-1B-Instruct-4bit | Full Moon | 48 | 48 | — |
+| Llama-3.2-3B-Instruct-4bit | Full Moon | 48 | 48 | — |
+
+The six-model behavioral and logit artifacts retain model-file identities, tokenizer/runtime
+metadata, generated text and token IDs, per-token target NLL, first-token rank, top-five logits,
+and canonical receipt digests. The target-blind arm currently covers only Qwen3-1.7B and is a
+synthetic negative control. It is not a matched six-model comparison.
+
+## Observed incomplete or incompatible entries
+
+A Qwen3-8B-4bit Hugging Face cache lock directory was present, but no complete model directory or
+loadable snapshot was found in the inspected cache. It was not run and must not be counted as a
+local experimental model. A separate Qwen3 embedding GGUF is an embedding artifact rather than a
+generation checkpoint, and no compatible GGUF runtime was available in the inspected environment,
+so it was not run.
+
+The existing preflight and mechanism receipts establish successful loading and bounded generation
+for the six complete checkpoints under the recorded Full Moon runtime. The current shell does not
+provide that pinned interpreter, so a fresh rerun requires locating and verifying the same runtime
+before any receipt is regenerated.
+
+## Claim boundary
+
+All rows in this inventory are synthetic-only calibration or mechanism evidence. They are excluded
+from the Pilot-A scientific denominator and do not support model ranking, transfer, memorization,
+causal mechanism, population reliability, benchmark, or frontier-model claims. The next stronger
+local experiment is the preregistered paired target-visible / target-blind mechanism design in
+`2026-12-22-local-mlx-mechanism-next-experiment.md`, with an independent evaluator binding and
+held-out target-family controls.
