@@ -200,6 +200,12 @@ def _nonnegative_int(value: Any, path: str) -> int:
 def _usage_from_engine_ledger(ledger: Mapping[str, Any], elapsed_seconds: int) -> BudgetUsage:
     if not isinstance(ledger, Mapping):
         raise LiveBindingError("resource ledger must be a mapping")
+    required_accounts = ("W_search", "T_dec", "D_crit", "V_verify")
+    missing_accounts = [name for name in required_accounts if name not in ledger]
+    if missing_accounts:
+        raise LiveBindingError(
+            "resource ledger missing required accounts: " + ", ".join(missing_accounts)
+        )
     search_account = ledger.get("W_search", {})
     decoder_account = ledger.get("T_dec", {})
     critical_account = ledger.get("D_crit", {})

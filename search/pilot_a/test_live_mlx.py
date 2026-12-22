@@ -267,6 +267,28 @@ class LiveMlxBindingTests(unittest.TestCase):
             )
             self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
 
+    def test_resource_ledger_missing_required_account_writes_typed_blocked_receipt(self):
+        manifest = _live_manifest()
+
+        def missing_account_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            path = Path(bundle) / "materialized" / "resource-ledger.json"
+            value = json.loads(path.read_text(encoding="utf-8"))
+            del value["V_verify"]
+            path.write_text(json.dumps(value), encoding="utf-8")
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=missing_account_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_missing_materialization")
+
     def test_nested_ledger_string_is_blocked_with_typed_receipt(self):
         manifest = _live_manifest()
 
