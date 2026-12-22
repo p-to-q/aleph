@@ -120,13 +120,19 @@ class ConfirmationPolicy:
             raise ConfirmationError("policy_id: expected a non-empty string")
         if not isinstance(self.policy_id, str):
             raise ConfirmationError("policy_id: expected a non-empty string")
-        if any(not isinstance(item, str) or not item for item in self.candidate_ids):
+        if not isinstance(self.candidate_ids, (tuple, list)):
+            raise ConfirmationError("candidate_ids: expected a sequence of unique non-empty ids")
+        if not isinstance(self.constraint_ids, (tuple, list)):
+            raise ConfirmationError("constraint_ids: expected a sequence of unique non-empty ids")
+        candidate_ids = tuple(self.candidate_ids)
+        constraint_ids = tuple(self.constraint_ids)
+        if any(not isinstance(item, str) or not item for item in candidate_ids):
             raise ConfirmationError("candidate_ids: expected unique non-empty ids")
-        if any(not isinstance(item, str) or not item for item in self.constraint_ids):
+        if any(not isinstance(item, str) or not item for item in constraint_ids):
             raise ConfirmationError("constraint_ids: expected unique non-empty ids")
-        if not self.candidate_ids or len(set(self.candidate_ids)) != len(self.candidate_ids):
+        if not candidate_ids or len(set(candidate_ids)) != len(candidate_ids):
             raise ConfirmationError("candidate_ids: expected unique non-empty ids")
-        if not self.constraint_ids or len(set(self.constraint_ids)) != len(self.constraint_ids):
+        if not constraint_ids or len(set(constraint_ids)) != len(constraint_ids):
             raise ConfirmationError("constraint_ids: expected unique non-empty ids")
         if isinstance(self.sample_count, bool) or not isinstance(self.sample_count, int) or self.sample_count < 1:
             raise ConfirmationError("sample_count: expected an integer >= 1")
@@ -138,6 +144,8 @@ class ConfirmationPolicy:
             raise ConfirmationError("alpha: expected a probability strictly between 0 and 1")
         if not 0.0 < self.alpha < 1.0:
             raise ConfirmationError("alpha: expected a probability strictly between 0 and 1")
+        object.__setattr__(self, "candidate_ids", candidate_ids)
+        object.__setattr__(self, "constraint_ids", constraint_ids)
         object.__setattr__(self, "threshold", float(self.threshold))
         object.__setattr__(self, "alpha", float(self.alpha))
 
@@ -174,6 +182,20 @@ class ConfirmationCell:
     pass_count: int
     sample_count: int
     evidence_digest: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.candidate_id, str) or not self.candidate_id:
+            raise ConfirmationError("candidate_id: expected a non-empty string")
+        if not isinstance(self.constraint_id, str) or not self.constraint_id:
+            raise ConfirmationError("constraint_id: expected a non-empty string")
+        if isinstance(self.pass_count, bool) or not isinstance(self.pass_count, int) or self.pass_count < 0:
+            raise ConfirmationError("pass_count: expected a non-negative integer")
+        if isinstance(self.sample_count, bool) or not isinstance(self.sample_count, int) or self.sample_count < 0:
+            raise ConfirmationError("sample_count: expected a non-negative integer")
+        if self.pass_count > self.sample_count:
+            raise ConfirmationError("pass_count: cannot exceed sample_count")
+        if not is_digest(self.evidence_digest):
+            raise ConfirmationError("evidence_digest: expected a sha256:<64 hex> digest")
 
     def to_canonical(self) -> dict[str, Any]:
         return {
@@ -297,6 +319,10 @@ def evaluate_confirmation(policy: ConfirmationPolicy, cells: Sequence[Confirmati
     set is materialized.  The receipt then remains explicitly indeterminate
     for an incomplete cell instead of silently treating it as a failure.
     """
+    if not isinstance(policy, ConfirmationPolicy):
+        raise ConfirmationError("policy: expected ConfirmationPolicy")
+    if not isinstance(cells, Sequence) or isinstance(cells, (str, bytes)):
+        raise ConfirmationError("cells: expected a sequence of ConfirmationCell values")
     expected = {(candidate, constraint) for candidate in policy.candidate_ids for constraint in policy.constraint_ids}
     seen: set[tuple[str, str]] = set()
     parsed: list[ConfirmationCell] = []
@@ -308,10 +334,6 @@ def evaluate_confirmation(policy: ConfirmationPolicy, cells: Sequence[Confirmati
             raise ConfirmationError(f"cells[{index}]: unknown matrix cell {key!r}")
         if key in seen:
             raise ConfirmationError(f"cells[{index}]: duplicate matrix cell {key!r}")
-        if isinstance(cell.pass_count, bool) or cell.pass_count < 0 or cell.pass_count > cell.sample_count:
-            raise ConfirmationError(f"cells[{index}].pass_count: expected 0 <= pass_count <= sample_count")
-        if isinstance(cell.sample_count, bool) or cell.sample_count < 0:
-            raise ConfirmationError(f"cells[{index}].sample_count: expected a non-negative integer")
         if not is_digest(cell.evidence_digest):
             raise ConfirmationError(f"cells[{index}].evidence_digest: expected a sha256:<64 hex> digest")
         seen.add(key)

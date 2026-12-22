@@ -63,6 +63,40 @@ class PilotStatisticsTests(unittest.TestCase):
         self.assertFalse(receipt.complete)
         self.assertEqual(receipt.candidates[1].outcome, "indeterminate")
 
+    def test_cell_rejects_non_integer_counts_and_invalid_ranges(self):
+        for bad_count in (True, 1.5, "1"):
+            with self.subTest(pass_count=bad_count):
+                with self.assertRaisesRegex(ConfirmationError, "pass_count: expected a non-negative integer"):
+                    self.cell("candidate-a", "fit", bad_count)
+        for bad_count in (True, 10.0, "100"):
+            with self.subTest(sample_count=bad_count):
+                with self.assertRaisesRegex(ConfirmationError, "sample_count: expected a non-negative integer"):
+                    self.cell("candidate-a", "fit", 0, samples=bad_count)
+        with self.assertRaisesRegex(ConfirmationError, "cannot exceed sample_count"):
+            self.cell("candidate-a", "fit", 2, samples=1)
+
+    def test_policy_freezes_mutable_id_sequences(self):
+        candidate_ids = ["candidate-a"]
+        constraint_ids = ["fit"]
+        policy = ConfirmationPolicy(
+            policy_id="confirm-frozen",
+            candidate_ids=candidate_ids,
+            constraint_ids=constraint_ids,
+            sample_count=3,
+            threshold=0.5,
+            alpha=0.05,
+        )
+        candidate_ids.append("candidate-b")
+        constraint_ids.append("stability")
+        self.assertEqual(policy.candidate_ids, ("candidate-a",))
+        self.assertEqual(policy.constraint_ids, ("fit",))
+
+    def test_public_entry_point_rejects_wrong_container_types(self):
+        with self.assertRaisesRegex(ConfirmationError, "policy: expected ConfirmationPolicy"):
+            evaluate_confirmation(None, [])
+        with self.assertRaisesRegex(ConfirmationError, "cells: expected a sequence"):
+            evaluate_confirmation(self.policy, None)
+
     def test_missing_duplicate_and_unknown_cells_are_rejected(self):
         cells = [self.cell("candidate-a", "fit", 100), self.cell("candidate-a", "stability", 100)]
         with self.assertRaisesRegex(ConfirmationError, "missing matrix cell"):
