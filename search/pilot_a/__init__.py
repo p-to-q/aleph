@@ -187,6 +187,28 @@ __all__ += [
     "validate_target_set",
 ]
 
+from .synthetic_controlled import (
+    CLAIM_SCOPE as SYNTHETIC_CLAIM_SCOPE,
+    SYNTHETIC_COHORT_SCHEMA,
+    SYNTHETIC_DENOMINATOR_SCHEMA,
+    SyntheticCohortError,
+    seal_synthetic_cohort,
+    seal_terminal_denominator,
+    validate_synthetic_cohort,
+    validate_terminal_denominator,
+)
+
+__all__ += [
+    "SYNTHETIC_CLAIM_SCOPE",
+    "SYNTHETIC_COHORT_SCHEMA",
+    "SYNTHETIC_DENOMINATOR_SCHEMA",
+    "SyntheticCohortError",
+    "seal_synthetic_cohort",
+    "seal_terminal_denominator",
+    "validate_synthetic_cohort",
+    "validate_terminal_denominator",
+]
+
 from .scientific_promotion_gate import (
     BLOCK_REASON_CODES,
     PROMOTION_GATE_SCHEMA,
