@@ -281,3 +281,36 @@ __all__ += [
     "BlockAnalysisBindingError",
     "validate_archive_aware_block_analysis",
 ]
+
+from .stage2_bundle import (
+    STAGE2_BUNDLE_SCHEMA,
+    STAGE2_TARGET_SCHEMA,
+    STAGE2_RIGHTS_SCHEMA,
+    STAGE2_CONTAMINATION_SCHEMA,
+    STAGE2_FREEZE_SCHEMA,
+    STAGE2_DENOMINATOR_SCHEMA,
+    STAGE2_FAMILIES,
+    STAGE2_SOURCE_KINDS,
+    STAGE2_TERMINAL_STATUSES,
+    Stage2BundleError,
+    Stage2RightsReceipt,
+    Stage2ContaminationReceipt,
+    Stage2TargetRecord,
+    Stage2SplitFreeze,
+    Stage2BundleManifest,
+    stage2_bundle_from_canonical,
+    canonical_stage2_bundle,
+    DenominatorValidation,
+    validate_failure_inclusive_denominator,
+    assert_failure_inclusive_denominator,
+)
+
+__all__ += [
+    "STAGE2_BUNDLE_SCHEMA", "STAGE2_TARGET_SCHEMA", "STAGE2_RIGHTS_SCHEMA",
+    "STAGE2_CONTAMINATION_SCHEMA", "STAGE2_FREEZE_SCHEMA", "STAGE2_DENOMINATOR_SCHEMA",
+    "STAGE2_FAMILIES", "STAGE2_SOURCE_KINDS", "STAGE2_TERMINAL_STATUSES",
+    "Stage2BundleError", "Stage2RightsReceipt", "Stage2ContaminationReceipt",
+    "Stage2TargetRecord", "Stage2SplitFreeze", "Stage2BundleManifest",
+    "stage2_bundle_from_canonical", "canonical_stage2_bundle", "DenominatorValidation",
+    "validate_failure_inclusive_denominator", "assert_failure_inclusive_denominator",
+]
