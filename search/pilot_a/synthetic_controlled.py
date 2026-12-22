@@ -302,13 +302,32 @@ def audit_controlled_study_readiness(
     evaluator_receipt: Mapping[str, Any] | None = None,
     checkpoint_seed_receipts: Mapping[str, list[Mapping[str, Any]]] | None = None,
     run_receipts: Mapping[str, list[Mapping[str, Any]]] | None = None,
+    runtime_available: bool | None = None,
+    runtime_evidence: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Audit executable-study inputs without creating payloads or scores."""
+    """Audit executable-study inputs without creating payloads or scores.
+
+    ``ready`` is the scientific cohort/evidence gate. Runtime availability is
+    reported separately because a usable model interpreter cannot substitute
+    for generated targets, independent predicates, seed checkpoints, or run
+    receipts. Runtime evidence is caller-supplied from the exact preflight
+    environment and is never probed or inferred here.
+    """
+    if runtime_available is not None and not isinstance(runtime_available, bool):
+        raise TypeError("runtime_available must be a boolean or None")
+    if runtime_evidence is not None and not isinstance(runtime_evidence, Mapping):
+        raise TypeError("runtime_evidence must be an object or None")
+    if runtime_available is True and runtime_evidence is None:
+        raise ValueError("runtime_evidence is required when runtime_available is true")
+    runtime = {
+        "available": runtime_available,
+        "evidence": canonicalize(dict(runtime_evidence)) if runtime_evidence is not None else None,
+    }
     blocks: list[dict[str, str]] = []
     try:
         cohort = validate_synthetic_cohort(cohort_value)
     except SyntheticCohortError as error:
-        return canonicalize({"schema": READINESS_SCHEMA, "ready": False, "blocks": [_readiness_block("invalid_cohort", str(error))]})
+        return canonicalize({"schema": READINESS_SCHEMA, "ready": False, "blocks": [_readiness_block("invalid_cohort", str(error))], "runtime": runtime})
 
     targets = {item["targetId"]: item for item in cohort["targets"]}
     if target_payloads is None:
@@ -387,4 +406,10 @@ def audit_controlled_study_readiness(
         if seen != expected:
             blocks.append(_readiness_block("invalid_run_receipts", f"run receipts do not cover all declared target/method/seed cells: missing={len(expected-seen)} extra={len(seen-expected)}"))
 
-    return canonicalize({"schema": READINESS_SCHEMA, "ready": not blocks, "blocks": blocks, "cohortDigest": cohort["bundleDigest"]})
+    return canonicalize({
+        "schema": READINESS_SCHEMA,
+        "ready": not blocks,
+        "blocks": blocks,
+        "cohortDigest": cohort["bundleDigest"],
+        "runtime": runtime,
+    })

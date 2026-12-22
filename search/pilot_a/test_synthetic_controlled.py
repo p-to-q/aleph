@@ -131,6 +131,24 @@ class ControlledSyntheticCohortTests(unittest.TestCase):
             },
         )
 
+    def test_runtime_evidence_is_separate_from_scientific_readiness(self):
+        cohort = self.cohort()
+        result = audit_controlled_study_readiness(
+            cohort,
+            runtime_available=True,
+            runtime_evidence={
+                "model": "mlx-community/Qwen3-1.7B-4bit",
+                "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+                "mlx": "0.31.2",
+                "mlxLm": "0.31.3",
+                "pythonExecutable": "/Users/dujiayi/code/aleph/search/.venv/bin/python",
+            },
+        )
+        self.assertTrue(result["runtime"]["available"])
+        self.assertEqual(result["runtime"]["evidence"]["mlxLm"], "0.31.3")
+        self.assertFalse(result["ready"])
+        self.assertNotIn("runtime_unavailable", {block["code"] for block in result["blocks"]})
+
     def test_missing_or_duplicate_denominator_cells_fail_closed(self):
         cohort = self.cohort()
         row = {"targetId": cohort["targets"][0]["targetId"], "methodId": "target-first", "runSeed": 11,
