@@ -28,6 +28,19 @@ family, and 6 prefixes. The join therefore retains 288 rows. It reports
 - a within-model descriptive contrast of target NLL and first-token rank for
   rows whose black-box output matched the target versus rows that did not.
 
+## Target-visible probe boundary
+
+Every row in this artifact uses a user prompt rendered as `prefix + target`
+(for example, `reply 42` with target `42`). The probe therefore measures
+target-visible copying or reconstruction behavior under the declared chat
+interface. It is not a target-blind inverse-search experiment, and its logits
+cannot identify a mechanism for discovering a prompt when the target is hidden
+from the proposer. The prefix-sensitivity results must be read within this
+copying/reconstruction setup. A target-blind follow-up needs a separate
+predeclared prompt family whose candidate text does not contain the target,
+held-out target families, target-blind negative controls, and independent
+receipts. Those controls are not retroactively present in this artifact.
+
 The output keeps empty matched groups as `null`. It does not calculate a
 p-value, confidence interval, leaderboard, or optimized score.
 

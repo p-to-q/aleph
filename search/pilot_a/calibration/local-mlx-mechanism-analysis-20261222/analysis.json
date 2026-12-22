@@ -1,5 +1,5 @@
 {
-  "analysisSha256": "sha256:d68043564d7b91f8280fe814d62a7c22e35760187421f6dd7dc53dc006072087",
+  "analysisSha256": "sha256:eb6203fa3bf423e051ddd477d62c896785dcd2291ebf47c16c11488c4c1a3cfe",
   "cells": [
     {
       "exactMatchRate": 0.0,
@@ -1741,7 +1741,10 @@
       "prefixSensitivity",
       "nllMatchedRelation"
     ],
-    "models": 6
+    "models": 6,
+    "promptConstruction": "prefix + target",
+    "promptTargetVisibility": "target-visible",
+    "targetBlind": false
   },
   "nllMatchedRelation": [
     {
