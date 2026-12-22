@@ -78,7 +78,7 @@ The five NLL entries in each row follow the listed prefix order `reply`, `answer
 lower mean teacher-forced target NLL than under `a single token`. Across the 30 model-by-prefix
 contrasts, 27 had lower NLL for at least seven of eight strings. Across the 240 individual
 within-model target comparisons, 225 were lower. These are finite descriptive counts over the
-chosen grid, not inferential sample sizes. The 10/240 target-prompt diagnostic comparisons where
+chosen grid, not inferential sample sizes. The 15/240 target-prompt diagnostic comparisons where
 NLL did not decrease are retained.
 
 The table provides a narrow observation. Prefix wording often changes the next-token distribution

@@ -109,12 +109,18 @@ Kadu, Kalyanasundaram, and Krishnan's 2026 preprint, *What Can Activation
 Patching Actually Establish? Reachable-State Geometry and the Limits of
 Mechanistic Evidence* (arXiv:2611.39166v1; submitted 2026-11-28; accepted as a
 poster at the NeurIPS 2026 Workshop TAE), is direct prior art for activation
-patching. It shows why single-site observations can leave interaction
-hypotheses indistinguishable within a declared mechanism class, then defines a
-four-point transport contrast. That prior work already covers a broad theory
-and empirical program for this general problem. Aleph must not present the
-current screen, or a later four-corner implementation by itself, as a novel
-activation-patching theory.
+patching. It formalizes which mechanisms an intervention design can distinguish
+from its reachable states and gives a four-point transport contrast. Its
+screened work includes 185 captures across GPT-2 small, Qwen3-8B, and
+Qwen3.5-9B. A preregistered replication used 24 fresh prompts across eight
+templates, with registered size criteria met in every template. The authors
+still label their transport result exploratory because the trained-model
+analysis was post hoc and the published-versus-control comparison was
+floor-limited. The registered size margins were also fixed after exploratory
+analysis. This is strong method precedent with a relevant calibration caveat.
+Aleph must not present the current screen, or a later four-corner
+implementation by itself, as a novel activation-patching theory or as a result
+with comparable evidential strength.
 
 The present rows each patch one block output at one layer. Layer 3 and layer 13
 are separate single-site conditions. They are not joint interventions on two
@@ -147,8 +153,10 @@ six values of `a` count as one family, not six independent units. A family
 count for confirmation is still unknown and must be selected from a
 design-specific precision or power calculation before the protocol is frozen.
 Kadu et al. used 24 fresh prompts across eight previously unused templates in
-their registered replication; that is a useful design precedent, not a sample
-size that transfers automatically to Aleph.
+their registered replication. That template-level design is a useful
+precedent, while the authors' floor-limited comparison and exploratory label
+remain part of the evidence. Their sample size, task family, controls, and
+effect scale do not transfer automatically to Aleph.
 
 The 24-cell matrix remains unchanged and instrumentation-only. A broader
 joint/transport design requires a separate review and protocol freeze before

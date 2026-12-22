@@ -2,7 +2,7 @@
 
 - Status: proposed research program; no empirical claim is validated yet
 - Started: 2026-09-26
-- Last reviewed: 2026-12-22
+- Last reviewed: 2026-12-23
 - Owner role: research lead and engineering lead
 - Decision scope: the scientific mainline for Aleph after the current prototype
 
@@ -106,6 +106,35 @@ Do not use “first prompt-compression benchmark.” A tightly defined subcatego
 Separate the status of claims explicitly. **Established facts** are the constructs and study scopes stated by the primary sources, plus Aleph's current documented infrastructure and calibration-only status. **Hypotheses** include criterion-sensitive frontiers and discovery-to-confirmation changes. **Unknowns** include whether either effect exists on protected targets, whether any result changes interpretation relative to matched baselines, and whether the evidence supports any benchmark contribution. Do not convert the hypotheses or infrastructure into results or readiness claims.
 
 The candidate title is result-contingent. Retain a measurement title only if the typed distinctions are exercised in a complete protected study; name a specific empirical contrast only after its predeclared analysis passes; use a protocol-development title if protected evidence remains unavailable; and use a calibrated-null title only if a complete, sufficiently precise interval excludes the declared practical effect.
+
+## Bounded local MLX pre-experiment update — 2026-12-23
+
+The bounded inventory found six complete local MLX text-generation checkpoints in the recorded
+Full Moon and Hugging Face stores. Each ran through a source-bound synthetic target-blind grid and
+paired prompt-sensitivity probe under MLX 0.31.2 and mlx-lm 0.31.3. All six current snapshot
+digests match the local files. Across 288 target-blind prefix checks, the exact evaluator returned
+zero matches. The paired probe logged 55 generation units and 104 target-evaluator pairs per
+checkpoint. Its 30 model-by-prefix contrasts include 27 with lower target NLL for at least seven
+of the same eight finite synthetic strings. The target-visible copy control returned 11/288 exact
+matches. These are finite descriptive observations from a fixed synthetic grid. They are not
+population estimates or a model ranking.
+
+Qwen3-1.7B-4bit also ran a 24-cell activation-interchange instrumentation screen over one addition
+task family. Capture-only and same-prompt no-op checks passed in every cell. The answer-margin
+changes were mixed and no larger than 0.25 in absolute value. The earlier single-pair `+0.375`
+remains a one-pair observation because the 24-cell screen did not show a consistent direction. The
+screen estimates no independent-family effect and retains no raw activation tensors. It is useful
+as a bounded instrument check and hypothesis screen, with no mechanism, circuit, benchmark, or
+cross-model claim.
+
+These local model experiments do not alter the primary accessibility estimand or the protected
+scientific denominator. The next mechanism step is a separately frozen, family-blocked Qwen design
+with same-answer and wrong-answer donors, permutation and sham controls, a predeclared site and
+readout, and untouched confirmation families. The independent unit is the task/template family.
+The family count and minimum meaningful effect need a design-specific precision or power analysis
+before any confirmation run. Broader open-model comparisons follow only after this contract is
+stable. Frontier API models remain a separate black-box tier and require a separate synthetic
+calibration and explicit call-cost authorization.
 
 ## Research role, north star, and operating principles
 
