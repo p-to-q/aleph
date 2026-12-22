@@ -1,9 +1,10 @@
 """Append-only, archive-bound sidecars for synthetic calibration observations.
 
 The paired archive remains digest-only.  This sidecar binds each calibration
-observation to its archived record and source-receipt digest, then binds the
-evaluator's status and metrics in a separate digest-addressed receipt.  Parsing
-checks those links and returns rows for the exact/semantic smoke analysis.
+observation to its archived record, source-receipt and source-output digests,
+then binds the evaluator protocol, status, and metrics in a separate
+digest-addressed receipt. Parsing checks those links and returns rows for the
+exact/semantic smoke analysis.
 Receipt digests make the asserted values tamper-evident within this artifact,
 but do not independently prove that the evaluator or source payload was valid.
 """
@@ -20,13 +21,17 @@ from .paired import MethodRunRecord, PairedArchive
 from .synthetic_calibration import build_synthetic_calibration_bundle
 
 
-OBSERVATION_ARTIFACT_SCHEMA = "aleph-pilot-a-calibration-observations/0.1.0"
-OBSERVATION_LINK_SCHEMA = "aleph-pilot-a-calibration-observation-link/0.1.0"
-EVALUATOR_RECEIPT_SCHEMA = "aleph-pilot-a-calibration-evaluator-receipt/0.1.0"
+OBSERVATION_ARTIFACT_SCHEMA = "aleph-pilot-a-calibration-observations/0.2.0"
+OBSERVATION_LINK_SCHEMA = "aleph-pilot-a-calibration-observation-link/0.2.0"
+EVALUATOR_RECEIPT_SCHEMA = "aleph-pilot-a-calibration-evaluator-receipt/0.2.0"
 OBSERVATION_PURPOSE = "synthetic calibration smoke only"
 SYNTHETIC_CLASSES = ("exact", "semantic", "behavior")
 _SYNTHETIC_BUNDLE = build_synthetic_calibration_bundle()
 SYNTHETIC_CALIBRATION_DIGEST = _SYNTHETIC_BUNDLE.digest
+SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST = digest({
+    "protocol": "synthetic-calibration-evaluator",
+    "version": "0.2.0",
+})
 SYNTHETIC_TARGET_CLASSES = {
     target.target_id: target.calibration_class
     for target in _SYNTHETIC_BUNDLE.targets
@@ -64,6 +69,8 @@ class CalibrationEvaluatorReceipt:
 
     record_id: str
     source_receipt_digest: str | None
+    source_output_digest: str | None
+    evaluator_protocol_digest: str
     status: str
     reliable: bool | None
     prompt_length_tokens: int | None
@@ -79,11 +86,25 @@ class CalibrationEvaluatorReceipt:
             raise CalibrationObservationError(
                 "evaluatorReceipt.sourceReceiptDigest must be null or a sha256 digest"
             )
+        if self.source_output_digest is not None and not is_digest(self.source_output_digest):
+            raise CalibrationObservationError(
+                "evaluatorReceipt.sourceOutputDigest must be null or a sha256 digest"
+            )
+        if not is_digest(self.evaluator_protocol_digest):
+            raise CalibrationObservationError(
+                "evaluatorReceipt.evaluatorProtocolDigest must be a sha256 digest"
+            )
+        if self.evaluator_protocol_digest != SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST:
+            raise CalibrationObservationError(
+                "evaluatorReceipt.evaluatorProtocolDigest disagrees with synthetic protocol"
+            )
         if self.status not in STATUSES:
             raise CalibrationObservationError(f"evaluatorReceipt.status must be one of {STATUSES!r}")
         if self.status == "completed":
             if self.source_receipt_digest is None:
                 raise CalibrationObservationError("completed evaluator receipts require sourceReceiptDigest")
+            if self.source_output_digest is None:
+                raise CalibrationObservationError("completed evaluator receipts require sourceOutputDigest")
             if not isinstance(self.reliable, bool):
                 raise CalibrationObservationError("completed evaluator receipts require boolean reliability")
             if (
@@ -94,8 +115,14 @@ class CalibrationEvaluatorReceipt:
                 raise CalibrationObservationError(
                     "completed evaluator receipts require non-negative promptLengthTokens"
                 )
-        elif self.reliable is not None or self.prompt_length_tokens is not None:
-            raise CalibrationObservationError("incomplete evaluator receipts must have null metrics")
+        elif (
+            self.reliable is not None
+            or self.prompt_length_tokens is not None
+            or self.source_output_digest is not None
+        ):
+            raise CalibrationObservationError(
+                "incomplete evaluator receipts must have null metrics and sourceOutputDigest"
+            )
         if self.phase not in PHASES:
             raise CalibrationObservationError(f"evaluatorReceipt.phase must be one of {PHASES!r}")
         if self.target_class not in SYNTHETIC_CLASSES:
@@ -112,6 +139,8 @@ class CalibrationEvaluatorReceipt:
             "schema": EVALUATOR_RECEIPT_SCHEMA,
             "recordId": self.record_id,
             "sourceReceiptDigest": self.source_receipt_digest,
+            "sourceOutputDigest": self.source_output_digest,
+            "evaluatorProtocolDigest": self.evaluator_protocol_digest,
             "status": self.status,
             "reliability": self.reliable,
             "promptLengthTokens": self.prompt_length_tokens,
@@ -129,7 +158,8 @@ class CalibrationEvaluatorReceipt:
 def evaluator_receipt_from_canonical(value: Any) -> CalibrationEvaluatorReceipt:
     mapping = _mapping(value, "evaluatorReceipt")
     required = (
-        "schema", "recordId", "sourceReceiptDigest", "status", "reliability",
+        "schema", "recordId", "sourceReceiptDigest", "sourceOutputDigest",
+        "evaluatorProtocolDigest", "status", "reliability",
         "promptLengthTokens", "phase", "targetClass", "lengthStratum", "targetBlock",
     )
     _fields(mapping, required, "evaluatorReceipt")
@@ -142,6 +172,10 @@ def evaluator_receipt_from_canonical(value: Any) -> CalibrationEvaluatorReceipt:
         source_receipt_digest=_optional_digest(
             mapping["sourceReceiptDigest"], "evaluatorReceipt.sourceReceiptDigest"
         ),
+        source_output_digest=_optional_digest(
+            mapping["sourceOutputDigest"], "evaluatorReceipt.sourceOutputDigest"
+        ),
+        evaluator_protocol_digest=mapping["evaluatorProtocolDigest"],
         status=mapping["status"],
         reliable=mapping["reliability"],
         prompt_length_tokens=mapping["promptLengthTokens"],
@@ -161,28 +195,39 @@ class CalibrationObservationLink:
 
     record_id: str
     source_receipt_digest: str | None
+    source_output_digest: str | None
     evaluator_receipt_digest: str
+    evaluator_protocol_digest: str
 
     def __post_init__(self) -> None:
         if not is_digest(self.record_id):
             raise CalibrationObservationError("observation.recordId must be a sha256 digest")
         if self.source_receipt_digest is not None and not is_digest(self.source_receipt_digest):
             raise CalibrationObservationError("observation.sourceReceiptDigest must be null or a sha256 digest")
+        if self.source_output_digest is not None and not is_digest(self.source_output_digest):
+            raise CalibrationObservationError("observation.sourceOutputDigest must be null or a sha256 digest")
         if not is_digest(self.evaluator_receipt_digest):
             raise CalibrationObservationError("observation.evaluatorReceiptDigest must be a sha256 digest")
+        if not is_digest(self.evaluator_protocol_digest):
+            raise CalibrationObservationError("observation.evaluatorProtocolDigest must be a sha256 digest")
 
     def to_canonical(self) -> dict[str, Any]:
         return canonicalize({
             "schema": OBSERVATION_LINK_SCHEMA,
             "recordId": self.record_id,
             "sourceReceiptDigest": self.source_receipt_digest,
+            "sourceOutputDigest": self.source_output_digest,
             "evaluatorReceiptDigest": self.evaluator_receipt_digest,
+            "evaluatorProtocolDigest": self.evaluator_protocol_digest,
         })
 
 
 def observation_link_from_canonical(value: Any) -> CalibrationObservationLink:
     mapping = _mapping(value, "observation")
-    required = ("schema", "recordId", "sourceReceiptDigest", "evaluatorReceiptDigest")
+    required = (
+        "schema", "recordId", "sourceReceiptDigest", "sourceOutputDigest",
+        "evaluatorReceiptDigest", "evaluatorProtocolDigest",
+    )
     _fields(mapping, required, "observation")
     if mapping["schema"] != OBSERVATION_LINK_SCHEMA:
         raise CalibrationObservationError(f"observation.schema must be {OBSERVATION_LINK_SCHEMA!r}")
@@ -193,7 +238,11 @@ def observation_link_from_canonical(value: Any) -> CalibrationObservationLink:
         source_receipt_digest=_optional_digest(
             mapping["sourceReceiptDigest"], "observation.sourceReceiptDigest"
         ),
+        source_output_digest=_optional_digest(
+            mapping["sourceOutputDigest"], "observation.sourceOutputDigest"
+        ),
         evaluator_receipt_digest=mapping["evaluatorReceiptDigest"],
+        evaluator_protocol_digest=mapping["evaluatorProtocolDigest"],
     )
     if canonicalize(mapping) != link.to_canonical():
         raise CalibrationObservationError("observation is not in canonical form")
@@ -232,7 +281,12 @@ class CalibrationObservationArtifact:
             raise CalibrationObservationError("artifact rows and evaluator receipts must have a one-to-one binding")
         for row in self.rows:
             receipt = receipt_by_digest[row.evaluator_receipt_digest]
-            if receipt.record_id != row.record_id or receipt.source_receipt_digest != row.source_receipt_digest:
+            if (
+                receipt.record_id != row.record_id
+                or receipt.source_receipt_digest != row.source_receipt_digest
+                or receipt.source_output_digest != row.source_output_digest
+                or receipt.evaluator_protocol_digest != row.evaluator_protocol_digest
+            ):
                 raise CalibrationObservationError("observation link disagrees with its evaluator receipt")
 
     @classmethod
@@ -267,7 +321,9 @@ class CalibrationObservationArtifact:
         link = CalibrationObservationLink(
             record_id=record.record_id,
             source_receipt_digest=record.receipt_digest,
+            source_output_digest=evaluator_receipt.source_output_digest,
             evaluator_receipt_digest=evaluator_receipt.digest,
+            evaluator_protocol_digest=evaluator_receipt.evaluator_protocol_digest,
         )
         return CalibrationObservationArtifact(
             archive_digest=self.archive_digest,
@@ -298,7 +354,10 @@ class BoundCalibrationObservation:
 
     record_id: str
     source_receipt_digest: str | None
+    source_output_digest: str | None
     evaluator_receipt_digest: str
+    evaluator_protocol_digest: str
+    status: str
     calibration_row: CalibrationRow | None
 
 
@@ -408,7 +467,10 @@ def calibration_observations_from_canonical(
         bound.append(BoundCalibrationObservation(
             record_id=record.record_id,
             source_receipt_digest=record.receipt_digest,
+            source_output_digest=receipt.source_output_digest,
             evaluator_receipt_digest=receipt.digest,
+            evaluator_protocol_digest=receipt.evaluator_protocol_digest,
+            status=record.status,
             calibration_row=analysis_row,
         ))
 
@@ -431,6 +493,7 @@ __all__ = [
     "OBSERVATION_PURPOSE",
     "ParsedCalibrationObservations",
     "SYNTHETIC_CALIBRATION_DIGEST",
+    "SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST",
     "calibration_observations_from_canonical",
     "evaluator_receipt_from_canonical",
     "observation_link_from_canonical",

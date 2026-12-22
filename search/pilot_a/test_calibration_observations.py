@@ -8,6 +8,7 @@ from search.pilot_a.calibration_observations import (
     CalibrationObservationArtifact,
     CalibrationObservationError,
     OBSERVATION_ARTIFACT_SCHEMA,
+    SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST,
     calibration_observations_from_canonical,
     evaluator_receipt_from_canonical,
 )
@@ -52,6 +53,8 @@ class CalibrationObservationTests(unittest.TestCase):
                     status=record.status,
                     reliable=(method == "raw-coordinate") if status == "completed" else None,
                     prompt_length_tokens=(5 if method == "raw-coordinate" else 3) if status == "completed" else None,
+                    source_output_digest=(digest({"output": target_id, "method": method}) if status == "completed" else None),
+                    evaluator_protocol_digest=SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST,
                     phase="discovery",
                     target_class=target_class,
                     length_stratum="short",
@@ -77,6 +80,10 @@ class CalibrationObservationTests(unittest.TestCase):
         changed["rows"][index]["evaluatorReceiptDigest"] = new_digest
         if "sourceReceiptDigest" in changes:
             changed["rows"][index]["sourceReceiptDigest"] = changes["sourceReceiptDigest"]
+        if "sourceOutputDigest" in changes:
+            changed["rows"][index]["sourceOutputDigest"] = changes["sourceOutputDigest"]
+        if "evaluatorProtocolDigest" in changes:
+            changed["rows"][index]["evaluatorProtocolDigest"] = changes["evaluatorProtocolDigest"]
         return changed
 
     def test_round_trip_binds_all_archive_rows_and_keeps_synthetic_analysis_scope(self):
@@ -92,6 +99,8 @@ class CalibrationObservationTests(unittest.TestCase):
                 observation.source_receipt_digest,
                 records_by_id[observation.record_id].receipt_digest,
             )
+            self.assertEqual(observation.status, records_by_id[observation.record_id].status)
+            self.assertEqual(observation.evaluator_protocol_digest, SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST)
         self.assertTrue(all(
             item.record_id in {record.record_id for record in archive.records}
             for item in parsed.observations
@@ -130,6 +139,8 @@ class CalibrationObservationTests(unittest.TestCase):
             status=record.status,
             reliable=True,
             prompt_length_tokens=5,
+            source_output_digest=digest({"output": record.target_id, "method": record.method_id}),
+            evaluator_protocol_digest=SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST,
             phase="discovery",
             target_class=target_class,
             length_stratum="short",
@@ -168,8 +179,25 @@ class CalibrationObservationTests(unittest.TestCase):
             calibration_observations_from_canonical(value, archive=archive)
 
         value = artifact.to_canonical()
-        value = self._replace_receipt(value, 0, status="failed", reliability=None, promptLengthTokens=None)
+        value = self._replace_receipt(
+            value,
+            0,
+            status="failed",
+            reliability=None,
+            promptLengthTokens=None,
+            sourceOutputDigest=None,
+        )
         with self.assertRaisesRegex(CalibrationObservationError, "status disagrees with archive"):
+            calibration_observations_from_canonical(value, archive=archive)
+
+        value = artifact.to_canonical()
+        value["rows"][0]["sourceOutputDigest"] = digest({"wrong": "output"})
+        with self.assertRaisesRegex(CalibrationObservationError, "link disagrees"):
+            calibration_observations_from_canonical(value, archive=archive)
+
+        value = artifact.to_canonical()
+        value["rows"][0]["evaluatorProtocolDigest"] = digest({"wrong": "protocol"})
+        with self.assertRaisesRegex(CalibrationObservationError, "link disagrees"):
             calibration_observations_from_canonical(value, archive=archive)
 
     def test_rejects_target_class_mismatch_and_unstable_target_block(self):
@@ -189,6 +217,8 @@ class CalibrationObservationTests(unittest.TestCase):
         base = artifact.evaluator_receipts[0].to_canonical()
         bad_values = (
             ({"sourceReceiptDigest": None}, "require sourceReceiptDigest"),
+            ({"sourceOutputDigest": None}, "require sourceOutputDigest"),
+            ({"evaluatorProtocolDigest": digest({"protocol": "wrong"})}, "disagrees with synthetic protocol"),
             ({"phase": "ranking"}, "phase"),
             ({"reliability": 1}, "boolean reliability"),
             ({"promptLengthTokens": True}, "promptLengthTokens"),
