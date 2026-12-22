@@ -213,6 +213,7 @@ from .archive_coverage import (
     ArchiveCoverageError,
     ArchiveCoverageSpec,
     ArchiveCoverageResult,
+    archive_coverage_from_canonical,
     check_archive_coverage,
     validate_archive_coverage,
 )
@@ -223,6 +224,7 @@ __all__ += [
     "ArchiveCoverageError",
     "ArchiveCoverageSpec",
     "ArchiveCoverageResult",
+    "archive_coverage_from_canonical",
     "check_archive_coverage",
     "validate_archive_coverage",
 ]

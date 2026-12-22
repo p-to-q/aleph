@@ -205,6 +205,93 @@ class ScientificPromotionGateTests(unittest.TestCase):
         )
         self.assertIn("missing_archive_coverage", {block.code for block in result.blocks})
 
+    def test_malformed_coverage_is_typed_and_fail_closed(self):
+        evidence = self.synthetic_evidence()
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(**{**evidence.__dict__, "coverage": {"schema": "wrong"}})
+        )
+        self.assertIn("invalid_archive_coverage", {block.code for block in result.blocks})
+
+    def test_coverage_split_mismatch_is_rejected(self):
+        archive, coverage = self.complete_development_archive_and_coverage()
+        wrong_split = ArchiveCoverageSpec(
+            split="confirmation",
+            method_ids=coverage.method_ids,
+            seeds=coverage.seeds,
+            target_ids=coverage.target_ids,
+        )
+        evidence = self.synthetic_evidence()
+        bundle = {
+            "schema": "aleph-pilot-a-private-bundle/0.1.0",
+            "bundleId": "private-v0",
+            "version": "0.1.0",
+            "scientificUse": True,
+            "targetSetDigest": digest({"targets": "private"}),
+            "records": [{"targetId": "private:1", "materialDigest": digest({"payload": "x"})}],
+        }
+        bundle["bundleDigest"] = digest({key: value for key, value in bundle.items()})
+        result = check_scientific_promotion_gate(
+            PromotionGateInput(
+                **{
+                    **evidence.__dict__,
+                    "bundle": bundle,
+                    "archive": archive.to_canonical(),
+                    "replay": archive.replay(),
+                    "coverage": wrong_split.to_canonical(),
+                }
+            )
+        )
+        self.assertIn("archive_coverage_incomplete", {block.code for block in result.blocks})
+
+    def test_blocked_only_archive_satisfies_declared_denominator(self):
+        archive, coverage = self.complete_development_archive_and_coverage()
+        self.assertEqual(archive.records[0].status, "blocked")
+        self.assertTrue(
+            check_scientific_promotion_gate(
+                self._complete_scientific_evidence(archive, coverage)
+            ).eligible
+        )
+
+    def _complete_scientific_evidence(self, archive_obj, coverage):
+        def with_digest(payload, key):
+            value = dict(payload)
+            value[key] = digest(payload)
+            return value
+
+        bundle = with_digest(
+            {
+                "schema": "aleph-pilot-a-private-bundle/0.1.0",
+                "bundleId": "private-v0",
+                "version": "0.1.0",
+                "scientificUse": True,
+                "targetSetDigest": digest({"targets": "private"}),
+                "records": [{"targetId": "private:1", "materialDigest": digest({"payload": "x"})}],
+            },
+            "bundleDigest",
+        )
+        protocol_digest = digest({"protocol": 1})
+        return PromotionGateInput(
+            manifest=self.manifest.to_canonical(),
+            bundle=bundle,
+            renderer={
+                "scientificUse": True,
+                "promptDigest": digest("prompt"),
+                "bundleDigest": bundle["bundleDigest"],
+                "targetDigest": digest({"target": 1}),
+                "materialDigest": digest({"payload": "x"}),
+                "evaluatorProtocolDigest": protocol_digest,
+            },
+            archive=archive_obj.to_canonical(),
+            replay=archive_obj.replay(),
+            coverage=coverage.to_canonical(),
+            private_material={"visibility": "private", "materialDigest": digest({"payload": "x"})},
+            evaluator_protocol={"evaluatorProtocolDigest": protocol_digest},
+            candidate_freeze=with_digest({"candidateIds": ["c1"]}, "candidateSetDigest"),
+            confirmation_sample_set=with_digest({"targetIds": ["private:1"], "phase": "confirmation"}, "sampleSetDigest"),
+            randomness=with_digest({"seed": "seed-1", "algorithm": "sha256"}, "randomnessDigest"),
+            visibility_mapping=with_digest({"rendererVisibility": "private", "baselineVisibility": "predicate_only"}, "mappingDigest"),
+        )
+
     def test_partial_coverage_is_blocked_after_parsing(self):
         archive, coverage = self.complete_development_archive_and_coverage()
         evidence = self.synthetic_evidence()
