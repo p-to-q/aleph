@@ -117,4 +117,117 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
 
-__all__ = ["DEFAULT_SEED", "SIDECAR_SCHEMA", "Stage1ReceiptError", "replay_stage1_sidecars", "write_stage1_sidecars"]
+RUN_MANIFEST_SCHEMA = "aleph-pilot-a-stage1-development-run/0.1.0"
+
+
+def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
+    """Derive run counts and rows from append-only sidecars on disk.
+
+    This is deliberately independent of ``run-manifest.json`` and
+    ``summary.json``.  A manifest written before the target loop completes is
+    therefore detectable instead of being treated as an empty successful run.
+    """
+    output_root = Path(output_root).resolve()
+    directories = sorted(
+        path for path in output_root.iterdir()
+        if path.is_dir() and (path / "pilot-a-parameterized-binding.json").is_file()
+    )
+    rows: list[dict[str, Any]] = []
+    identities: dict[str, Any] | None = None
+    counts = {"completed": 0, "blocked": 0, "failed": 0}
+    evaluator_counts = {"pass": 0, "fail": 0}
+    replay_count = 0
+    for directory in directories:
+        replay = replay_stage1_sidecars(directory)
+        replay_count += 1
+        binding = json.loads((directory / "pilot-a-parameterized-binding.json").read_text(encoding="utf-8"))
+        evaluator = replay["sidecars"]["evaluator"]["payload"]
+        status = binding.get("status")
+        if status in counts:
+            counts[status] += 1
+        else:
+            raise Stage1ReceiptError(f"unsupported runner status in {directory}: {status!r}")
+        evaluator_status = evaluator.get("status")
+        if evaluator_status in evaluator_counts:
+            evaluator_counts[evaluator_status] += 1
+        else:
+            raise Stage1ReceiptError(f"unsupported evaluator status in {directory}: {evaluator_status!r}")
+        if identities is None:
+            identities = {
+                "bundleDigest": binding["bundleDigest"],
+                "manifestDigest": binding["manifestDigest"],
+                "targetSetDigest": binding["targetSetDigest"],
+                "evaluatorProtocolDigest": binding["evaluatorProtocolDigest"],
+                "model": binding["model"]["id"],
+                "revision": binding["model"]["revision"],
+            }
+        else:
+            for field in ("bundleDigest", "manifestDigest", "targetSetDigest", "evaluatorProtocolDigest"):
+                if binding.get(field) != identities[field]:
+                    raise Stage1ReceiptError(f"inconsistent {field} across sidecars")
+            if binding.get("model", {}).get("id") != identities["model"] or binding.get("model", {}).get("revision") != identities["revision"]:
+                raise Stage1ReceiptError("inconsistent model identity across sidecars")
+        rows.append(canonicalize({
+            "bindingPath": str((directory / "pilot-a-parameterized-binding.json").resolve()),
+            "evaluatorReceiptDigest": binding.get("evaluatorReceiptDigest"),
+            "evaluatorReliability": evaluator.get("reliability"),
+            "evaluatorStatus": evaluator_status,
+            "failureCode": binding.get("failureCode"),
+            "outputDigest": binding.get("outputDigest"),
+            "status": status,
+            "targetId": binding.get("targetId"),
+        }))
+    if identities is None:
+        raise Stage1ReceiptError(f"no parameterized sidecars found under {output_root}")
+    return canonicalize({
+        "blocked": counts["blocked"],
+        "bundleDigest": identities["bundleDigest"],
+        "completed": counts["completed"],
+        "evaluatorFail": evaluator_counts["fail"],
+        "evaluatorPass": evaluator_counts["pass"],
+        "evaluatorProtocolDigest": identities["evaluatorProtocolDigest"],
+        "expectedTargets": len(rows),
+        "failed": counts["failed"],
+        "manifestDigest": identities["manifestDigest"],
+        "model": identities["model"],
+        "receiptRoot": str(output_root),
+        "revision": identities["revision"],
+        "rows": rows,
+        "schema": RUN_MANIFEST_SCHEMA,
+        "sidecarReplayPass": replay_count,
+        "targetIds": [row["targetId"] for row in rows],
+        "targetSetDigest": identities["targetSetDigest"],
+    })
+
+
+def validate_stage1_run_manifest(manifest_path: Path, *, summary_path: Path | None = None) -> dict[str, Any]:
+    """Reject stale or tampered run manifests by replaying every sidecar."""
+    manifest_path = Path(manifest_path)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("schema") != RUN_MANIFEST_SCHEMA:
+        raise Stage1ReceiptError("run manifest schema mismatch")
+    expected = derive_stage1_run_summary(manifest_path.parent)
+    if manifest.get("receiptRoot") != expected["receiptRoot"]:
+        raise Stage1ReceiptError("run manifest receiptRoot does not match its sidecar directory")
+    if canonicalize(manifest) != expected:
+        raise Stage1ReceiptError("run manifest is stale or inconsistent with replayed sidecars")
+    if summary_path is not None:
+        summary = json.loads(Path(summary_path).read_text(encoding="utf-8"))
+        summary_expected = dict(expected)
+        # Historical summary.json omits the manifest-only targetIds index.
+        summary_expected.pop("targetIds", None)
+        if canonicalize(summary) != canonicalize(summary_expected):
+            raise Stage1ReceiptError("run summary is stale or inconsistent with replayed sidecars")
+    return expected
+
+
+__all__ = [
+    "DEFAULT_SEED",
+    "RUN_MANIFEST_SCHEMA",
+    "SIDECAR_SCHEMA",
+    "Stage1ReceiptError",
+    "derive_stage1_run_summary",
+    "replay_stage1_sidecars",
+    "validate_stage1_run_manifest",
+    "write_stage1_sidecars",
+]
