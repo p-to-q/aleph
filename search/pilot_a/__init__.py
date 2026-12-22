@@ -206,3 +206,23 @@ __all__ += [
     "ScientificPromotionResult",
     "check_scientific_promotion_gate",
 ]
+
+from .archive_coverage import (
+    ARCHIVE_COVERAGE_SCHEMA,
+    ARCHIVE_COVERAGE_RESULT_SCHEMA,
+    ArchiveCoverageError,
+    ArchiveCoverageSpec,
+    ArchiveCoverageResult,
+    check_archive_coverage,
+    validate_archive_coverage,
+)
+
+__all__ += [
+    "ARCHIVE_COVERAGE_SCHEMA",
+    "ARCHIVE_COVERAGE_RESULT_SCHEMA",
+    "ArchiveCoverageError",
+    "ArchiveCoverageSpec",
+    "ArchiveCoverageResult",
+    "check_archive_coverage",
+    "validate_archive_coverage",
+]
