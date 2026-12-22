@@ -30,7 +30,7 @@ class QueryTraceAuditTests(unittest.TestCase):
         self.assertEqual(result["failed"], 0)
         self.assertEqual(result["firstTokenTop1"], 1)
 
-    def test_duplicate_row_fails_even_with_recomputed_receipt_digest(self):
+    def test_duplicate_row_fails_full_grid_coverage_check(self):
         artifact = copy.deepcopy(self.artifact)
         artifact["rows"][1] = dict(artifact["rows"][0])
         with self.assertRaisesRegex(QueryTraceAuditError, "reordered, duplicated, or incomplete"):
