@@ -37,7 +37,7 @@ MLX-LM 0.31.3, and tokenizer revision
 the complete snapshot digest is
 `sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61`.
 The self-excluding receipt digest is
-`sha256:13a8c298bc0f469c2e515ba0bd83f47f358643554f7fe1e5236cbf25c6c61d5a`.
+`sha256:f0e13cfef1ef1638540beb06a3b0d550d5a29d180b622c851a80f74311edfe3e`.
 
 The MLX-free verifier can be run from the repository root with
 
