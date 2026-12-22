@@ -39,16 +39,16 @@ the complete snapshot digest is
 The self-excluding receipt digest is
 `sha256:f0e13cfef1ef1638540beb06a3b0d550d5a29d180b622c851a80f74311edfe3e`.
 
-The MLX-free verifier can be run from the repository root with
+The strict MLX-free verifier can be run from the repository root with
 
 ```sh
-python3 -m search.pilot_a.local_mlx_query_trace \
-  search/pilot_a/calibration/local-mlx-query-trace-qwen3-1p7b-20261223.json \
-  --verify
+python3 -m search.pilot_a.verify_local_mlx_query_trace \
+  search/pilot_a/calibration/local-mlx-query-trace-qwen3-1p7b-20261223.json
 ```
 
-The verifier checks the schema, self-excluding digest, synthetic-only flags,
-target-blind row contract, typed statuses, token-ID presence, and rank validity.
+The strict verifier checks the self-excluding digest, synthetic-only flags,
+exact prompt-target coverage, model and runtime identity, producer-source digest,
+failure-inclusive row summary, finite token-level scores, and top-five structure.
 It does not load the model and does not regenerate logits.
 
 ## Interpretation boundary
