@@ -141,6 +141,11 @@ def generate_study() -> dict[str, Any]:
             "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
             "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples",
             "resourceVector": ["proposalCalls", "evaluatorCalls", "sampleCount", "inputTokens", "outputTokens", "wallTimeSeconds"],
+            "proposalAccountingProbe": {
+                "prompt": "Return exactly OK.",
+                "maxTokens": 8,
+                "targetBlind": True,
+            },
             "baseline": "uniform non-adaptive grammar search with deterministic rotation",
         },
         "targets": targets,

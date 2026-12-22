@@ -25,7 +25,42 @@ from search.pilot_a.controlled_synthetic_runner import (
 )
 
 
+class ResourceExecutor(DeterministicExecutor):
+    def __init__(self, responses, *, input_tokens=1, output_tokens=0, wall_seconds=0.001):
+        super().__init__(responses)
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+        self.wall_seconds = wall_seconds
+        self.calls = []
+
+    def generate(self, prompt, *, seed, max_tokens):
+        self.calls.append({"prompt": prompt, "seed": seed, "max_tokens": max_tokens})
+        value = self.responses.get(prompt, "")
+        return {
+            "text": value,
+            "inputTokens": self.input_tokens,
+            "outputTokens": self.output_tokens,
+            "wallTimeSeconds": self.wall_seconds,
+        }
+
+
 class ControlledSyntheticStudyTests(unittest.TestCase):
+    @staticmethod
+    def _make_proposer():
+        def proposer(target, seed):
+            del seed
+            return list(enumerate_prompt_grammar(target["payload"]["answer"]))[:2]
+        return proposer
+
+    @staticmethod
+    def _attach_usage(proposer, *, input_tokens=1, output_tokens=0, wall_seconds=0.001):
+        proposer._last_proposal_usage = {
+            "inputTokens": input_tokens,
+            "outputTokens": output_tokens,
+            "wallTimeSeconds": wall_seconds,
+        }
+        return proposer
+
     def test_generator_has_exhaustive_finite_grammar_and_holdout_family(self):
         study = generate_study()
         self.assertTrue(study["syntheticOnly"])
@@ -114,7 +149,7 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
             self.assertTrue(all(row["proposalCalls"] == 1 and row["proposalInputTokens"] > 0 for row in rows))
         for target_id in {row["targetId"] for row in discovery}:
             rows = [row for row in discovery if row["targetId"] == target_id]
-            self.assertEqual({row["proposalInputTokens"] for row in rows}, {9})
+            self.assertEqual({row["proposalInputTokens"] for row in rows}, {3})
             self.assertEqual({row["proposalOutputTokens"] for row in rows}, {0})
 
     def test_holdout_never_calls_discovery_proposer(self):
@@ -188,6 +223,104 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
                 evaluator_receipt=evaluator,
                 seed_receipts=seeds,
             )
+
+    def test_target_blind_proposal_request_is_capped_by_declared_output_budget(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        executor = ResourceExecutor({})
+        aleph = self._attach_usage(self._make_proposer())
+        baseline = self._make_proposer()
+        run = run_controlled_study(
+            study=study,
+            executor=executor,
+            aleph_proposer=aleph,
+            baseline_proposer=baseline,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        baseline_discovery = [
+            row for row in run["records"]
+            if row["methodId"] == "uniform-grammar-baseline" and row["split"] == "discovery"
+        ]
+        self.assertTrue(baseline_discovery)
+        self.assertTrue(all(row["terminalStatus"] in {"completed", "failed"} for row in baseline_discovery))
+        probe_calls = [call for call in executor.calls if call["prompt"] == "Return exactly OK."]
+        self.assertTrue(probe_calls)
+        self.assertTrue(all(call["max_tokens"] == 8 for call in probe_calls))
+        self.assertFalse(any(call["max_tokens"] == 320 for call in executor.calls))
+        self.assertEqual(study["comparisonContract"]["proposalAccountingProbe"], {
+            "prompt": "Return exactly OK.",
+            "maxTokens": 8,
+            "targetBlind": True,
+        })
+        self.assertEqual(verify_run_replay(run), run)
+
+    def test_actual_output_and_wall_budget_overruns_are_failure_inclusive(self):
+        study = generate_study()
+        study = copy.deepcopy(study)
+        study["budget"]["outputTokens"] = 128
+        study["budget"]["wallTimeSeconds"] = 1
+        study["manifestDigest"] = digest({key: value for key, value in study.items() if key != "manifestDigest"})
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        executor = ResourceExecutor(
+            {prompt: prompt.split()[-1] for target in study["targets"] for prompt in enumerate_prompt_grammar(target["payload"]["answer"])},
+            input_tokens=2,
+            output_tokens=100,
+            wall_seconds=0.75,
+        )
+        aleph = self._attach_usage(self._make_proposer(), input_tokens=1, output_tokens=1, wall_seconds=0.01)
+        baseline = self._attach_usage(self._make_proposer(), input_tokens=1, output_tokens=1, wall_seconds=0.01)
+        run = run_controlled_study(
+            study=study,
+            executor=executor,
+            aleph_proposer=aleph,
+            baseline_proposer=baseline,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        discovery = [row for row in run["records"] if row["split"] == "discovery"]
+        self.assertTrue(discovery)
+        self.assertTrue(all(row["terminalStatus"] == "unavailable" for row in discovery))
+        self.assertTrue(all(row["failureCode"] in {"budget_outputTokens_exceeded", "budget_wallTimeSeconds_exceeded"} for row in discovery))
+        self.assertTrue(all(row["failureInclusive"] for row in run["records"]))
+        self.assertTrue(all(row["budget"]["observed"]["outputTokens"] >= 128 for row in discovery))
+        self.assertEqual(verify_run_replay(run), run)
+
+    def test_call_and_input_token_overruns_are_recorded_without_dropping_cells(self):
+        for budget_field, budget_value, expected_code in (
+            ("proposalCalls", 0, "budget_proposalCalls_exceeded"),
+            ("evaluatorCalls", 1, "budget_evaluatorCalls_exceeded"),
+            ("inputTokens", 1, "budget_inputTokens_exceeded"),
+        ):
+            with self.subTest(budget_field=budget_field):
+                study = copy.deepcopy(generate_study())
+                study["budget"][budget_field] = budget_value
+                study["manifestDigest"] = digest({key: value for key, value in study.items() if key != "manifestDigest"})
+                evaluator = build_evaluator_receipt(study)
+                seeds = build_seed_receipts(study)
+                executor = ResourceExecutor(
+                    {prompt: prompt.split()[-1] for target in study["targets"] for prompt in enumerate_prompt_grammar(target["payload"]["answer"])},
+                    input_tokens=2,
+                    output_tokens=0,
+                    wall_seconds=0.001,
+                )
+                aleph = self._attach_usage(self._make_proposer())
+                baseline = self._attach_usage(self._make_proposer())
+                run = run_controlled_study(
+                    study=study,
+                    executor=executor,
+                    aleph_proposer=aleph,
+                    baseline_proposer=baseline,
+                    evaluator_receipt=evaluator,
+                    seed_receipts=seeds,
+                )
+                discovery = [row for row in run["records"] if row["split"] == "discovery"]
+                self.assertEqual(len(discovery), len(DISCOVERY_FAMILIES) * 2 * 2)
+                self.assertTrue(all(row["terminalStatus"] == "unavailable" for row in discovery))
+                self.assertTrue(all(row["failureCode"] == expected_code for row in discovery))
+                self.assertEqual(verify_run_replay(run), run)
 
 
 if __name__ == "__main__":
