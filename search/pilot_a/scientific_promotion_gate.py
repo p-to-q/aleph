@@ -239,33 +239,51 @@ def check_scientific_promotion_gate(
 
     # Private target material must be explicit and digest-bound.  Public
     # feasibility payloads never satisfy this check by construction.
+    material: Mapping[str, Any] | None = None
     if evidence.private_material is None:
         _block(blocks, "missing_private_material", "privateMaterial", "private target payload is required")
     else:
         checked.append("privateMaterial")
-        material = evidence.private_material
-        if not isinstance(material, Mapping) or material.get("visibility") != "private" or not _required_digest(material, "materialDigest"):
+        if not isinstance(evidence.private_material, Mapping):
             _block(
                 blocks,
                 "invalid_private_material",
                 "privateMaterial",
                 "visibility=private and materialDigest are required",
             )
+        else:
+            material = evidence.private_material
+            if material.get("visibility") != "private" or not _required_digest(material, "materialDigest"):
+                _block(
+                    blocks,
+                    "invalid_private_material",
+                    "privateMaterial",
+                    "visibility=private and materialDigest are required",
+                )
 
     # A scientific evaluator must have a protocol identity and a digest of its
     # canonical declaration.  No protocol is inferred from a renderer predicate.
+    protocol: Mapping[str, Any] | None = None
     if evidence.evaluator_protocol is None:
         _block(blocks, "missing_evaluator_protocol", "evaluatorProtocol", "evaluator protocol is required")
     else:
         checked.append("evaluatorProtocol")
-        protocol = evidence.evaluator_protocol
-        if not isinstance(protocol, Mapping) or not _required_digest(protocol, "evaluatorProtocolDigest"):
+        if not isinstance(evidence.evaluator_protocol, Mapping):
             _block(
                 blocks,
                 "invalid_evaluator_protocol",
-                "evaluatorProtocol.evaluatorProtocolDigest",
-                "expected a sha256 evaluatorProtocolDigest",
+                "evaluatorProtocol",
+                "expected a mapping with evaluatorProtocolDigest",
             )
+        else:
+            protocol = evidence.evaluator_protocol
+            if not _required_digest(protocol, "evaluatorProtocolDigest"):
+                _block(
+                    blocks,
+                    "invalid_evaluator_protocol",
+                    "evaluatorProtocol.evaluatorProtocolDigest",
+                    "expected a sha256 evaluatorProtocolDigest",
+                )
 
     # Candidate freeze, confirmation sample set, and randomness are separate
     # identities.  A shared study/manifest digest cannot stand in for them.
@@ -301,6 +319,36 @@ def check_scientific_promotion_gate(
         for key in required_renderer_digests:
             if key not in renderer or not _required_digest(renderer, key):
                 _block(blocks, "digest_binding_missing", f"renderer.{key}", "expected a sha256 digest")
+
+        # Renderer declarations are only useful when their identities agree
+        # with the independently supplied artifacts.  Presence of a digest is
+        # insufficient because an arbitrary digest can otherwise pass the gate.
+        if isinstance(evidence.bundle, Mapping) and _required_digest(evidence.bundle, "bundleDigest") and _required_digest(renderer, "bundleDigest"):
+            if renderer["bundleDigest"] != evidence.bundle["bundleDigest"]:
+                _block(blocks, "digest_binding_missing", "renderer.bundleDigest", "renderer is bound to a different bundle")
+        if material is not None and _required_digest(material, "materialDigest") and _required_digest(renderer, "materialDigest"):
+            if renderer["materialDigest"] != material["materialDigest"]:
+                _block(blocks, "digest_binding_missing", "renderer.materialDigest", "renderer is bound to different private material")
+        if protocol is not None and _required_digest(protocol, "evaluatorProtocolDigest") and _required_digest(renderer, "evaluatorProtocolDigest"):
+            if renderer["evaluatorProtocolDigest"] != protocol["evaluatorProtocolDigest"]:
+                _block(blocks, "digest_binding_missing", "renderer.evaluatorProtocolDigest", "renderer is bound to a different evaluator protocol")
+        # When the private material or bundle declares a target identity, bind
+        # the renderer to it.  Older declarations may omit this optional field.
+        for source, label in ((material, "privateMaterial"), (evidence.bundle if isinstance(evidence.bundle, Mapping) else None, "bundle")):
+            if source is not None and _required_digest(source, "targetDigest") and _required_digest(renderer, "targetDigest"):
+                if renderer["targetDigest"] != source["targetDigest"]:
+                    _block(blocks, "digest_binding_missing", "renderer.targetDigest", f"renderer is bound to a different target than {label}")
+
+    # Pre-registered identities are themselves canonical declarations.  A
+    # digest field without recomputation would allow silent substitution.
+    for value, label, digest_key, invalid_code in (
+        (evidence.candidate_freeze, "candidateFreeze", "candidateSetDigest", "invalid_candidate_freeze"),
+        (evidence.confirmation_sample_set, "confirmationSampleSet", "sampleSetDigest", "invalid_confirmation_sample_set"),
+        (evidence.randomness, "randomness", "randomnessDigest", "invalid_randomness_identity"),
+        (evidence.visibility_mapping, "visibilityMapping", "mappingDigest", "invalid_visibility_mapping"),
+    ):
+        if isinstance(value, Mapping) and _required_digest(value, digest_key) and not _self_digest_matches(value, digest_key):
+            _block(blocks, invalid_code, f"{label}.{digest_key}", "digest does not bind canonical declaration")
 
     if evidence.archive is None:
         _block(blocks, "missing_archive", "archive", "paired archive is required")
