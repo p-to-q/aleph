@@ -42,6 +42,14 @@ def _pair(*, block_id="block-1", status_a="completed", status_b="completed", out
         outcome_b=outcome_b,
         source_record_digest_a=DIGEST_A,
         source_record_digest_b=DIGEST_B,
+        source_receipt_digest_a=(DIGEST_A if status_a == "completed" else None),
+        source_receipt_digest_b=(DIGEST_B if status_b == "completed" else None),
+        source_output_digest_a=(digest({"output": "a"}) if status_a == "completed" else None),
+        source_output_digest_b=(digest({"output": "b"}) if status_b == "completed" else None),
+        evaluator_receipt_digest_a=digest({"evaluator": "a", "block": block_id}),
+        evaluator_receipt_digest_b=digest({"evaluator": "b", "block": block_id}),
+        evaluator_protocol_digest_a=digest({"protocol": "v1"}),
+        evaluator_protocol_digest_b=digest({"protocol": "v1"}),
         included=included,
         exclusion_reason=exclusion_reason,
     )
@@ -112,6 +120,14 @@ class BlockAnalysisTests(unittest.TestCase):
             outcome_b=pair.outcome_b,
             source_record_digest_a=pair.source_record_digest_a,
             source_record_digest_b=pair.source_record_digest_b,
+            source_receipt_digest_a=pair.source_receipt_digest_a,
+            source_receipt_digest_b=pair.source_receipt_digest_b,
+            source_output_digest_a=pair.source_output_digest_a,
+            source_output_digest_b=pair.source_output_digest_b,
+            evaluator_receipt_digest_a=pair.evaluator_receipt_digest_a,
+            evaluator_receipt_digest_b=pair.evaluator_receipt_digest_b,
+            evaluator_protocol_digest_a=pair.evaluator_protocol_digest_a,
+            evaluator_protocol_digest_b=pair.evaluator_protocol_digest_b,
             included=pair.included,
             exclusion_reason=pair.exclusion_reason,
         )
@@ -131,6 +147,14 @@ class BlockAnalysisTests(unittest.TestCase):
             outcome_b=pair.outcome_b,
             source_record_digest_a=pair.source_record_digest_a,
             source_record_digest_b=pair.source_record_digest_b,
+            source_receipt_digest_a=pair.source_receipt_digest_a,
+            source_receipt_digest_b=pair.source_receipt_digest_b,
+            source_output_digest_a=pair.source_output_digest_a,
+            source_output_digest_b=pair.source_output_digest_b,
+            evaluator_receipt_digest_a=pair.evaluator_receipt_digest_a,
+            evaluator_receipt_digest_b=pair.evaluator_receipt_digest_b,
+            evaluator_protocol_digest_a=pair.evaluator_protocol_digest_a,
+            evaluator_protocol_digest_b=pair.evaluator_protocol_digest_b,
             included=pair.included,
             exclusion_reason=pair.exclusion_reason,
         )
@@ -148,6 +172,18 @@ class BlockAnalysisTests(unittest.TestCase):
         value["pairs"][0]["outcomeA"] = 0.2
         value["analysisDigest"] = _artifact(_pair(status_a="failed", outcome_a=None, included=False, exclusion_reason="failed run")).analysis_digest
         with self.assertRaisesRegex(BlockAnalysisError, "must be null"):
+            block_analysis_from_canonical(value)
+
+    def test_provenance_fields_are_required_and_failure_output_is_null(self):
+        value = _artifact().to_canonical()
+        del value["pairs"][0]["evaluatorProtocolDigestA"]
+        with self.assertRaisesRegex(BlockAnalysisError, "missing field.*evaluatorProtocolDigestA"):
+            block_analysis_from_canonical(value)
+
+        failed = _artifact(_pair(status_a="failed", outcome_a=None, included=False, exclusion_reason="failed run"))
+        value = failed.to_canonical()
+        value["pairs"][0]["sourceOutputDigestA"] = DIGEST_A
+        with self.assertRaisesRegex(BlockAnalysisError, "sourceOutputDigestA.*null"):
             block_analysis_from_canonical(value)
 
     def test_included_pair_must_match_denominator_policy_actions(self):

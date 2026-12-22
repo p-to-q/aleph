@@ -67,6 +67,13 @@ def _digest(value: Mapping[str, Any], key: str, where: str) -> str:
     return item
 
 
+def _optional_digest(value: Mapping[str, Any], key: str, where: str) -> str | None:
+    item = value[key]
+    if item is not None and (not isinstance(item, str) or not is_digest(item)):
+        raise BlockAnalysisError(f"{where}.{key} must be null or a sha256 digest")
+    return item
+
+
 def _finite_number(value: Any, where: str, *, minimum: float | None = None) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
         raise BlockAnalysisError(f"{where} must be a finite number")
@@ -131,6 +138,14 @@ class PairedOutcome:
     outcome_b: float | None
     source_record_digest_a: str
     source_record_digest_b: str
+    source_receipt_digest_a: str | None
+    source_receipt_digest_b: str | None
+    source_output_digest_a: str | None
+    source_output_digest_b: str | None
+    evaluator_receipt_digest_a: str
+    evaluator_receipt_digest_b: str
+    evaluator_protocol_digest_a: str
+    evaluator_protocol_digest_b: str
     included: bool
     exclusion_reason: str | None = None
 
@@ -147,6 +162,16 @@ class PairedOutcome:
         for name in ("source_record_digest_a", "source_record_digest_b"):
             if not is_digest(getattr(self, name)):
                 raise BlockAnalysisError(f"pair.{name} must be a sha256 digest")
+        for name in ("source_receipt_digest_a", "source_receipt_digest_b", "source_output_digest_a", "source_output_digest_b"):
+            value = getattr(self, name)
+            if value is not None and not is_digest(value):
+                raise BlockAnalysisError(f"pair.{name} must be null or a sha256 digest")
+        for name in (
+            "evaluator_receipt_digest_a", "evaluator_receipt_digest_b",
+            "evaluator_protocol_digest_a", "evaluator_protocol_digest_b",
+        ):
+            if not is_digest(getattr(self, name)):
+                raise BlockAnalysisError(f"pair.{name} must be a sha256 digest")
         if not isinstance(self.included, bool):
             raise BlockAnalysisError("pair.included must be a boolean")
         for name, status, outcome in (
@@ -159,6 +184,18 @@ class PairedOutcome:
                 _finite_number(outcome, f"pair.{name}")
             elif outcome is not None:
                 raise BlockAnalysisError(f"pair.{name} must be null when status is {status!r}")
+        for suffix, status in (("a", self.status_a), ("b", self.status_b)):
+            source_receipt = getattr(self, f"source_receipt_digest_{suffix}")
+            source_output = getattr(self, f"source_output_digest_{suffix}")
+            if status == "completed":
+                if source_receipt is None or source_output is None:
+                    raise BlockAnalysisError(
+                        f"pair.{suffix} completed status requires sourceReceiptDigest and sourceOutputDigest"
+                    )
+            elif source_output is not None:
+                raise BlockAnalysisError(
+                    f"pair.sourceOutputDigest{suffix.upper()} must be null when status is {status!r}"
+                )
         if self.included:
             if self.status_a != "completed" or self.status_b != "completed":
                 raise BlockAnalysisError("included pairs require completed status for both methods")
@@ -182,6 +219,14 @@ class PairedOutcome:
             "outcomeB": self.outcome_b,
             "sourceRecordDigestA": self.source_record_digest_a,
             "sourceRecordDigestB": self.source_record_digest_b,
+            "sourceReceiptDigestA": self.source_receipt_digest_a,
+            "sourceReceiptDigestB": self.source_receipt_digest_b,
+            "sourceOutputDigestA": self.source_output_digest_a,
+            "sourceOutputDigestB": self.source_output_digest_b,
+            "evaluatorReceiptDigestA": self.evaluator_receipt_digest_a,
+            "evaluatorReceiptDigestB": self.evaluator_receipt_digest_b,
+            "evaluatorProtocolDigestA": self.evaluator_protocol_digest_a,
+            "evaluatorProtocolDigestB": self.evaluator_protocol_digest_b,
             "included": self.included,
             "exclusionReason": self.exclusion_reason,
         })
@@ -287,8 +332,10 @@ def paired_outcome_from_canonical(value: Any) -> PairedOutcome:
         (
             "schema", "independentUnit", "blockId", "methodA", "methodB",
             "candidateAId", "candidateBId", "statusA", "statusB", "outcomeA",
-            "outcomeB", "sourceRecordDigestA", "sourceRecordDigestB", "included",
-            "exclusionReason",
+            "outcomeB", "sourceRecordDigestA", "sourceRecordDigestB",
+            "sourceReceiptDigestA", "sourceReceiptDigestB", "sourceOutputDigestA",
+            "sourceOutputDigestB", "evaluatorReceiptDigestA", "evaluatorReceiptDigestB",
+            "evaluatorProtocolDigestA", "evaluatorProtocolDigestB", "included", "exclusionReason",
         ),
         "pair",
     )
@@ -307,6 +354,14 @@ def paired_outcome_from_canonical(value: Any) -> PairedOutcome:
         outcome_b=mapping["outcomeB"],
         source_record_digest_a=_digest(mapping, "sourceRecordDigestA", "pair"),
         source_record_digest_b=_digest(mapping, "sourceRecordDigestB", "pair"),
+        source_receipt_digest_a=_optional_digest(mapping, "sourceReceiptDigestA", "pair"),
+        source_receipt_digest_b=_optional_digest(mapping, "sourceReceiptDigestB", "pair"),
+        source_output_digest_a=_optional_digest(mapping, "sourceOutputDigestA", "pair"),
+        source_output_digest_b=_optional_digest(mapping, "sourceOutputDigestB", "pair"),
+        evaluator_receipt_digest_a=_digest(mapping, "evaluatorReceiptDigestA", "pair"),
+        evaluator_receipt_digest_b=_digest(mapping, "evaluatorReceiptDigestB", "pair"),
+        evaluator_protocol_digest_a=_digest(mapping, "evaluatorProtocolDigestA", "pair"),
+        evaluator_protocol_digest_b=_digest(mapping, "evaluatorProtocolDigestB", "pair"),
         included=mapping["included"],
         exclusion_reason=mapping["exclusionReason"],
     )
