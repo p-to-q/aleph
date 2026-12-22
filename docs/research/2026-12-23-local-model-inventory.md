@@ -13,10 +13,11 @@ that every local directory or application store on the machine contains no addit
 
 ## Scope and method
 
-Inspected the Full Moon MLX model store, the user-local Hugging Face hub cache, the FluidAudio
+Inspected the Full Moon MLX model store, the local Hugging Face hub cache, the FluidAudio
 application store, and a scoped auxiliary model cache. Checked common Ollama, LM Studio, Torch
-checkpoint, and generic MLX cache locations for presence. Machine-specific absolute paths are
-omitted because they do not help reproduce the receipt-bound model identities.
+checkpoint, and generic MLX cache locations for presence. Machine-specific absolute paths,
+usernames, and unrelated application or project names are omitted because they do not help
+reproduce the receipt-bound model identities.
 
 Commands and checks used `find`, `stat`, `git` receipt reads, and Python standard-library file and
 JSON inspection. Safetensors checks read only the eight-byte header length and JSON header, then
