@@ -155,3 +155,80 @@ The receipt and comparison artifacts are under
 This remains a synthetic target-blind negative control. The two zero-match
 counts are properties of these fixed prompts and targets only. They are not
 reliability estimates, model comparisons, or scientific Pilot-A observations.
+
+## Schema 0.2.0 six-checkpoint rerun
+
+A source-bound rerun completed at `2026-12-22T18:02:06Z` using the local
+`search/.venv` interpreter, Python 3.13.2, MLX 0.31.2, and mlx-lm 0.31.3.
+The producer source identity is
+`sha256:76ecbce8f40d3f43a704afc01b11b96afd6a2a952d649ed9456a4c36bd22b8a9`.
+The runner wrote one receipt for each of the six complete local checkpoints.
+The aggregate schema is `aleph-local-mlx-target-blind-grid/0.2.0`, with
+canonical digest
+`sha256:2a10b74f4d9be00ab3c81e4c205838717de273aa1f337c8bb803633aea1642d8`
+and raw-file SHA-256
+`sha256:0c5af5fa56836a7c70e4d3e19a1edfe9b29ba291f50675f4bdb246cce2aa042f`.
+
+The run contains 288 completed target-prompt scoring pairs and zero runtime
+failures. It made 288 generation calls, 48 per model. Each model had six
+distinct fixed prompts, with each prompt repeated across the eight target
+scoring rows. The repeated rows are not 48 independent prompt inputs. All 288
+outputs failed the exact string-match check against the synthetic target
+assigned to that row. The outputs, output token IDs, target token IDs,
+teacher-forced likelihoods, first-token ranks, and top-five token diagnostics
+are retained in the per-model receipts. These fields describe the behavior of
+the specified models on this fixed synthetic grid only.
+
+The `outputTokenIds` field is obtained by tokenizing the returned text after
+generation. The runner does not expose the stream-level generated token IDs in
+this path, so these IDs are not presented as a token-by-token generation trace.
+
+| Checkpoint | Rows | Exact matches | Full snapshot same as schema 0.1.0 | Generated rows changed vs schema 0.1.0 | Likelihood or rank rows changed vs schema 0.1.0 |
+|---|---:|---:|---|---:|---:|
+| Qwen3-1.7B-4bit | 48 | 0 | yes | 0 | 0 |
+| Qwen3-4B-4bit | 48 | 0 | yes | 0 | 0 |
+| DeepSeek-R1-Distill-Qwen-1.5B-4bit | 48 | 0 | yes | 0 | 0 |
+| DeepSeek-R1-Distill-Qwen-1.5B-8bit | 48 | 0 | yes | 0 | 0 |
+| Llama-3.2-1B-Instruct-4bit | 48 | 0 | no, weight SHA-256 matches | 8 | 48 |
+| Llama-3.2-3B-Instruct-4bit | 48 | 0 | yes | 0 | 48 |
+
+For Llama-3.2-1B, the eight changed output rows correspond to one generic
+prompt repeated across the eight synthetic target pairs. Its weight file hash
+matches the historical receipt, while its full snapshot digest differs. The
+separate December 23 refresh receipt and the schema 0.2.0 receipt match exactly
+on generated text, output token IDs, target token IDs, likelihood values,
+first-token ranks, and top-five diagnostics. The change from the older receipt
+cannot be attributed to a particular non-weight snapshot file with the
+available historical metadata.
+
+For Llama-3.2-3B, generated text and token IDs agree with the historical
+receipt, and the full snapshot digest matches. However, all 48 rows differ in
+target likelihood, mean target likelihood, first-token rank, and top-five
+diagnostics. The schema 0.1.0 receipt lacks a producer-source identity. A
+separate same-source schema 0.2.0 repeat was run through the repository-root
+`.venv` interpreter. It matched the fresh schema 0.2.0 receipt on all recorded
+generation, token, likelihood, rank, and top-five fields in all 48 rows. Its
+canonical receipt digest is
+`sha256:b8b172856816271029b1359d578bcb17b16d2eeec307e668df7ee6424dfe8e2d`
+and its raw-file SHA-256 is
+`sha256:f4a5ba431e8fc32f45844a27b6177afe3ea007040b2945126e3e83ad22421702`.
+Across the 48 rows, the average of per-row mean target NLL changed from
+15.458874 in the historical receipt to 15.439234 in the fresh receipt. The
+average absolute difference across token-level NLL values was 0.084415, the
+largest was 0.319184, and first-token rank differed in all 48 rows. These are
+reproducibility diagnostics, not an effect estimate.
+The historical likelihood shift remains unexplained and is excluded from
+interpretation.
+
+Both archives remain synthetic-only and are excluded from every scientific
+denominator. Mean likelihood values are not cross-model scores. This target-
+blind grid does not retain internal activations. The separate Qwen3-1.7B
+activation-interchange artifact is one synthetic feasibility check. A useful
+next mechanism experiment still needs predeclared task and template families,
+sham and wrong-donor controls, held-out confirmation, and another architecture
+replication before any causal or general mechanism claim.
+
+The six-model receipts and aggregate are under
+`search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020/receipts/`.
+The Llama-3.2-3B same-source repeat is under
+`search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020-repeatability/receipts/`.

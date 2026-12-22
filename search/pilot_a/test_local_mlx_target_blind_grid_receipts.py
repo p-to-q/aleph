@@ -79,6 +79,51 @@ class LocalMlxTargetBlindGridReceiptTests(unittest.TestCase):
                 self.assertNotIn(row["target"].lower(), row["candidatePrompt"].lower())
                 self.assertIn(row["target"], self.TARGETS)
 
+    def test_current_v020_six_model_run_and_repeatability_receipt(self):
+        root = Path(__file__).resolve().parents[2]
+        manifest = json.loads((self.BASE / "model-manifest.json").read_text(encoding="utf-8"))
+        expected_names = [item["modelName"] for item in manifest["models"]]
+        current_dir = root / "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020/receipts"
+        current_grid = json.loads((current_dir / "grid.json").read_text(encoding="utf-8"))
+        current = verify_grid_receipts(
+            current_grid,
+            receipts_dir=current_dir,
+            repository_root=root,
+            expected_model_names=expected_names,
+            expected_prompts=GENERIC_CANDIDATE_PROMPTS,
+            expected_targets=self.TARGETS,
+        )
+        self.assertEqual(len(current), 6)
+        self.assertEqual(sum(len(artifact["rows"]) for artifact in current), 288)
+        self.assertTrue(all(artifact["schema"] == TARGET_BLIND_SCHEMA for artifact in current))
+        self.assertTrue(all(artifact["design"]["generationInvocationCount"] == 48 for artifact in current))
+        self.assertTrue(all(artifact["design"]["uniqueGenerationInputCount"] == 6 for artifact in current))
+
+        repeat_dir = root / "search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v020-repeatability/receipts"
+        repeat_grid = json.loads((repeat_dir / "grid.json").read_text(encoding="utf-8"))
+        repeated = verify_grid_receipts(
+            repeat_grid,
+            receipts_dir=repeat_dir,
+            repository_root=root,
+            expected_model_names=("mlx-community/Llama-3.2-3B-Instruct-4bit",),
+            expected_prompts=GENERIC_CANDIDATE_PROMPTS,
+            expected_targets=self.TARGETS,
+        )[0]
+        current_llama = next(
+            artifact for artifact in current
+            if artifact["modelName"] == "mlx-community/Llama-3.2-3B-Instruct-4bit"
+        )
+        self.assertEqual(repeated["runtime"]["snapshotFilesDigest"], current_llama["runtime"]["snapshotFilesDigest"])
+        self.assertEqual(repeated["modelFileSha256"], current_llama["modelFileSha256"])
+        self.assertEqual(len(repeated["rows"]), 48)
+        for original, replay in zip(current_llama["rows"], repeated["rows"]):
+            for field in (
+                "target", "candidatePrompt", "generatedText", "outputTokenIds",
+                "targetTokenIds", "targetNll", "meanTargetNll", "firstTokenRank",
+                "firstTokenTop5", "promptTokens",
+            ):
+                self.assertEqual(original[field], replay[field], field)
+
     def _copy_fixture_to_temp(self, root: Path):
         receipt_dir = root / "receipts"
         receipt_dir.mkdir(parents=True)

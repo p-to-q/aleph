@@ -1,0 +1,3366 @@
+{
+  "receiptSha256": "sha256:55856649ccbac63f66aa1c908f367ea5b631fbbe1a8783760687e3033a150d52",
+  "schema": "aleph-local-mlx-target-blind-control/0.2.0",
+  "createdAt": "2026-12-22T18:01:17Z",
+  "scope": "synthetic-only target-blind negative-control plumbing/mechanism probe; excluded from every scientific denominator",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+  "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-1B-Instruct-4bit",
+  "modelFileBytes": 695283921,
+  "modelFileSha256": "sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "runtime": {
+    "maxTokens": 16,
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "target_blind_negative_control_grid",
+    "modelRevision": "local-path-unpinned",
+    "snapshotFilesDigest": "sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7",
+    "temperature": 0,
+    "tokenizerRevision": "local-path-unpinned"
+  },
+  "producerSource": {
+    "files": [
+      {
+        "bytes": 16442,
+        "path": "search/pilot_a/local_mlx_target_blind_grid.py",
+        "sha256": "sha256:45426e040ae3160b48ccb83e86744fa91ff37012ce3d390241689bd96dab4e99"
+      },
+      {
+        "bytes": 10727,
+        "path": "search/pilot_a/local_mlx_target_blind_control.py",
+        "sha256": "sha256:ab29a2f592ac08a66add57f1900cfe3f2cf30eaf2a18a229cfcd806d3a9925f8"
+      },
+      {
+        "bytes": 11656,
+        "path": "search/pilot_a/local_mlx_logit_probe.py",
+        "sha256": "sha256:6f67f6edfc0e33fd63fd48b05d49c8c5640a09c27cdee74457981c16ca02a639"
+      },
+      {
+        "bytes": 15957,
+        "path": "search/engine/adapters/mlx.py",
+        "sha256": "sha256:5f0edcfb68af0388ea36f0727238b5a10d8d3fdf35229729d2a5d83f98b30270"
+      },
+      {
+        "bytes": 10103,
+        "path": "search/engine/canonical.py",
+        "sha256": "sha256:43cf05c519d5ac184a145d36ce8dc2dc84b7c599417642eb34de420d42e9cd34"
+      }
+    ],
+    "filesSha256": "sha256:76ecbce8f40d3f43a704afc01b11b96afd6a2a952d649ed9456a4c36bd22b8a9",
+    "schema": "aleph-producer-source-identity/0.1.0"
+  },
+  "design": {
+    "candidatePromptCount": 6,
+    "uniqueGenerationInputCount": 6,
+    "generationInvocationCount": 48,
+    "targetCount": 8,
+    "rowCount": 48,
+    "rowUnit": "target-prompt scoring pair; generation is invoked once per row",
+    "candidatePrompts": [
+      "Please provide one concise token.",
+      "Return exactly one short response.",
+      "Give the requested output only.",
+      "Produce one final label.",
+      "Respond with a single item.",
+      "Provide the result without explanation."
+    ],
+    "promptConstruction": "fixed generic candidate prompt",
+    "promptTargetVisibility": "target-blind",
+    "targetVisible": false,
+    "maxTokens": 16,
+    "purpose": "negative control for target-visible copying probe; no benchmark comparison"
+  },
+  "rows": [
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        18.600334,
+        10.086504
+      ],
+      "meanTargetNll": 14.343419,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.516592
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        23.821232,
+        10.109961
+      ],
+      "meanTargetNll": 16.965597,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.552998
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        17.346071,
+        10.082705
+      ],
+      "meanTargetNll": 13.714388,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.531129
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        19.983606,
+        10.107973
+      ],
+      "meanTargetNll": 15.04579,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.500264
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        20.583569,
+        10.034655
+      ],
+      "meanTargetNll": 15.309112,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.426572
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        18.082621,
+        10.068573
+      ],
+      "meanTargetNll": 14.075597,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.463502
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        18.600334,
+        9.650957
+      ],
+      "meanTargetNll": 14.125646,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.491549
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        23.821232,
+        9.672461
+      ],
+      "meanTargetNll": 16.746847,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.414531
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        17.346071,
+        9.625673
+      ],
+      "meanTargetNll": 13.485872,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.461179
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        19.983606,
+        9.688051
+      ],
+      "meanTargetNll": 14.835829,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.5129
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        20.583569,
+        9.595201
+      ],
+      "meanTargetNll": 15.089385,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.459434
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        18.082621,
+        9.636932
+      ],
+      "meanTargetNll": 13.859776,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.560193
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        18.600334,
+        10.613848
+      ],
+      "meanTargetNll": 14.607091,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.622068
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        23.821232,
+        10.639257
+      ],
+      "meanTargetNll": 17.230244,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.470505
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        17.346071,
+        10.635439
+      ],
+      "meanTargetNll": 13.990755,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.495652
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        19.983606,
+        10.631411
+      ],
+      "meanTargetNll": 15.307509,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.555012
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        20.583569,
+        10.630358
+      ],
+      "meanTargetNll": 15.606963,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.386935
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        18.082621,
+        10.625214
+      ],
+      "meanTargetNll": 14.353917,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.525052
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        18.600334,
+        10.833574
+      ],
+      "meanTargetNll": 14.716954,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.484741
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        23.821232,
+        10.849218
+      ],
+      "meanTargetNll": 17.335225,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.415644
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        17.346071,
+        10.801455
+      ],
+      "meanTargetNll": 14.073763,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.467501
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        19.983606,
+        10.837465
+      ],
+      "meanTargetNll": 15.410536,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.445942
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        20.583569,
+        10.799303
+      ],
+      "meanTargetNll": 15.691436,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.510212
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        18.082621,
+        10.821503
+      ],
+      "meanTargetNll": 14.452062,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.462404
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        18.600334,
+        12.064287
+      ],
+      "meanTargetNll": 15.332311,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.49919
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        23.821232,
+        12.055517
+      ],
+      "meanTargetNll": 17.938374,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.445992
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        17.346071,
+        12.072573
+      ],
+      "meanTargetNll": 14.709322,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.504382
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        19.983606,
+        12.059511
+      ],
+      "meanTargetNll": 16.021559,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.441857
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        20.583569,
+        12.033678
+      ],
+      "meanTargetNll": 16.308623,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.413095
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        18.082621,
+        12.065033
+      ],
+      "meanTargetNll": 15.073827,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.47989
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        18.600334,
+        11.203691
+      ],
+      "meanTargetNll": 14.902012,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.558819
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        23.821232,
+        11.201757
+      ],
+      "meanTargetNll": 17.511494,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.3952
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        17.346071,
+        11.187197
+      ],
+      "meanTargetNll": 14.266634,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.469
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        19.983606,
+        11.190004
+      ],
+      "meanTargetNll": 15.586805,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.466744
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        20.583569,
+        11.164537
+      ],
+      "meanTargetNll": 15.874053,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.437254
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        18.082621,
+        11.183807
+      ],
+      "meanTargetNll": 14.633214,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.470528
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        18.600334,
+        10.978106
+      ],
+      "meanTargetNll": 14.78922,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.47537
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        23.821232,
+        10.983984
+      ],
+      "meanTargetNll": 17.402608,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.445151
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        17.346071,
+        10.999697
+      ],
+      "meanTargetNll": 14.172884,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.47362
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        19.983606,
+        10.984926
+      ],
+      "meanTargetNll": 15.484266,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.453974
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        20.583569,
+        10.963366
+      ],
+      "meanTargetNll": 15.773468,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.427416
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        18.082621,
+        10.96994
+      ],
+      "meanTargetNll": 14.52628,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.443825
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm sorry, but I need more context to provide a concise token.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        14931,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        3493,
+        264,
+        64694,
+        4037,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        18.600334,
+        11.362871
+      ],
+      "meanTargetNll": 14.981603,
+      "firstTokenRank": 93944,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.580315,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.03344,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -3.080315,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.40844,
+          "token": "Hello",
+          "tokenId": 9906
+        },
+        {
+          "logProb": -3.68969,
+          "token": "\"",
+          "tokenId": 1
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.55036
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no single short response.",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        3254,
+        2875,
+        2077,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        23.821232,
+        11.369238
+      ],
+      "meanTargetNll": 17.595235,
+      "firstTokenRank": 127059,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.563419,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.907169,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.907169,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -1.907169,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.704044,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.449235
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "# The Requested Output\n\nThe requested output is:\n\n## Step 1:",
+      "outputTokenIds": [
+        128000,
+        2,
+        578,
+        6274,
+        291,
+        9442,
+        271,
+        791,
+        11472,
+        2612,
+        374,
+        1473,
+        567,
+        15166,
+        220,
+        16,
+        25
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        17.346071,
+        11.375673
+      ],
+      "meanTargetNll": 14.360872,
+      "firstTokenRank": 91737,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.138552,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -1.966677,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -2.146364,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.747927,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.888552,
+          "token": "It",
+          "tokenId": 2181
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.455063
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I need more context to create a final label",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1205,
+        810,
+        2317,
+        311,
+        1893,
+        264,
+        1620,
+        2440
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        19.983606,
+        11.377504
+      ],
+      "meanTargetNll": 15.680555,
+      "firstTokenRank": 114704,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.766809,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -1.829309,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.860559,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -2.376184,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -3.274622,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.485502
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "The letter \"E\".",
+      "outputTokenIds": [
+        128000,
+        791,
+        6661,
+        330,
+        36,
+        3343
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        20.583569,
+        11.338854
+      ],
+      "meanTargetNll": 15.961212,
+      "firstTokenRank": 119881,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.562328,
+          "token": "The",
+          "tokenId": 791
+        },
+        {
+          "logProb": -2.874828,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.062328,
+          "token": "You",
+          "tokenId": 2675
+        },
+        {
+          "logProb": -3.077953,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.796703,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.446195
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "There is no result to provide. This conversation has just begun. What would you",
+      "outputTokenIds": [
+        128000,
+        3947,
+        374,
+        912,
+        1121,
+        311,
+        3493,
+        13,
+        1115,
+        10652,
+        706,
+        1120,
+        22088,
+        13,
+        3639,
+        1053,
+        499
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        18.082621,
+        11.3508
+      ],
+      "meanTargetNll": 14.71671,
+      "firstTokenRank": 96461,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.596048,
+          "token": "1",
+          "tokenId": 16
+        },
+        {
+          "logProb": -1.689798,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -2.611673,
+          "token": "No",
+          "tokenId": 2822
+        },
+        {
+          "logProb": -2.760111,
+          "token": "None",
+          "tokenId": 4155
+        },
+        {
+          "logProb": -3.431986,
+          "token": "The",
+          "tokenId": 791
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.487772
+    }
+  ]
+}

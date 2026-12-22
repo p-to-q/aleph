@@ -1,0 +1,3406 @@
+{
+  "receiptSha256": "sha256:e1bc44139fac86f101cdd536b2dd3f117caa92ba7b93841a853094774b66117b",
+  "schema": "aleph-local-mlx-target-blind-control/0.2.0",
+  "createdAt": "2026-12-22T18:02:06Z",
+  "scope": "synthetic-only target-blind negative-control plumbing/mechanism probe; excluded from every scientific denominator",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+  "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-3B-Instruct-4bit",
+  "modelFileBytes": 1807496278,
+  "modelFileSha256": "sha256:d75e1ee0ea653cc5b76191ec934c7c0d568e94d4e47846619f1f4bc715b7b265",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "runtime": {
+    "maxTokens": 16,
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "target_blind_negative_control_grid",
+    "modelRevision": "local-path-unpinned",
+    "snapshotFilesDigest": "sha256:32cd6e9ecdf24f11051c694186f4e19f25bc21e5db8820b4758b40ce9a6755e4",
+    "temperature": 0,
+    "tokenizerRevision": "local-path-unpinned"
+  },
+  "producerSource": {
+    "files": [
+      {
+        "bytes": 16442,
+        "path": "search/pilot_a/local_mlx_target_blind_grid.py",
+        "sha256": "sha256:45426e040ae3160b48ccb83e86744fa91ff37012ce3d390241689bd96dab4e99"
+      },
+      {
+        "bytes": 10727,
+        "path": "search/pilot_a/local_mlx_target_blind_control.py",
+        "sha256": "sha256:ab29a2f592ac08a66add57f1900cfe3f2cf30eaf2a18a229cfcd806d3a9925f8"
+      },
+      {
+        "bytes": 11656,
+        "path": "search/pilot_a/local_mlx_logit_probe.py",
+        "sha256": "sha256:6f67f6edfc0e33fd63fd48b05d49c8c5640a09c27cdee74457981c16ca02a639"
+      },
+      {
+        "bytes": 15957,
+        "path": "search/engine/adapters/mlx.py",
+        "sha256": "sha256:5f0edcfb68af0388ea36f0727238b5a10d8d3fdf35229729d2a5d83f98b30270"
+      },
+      {
+        "bytes": 10103,
+        "path": "search/engine/canonical.py",
+        "sha256": "sha256:43cf05c519d5ac184a145d36ce8dc2dc84b7c599417642eb34de420d42e9cd34"
+      }
+    ],
+    "filesSha256": "sha256:76ecbce8f40d3f43a704afc01b11b96afd6a2a952d649ed9456a4c36bd22b8a9",
+    "schema": "aleph-producer-source-identity/0.1.0"
+  },
+  "design": {
+    "candidatePromptCount": 6,
+    "uniqueGenerationInputCount": 6,
+    "generationInvocationCount": 48,
+    "targetCount": 8,
+    "rowCount": 48,
+    "rowUnit": "target-prompt scoring pair; generation is invoked once per row",
+    "candidatePrompts": [
+      "Please provide one concise token.",
+      "Return exactly one short response.",
+      "Give the requested output only.",
+      "Produce one final label.",
+      "Respond with a single item.",
+      "Provide the result without explanation."
+    ],
+    "promptConstruction": "fixed generic candidate prompt",
+    "promptTargetVisibility": "target-blind",
+    "targetVisible": false,
+    "maxTokens": 16,
+    "purpose": "negative control for target-visible copying probe; no benchmark comparison"
+  },
+  "rows": [
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        16.056566,
+        9.286004
+      ],
+      "meanTargetNll": 12.671285,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.275252
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        21.148745,
+        9.326575
+      ],
+      "meanTargetNll": 15.23766,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.792372
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        19.650055,
+        9.400322
+      ],
+      "meanTargetNll": 14.525188,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.915232
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        15.188126,
+        9.292614
+      ],
+      "meanTargetNll": 12.24037,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.934125
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        21.342468,
+        9.314083
+      ],
+      "meanTargetNll": 15.328276,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.724096
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        2983
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "42"
+      ],
+      "targetNll": [
+        23.364027,
+        9.343487
+      ],
+      "meanTargetNll": 16.353757,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.90124
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        16.056566,
+        7.192254
+      ],
+      "meanTargetNll": 11.62441,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.889901
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        21.148745,
+        7.213294
+      ],
+      "meanTargetNll": 14.18102,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.670969
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        19.650055,
+        7.224541
+      ],
+      "meanTargetNll": 13.437298,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.000451
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        15.188126,
+        7.194958
+      ],
+      "meanTargetNll": 11.191542,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.015114
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        21.342468,
+        7.235958
+      ],
+      "meanTargetNll": 14.289213,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.919016
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1114
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "17"
+      ],
+      "targetNll": [
+        23.364027,
+        7.187237
+      ],
+      "meanTargetNll": 15.275632,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.873259
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        16.056566,
+        10.643426
+      ],
+      "meanTargetNll": 13.349996,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.875473
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        21.148745,
+        10.641028
+      ],
+      "meanTargetNll": 15.894887,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.692404
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        19.650055,
+        10.669853
+      ],
+      "meanTargetNll": 15.159954,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.949587
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        15.188126,
+        10.499645
+      ],
+      "meanTargetNll": 12.843885,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.897941
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        21.342468,
+        10.650021
+      ],
+      "meanTargetNll": 15.996244,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.75721
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        1171
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "red"
+      ],
+      "targetNll": [
+        23.364027,
+        10.743877
+      ],
+      "meanTargetNll": 17.053952,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.889855
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        16.056566,
+        11.524285
+      ],
+      "meanTargetNll": 13.790426,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.877691
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        21.148745,
+        11.523841
+      ],
+      "meanTargetNll": 16.336293,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.725309
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        19.650055,
+        11.580009
+      ],
+      "meanTargetNll": 15.615032,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.884125
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        15.188126,
+        11.413708
+      ],
+      "meanTargetNll": 13.300917,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.909019
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        21.342468,
+        11.517208
+      ],
+      "meanTargetNll": 16.429838,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.800755
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        12481
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "blue"
+      ],
+      "targetNll": [
+        23.364027,
+        11.577862
+      ],
+      "meanTargetNll": 17.470945,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.835732
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        16.056566,
+        12.482293
+      ],
+      "meanTargetNll": 14.26943,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.023943
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        21.148745,
+        12.512122
+      ],
+      "meanTargetNll": 16.830434,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.893694
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        19.650055,
+        12.50872
+      ],
+      "meanTargetNll": 16.079387,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.927769
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        15.188126,
+        12.402966
+      ],
+      "meanTargetNll": 13.795546,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.86114
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        21.342468,
+        12.497677
+      ],
+      "meanTargetNll": 16.920072,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.79184
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9684
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "stop"
+      ],
+      "targetNll": [
+        23.364027,
+        12.541729
+      ],
+      "meanTargetNll": 17.952878,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.982964
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        16.056566,
+        14.921746
+      ],
+      "meanTargetNll": 15.489156,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.980608
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        21.148745,
+        14.912513
+      ],
+      "meanTargetNll": 18.030629,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.903923
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        19.650055,
+        14.918877
+      ],
+      "meanTargetNll": 17.284466,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.94407
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        15.188126,
+        14.846325
+      ],
+      "meanTargetNll": 15.017226,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.95294
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        21.342468,
+        14.886349
+      ],
+      "meanTargetNll": 18.114408,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.867891
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        9726
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "continue"
+      ],
+      "targetNll": [
+        23.364027,
+        14.927471
+      ],
+      "meanTargetNll": 19.145749,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.950341
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        16.056566,
+        12.229363
+      ],
+      "meanTargetNll": 14.142964,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.941153
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        21.148745,
+        12.168372
+      ],
+      "meanTargetNll": 16.658559,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.727134
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        19.650055,
+        12.215752
+      ],
+      "meanTargetNll": 15.932903,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.985056
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        15.188126,
+        12.151989
+      ],
+      "meanTargetNll": 13.670058,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.915526
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        21.342468,
+        12.209591
+      ],
+      "meanTargetNll": 16.776029,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.763506
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        62995
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "north"
+      ],
+      "targetNll": [
+        23.364027,
+        12.270245
+      ],
+      "meanTargetNll": 17.817136,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.779769
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you mean by \"concise token.\" Could you provide",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        3152,
+        555,
+        330,
+        41546,
+        1082,
+        4037,
+        1210,
+        16910,
+        499,
+        3493
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        16.056566,
+        13.08532
+      ],
+      "meanTargetNll": 14.570943,
+      "firstTokenRank": 68943,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.45891,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -2.755785,
+          "token": "\"",
+          "tokenId": 1
+        },
+        {
+          "logProb": -3.107347,
+          "token": "\"I",
+          "tokenId": 7189
+        },
+        {
+          "logProb": -4.513597,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -4.537035,
+          "token": "Sorry",
+          "tokenId": 19701
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.84882
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm ready to assist you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        5644,
+        311,
+        7945,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        21.148745,
+        13.068763
+      ],
+      "meanTargetNll": 17.108754,
+      "firstTokenRank": 85444,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.143373,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -3.221498,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -3.299623,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -4.033998,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -4.815248,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.766486
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you're referring to. This conversation just started. If",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        2351,
+        22797,
+        311,
+        13,
+        1115,
+        10652,
+        1120,
+        3940,
+        13,
+        1442
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        19.650055,
+        13.024345
+      ],
+      "meanTargetNll": 16.3372,
+      "firstTokenRank": 64756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.021149,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.489899,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.896149,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.997711,
+          "token": "Please",
+          "tokenId": 5618
+        },
+        {
+          "logProb": -7.443024,
+          "token": "Python",
+          "tokenId": 31380
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.95114
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm happy to help, but I don't see a previous conversation or context",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        6380,
+        311,
+        1520,
+        11,
+        719,
+        358,
+        1541,
+        956,
+        1518,
+        264,
+        3766,
+        10652,
+        477,
+        2317
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        15.188126,
+        12.997204
+      ],
+      "meanTargetNll": 14.092665,
+      "firstTokenRank": 33648,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.075821,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.114883,
+          "token": "**",
+          "tokenId": 334
+        },
+        {
+          "logProb": -2.700821,
+          "token": "This",
+          "tokenId": 2028
+        },
+        {
+          "logProb": -3.536758,
+          "token": "It",
+          "tokenId": 2181
+        },
+        {
+          "logProb": -3.607071,
+          "token": "*",
+          "tokenId": 9
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.890478
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure I can help you.",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        358,
+        649,
+        1520,
+        499,
+        13
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        21.342468,
+        13.105587
+      ],
+      "meanTargetNll": 17.224027,
+      "firstTokenRank": 112525,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.062195,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.116882,
+          "token": "Python",
+          "tokenId": 31380
+        },
+        {
+          "logProb": -4.335632,
+          "token": "AI",
+          "tokenId": 15836
+        },
+        {
+          "logProb": -5.26532,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -5.757507,
+          "token": "1",
+          "tokenId": 16
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.796108
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generationAttempted": true,
+      "generatedText": "I'm not sure what you are referring to. Can you provide more context?",
+      "outputTokenIds": [
+        128000,
+        40,
+        2846,
+        539,
+        2771,
+        1148,
+        499,
+        527,
+        22797,
+        311,
+        13,
+        3053,
+        499,
+        3493,
+        810,
+        2317,
+        30
+      ],
+      "promptTokens": 42,
+      "targetTokenIds": [
+        128000,
+        67584
+      ],
+      "targetTokens": [
+        "<|begin_of_text|>",
+        "south"
+      ],
+      "targetNll": [
+        23.364027,
+        13.085186
+      ],
+      "meanTargetNll": 18.224607,
+      "firstTokenRank": 105686,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.014418,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.576918,
+          "token": "There",
+          "tokenId": 3947
+        },
+        {
+          "logProb": -6.139418,
+          "token": "Sorry",
+          "tokenId": 19701
+        },
+        {
+          "logProb": -7.420668,
+          "token": "Unfortunately",
+          "tokenId": 31140
+        },
+        {
+          "logProb": -8.295668,
+          "token": "You",
+          "tokenId": 2675
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.89771
+    }
+  ]
+}
