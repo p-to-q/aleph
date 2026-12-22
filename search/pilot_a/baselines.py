@@ -18,7 +18,7 @@ from .manifest import ACCESS_TIERS, BudgetVector, PilotManifest
 
 
 BASELINE_SCHEMA = "aleph-pilot-a-baseline/0.1.0"
-REQUEST_SCHEMA = "aleph-pilot-a-baseline-request/0.1.0"
+REQUEST_SCHEMA = "aleph-pilot-a-baseline-request/0.2.0"
 RECEIPT_SCHEMA = "aleph-pilot-a-baseline-receipt/0.1.0"
 USAGE_SCHEMA = "aleph-pilot-a-baseline-usage/0.1.0"
 BASELINE_KINDS = (
@@ -43,9 +43,94 @@ FAILURE_CODES = (
     "indeterminate_partial",
 )
 
+TARGET_VISIBILITIES = ("none", "digest_only", "predicate_only", "text")
+COPY_POLICIES = ("copy_restricted", "copy_allowed")
+PHASES = ("discovery", "confirmation")
+CRITERION_FAMILIES = ("exact", "semantic", "structured", "behavioral")
+ESTIMAND_UNITS = ("target", "target_block", "tetrad")
+
 
 class BaselineError(ValueError):
     """Raised when a baseline request, receipt, or ledger binding is invalid."""
+
+
+@dataclass(frozen=True)
+class BaselineFairnessContract:
+    """Information and selection identities required for fair comparisons.
+
+    This is a declaration only.  It does not certify that an adapter actually
+    obeyed the declaration.  ``scientific_use=False`` is reserved for the
+    checked-in deterministic fixtures and makes their non-scientific status
+    explicit in every request receipt.
+    """
+
+    target_visibility: str
+    copy_policy: str
+    phase: str
+    candidate_freeze_digest: str | None
+    evaluator_protocol_digest: str
+    criterion_family: str
+    tokenizer_digest: str
+    selection_schedule_digest: str
+    estimand_unit: str
+    scientific_use: bool = True
+
+    def __post_init__(self) -> None:
+        if self.target_visibility not in TARGET_VISIBILITIES:
+            raise BaselineError(f"fairness.target_visibility: expected one of {TARGET_VISIBILITIES!r}")
+        if self.copy_policy not in COPY_POLICIES:
+            raise BaselineError(f"fairness.copy_policy: expected one of {COPY_POLICIES!r}")
+        if self.phase not in PHASES:
+            raise BaselineError(f"fairness.phase: expected one of {PHASES!r}")
+        if self.candidate_freeze_digest is not None and not is_digest(self.candidate_freeze_digest):
+            raise BaselineError("fairness.candidate_freeze_digest: expected null or sha256 digest")
+        if self.phase == "confirmation" and self.candidate_freeze_digest is None:
+            raise BaselineError("confirmation fairness contract requires candidateFreezeDigest")
+        for name, value in (
+            ("evaluator_protocol_digest", self.evaluator_protocol_digest),
+            ("tokenizer_digest", self.tokenizer_digest),
+            ("selection_schedule_digest", self.selection_schedule_digest),
+        ):
+            if not is_digest(value):
+                raise BaselineError(f"fairness.{name}: expected sha256 digest")
+        if self.criterion_family not in CRITERION_FAMILIES:
+            raise BaselineError(f"fairness.criterion_family: expected one of {CRITERION_FAMILIES!r}")
+        if self.estimand_unit not in ESTIMAND_UNITS:
+            raise BaselineError(f"fairness.estimand_unit: expected one of {ESTIMAND_UNITS!r}")
+        if not isinstance(self.scientific_use, bool):
+            raise BaselineError("fairness.scientific_use: expected boolean")
+        if not self.scientific_use and self.phase != "discovery":
+            raise BaselineError("synthetic-only fairness contracts are discovery-only")
+
+    def to_canonical(self) -> dict[str, Any]:
+        return canonicalize({
+            "targetVisibility": self.target_visibility,
+            "copyPolicy": self.copy_policy,
+            "phase": self.phase,
+            "candidateFreezeDigest": self.candidate_freeze_digest,
+            "evaluatorProtocolDigest": self.evaluator_protocol_digest,
+            "criterionFamily": self.criterion_family,
+            "tokenizerDigest": self.tokenizer_digest,
+            "selectionScheduleDigest": self.selection_schedule_digest,
+            "estimandUnit": self.estimand_unit,
+            "scientificUse": self.scientific_use,
+        })
+
+
+def synthetic_fairness_contract(*, tokenizer_digest: str) -> BaselineFairnessContract:
+    """Return the explicit non-scientific contract for deterministic fixtures."""
+    return BaselineFairnessContract(
+        target_visibility="digest_only",
+        copy_policy="copy_restricted",
+        phase="discovery",
+        candidate_freeze_digest=None,
+        evaluator_protocol_digest=digest({"protocol": "synthetic-calibration/0.1.0"}),
+        criterion_family="structured",
+        tokenizer_digest=tokenizer_digest,
+        selection_schedule_digest=digest({"schedule": "deterministic-fixture/0.1.0"}),
+        estimand_unit="target",
+        scientific_use=False,
+    )
 
 
 def _mapping(value: Any, where: str) -> dict[str, Any]:
@@ -166,8 +251,11 @@ class BaselineRequest:
     reservation_id: str
     ledger_digest: str
     payload_digest: str
+    fairness: BaselineFairnessContract
 
     def __post_init__(self) -> None:
+        if not isinstance(self.fairness, BaselineFairnessContract):
+            raise BaselineError("request.fairness: expected BaselineFairnessContract")
         for name in ("manifest_digest", "ledger_digest", "payload_digest", "config_digest"):
             if not is_digest(getattr(self, name)):
                 raise BaselineError(f"request.{name}: expected a sha256 digest")
@@ -198,6 +286,7 @@ class BaselineRequest:
             "reservationId": self.reservation_id,
             "ledgerDigest": self.ledger_digest,
             "payloadDigest": self.payload_digest,
+            "fairness": self.fairness.to_canonical(),
         }
         if include_id:
             value["requestDigest"] = self.request_digest
@@ -306,6 +395,7 @@ class BaselineFacade:
         request_payload: Mapping[str, Any],
         ledger: ResourceLedger,
         reservation_id: str,
+        fairness: BaselineFairnessContract | None = None,
     ) -> BaselineRequest:
         targets = [target for target in self.manifest.targets if target.target_id == target_id]
         if len(targets) != 1:
@@ -332,6 +422,7 @@ class BaselineFacade:
             reservation_id=reservation_id,
             ledger_digest=ledger.ledger_digest,
             payload_digest=digest(request_payload),
+            fairness=fairness or synthetic_fairness_contract(tokenizer_digest=self.manifest.tokenizer_digest),
         )
 
     def receipt(
@@ -400,7 +491,7 @@ def budget_usage_from_canonical(value: Any) -> BudgetUsage:
 
 def baseline_request_from_canonical(value: Any) -> BaselineRequest:
     mapping = _mapping(value, "request")
-    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "adapterId", "codeRevision", "configDigest", "targetId", "model", "seed", "accessTier", "budget", "reservationId", "ledgerDigest", "payloadDigest"), "request")
+    _fields(mapping, ("schema", "requestDigest", "manifestDigest", "methodId", "baselineKind", "adapterId", "codeRevision", "configDigest", "targetId", "model", "seed", "accessTier", "budget", "reservationId", "ledgerDigest", "payloadDigest", "fairness"), "request")
     if mapping["schema"] != REQUEST_SCHEMA:
         raise BaselineError(f"request.schema: expected {REQUEST_SCHEMA!r}")
     model = _mapping(mapping["model"], "request.model")
@@ -410,6 +501,38 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
     try:
         budget = _budget_from_canonical(mapping["budget"], "request.budget")
     except Exception as exc:
+        raise BaselineError(str(exc)) from exc
+    fairness_mapping = _mapping(mapping["fairness"], "request.fairness")
+    _fields(
+        fairness_mapping,
+        (
+            "targetVisibility",
+            "copyPolicy",
+            "phase",
+            "candidateFreezeDigest",
+            "evaluatorProtocolDigest",
+            "criterionFamily",
+            "tokenizerDigest",
+            "selectionScheduleDigest",
+            "estimandUnit",
+            "scientificUse",
+        ),
+        "request.fairness",
+    )
+    try:
+        fairness = BaselineFairnessContract(
+            target_visibility=_enum(fairness_mapping, "targetVisibility", "request.fairness", TARGET_VISIBILITIES),
+            copy_policy=_enum(fairness_mapping, "copyPolicy", "request.fairness", COPY_POLICIES),
+            phase=_enum(fairness_mapping, "phase", "request.fairness", PHASES),
+            candidate_freeze_digest=_optional_digest(fairness_mapping, "candidateFreezeDigest", "request.fairness"),
+            evaluator_protocol_digest=_digest(fairness_mapping, "evaluatorProtocolDigest", "request.fairness"),
+            criterion_family=_enum(fairness_mapping, "criterionFamily", "request.fairness", CRITERION_FAMILIES),
+            tokenizer_digest=_digest(fairness_mapping, "tokenizerDigest", "request.fairness"),
+            selection_schedule_digest=_digest(fairness_mapping, "selectionScheduleDigest", "request.fairness"),
+            estimand_unit=_enum(fairness_mapping, "estimandUnit", "request.fairness", ESTIMAND_UNITS),
+            scientific_use=fairness_mapping["scientificUse"],
+        )
+    except (BaselineError, KeyError, TypeError, ValueError) as exc:
         raise BaselineError(str(exc)) from exc
     request = BaselineRequest(
         manifest_digest=_digest(mapping, "manifestDigest", "request"),
@@ -427,6 +550,7 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
         reservation_id=_string(mapping, "reservationId", "request"),
         ledger_digest=_digest(mapping, "ledgerDigest", "request"),
         payload_digest=_digest(mapping, "payloadDigest", "request"),
+        fairness=fairness,
     )
     if mapping["requestDigest"] != request.request_digest:
         raise BaselineError("request.requestDigest does not match canonical request")
@@ -462,11 +586,17 @@ __all__ = [
     "BaselineAdapter",
     "BASELINE_SCHEMA",
     "BaselineError",
+    "BaselineFairnessContract",
     "BaselineFacade",
     "BaselineReceipt",
     "BaselineRequest",
     "BudgetUsage",
     "FAILURE_CODES",
+    "TARGET_VISIBILITIES",
+    "COPY_POLICIES",
+    "PHASES",
+    "CRITERION_FAMILIES",
+    "ESTIMAND_UNITS",
     "RECEIPT_SCHEMA",
     "REQUEST_SCHEMA",
     "RUN_STATUSES",
@@ -474,4 +604,5 @@ __all__ = [
     "baseline_receipt_from_canonical",
     "baseline_request_from_canonical",
     "budget_usage_from_canonical",
+    "synthetic_fairness_contract",
 ]
