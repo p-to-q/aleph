@@ -13,28 +13,26 @@ that every local directory or application store on the machine contains no addit
 
 ## Scope and method
 
-Inspected the Full Moon MLX store at
-`/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community`,
-the Hugging Face hub cache at `/Users/dujiayi/.cache/huggingface/hub`, the FluidAudio store at
-`/Users/dujiayi/Library/Application Support/FluidAudio`, and the scoped auxiliary cache at
-`/Users/dujiayi/.cache/wittgenstein-research`. Checked common Ollama, LM Studio, Torch checkpoint,
-and generic MLX cache locations for presence.
+Inspected the Full Moon MLX model store, the user-local Hugging Face hub cache, the FluidAudio
+application store, and a scoped auxiliary model cache. Checked common Ollama, LM Studio, Torch
+checkpoint, and generic MLX cache locations for presence. Machine-specific absolute paths are
+omitted because they do not help reproduce the receipt-bound model identities.
 
 Commands and checks used `find`, `stat`, `git` receipt reads, and Python standard-library file and
 JSON inspection. Safetensors checks read only the eight-byte header length and JSON header, then
 checked tensor offset bounds, index references, config/index metadata, and file sizes. No model
-library load or inference call was made. Full-file SHA-256 reads were used only for the receipt
-identity comparisons below. No online lookup was used.
+library load or inference call was made during this inventory. Full-file SHA-256 reads were used
+only for the receipt identity comparisons below. The later model executions are recorded separately
+in the linked pre-experiment note. No online lookup was used.
 
-This inventory is bounded to the named roots and stores. A second filename-only scan covered the
-home directory outside `~/Library` for model-shaped files larger than 20 MiB, excluding source and
-build caches. Separate scans covered common model/app stores under `~/Library` and the known
-Hugging Face and auxiliary caches. The broader scan found additional OCR, speech, audio, vision,
-embedding, and project-checkpoint artifacts, including files in the macOS Trash and research-run
-directories. They were not treated as general text-generation checkpoints and were not loaded or
-run. The common locations checked and absent were `~/.ollama/models`,
-`~/Library/Application Support/LM Studio/models`, `~/.cache/torch/hub/checkpoints`, and
-`~/.cache/mlx`. The Full Moon store and the FluidAudio store were present.
+This inventory is bounded to those roots and stores. A second filename-only scan covered the home
+directory outside the application-library area for model-shaped files larger than 20 MiB, excluding
+source and build caches. Separate scans covered common model/app stores and the known Hugging Face
+and auxiliary caches. Additional OCR, speech, audio, vision, embedding, and research-checkpoint
+artifacts were found. They were not treated as general text-generation checkpoints and were not
+loaded or run. The common locations checked and absent were `~/.ollama/models`, the LM Studio model
+store under `~/Library/Application Support`, `~/.cache/torch/hub/checkpoints`, and `~/.cache/mlx`.
+The Full Moon and FluidAudio stores were present.
 
 The second scan was based on filenames and file sizes. It can miss models stored in unrecognized
 formats, databases, application-managed archives, external volumes, or remote stores. The supported
@@ -69,29 +67,17 @@ inappropriate for the current prompt-generation grid.
 
 - A Qwen3 embedding GGUF checkpoint. It is an embedding model and no compatible GGUF runtime was
   identified during this audit.
-- OCR and speech-recognition model files in application bundles, including artifacts under the
-  macOS Trash, plus Zoom ASR files under Application Support. These were not tested as Aleph text
-  generators.
-- Audio, vision, and repository-specific research checkpoints in the scoped auxiliary cache,
-  Kaggle run folders, Magenta resources, and Wittgenstein artifacts. They were inventoried only by
-  path/name and were not candidates for this MLX text-generation experiment.
-
-`/Users/dujiayi/Library/Application Support/FluidAudio/Models/parakeet-tdt-0.6b-v3` contains a
-Core ML Parakeet TDT speech-recognition package. Its encoder, decoder, preprocessor, and joint
-decision components are speech-only artifacts, not general text-generation checkpoints.
-
-The scoped auxiliary cache contains
-`/Users/dujiayi/.cache/wittgenstein-research/FoundationVision-vq-ds16-c2i-b345448715fdc4231d0ddf0c8ba6e51665194295/model.safetensors`
-at 287,832,820 bytes (about 274 MiB). Its safetensors header is readable and its tensor offsets
-are in bounds. No `.safetensors.index.json` accompanies it, so it is recorded as an unindexed
-safetensors artifact, not as one of the six MLX generation checkpoints.
+- OCR and speech-recognition packages in application-managed storage, plus audio, vision,
+  embedding, and research-checkpoint files in auxiliary caches. These were inventoried only by
+  file type or model name and were not tested as Aleph text generators. No compatible GGUF runtime
+  was identified for the local Qwen3 embedding artifact.
 
 ## Runtime versions
 
-Both requested interpreters reported Python 3.13.2, MLX 0.31.2, and MLX-LM 0.31.3:
+The two repository interpreters reported Python 3.13.2, MLX 0.31.2, and MLX-LM 0.31.3:
 
-- `/Users/dujiayi/code/aleph/search/.venv/bin/python`
-- `/Users/dujiayi/code/aleph/.venv/bin/python`
+- `search/.venv/bin/python`
+- `.venv/bin/python`
 
 Versions were queried through interpreter `--version` and `importlib.metadata`. No model was
 loaded in either environment.
@@ -130,4 +116,6 @@ screen boundaries are in
 
 All grid and paired-pilot observations remain synthetic-only controls and exploratory diagnostics.
 This inventory does not interpret them as model quality, target accessibility, compression
-performance, or evidence for the Pilot-A scientific denominator.
+performance, or evidence for the Pilot-A scientific denominator. The six checkpoints cover three
+base model families and include two DeepSeek quantizations; they are six tested checkpoint variants,
+not six independent architecture-level replications.

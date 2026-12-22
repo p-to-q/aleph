@@ -1,15 +1,17 @@
 # Local MLX causal-intervention design for Aleph
 
 **Date:** 2026-12-23
-**Status:** one synthetic engineering-feasibility intervention has been executed. No benchmark, mechanism discovery, or scientific result has been established.
+**Status:** two synthetic engineering screens have been executed. No benchmark, mechanism discovery, or scientific result has been established.
 
 ## Purpose
 
 The six-model local probe and the corrected Qwen3 paired receipt expose prompt-conditioned behavior, token likelihoods, and ranks. Those measurements can generate hypotheses about how a fixed model responds to candidate prompts. They do not identify an internal cause.
 
-This note defines a staged route from the current synthetic prompt-sensitivity work to a falsifiable local intervention. The first stage uses a small, exact structured task to validate the MLX intervention path. A later Aleph-specific stage can ask whether short and long candidate prompts that pass the same target preserve the same answer-relevant causal variable. The structured task is a method and pipeline control. It does not substitute for a protected Pilot-A cohort or enter its denominator. A peak in a layer sweep can nominate an intervention site. Localization alone will not be treated as mechanism proof.
+This note defines a staged route from the synthetic prompt-sensitivity work to a falsifiable local intervention. Two Qwen3 screens now validate parts of the MLX intervention path on one addition family. A later Aleph-specific stage can ask whether short and long candidate prompts that pass the same target preserve the same answer-relevant causal variable. The structured task is a method and pipeline control. It does not substitute for a protected Pilot-A cohort or enter its denominator. A peak in a layer screen can nominate an intervention site. Localization alone will not be treated as mechanism proof.
 
-## Stage A feasibility execution
+## Stage A feasibility execution history
+
+### Initial one-pair check
 
 On December 23, 2026 local time, the final retained receipt records one bounded execution of the pinned Qwen3-1.7B-4bit checkpoint on the tokenizer-filtered pair `Add 1 to 2` → `3` and `Add 1 to 4` → `5`. Earlier development executions were superseded after receipt and tokenizer-validation hardening and are not included in the result. The initial two-digit examples in this proposal tokenize to multi-token answer labels under the pinned tokenizer, so they were not used. The selected answer labels each append as one context-verified token, neither answer occurs in either rendered prompt, and both chat-template inputs contain 25 tokens. Their token sequences differ at exactly one position, index 8, corresponding to the operand. The fixed intervention was zero-based transformer block 3 at final prompt position 24. The checkpoint has 28 blocks.
 
@@ -17,7 +19,13 @@ Ordinary and capture-only forward logits were identical for both prompts. Replac
 
 The run used eight model forwards, split into two ordinary, two capture-only, two same-prompt no-op, and two bidirectional interchange calls. A deterministic addition-oracle receipt binds the two target calculations, with two checks and digest `sha256:32c5d104bc439b2a245ff6a0d84cb3155a7239f0a5753b3d39116df66fdda81c`. No generated output was scored. Runtime identity was Python 3.13.2, MLX 0.31.2, mlx-lm 0.31.3, and Qwen3-1.7B-4bit revision `3b1b1768f8f8cf8351c712464f906e86c2b8269e`. The corrected failure-inclusive receipt is `search/pilot_a/calibration/local-mlx-intervention-feasibility-20261223/receipt.json`, with canonical receipt digest `sha256:d183eb7a8f6f66f7d22e26101a39cd61e5d557c79c0e44609cf72575cbd67fe0` and raw-file SHA-256 `sha256:bbdefc95c9897afe0acc2782c6793dffd937145bab7553421bc821cb6d4c5957`. Its canonical and raw-file digests replay through the MLX-free verifier. The receipt retains prompt/tokenizer bindings, runtime and model identities, the corrected intervention code digest `sha256:8b8426cdb325e7030117ff91fa30b70fabe5c9184aeb1c61ca81cc4502a8f4f3`, continuation-context answer token IDs, answer-token margins, per-phase forward counts, and donor activation digests with shape `[1, 1, 2048]` and dtype `mlx.core.bfloat16`. Raw activation tensors were not retained. Superseded receipts had canonical digests `sha256:5e207e3bffec9b092f4c77f984663ba522f53a3f050b71e2c7b766457b70f117` and `sha256:5705245f95215b2641bfed455e19e159c2b4b68d280bd59b0a7f03127d48761f`, with raw-file digests `sha256:5a248d84504ad58a3283d1d68f1bebb5d2e2959720be812f143c05aaa6318cb9` and `sha256:a5581a64713f9113f9385d7b8560a4eb3cfff46221f0f7b19484f709fecd229b`. Those interim files were replaced in-place and are not available for replay, so only the final receipt supports the reported run details.
 
-The design rule is to stop before any layer sweep when the clean task contrast is not usable. This one-pair feasibility check is sufficient to validate the mechanics and nominate no site. The next experiment should first establish reliable baseline answer preference across a frozen development set with independent task and template families, then add wrong-donor and permutation controls, freeze one candidate location, and reserve untouched confirmation blocks. Until that is designed and run, no activation effect should enter the paper's scientific evidence.
+### Broader one-family screen
+
+A subsequent frozen 24-cell screen used six recipient prompts of the form `Compute a plus 1`, primary block 3 and control block 13, and two donor conditions. For each recipient, the same-answer donor was the commuted prompt `Compute 1 plus a`; the different-answer donor was `Compute a plus 2`. Each donor activation was patched into its recipient in one direction. This is a one-family engineering screen, not a cross-pair matched-donor or permutation design. It passed capture-only and same-prompt no-op controls in all cells, with 168 total forwards and zero failed rows. The exact receipt is `search/pilot_a/calibration/synthetic-qwen3-interchange-20261223/receipt.json`; its canonical digest is `sha256:510a7de78aed6645f2871b4aa935b62d09cee434b677f53a2062e1ec051f3229` and raw-file SHA-256 is `sha256:97e927e483d032871abb60980053f27ab8bc708a341e94e7dad97c9e10fe0316`. Replay and source digests verify.
+
+The finite answer-minus-foil changes were mixed and at most `0.25` in absolute value. At block 3, same-answer donor changes were positive for 2/6 operand values, zero for 3/6, and negative for 1/6. Wrong-answer donors were positive for 1/6, zero for 2/6, and negative for 3/6. At block 13, the corresponding same-answer counts were 1/6 positive, 1/6 zero, and 4/6 negative. Wrong-answer counts were 2/6 positive and 4/6 negative. The six values share one task family and are not independent units. The broader screen does not produce a stable direction or identify an intervention site.
+
+The next experiment should first establish reliable baseline answer preference across a frozen development set with independent task and template families, then add cross-pair wrong-donor and permutation controls, freeze one candidate location, and reserve untouched confirmation blocks. The current single-family screens are sufficient for instrument feasibility only. They do not supply an activation effect for the paper's scientific evidence.
 
 ## Research question
 
@@ -25,11 +33,13 @@ For one frozen local checkpoint, does exchanging a pre-specified internal state 
 
 The initial scope is the pinned Qwen3-1.7B-4bit snapshot, MLX 0.31.2, and mlx-lm 0.31.3. This makes any follow-up result conditional on that quantized snapshot and runtime. The five other complete local MLX checkpoints are later replication candidates. Their absolute logits are not pooled or ranked across tokenizers. The installed pinned `mlx_lm.models.qwen3.Model` forward path was inspected, and the probe mirrors its embedding, causal-mask, transformer-block, normalization, and tied-output sequence. One live capture-only replay, same-prompt no-op replay, and both directional substitutions completed with exact baseline-logit agreement at the frozen tolerance. That verifies this single adapter path and receipt, not hook safety in general, correctness at other sites or checkpoints, or a scientific mechanism.
 
-## Stage A: intervention-path feasibility
+## Proposed Stage A family-blocked follow-up
 
 ### Stimuli
 
 Use a deterministic structured task with a separately implemented answer oracle. A compact first task can use two-digit addition prompts such as `Add 3 to 26.` and `Add 3 to 27.`. Their target answers are `29` and `30`. These are examples only, not a frozen stimulus set. The pre-run generator must retain only pairs where both answer strings each tokenize as one answer token under the pinned tokenizer. Each clean/counterfactual pair uses the same frozen surface template and replaces one operand with a same-length value sampled from the same predeclared operand distribution. Both members remain valid task prompts. The pair is run in both directions, so each member serves once as source and once as destination. This adapts symmetric token replacement to the task. It aims to avoid obviously out-of-distribution corruption but does not establish that the model's training distribution is matched.
+
+For interpretation across families, define the sampling frame before building pairs. A family ID must identify an independently specified task-generating rule and its source/template lineage, not an operand pair or paraphrase. Multiple pairs drawn from one addition generator are repeated observations within that family. Either freeze a finite, explicitly weighted set of task families and limit the estimand to that set, or sample family definitions from a predeclared generator distribution and justify inference to that distribution. If the study keeps addition as its only task family, report the finite task results without a population-level family interval.
 
 The task generator must select pairs before any model execution. The frozen design must predeclare an adequate set of task families and prompt-template families, then use a recorded tokenizer-only filter to make the primary answer labels single-token. It must verify all of the following for each pair.
 
@@ -74,7 +84,9 @@ LD_a,b(x) = logit(y_a | x) - logit(y_b | x)
 restore_a_to_b = LD_a,b(x_b with source-a activation) - LD_a,b(x_b)
 restore_b_to_a = LD_b,a(x_a with source-b activation) - LD_b,a(x_a)
 wrong_donor_effect_a_to_b = LD_a,b(x_b with matched-wrong activation) - LD_a,b(x_b)
+wrong_donor_effect_b_to_a = LD_b,a(x_a with matched-wrong activation) - LD_b,a(x_a)
 specific_restore_a_to_b = restore_a_to_b - wrong_donor_effect_a_to_b
+specific_restore_b_to_a = restore_b_to_a - wrong_donor_effect_b_to_a
 ```
 
 The correct and foil answers are one-token labels for the primary endpoint. Keep two thresholds separate. The numerical tolerance `epsilon_num` is estimated from instrumentation and gates forward equivalence and no-op sham validity. It is not a minimum scientific effect. A distinct minimum meaningful specific-restoration threshold `delta_min` must exceed `epsilon_num` and be frozen using discovery data before confirmation is opened. A pair is a primary success only when both swaps execute, both specific-restoration values exceed `delta_min`, and both sham effects remain within `epsilon_num`. Any missing, non-finite, or failed intervention remains in the planned-pair denominator and counts as no primary success. This is a failure-inclusive operational estimand. Report the success rate by family block and preserve the continuous directional effects.
@@ -144,13 +156,14 @@ logit movement as a unique semantic code or isolated circuit.
 
 ### Estimation and stability boundary
 
-The retained Stage-A pair does not define an average intervention effect over a
-target population. Its `+0.375` directional changes are two measurements on one
-synthetic pair, not an effect estimate with a meaningful sampling interval. A
-follow-up must declare the input-family distribution and donor/intervention
-distribution, then report family-level effects and sensitivity to the frozen
-scoring metric. Any layer or prompt selection remains in discovery. Fresh
-confirmation must use untouched family blocks.
+The single-pair receipt and the 24-cell screen do not define an average
+intervention effect over a target population. The `+0.375` changes are two
+measurements on one synthetic pair. The 24-cell changes are repeated values
+within one arithmetic family. Neither is an effect estimate with a meaningful
+sampling interval. A follow-up must declare the input-family distribution and
+donor/intervention distribution, then report family-level effects and
+sensitivity to the frozen scoring metric. Any layer or prompt selection
+remains in discovery. Fresh confirmation must use untouched family blocks.
 
 The 2026 variance analysis of mechanistic-interpretability estimation finds
 that single-input causal mediation scores can have high intrinsic variance and

@@ -1,12 +1,13 @@
 # Local MLX mechanism next experiment
 
 **Date:** 2026-12-22  
-**Status:** pre-registered exploratory design. No new scientific result is recorded here.
+**Status:** preserved preregistration. The paired synthetic pre-experiment ran on 2026-12-23 and established no scientific result.
 
-The current six-model probe is target-visible because each prompt is rendered as
-`prefix + target`. The target-blind Qwen control is a useful leakage negative control, but it is
-not a matched mechanism comparison. The next local experiment should make that distinction explicit
-with paired target-visible and target-blind arms.
+At the time of this preregistration, the six-model probe was target-visible because each prompt was
+rendered as `prefix + target`. A separate target-blind Qwen control served as a leakage negative
+control. This note specified the paired target-visible and target-blind design that was later
+executed. The corrected outcomes and receipt identities are archived in
+[`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
 
 ## Question and separation of readouts
 
