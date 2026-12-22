@@ -139,6 +139,20 @@ A Best-Paper-level pitch requires more than polished infrastructure. The minimum
 - public archive/replay artifacts and an honest distinction between one-shot research release and reusable leaderboard;
 - one result that changes interpretation, ranking, or practice beyond engineering correctness.
 
+The exported paired-estimator entry point performs archive-aware row and receipt
+validation, exact archive coverage validation against its manifest and declared
+coverage specification, and exact target/seed pair-grid validation before
+computing an estimate. The arithmetic helper accepts validated inputs only and
+is private. Synthetic rehearsal fixtures remain plumbing tests and are not
+scientific results. The estimate still requires the caller's explicit IID-unit
+attestation and retains the exact sign interval for the median paired effect.
+The current pair schema has no generator/template-family identifier or cluster
+aggregation field. Each retained pair must therefore already represent one
+independent family/seed unit, and repeated targets from one family must not be
+counted as separate pairs. Without that caller attestation the result remains
+inconclusive. Fewer than six independent pairs also yields no 95% exact sign
+interval and remains inconclusive.
+
 If the last item is absent, the paper can still be a strong systems/measurement paper, but the abstract should say “benchmark instrument” rather than imply a field-changing empirical law.
 
 ## Reviewer objection responses

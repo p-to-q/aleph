@@ -9,18 +9,35 @@ all declared pairs are observed, and the caller attests to independent blocks.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import product
 import math
-from typing import Any
+from typing import Any, Mapping
 
 from search.engine.canonical import canonicalize, digest
 
-from .archive_coverage import ArchiveCoverageResult, ArchiveCoverageSpec
+from .archive_coverage import (
+    ArchiveCoverageError,
+    ArchiveCoverageResult,
+    ArchiveCoverageSpec,
+    validate_archive_coverage,
+)
 from .block_analysis import BlockAnalysisArtifact
+from .block_analysis_bindings import (
+    BlockAnalysisBindingError,
+    validate_archive_aware_block_analysis,
+)
+from .calibration_observations import ParsedCalibrationObservations
+from .manifest import PilotManifest
+from .paired import PairedArchive
 
 ESTIMATOR_SCHEMA = "aleph-pilot-a-paired-estimator/0.1.0"
 SUPPORTED_UNCERTAINTY_METHOD = "paired-sign-interval-v1"
 CONFIDENCE_LEVEL = 0.95
-ASSUMPTION = "paired differences are independent and identically distributed across declared target blocks or tetrads"
+ASSUMPTION = (
+    "each declared target_block or tetrad is one independent family/seed unit; "
+    "paired differences are IID across units; repeated targets from one template family "
+    "must not be represented as separate units"
+)
 
 
 class PairedEstimatorError(ValueError):
@@ -117,21 +134,24 @@ class PairedEstimatorArtifact:
         return digest(self.to_canonical(include_digest=False))
 
 
-def estimate_paired_blocks(
+def _estimate_paired_blocks_validated(
     artifact: BlockAnalysisArtifact,
     coverage: ArchiveCoverageResult,
     coverage_spec: ArchiveCoverageSpec,
     *,
     independent_units_attested: bool = False,
 ) -> PairedEstimatorArtifact:
-    """Estimate only from an artifact bound to a complete archive check.
+    """Compute an estimate from inputs already validated by the public entry point.
 
     `coverage_spec` must be the declaration validated into `coverage`. It
     may include additional methods, but must cover both compared methods and
     exactly one declared row per pair for each target/seed combination.
-    `independent_units_attested` is an explicit caller assertion that blocks
-    (or tetrads) are independent analysis units. False produces an
-    inconclusive receipt rather than an estimate.
+    `independent_units_attested` is an explicit caller assertion that each
+    target_block or tetrad represents one independent family/seed unit, with
+    no repeated target rows from a template family counted separately. The
+    current schema has no family identifier or cluster aggregation, so callers
+    must resolve family membership upstream. False produces an inconclusive
+    receipt rather than an estimate.
     """
     if not isinstance(artifact, BlockAnalysisArtifact):
         raise PairedEstimatorError("artifact must be a BlockAnalysisArtifact")
@@ -214,6 +234,65 @@ def estimate_paired_blocks(
         assumptions=assumptions,
         assumptions_attested=independent_units_attested,
         reason=reason,
+    )
+
+
+def estimate_paired_blocks(
+    artifact: BlockAnalysisArtifact | Mapping[str, Any],
+    archive: PairedArchive,
+    manifest: PilotManifest,
+    observations: ParsedCalibrationObservations | Mapping[str, Any],
+    coverage_spec: ArchiveCoverageSpec,
+    *,
+    independent_units_attested: bool = False,
+) -> PairedEstimatorArtifact:
+    """Validate the full archive/provenance/coverage boundary, then estimate.
+
+    This is the public estimator entry point. It validates every analysis row
+    against the supplied archive and observation sidecar, validates complete
+    archive coverage against the manifest and exact coverage specification,
+    and confirms the compared pair grid covers every declared target/seed.
+    """
+    if not isinstance(archive, PairedArchive):
+        raise PairedEstimatorError("archive must be a PairedArchive")
+    if not isinstance(manifest, PilotManifest):
+        raise PairedEstimatorError("manifest must be a PilotManifest")
+    if not isinstance(coverage_spec, ArchiveCoverageSpec):
+        raise PairedEstimatorError("coverage_spec must be an ArchiveCoverageSpec")
+    try:
+        bound_artifact = validate_archive_aware_block_analysis(
+            artifact,
+            archive,
+            observations,
+        )
+        coverage = validate_archive_coverage(archive, manifest, coverage_spec)
+    except (BlockAnalysisBindingError, ArchiveCoverageError) as exc:
+        raise PairedEstimatorError(f"archive-aware estimator validation failed: {exc}") from exc
+
+    if bound_artifact.manifest_digest != manifest.digest:
+        raise PairedEstimatorError("analysis manifest digest does not bind supplied manifest")
+    if not {bound_artifact.method_a, bound_artifact.method_b}.issubset(set(coverage_spec.method_ids)):
+        raise PairedEstimatorError("coverage specification must include both compared methods")
+
+    archive_by_id = {record.record_id: record for record in archive.records}
+    observed_pairs = set()
+    for pair in bound_artifact.pairs:
+        record_a = archive_by_id[pair.source_record_digest_a]
+        record_b = archive_by_id[pair.source_record_digest_b]
+        if record_a.method_id != bound_artifact.method_a or record_b.method_id != bound_artifact.method_b:
+            raise PairedEstimatorError("paired archive rows do not match declared method order")
+        observed_pairs.add((record_a.target_id, record_a.seed))
+    expected_pairs = set(product(coverage_spec.target_ids, coverage_spec.seeds))
+    if observed_pairs != expected_pairs:
+        raise PairedEstimatorError(
+            "paired analysis rows must cover exactly the declared target/seed grid"
+        )
+
+    return _estimate_paired_blocks_validated(
+        bound_artifact,
+        coverage,
+        coverage_spec,
+        independent_units_attested=independent_units_attested,
     )
 
 

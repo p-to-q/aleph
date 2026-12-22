@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from search.pilot_a.archive_coverage import ArchiveCoverageResult, ArchiveCoverageSpec
 from search.pilot_a.paired import RUN_STATUSES
@@ -6,8 +7,10 @@ from search.pilot_a.paired_estimator import (
     ESTIMATOR_SCHEMA,
     PairedEstimatorError,
     estimate_paired_blocks,
+    _estimate_paired_blocks_validated,
 )
 from search.pilot_a.test_block_analysis import ARCHIVE_DIGEST, MANIFEST_DIGEST, _artifact, _pair
+from search.pilot_a.block_analysis import PairedOutcome
 
 
 class PairedEstimatorTests(unittest.TestCase):
@@ -55,7 +58,7 @@ class PairedEstimatorTests(unittest.TestCase):
             method_ids=method_ids,
             archive_digest=archive_digest,
         )
-        return estimate_paired_blocks(
+        return _estimate_paired_blocks_validated(
             artifact,
             coverage,
             coverage_spec,
@@ -117,12 +120,76 @@ class PairedEstimatorTests(unittest.TestCase):
         assumption_result = self._estimate(artifact, independent_units_attested=False)
         self.assertEqual(assumption_result.state, "inconclusive")
         self.assertEqual(assumption_result.reason, "independence_assumption_not_attested")
+        self.assertIsNone(assumption_result.paired_effect)
+        self.assertIn("one independent family/seed unit", assumption_result.assumptions[0])
+        self.assertIn("repeated targets from one template family", assumption_result.assumptions[0])
 
         small_sample = self._estimate(artifact)
         self.assertEqual(small_sample.state, "inconclusive")
         self.assertAlmostEqual(small_sample.paired_effect, 0.2)
         self.assertIsNone(small_sample.interval)
         self.assertEqual(small_sample.practical_equivalence, "inconclusive")
+
+
+    def test_public_entry_point_rejects_incomplete_pair_grid_and_stale_coverage(self):
+        from search.pilot_a import test_cross_module_rehearsal as rehearsal
+
+        rehearsal.CrossModuleRehearsalTests.setUpClass()
+        helper = rehearsal.CrossModuleRehearsalTests(
+            "test_block_analysis_replays_included_and_excluded_pairs_and_rejects_tamper"
+        )
+        archive, _, parsed = helper._build_archive_and_observations()
+        artifact = helper._block_artifact(archive, parsed)
+
+        with self.assertRaisesRegex(PairedEstimatorError, "exactly the declared target/seed grid"):
+            estimate_paired_blocks(
+                artifact,
+                archive,
+                helper.manifest,
+                parsed,
+                helper.coverage,
+                independent_units_attested=True,
+            )
+
+        stale_spec = type(helper.coverage)(
+            split=helper.coverage.split,
+            method_ids=helper.coverage.method_ids,
+            seeds=("stale-seed",),
+            target_ids=helper.coverage.target_ids,
+        )
+        with self.assertRaisesRegex(PairedEstimatorError, "archive-aware estimator validation failed"):
+            estimate_paired_blocks(
+                artifact,
+                archive,
+                helper.manifest,
+                parsed,
+                stale_spec,
+                independent_units_attested=True,
+            )
+
+
+    def test_public_entry_point_validates_pair_receipts_before_estimating(self):
+        from search.pilot_a import test_cross_module_rehearsal as rehearsal
+
+        rehearsal.CrossModuleRehearsalTests.setUpClass()
+        helper = rehearsal.CrossModuleRehearsalTests(
+            "test_block_analysis_replays_included_and_excluded_pairs_and_rejects_tamper"
+        )
+        archive, _, parsed = helper._build_archive_and_observations()
+        artifact = helper._block_artifact(archive, parsed).to_canonical()
+        artifact["pairs"][0]["evaluatorReceiptDigestA"] = MANIFEST_DIGEST
+        from search.engine.canonical import digest
+        artifact["analysisDigest"] = digest({key: value for key, value in artifact.items() if key != "analysisDigest"})
+
+        with self.assertRaisesRegex(PairedEstimatorError, "archive-aware estimator validation failed"):
+            estimate_paired_blocks(
+                artifact,
+                archive,
+                helper.manifest,
+                parsed,
+                helper.coverage,
+                independent_units_attested=True,
+            )
 
     def test_extra_methods_are_allowed_only_with_pair_specific_scope_evidence(self):
         artifact = self._six_blocks((0.0,) * 6)
@@ -131,11 +198,11 @@ class PairedEstimatorTests(unittest.TestCase):
 
         coverage, spec = self._coverage(pair_count=6, method_ids=("method-a", "method-extra"))
         with self.assertRaisesRegex(PairedEstimatorError, "include both compared methods"):
-            estimate_paired_blocks(artifact, coverage, spec, independent_units_attested=True)
+            _estimate_paired_blocks_validated(artifact, coverage, spec, independent_units_attested=True)
 
     def test_noncomplete_or_wrong_type_coverage_rejected(self):
         with self.assertRaisesRegex(PairedEstimatorError, "ArchiveCoverageResult"):
-            estimate_paired_blocks(_artifact(), object(), object(), independent_units_attested=True)
+            _estimate_paired_blocks_validated(_artifact(), object(), object(), independent_units_attested=True)
 
 
 if __name__ == "__main__":
