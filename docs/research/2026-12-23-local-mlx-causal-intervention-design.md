@@ -135,8 +135,39 @@ A successful held-out intervention can support a narrow causal statement about h
 
 The design cannot establish a mechanism for protected natural targets, training-data provenance, memorization, human readability, model superiority, cross-model transfer, or frontier-model behavior. It supplies an interpretable local probe that can be replicated across the six inspected MLX checkpoints after the first checkpoint passes its contract. Those replications remain separate model-conditional results.
 
+Activation-patching effects can also depend on interactions with other mediators.
+Vaidyanathan et al. (2026) rederive single-component patch effects through
+mediation analysis and show that an apparent component effect can include
+interactions with unpatched mediators. This further limits interpretation of
+the Stage-A final-position swap to its stated context and prevents treating its
+logit movement as a unique semantic code or isolated circuit.
+
+### Estimation and stability boundary
+
+The retained Stage-A pair does not define an average intervention effect over a
+target population. Its `+0.375` directional changes are two measurements on one
+synthetic pair, not an effect estimate with a meaningful sampling interval. A
+follow-up must declare the input-family distribution and donor/intervention
+distribution, then report family-level effects and sensitivity to the frozen
+scoring metric. Any layer or prompt selection remains in discovery. Fresh
+confirmation must use untouched family blocks.
+
+The 2026 variance analysis of mechanistic-interpretability estimation finds
+that single-input causal mediation scores can have high intrinsic variance and
+that circuit-selection pipelines can amplify that variance. The later CIF
+framework writes interventional fidelity as an expectation of a bounded score
+over declared input and intervention distributions, and supplies confidence
+intervals or anytime-valid confidence sequences when sampling is adaptive. For
+the proposed Pilot-A extension, a fixed family-block confirmation with a
+predeclared sample size is the simplest first route. If rows are inspected
+adaptively or confirmation stops early, an anytime-valid method must replace
+the fixed-sample interval.
+
 ## Method references
 
 - Zhang, Fred, and Neel Nanda. 2024. “Towards Best Practices of Activation Patching in Language Models: Metrics and Methods.” ICLR 2024. [arXiv:2309.16042](https://arxiv.org/abs/2309.16042). They report that corruption and metric choices can change localization results, advocate symmetric token replacement for valid in-distribution counterfactuals in their studied settings, and recommend logit difference. Their findings motivate the frozen paired swaps and raw restoration values here. They do not validate this Aleph design.
 - Mueller, Aaron, et al. 2025. “MIB: A Mechanistic Interpretability Benchmark.” ICML 2025, PMLR 267. [Paper](https://proceedings.mlr.press/v267/mueller25a.html). MIB evaluates localization of causal pathways and causal variables across benchmark tasks and models. It motivates reporting intervention faithfulness separately from prompt behavior. It does not establish an Aleph contribution.
+- Vaidyanathan, Sankaran, David Arbour, Aaron Mueller, Scott Niekum, and David Jensen. 2026. “The Curse of Multiple Mediators: Hidden Interaction Effects in Activation Patching.” NeurIPS 2026. [arXiv:2606.27510](https://arxiv.org/abs/2606.27510). This motivates the context-specific claim boundary for a single-site patch and the need to test interactions before assigning a unique representation.
 - Geiger, Atticus, et al. 2025. “Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability.” *Journal of Machine Learning Research* 26(83):1–64. [Paper](https://www.jmlr.org/papers/v26/23-0058.html). This motivates requiring an explicit high-level causal model and alignment before using a causal-variable interpretation.
+- Méloux, Maxime, François Portet, and Maxime Peyrard. 2026. “Mechanistic Interpretability as Statistical Estimation: A Variance Analysis.” ICML 2026, PMLR 306:87639–87657. [Paper](https://proceedings.mlr.press/v306/meloux26a.html). This motivates reporting family-level uncertainty and selection stability rather than treating one-pair scores as fixed component properties.
+- Asiaee, Amir. 2026. “Certified Interventional Fidelity: Anytime-Valid, Adaptive Evaluation of Causal Claims in Mechanistic Interpretability.” UAI 2026, PMLR 337:210–227. [Paper](https://proceedings.mlr.press/v337/asiaee26d.html). This formalizes a bounded interventional estimand and confidence sequences for adaptive evaluation. It is relevant if the later confirmation protocol allows peeking, intervention adaptation, or sequential stopping.

@@ -11,36 +11,71 @@ claim below relies on the synthetic calibration archive as scientific data.
 
 ## Proposition 1: shortest-after-confirmation certificate
 
-Let a development-only adaptive search produce a random candidate set
-`C(D_dev)` with `|C| <= K` and let `R` constraints be evaluated on `n` fresh IID
-confirmation draws that are independent of `D_dev` conditional on `C`. For each
-candidate/constraint cell define the empirical pass rate `p_hat(c,r)` and
+Let the full development transcript `D_dev` freeze a candidate set
+`C(D_dev)` with `|C| <= K_max`, a finite family of `R` constraints, the target
+universe, endpoint, candidate/attempt universe, threshold `tau`, and all
+analysis choices. Let `G` fresh confirmation units be independent draws from a
+declared family-level sampling law and independent of the full development
+transcript. For each candidate/constraint cell, let `Z_g(c,r)` be the
+predeclared unit-level outcome in `[0,1]`. A unit can be one independent
+source/template-family block, with any within-block weighting fixed in advance.
+Operational failure is mapped to zero only when that composite endpoint is
+predeclared; missing or unverified units otherwise make the analysis
+inconclusive. Define the empirical mean
+`theta_hat(c,r) = mean_g Z_g(c,r)`. Nominal units that share a source or
+template lineage are not independent. If the design crosses task and template
+lineages, its uncertainty method must respect dependence in both dimensions
+rather than counting each cross-cell as an independent block.
 
-`eps = sqrt(log(2 K R / alpha) / (2 n))`.
+`eps = sqrt(log(2 K_max R / alpha) / (2 G))`.
 
-With conditional probability at least `1-alpha`, every cell satisfies
-`|p_hat(c,r)-p(c,r)| <= eps`. Therefore accepting only candidates with
-`min_r p_hat(c,r) >= tau + eps` yields simultaneous lower-bound certification
-`p(c,r) >= tau` for every accepted cell. Selecting the shortest candidate after
-this certificate preserves the same guarantee.
+Conditional on the full development transcript and the frozen design, with
+probability at least `1-alpha`, every cell satisfies
+`|theta_hat(c,r)-theta(c,r)| <= eps`, where `theta(c,r) = E[Z_g(c,r)]` under the
+declared family-level sampling law. This is Hoeffding plus a union bound and
+does not require independence between candidate/constraint cells. It does
+require independent bounded confirmation units within each cell. Accepting
+only candidates with `min_r theta_hat(c,r) >= tau + eps` yields simultaneous
+lower-bound certification `theta(c,r) >= tau` for every accepted cell.
+Selecting the shortest candidate after this certificate preserves the same
+guarantee for the frozen finite candidate set. It does not prove that the set
+contains a globally shortest feasible candidate.
 
 ### Proof sketch
 
-Condition on `D_dev`, which freezes the candidate set. Hoeffding bounds each
-fresh IID cell with failure probability at most `alpha/(K R)`. A union bound
-covers all cells. The final shortest-candidate selection is measurable with
-respect to the already-certified intervals and does not reopen the sample.
-If `|C| <= K` only with probability `1-beta`, the total failure probability is
-at most `alpha+beta`.
+Condition on the complete `D_dev` and its frozen candidate, endpoint, threshold,
+and analysis choices. Hoeffding bounds each mean of independent `[0,1]`
+family-level outcomes. Allocate `alpha/(K_max R)` to each cell and union-bound
+over at most `K_max R` cells. The final shortest-candidate selection is
+measurable with respect to the already-certified intervals and does not reopen
+the sample. If the deterministic `K_max` cap holds only with probability at
+least `1-beta`, the total failure probability is at most `alpha+beta`. Any
+confirmation peek, retry, candidate expansion, or threshold change requires a
+fresh split or a predeclared multiplicity/anytime-valid procedure.
 
 ### Status
 
 This is standard concentration plus sample splitting, not a novel theorem.
-Aleph's defensible contribution is the typed composition of candidate-budget,
-constraint-family, evaluator, and receipt identities, together with the
-selection-bias counterexample. The paper must not call this a new confidence
-bound or a population reliability certificate beyond the declared finite cell
-and protocol scope.
+The estimand is the expected predeclared unit-level outcome under the named
+family sampling law. A population interpretation requires that law to be
+representative of the claimed population. The guarantee does not identify a
+mean paired contrast or a median paired difference. Aleph's defensible
+contribution is the typed composition of candidate-budget, constraint-family,
+evaluator, lineage, and receipt identities, together with the selection-bias
+counterexample. The paper must not call this a new confidence bound or an
+open-world reliability certificate.
+
+The current Stage-2 row field called `family` denotes a construct stratum, not
+an independent generator/template lineage. The family map therefore cannot
+instantiate the independent-unit assumption. The current public paired
+estimator targets a median of family-level paired differences, not the
+candidate-by-constraint pass probability above. Its contract must remain
+inconclusive until source/template-family IDs are independently recorded and
+the estimand-specific endpoint and failure policy are frozen. The six-model
+local MLX grid also does not instantiate this proposition: its 48 rows per
+checkpoint are six fixed prompts crossed with eight fixed synthetic targets,
+not independent family draws, and its artifacts are excluded from scientific
+denominators.
 
 ### Counterexample when confirmation is reused
 
