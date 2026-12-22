@@ -139,7 +139,7 @@ def generate_study() -> dict[str, Any]:
             "candidateGrammar": "identical declared finite grammar",
             "evaluatorVisibility": "identical exact predicate and target payload visibility",
             "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
-            "stopRule": "same two proposal candidates, then same two fresh confirmation samples",
+            "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples",
             "resourceVector": ["proposalCalls", "evaluatorCalls", "sampleCount", "inputTokens", "outputTokens", "wallTimeSeconds"],
             "baseline": "uniform non-adaptive grammar search with deterministic rotation",
         },

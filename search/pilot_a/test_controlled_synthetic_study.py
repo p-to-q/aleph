@@ -35,6 +35,7 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         self.assertEqual(enumerate_prompt_grammar("42"), ("42", "answer 42", "output 42", "reply 42", "respond with 42", "emit the token 42"))
         optimum = exhaustive_optimum("42")
         self.assertEqual(optimum["candidateCount"], 6)
+        self.assertEqual(len(study["grammar"]["prefixes"]), 6)
         self.assertEqual(optimum["optimumPrompt"], "42")
         self.assertIn("finite grammar exact optimum", optimum["scope"])
         self.assertEqual(optimum["populationReliabilityFrontier"], "not identified by enumeration")
@@ -79,9 +80,97 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         self.assertEqual(run["comparisonContract"]["baseline"], "uniform non-adaptive grammar search with deterministic rotation")
         for target_id in {record["targetId"] for record in run["records"]}:
             rows = [record for record in run["records"] if record["targetId"] == target_id]
-            self.assertEqual({row["proposalCalls"] for row in rows}, {1})
+            split = rows[0]["split"]
+            self.assertEqual({row["proposalCalls"] for row in rows}, {0} if split == "fresh_confirmation" else {1})
             self.assertEqual({row["sampleCount"] for row in rows}, {2})
+            if split == "fresh_confirmation":
+                self.assertEqual({row["discoverySeed"] for row in rows}, {None})
+                self.assertEqual({row["candidateFreeze"]["selectionSource"] for row in rows}, {"predeclared-finite-oracle-holdout"})
+            else:
+                self.assertTrue(all(row["proposalInputTokens"] > 0 for row in rows))
         self.assertEqual(verify_run_replay(run), run)
+
+    def test_baseline_cannot_receive_free_proposal_budget(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        executor = DeterministicExecutor({})
+
+        def proposer(target, seed):
+            del seed
+            return list(enumerate_prompt_grammar(target["payload"]["answer"]))[:2]
+
+        run = run_controlled_study(
+            study=study,
+            executor=executor,
+            aleph_proposer=proposer,
+            baseline_proposer=proposer,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        discovery = [row for row in run["records"] if row["split"] == "discovery"]
+        for method in {row["methodId"] for row in discovery}:
+            rows = [row for row in discovery if row["methodId"] == method]
+            self.assertTrue(all(row["proposalCalls"] == 1 and row["proposalInputTokens"] > 0 for row in rows))
+        for target_id in {row["targetId"] for row in discovery}:
+            rows = [row for row in discovery if row["targetId"] == target_id]
+            self.assertEqual({row["proposalInputTokens"] for row in rows}, {9})
+            self.assertEqual({row["proposalOutputTokens"] for row in rows}, {0})
+
+    def test_holdout_never_calls_discovery_proposer(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        executor = DeterministicExecutor({})
+
+        def proposer(target, seed):
+            if target["split"] == "fresh_confirmation":
+                raise AssertionError("holdout leaked into discovery proposer")
+            del seed
+            return [target["payload"]["answer"]]
+
+        run = run_controlled_study(
+            study=study,
+            executor=executor,
+            aleph_proposer=proposer,
+            baseline_proposer=proposer,
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+        holdout = [row for row in run["records"] if row["split"] == "fresh_confirmation"]
+        self.assertEqual(len(holdout), 4)
+        self.assertTrue(all(row["discoverySeed"] is None for row in holdout))
+        self.assertTrue(all(row["confirmationSeedSet"] == [2201, 2202] for row in holdout))
+
+    def test_target_identity_tampering_is_rejected(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        for field, value in (("family", "boundary-contrastive"), ("split", "fresh_confirmation")):
+            altered = copy.deepcopy(study)
+            altered["targets"][0][field] = value
+            altered["manifestDigest"] = digest({key: item for key, item in altered.items() if key != "manifestDigest"})
+            with self.assertRaisesRegex(ControlledStudyRunnerError, "targets"):
+                run_controlled_study(
+                    study=altered,
+                    executor=DeterministicExecutor({}),
+                    aleph_proposer=lambda target, seed: ["x"],
+                    baseline_proposer=lambda target, seed: ["x"],
+                    evaluator_receipt=evaluator,
+                    seed_receipts=seeds,
+                )
+        altered = copy.deepcopy(study)
+        altered["targets"][0]["payload"]["answer"] = "tampered"
+        altered["manifestDigest"] = digest({key: item for key, item in altered.items() if key != "manifestDigest"})
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "targets"):
+            run_controlled_study(
+                study=altered,
+                executor=DeterministicExecutor({}),
+                aleph_proposer=lambda target, seed: ["x"],
+                baseline_proposer=lambda target, seed: ["x"],
+                evaluator_receipt=evaluator,
+                seed_receipts=seeds,
+            )
 
     def test_runner_rejects_tampered_receipt_and_confirmatory_power(self):
         study = generate_study()

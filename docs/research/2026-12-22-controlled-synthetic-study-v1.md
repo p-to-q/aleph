@@ -17,7 +17,7 @@ predicate ID. The independent evaluator lives in
 Its implementation and predicate digests are bound in the evaluator receipt.
 
 The prompt grammar is finite. For each target token it exhaustively enumerates
-five prompts consisting of the token alone or one of four fixed prefixes plus
+six prompts consisting of the token alone or one of five fixed prefixes plus
 the token. The exact optimum claim is limited to this declared grammar, the
 pinned Qwen3-1.7B-4bit model snapshot, and the declared greedy decoding/chat
 interface. It is not a global minimum claim.
@@ -25,8 +25,11 @@ interface. It is not a global minimum claim.
 ## Freeze, confirmation, and denominator
 
 The model snapshot is frozen before study seeds are generated. Candidate
-selection is frozen before fresh confirmation. Confirmation uses separate seed
-receipts and never adds proposals after the candidate freeze. The runner writes
+selection is frozen before fresh confirmation. Discovery families use proposal
+selection, while the boundary-contrastive holdout bypasses discovery and uses
+its predeclared finite-oracle candidate only during fresh confirmation.
+Confirmation uses separate seed receipts and never adds proposals after the
+candidate freeze. The runner writes
 immutable digest-bound receipts with proposal/evaluator calls, input/output
 tokens,
 wall time, candidate freeze metadata, confirmation samples, and terminal
@@ -50,6 +53,11 @@ This study supports no natural-task, cross-model, human-validity, or
 model-independent/global-minimum claim.
 
 ## Bounded execution receipt
+
+The checked-in `run-v1.json` is a historical receipt from before the
+phase-aware holdout and budget-accounting fixes in the runner. Its digest is
+still replayable, but it is not a corrected scientific execution artifact and
+must be regenerated with the current runner before any study interpretation.
 
 After the evaluator and seed gates passed, the runner executed the bounded
 Qwen3-1.7B-4bit snapshot at the exact pinned revision. It compared
@@ -86,8 +94,10 @@ manifest before execution and were not increased after observing outcomes.
 
 
 The baseline comparison is promotion-gated. Both methods use the identical
-finite candidate grammar, exact evaluator visibility, target-copy policy, two
-proposal calls, two confirmation samples, and failure-inclusive denominator.
+finite candidate grammar, exact evaluator visibility, target-copy policy, one
+charged proposal call on discovery targets, two confirmation samples, and
+failure-inclusive denominator. Holdout targets bypass proposal selection for
+both methods and use the same predeclared finite-oracle candidate.
 The finite oracle is reported separately as an upper bound. Because this run is
 underpowered and every row failed the exact predicate, it provides no evidence
 of optimizer advantage.

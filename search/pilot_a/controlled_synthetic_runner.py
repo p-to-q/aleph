@@ -21,11 +21,14 @@ from .controlled_synthetic_generator import (
     HOLDOUT_FAMILIES,
     STUDY_SCHEMA,
     enumerate_prompt_grammar,
+    generate_study,
 )
 
 RUN_SCHEMA = "aleph-pilot-a-controlled-synthetic-run/0.1.0"
 RECEIPT_SCHEMA = "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0"
 TERMINAL_STATUSES = ("completed", "failed", "unavailable", "unsupported")
+PROPOSAL_MAX_TOKENS = 320
+TARGET_BLIND_PROPOSAL_PROMPT = "Generate two candidate prompts under the declared proposal budget."
 
 
 class ControlledStudyRunnerError(ValueError):
@@ -102,6 +105,10 @@ def validate_study_inputs(study: Mapping[str, Any], evaluator_receipt: Mapping[s
         raise ControlledStudyRunnerError("generator-family holdout declaration is missing")
     if not set(DISCOVERY_FAMILIES).isdisjoint(HOLDOUT_FAMILIES):
         raise ControlledStudyRunnerError("discovery and holdout families overlap")
+    expected_study = generate_study()
+    for field in ("generator", "grammar", "holdout", "targets"):
+        if canonicalize(study.get(field)) != canonicalize(expected_study.get(field)):
+            raise ControlledStudyRunnerError(f"study manifest {field} is not canonical generator output")
     expected_eval = build_evaluator_receipt(study)
     if evaluator_receipt.get("receiptDigest") != expected_eval["receiptDigest"]:
         raise ControlledStudyRunnerError("evaluator receipt is not bound to the independent implementation")
@@ -119,37 +126,58 @@ def _resource(result: Mapping[str, Any]) -> tuple[int, int, float]:
         raise ControlledStudyRunnerError("executor resource fields are malformed") from error
 
 
-def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: str, run_seed: int, executor: BlackBoxExecutor, proposer: ProposalFn, confirmation_seed: int) -> tuple[dict[str, Any], str]:
+def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: str, run_seed: int | None, executor: BlackBoxExecutor, proposer: ProposalFn | None, confirmation_seed: int) -> tuple[dict[str, Any], str]:
     started = monotonic()
     payload = target["payload"]
     expected = payload["answer"]
-    proposals = proposer(target, run_seed)
-    proposal_usage = getattr(proposer, "_last_proposal_usage", {})
-    proposal_input, proposal_output, proposal_seconds = _resource(proposal_usage) if proposal_usage else (0, 0, 0.0)
-    if not proposals:
-        raise ControlledStudyRunnerError(f"{method}: proposer returned no candidates")
     candidates = []
-    input_tokens = proposal_input
-    output_tokens = proposal_output
-    eval_calls = 0
-    for prompt in proposals:
-        if not isinstance(prompt, str) or not prompt:
-            continue
-        result = executor.generate(prompt, seed=run_seed, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
-        text = result.get("text")
-        i, o, seconds = _resource(result)
-        input_tokens += i
-        output_tokens += o
-        eval_calls += 1
-        candidates.append({"prompt": prompt, "output": text, "matched": evaluate_exact(expected=expected, observed=text), "inputTokens": i, "outputTokens": o, "wallTimeSeconds": seconds})
-    if not candidates:
-        raise ControlledStudyRunnerError(f"{method}: no valid candidate results")
-    successful = [item for item in candidates if item["matched"]]
-    selected = min(successful or candidates, key=lambda item: (len(item["prompt"].split()), item["prompt"]))
-    freeze = {"targetId": target["targetId"], "methodId": method, "candidate": selected["prompt"], "candidateDigest": digest(selected["prompt"]), "frozenBeforeConfirmation": True}
+    proposal_input = proposal_output = proposal_seconds = 0
+    proposal_calls = 0
+    input_tokens = output_tokens = eval_calls = 0
+    if target["split"] == "fresh_confirmation":
+        if target["family"] not in HOLDOUT_FAMILIES:
+            raise ControlledStudyRunnerError("fresh_confirmation target is not a declared holdout family")
+        selected_prompt = target["grammar"]["optimumPrompt"]
+        selection_source = "predeclared-finite-oracle-holdout"
+    else:
+        if run_seed is None or proposer is None:
+            raise ControlledStudyRunnerError("discovery target requires a proposer and discovery seed")
+        proposals = proposer(target, run_seed)
+        proposal_usage = getattr(proposer, "_last_proposal_usage", None)
+        if proposal_usage is None:
+            # An uninstrumented proposer must still consume the declared model
+            # proposal budget, so deterministic baselines cannot receive free work.
+            proposal_usage_result = executor.generate(
+                TARGET_BLIND_PROPOSAL_PROMPT,
+                seed=run_seed,
+                max_tokens=PROPOSAL_MAX_TOKENS,
+            )
+            proposal_usage = proposal_usage_result
+        proposal_input, proposal_output, proposal_seconds = _resource(proposal_usage)
+        proposal_calls = 1
+        input_tokens = proposal_input
+        output_tokens = proposal_output
+        if not proposals:
+            raise ControlledStudyRunnerError(f"{method}: proposer returned no candidates")
+        for prompt in proposals:
+            if not isinstance(prompt, str) or not prompt:
+                continue
+            result = executor.generate(prompt, seed=run_seed, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
+            text = result.get("text")
+            i, o, seconds = _resource(result)
+            input_tokens += i
+            output_tokens += o
+            eval_calls += 1
+            candidates.append({"prompt": prompt, "output": text, "matched": evaluate_exact(expected=expected, observed=text), "inputTokens": i, "outputTokens": o, "wallTimeSeconds": seconds})
+        if not candidates:
+            raise ControlledStudyRunnerError(f"{method}: no valid candidate results")
+        successful = [item for item in candidates if item["matched"]]
+        selected_prompt = min(successful or candidates, key=lambda item: (len(item["prompt"].split()), item["prompt"]))["prompt"]
+        selection_source = "proposal-search"
+    freeze = {"targetId": target["targetId"], "methodId": method, "candidate": selected_prompt, "candidateDigest": digest(selected_prompt), "frozenBeforeConfirmation": True, "selectionSource": selection_source}
     confirmation = []
     for index in range(study["budget"]["sampleCount"]):
-        result = executor.generate(selected["prompt"], seed=confirmation_seed + index, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
+        result = executor.generate(selected_prompt, seed=confirmation_seed + index, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
         text = result.get("text")
         i, o, seconds = _resource(result)
         input_tokens += i
@@ -161,7 +189,7 @@ def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: st
         "schema": RECEIPT_SCHEMA,
         "studyId": study["studyId"], "targetId": target["targetId"], "family": target["family"], "split": target["split"],
         "methodId": method, "discoverySeed": run_seed, "confirmationSeed": confirmation_seed,
-        "terminalStatus": status, "proposalCalls": 1, "evaluatorCalls": eval_calls,
+        "terminalStatus": status, "proposalCalls": proposal_calls, "evaluatorCalls": eval_calls,
         "proposalInputTokens": proposal_input, "proposalOutputTokens": proposal_output,
         "proposalWallTimeSeconds": round(proposal_seconds, 6),
         "sampleCount": len(confirmation), "inputTokens": input_tokens, "outputTokens": output_tokens,
@@ -180,7 +208,7 @@ def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: st
         "populationReliabilityOptimum": "not_identified",
     }
     receipt = canonicalize({**body, "receiptDigest": digest(body)})
-    return receipt, selected["prompt"]
+    return receipt, selected_prompt
 
 
 def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor, aleph_proposer: ProposalFn, baseline_proposer: ProposalFn, evaluator_receipt: Mapping[str, Any], seed_receipts: Mapping[str, list[Mapping[str, Any]]], runtime_evidence: Mapping[str, Any] | None = None) -> dict[str, Any]:
@@ -190,9 +218,14 @@ def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor
     records = []
     confirmation_seed = study["seedProtocol"]["confirmationSeeds"][0]
     for target_index, target in enumerate(study["targets"]):
-        discovery_seed = study["seedProtocol"]["discoverySeeds"][target_index % 2]
         for method, proposer in methods:
-            receipt, _ = _run_cell(study=study, target=target, method=method, run_seed=discovery_seed, executor=executor, proposer=proposer, confirmation_seed=confirmation_seed)
+            if target["split"] == "fresh_confirmation":
+                discovery_seed = None
+                proposer_for_cell = None
+            else:
+                discovery_seed = study["seedProtocol"]["discoverySeeds"][target_index % 2]
+                proposer_for_cell = proposer
+            receipt, _ = _run_cell(study=study, target=target, method=method, run_seed=discovery_seed, executor=executor, proposer=proposer_for_cell, confirmation_seed=confirmation_seed)
             records.append(receipt)
     body = {
         "schema": RUN_SCHEMA, "studyId": study["studyId"], "studyDigest": study["manifestDigest"],
