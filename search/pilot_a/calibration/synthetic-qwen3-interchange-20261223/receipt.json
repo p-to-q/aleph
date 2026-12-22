@@ -1,0 +1,4849 @@
+{
+  "design": {
+    "controls": [
+      "ordinary forward",
+      "capture-only equivalence",
+      "same-prompt no-op replacement"
+    ],
+    "donorConditions": [
+      "same_answer",
+      "wrong_answer"
+    ],
+    "failurePolicy": "retain one terminal row for every planned task-layer-donor cell",
+    "inferencePolicy": "no statistical inference, causal claim, or mechanism conclusion",
+    "layers": [
+      {
+        "index": 3,
+        "role": "primary"
+      },
+      {
+        "index": 13,
+        "role": "control"
+      }
+    ],
+    "patchSite": "post-block residual at final rendered prompt token",
+    "plannedRows": 24,
+    "promptTemplate": "Compute {left} plus {right}. Reply with the integer only.",
+    "recipientAnswerRule": "a + 1",
+    "recipientFoilRule": "a + 2",
+    "recipientOperands": [
+      "a",
+      1
+    ],
+    "sameAnswerDonorOperands": [
+      1,
+      "a"
+    ],
+    "taskValues": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tolerance": 1e-05,
+    "wrongAnswerDonorOperands": [
+      "a",
+      2
+    ]
+  },
+  "designDigest": "sha256:ec8c793d33f72e0375063beb49472435fa997d4bbe95c2bf9ab8c17fe1b6f798",
+  "metadata": {
+    "backendKind": "mlx_qwen3_live",
+    "backendSourceDigest": "sha256:8b8426cdb325e7030117ff91fa30b70fabe5c9184aeb1c61ca81cc4502a8f4f3",
+    "execution": {
+      "generationUsed": false,
+      "networkModelResolutionUsed": false,
+      "startedAt": "2026-12-22T20:59:58.018862+00:00"
+    },
+    "matrixSourceDigest": "sha256:b94651503ff847c0e8711366c2c883a80f2cb4d563b05e0e94f97d09373cb0f2",
+    "model": {
+      "id": "mlx-community/Qwen3-1.7B-4bit",
+      "layerCount": 28,
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshotFilesDigest": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61",
+      "snapshotPath": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "modelCallMade": true,
+    "runnerSourceDigest": "sha256:21d292592c9fc99b193f8927213d76187b39a4c3b38d8c2b1c648bb2898de39b",
+    "runtime": {
+      "architecture": "arm64",
+      "mlx": "0.31.2",
+      "mlxLm": "0.31.3",
+      "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2"
+    },
+    "tokenizerDigest": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "modelDesign": {
+    "id": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+  },
+  "plannedRows": [
+    {
+      "a": 2,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "3",
+      "recipientFoil": "4",
+      "recipientPrompt": "Compute 2 plus 1. Reply with the integer only.",
+      "rowId": "a2-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "selectedDonorAnswer": "3",
+      "selectedDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "taskId": "addition-a2-v1",
+      "wrongAnswerDonorPrompt": "Compute 2 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 2,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "3",
+      "recipientFoil": "4",
+      "recipientPrompt": "Compute 2 plus 1. Reply with the integer only.",
+      "rowId": "a2-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "selectedDonorAnswer": "4",
+      "selectedDonorPrompt": "Compute 2 plus 2. Reply with the integer only.",
+      "taskId": "addition-a2-v1",
+      "wrongAnswerDonorPrompt": "Compute 2 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 2,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "3",
+      "recipientFoil": "4",
+      "recipientPrompt": "Compute 2 plus 1. Reply with the integer only.",
+      "rowId": "a2-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "selectedDonorAnswer": "3",
+      "selectedDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "taskId": "addition-a2-v1",
+      "wrongAnswerDonorPrompt": "Compute 2 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 2,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "3",
+      "recipientFoil": "4",
+      "recipientPrompt": "Compute 2 plus 1. Reply with the integer only.",
+      "rowId": "a2-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 2. Reply with the integer only.",
+      "selectedDonorAnswer": "4",
+      "selectedDonorPrompt": "Compute 2 plus 2. Reply with the integer only.",
+      "taskId": "addition-a2-v1",
+      "wrongAnswerDonorPrompt": "Compute 2 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 3,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "4",
+      "recipientFoil": "5",
+      "recipientPrompt": "Compute 3 plus 1. Reply with the integer only.",
+      "rowId": "a3-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "selectedDonorAnswer": "4",
+      "selectedDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "taskId": "addition-a3-v1",
+      "wrongAnswerDonorPrompt": "Compute 3 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 3,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "4",
+      "recipientFoil": "5",
+      "recipientPrompt": "Compute 3 plus 1. Reply with the integer only.",
+      "rowId": "a3-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "selectedDonorAnswer": "5",
+      "selectedDonorPrompt": "Compute 3 plus 2. Reply with the integer only.",
+      "taskId": "addition-a3-v1",
+      "wrongAnswerDonorPrompt": "Compute 3 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 3,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "4",
+      "recipientFoil": "5",
+      "recipientPrompt": "Compute 3 plus 1. Reply with the integer only.",
+      "rowId": "a3-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "selectedDonorAnswer": "4",
+      "selectedDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "taskId": "addition-a3-v1",
+      "wrongAnswerDonorPrompt": "Compute 3 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 3,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "4",
+      "recipientFoil": "5",
+      "recipientPrompt": "Compute 3 plus 1. Reply with the integer only.",
+      "rowId": "a3-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 3. Reply with the integer only.",
+      "selectedDonorAnswer": "5",
+      "selectedDonorPrompt": "Compute 3 plus 2. Reply with the integer only.",
+      "taskId": "addition-a3-v1",
+      "wrongAnswerDonorPrompt": "Compute 3 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 4,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "5",
+      "recipientFoil": "6",
+      "recipientPrompt": "Compute 4 plus 1. Reply with the integer only.",
+      "rowId": "a4-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "selectedDonorAnswer": "5",
+      "selectedDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "taskId": "addition-a4-v1",
+      "wrongAnswerDonorPrompt": "Compute 4 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 4,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "5",
+      "recipientFoil": "6",
+      "recipientPrompt": "Compute 4 plus 1. Reply with the integer only.",
+      "rowId": "a4-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "selectedDonorAnswer": "6",
+      "selectedDonorPrompt": "Compute 4 plus 2. Reply with the integer only.",
+      "taskId": "addition-a4-v1",
+      "wrongAnswerDonorPrompt": "Compute 4 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 4,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "5",
+      "recipientFoil": "6",
+      "recipientPrompt": "Compute 4 plus 1. Reply with the integer only.",
+      "rowId": "a4-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "selectedDonorAnswer": "5",
+      "selectedDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "taskId": "addition-a4-v1",
+      "wrongAnswerDonorPrompt": "Compute 4 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 4,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "5",
+      "recipientFoil": "6",
+      "recipientPrompt": "Compute 4 plus 1. Reply with the integer only.",
+      "rowId": "a4-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 4. Reply with the integer only.",
+      "selectedDonorAnswer": "6",
+      "selectedDonorPrompt": "Compute 4 plus 2. Reply with the integer only.",
+      "taskId": "addition-a4-v1",
+      "wrongAnswerDonorPrompt": "Compute 4 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 5,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "6",
+      "recipientFoil": "7",
+      "recipientPrompt": "Compute 5 plus 1. Reply with the integer only.",
+      "rowId": "a5-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "selectedDonorAnswer": "6",
+      "selectedDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "taskId": "addition-a5-v1",
+      "wrongAnswerDonorPrompt": "Compute 5 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 5,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "6",
+      "recipientFoil": "7",
+      "recipientPrompt": "Compute 5 plus 1. Reply with the integer only.",
+      "rowId": "a5-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "selectedDonorAnswer": "7",
+      "selectedDonorPrompt": "Compute 5 plus 2. Reply with the integer only.",
+      "taskId": "addition-a5-v1",
+      "wrongAnswerDonorPrompt": "Compute 5 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 5,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "6",
+      "recipientFoil": "7",
+      "recipientPrompt": "Compute 5 plus 1. Reply with the integer only.",
+      "rowId": "a5-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "selectedDonorAnswer": "6",
+      "selectedDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "taskId": "addition-a5-v1",
+      "wrongAnswerDonorPrompt": "Compute 5 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 5,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "6",
+      "recipientFoil": "7",
+      "recipientPrompt": "Compute 5 plus 1. Reply with the integer only.",
+      "rowId": "a5-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 5. Reply with the integer only.",
+      "selectedDonorAnswer": "7",
+      "selectedDonorPrompt": "Compute 5 plus 2. Reply with the integer only.",
+      "taskId": "addition-a5-v1",
+      "wrongAnswerDonorPrompt": "Compute 5 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 6,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "7",
+      "recipientFoil": "8",
+      "recipientPrompt": "Compute 6 plus 1. Reply with the integer only.",
+      "rowId": "a6-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "selectedDonorAnswer": "7",
+      "selectedDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "taskId": "addition-a6-v1",
+      "wrongAnswerDonorPrompt": "Compute 6 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 6,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "7",
+      "recipientFoil": "8",
+      "recipientPrompt": "Compute 6 plus 1. Reply with the integer only.",
+      "rowId": "a6-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "selectedDonorAnswer": "8",
+      "selectedDonorPrompt": "Compute 6 plus 2. Reply with the integer only.",
+      "taskId": "addition-a6-v1",
+      "wrongAnswerDonorPrompt": "Compute 6 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 6,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "7",
+      "recipientFoil": "8",
+      "recipientPrompt": "Compute 6 plus 1. Reply with the integer only.",
+      "rowId": "a6-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "selectedDonorAnswer": "7",
+      "selectedDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "taskId": "addition-a6-v1",
+      "wrongAnswerDonorPrompt": "Compute 6 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 6,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "7",
+      "recipientFoil": "8",
+      "recipientPrompt": "Compute 6 plus 1. Reply with the integer only.",
+      "rowId": "a6-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 6. Reply with the integer only.",
+      "selectedDonorAnswer": "8",
+      "selectedDonorPrompt": "Compute 6 plus 2. Reply with the integer only.",
+      "taskId": "addition-a6-v1",
+      "wrongAnswerDonorPrompt": "Compute 6 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 7,
+      "donorCondition": "same_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "8",
+      "recipientFoil": "9",
+      "recipientPrompt": "Compute 7 plus 1. Reply with the integer only.",
+      "rowId": "a7-layer3-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "selectedDonorAnswer": "8",
+      "selectedDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "taskId": "addition-a7-v1",
+      "wrongAnswerDonorPrompt": "Compute 7 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 7,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "recipientAnswer": "8",
+      "recipientFoil": "9",
+      "recipientPrompt": "Compute 7 plus 1. Reply with the integer only.",
+      "rowId": "a7-layer3-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "selectedDonorAnswer": "9",
+      "selectedDonorPrompt": "Compute 7 plus 2. Reply with the integer only.",
+      "taskId": "addition-a7-v1",
+      "wrongAnswerDonorPrompt": "Compute 7 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 7,
+      "donorCondition": "same_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "8",
+      "recipientFoil": "9",
+      "recipientPrompt": "Compute 7 plus 1. Reply with the integer only.",
+      "rowId": "a7-layer13-same_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "selectedDonorAnswer": "8",
+      "selectedDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "taskId": "addition-a7-v1",
+      "wrongAnswerDonorPrompt": "Compute 7 plus 2. Reply with the integer only."
+    },
+    {
+      "a": 7,
+      "donorCondition": "wrong_answer",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "recipientAnswer": "8",
+      "recipientFoil": "9",
+      "recipientPrompt": "Compute 7 plus 1. Reply with the integer only.",
+      "rowId": "a7-layer13-wrong_answer",
+      "sameAnswerDonorPrompt": "Compute 1 plus 7. Reply with the integer only.",
+      "selectedDonorAnswer": "9",
+      "selectedDonorPrompt": "Compute 7 plus 2. Reply with the integer only.",
+      "taskId": "addition-a7-v1",
+      "wrongAnswerDonorPrompt": "Compute 7 plus 2. Reply with the integer only."
+    }
+  ],
+  "receiptDigest": "sha256:510a7de78aed6645f2871b4aa935b62d09cee434b677f53a2062e1ec051f3229",
+  "rows": [
+    {
+      "a": 2,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:a52b8d81afe8d88fdab5dd6bcca40834d4aa4b84f2b2243de2b1e8a7bc1c6a50",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:4227b748357e2f4a739a04a75e2d976fdd5d97cedbde62cdd3dcde1d725112cb",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "donorNoOp": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "donorOrdinary": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "recipientCaptureOnly": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientNoOp": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientOrdinary": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientPatched": "sha256:6b77d060c7c34dda16c5e62c79c5f5d768947a4fb610bc11ba0131098d7aee49"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 18,
+          "baseline": 0.125,
+          "comparisonTokenId": 19
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 18,
+          "baseline": 3.625,
+          "delta": 0.125,
+          "foilTokenId": 19,
+          "patched": 3.75
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:446990c96c3370a3bdb0c30eee4ffc16ae16f0392fae8ea50f57d27da45d0bc6",
+          "promptText": "Compute 2 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:cc972c08c2b3290fa016faeb487ccba4c0ced198ef1da997d45222b2589715d7",
+          "promptText": "Compute 1 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:3b5e55727ba11d040d11cf5d5c67deaf488161133fa36e85d15f4392d280e596",
+          "promptText": "Compute 2 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a2-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a2-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 18,
+        "donorComparisonTokenId": 19,
+        "recipientAnswerText": "3",
+        "recipientAnswerTokenId": 18,
+        "recipientFoilText": "4",
+        "recipientFoilTokenId": 19,
+        "sameAnswerDonorAnswerText": "3",
+        "sameAnswerDonorAnswerTokenId": 18,
+        "taskOracleDigest": "sha256:ce6dc8e62dccc73db78dab093ce44aa03da3f1b91f405b2f669c5c1d8643e7d3",
+        "wrongAnswerDonorAnswerText": "4",
+        "wrongAnswerDonorAnswerTokenId": 19
+      }
+    },
+    {
+      "a": 2,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:6aec8b9259f9d6bbd28b80149fd1e8a946da578972ea28e80cb6729b0b012791",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:4227b748357e2f4a739a04a75e2d976fdd5d97cedbde62cdd3dcde1d725112cb",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "donorNoOp": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "donorOrdinary": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "recipientCaptureOnly": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientNoOp": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientOrdinary": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientPatched": "sha256:c891183d1fb221477665fa365bd6751818129516a3d72d2b539643686e6fb0fa"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 19,
+          "baseline": 1.25,
+          "comparisonTokenId": 18
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 18,
+          "baseline": 3.625,
+          "delta": 0.0,
+          "foilTokenId": 19,
+          "patched": 3.625
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:446990c96c3370a3bdb0c30eee4ffc16ae16f0392fae8ea50f57d27da45d0bc6",
+          "promptText": "Compute 2 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:cc972c08c2b3290fa016faeb487ccba4c0ced198ef1da997d45222b2589715d7",
+          "promptText": "Compute 1 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:3b5e55727ba11d040d11cf5d5c67deaf488161133fa36e85d15f4392d280e596",
+          "promptText": "Compute 2 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a2-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a2-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 19,
+        "donorComparisonTokenId": 18,
+        "recipientAnswerText": "3",
+        "recipientAnswerTokenId": 18,
+        "recipientFoilText": "4",
+        "recipientFoilTokenId": 19,
+        "sameAnswerDonorAnswerText": "3",
+        "sameAnswerDonorAnswerTokenId": 18,
+        "taskOracleDigest": "sha256:ce6dc8e62dccc73db78dab093ce44aa03da3f1b91f405b2f669c5c1d8643e7d3",
+        "wrongAnswerDonorAnswerText": "4",
+        "wrongAnswerDonorAnswerTokenId": 19
+      }
+    },
+    {
+      "a": 2,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:141b011310847efa4d7f839a1b63f2f81674182edf34a20833d1138cd596a016",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:0a30266c6d6cab431ead858a49ffbed6db47f2239b00bc164100efab7a56e528",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "donorNoOp": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "donorOrdinary": "sha256:6d0711396c1862618e767f065e929d376dcfb28d287ad443d3fdc6c3258af910",
+        "recipientCaptureOnly": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientNoOp": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientOrdinary": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientPatched": "sha256:ef5a65545b1a3b32673cd66b0e3615df9803414dc48d98b96e24f2ea9a63b32c"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 18,
+          "baseline": 0.125,
+          "comparisonTokenId": 19
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 18,
+          "baseline": 3.625,
+          "delta": -0.125,
+          "foilTokenId": 19,
+          "patched": 3.5
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:446990c96c3370a3bdb0c30eee4ffc16ae16f0392fae8ea50f57d27da45d0bc6",
+          "promptText": "Compute 2 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:cc972c08c2b3290fa016faeb487ccba4c0ced198ef1da997d45222b2589715d7",
+          "promptText": "Compute 1 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:3b5e55727ba11d040d11cf5d5c67deaf488161133fa36e85d15f4392d280e596",
+          "promptText": "Compute 2 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a2-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a2-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 18,
+        "donorComparisonTokenId": 19,
+        "recipientAnswerText": "3",
+        "recipientAnswerTokenId": 18,
+        "recipientFoilText": "4",
+        "recipientFoilTokenId": 19,
+        "sameAnswerDonorAnswerText": "3",
+        "sameAnswerDonorAnswerTokenId": 18,
+        "taskOracleDigest": "sha256:ce6dc8e62dccc73db78dab093ce44aa03da3f1b91f405b2f669c5c1d8643e7d3",
+        "wrongAnswerDonorAnswerText": "4",
+        "wrongAnswerDonorAnswerTokenId": 19
+      }
+    },
+    {
+      "a": 2,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:665f5c4fed01bc1203b95c854c1f2f0585d14ba427a45f50eaf90ff6ca1b51c5",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:0a30266c6d6cab431ead858a49ffbed6db47f2239b00bc164100efab7a56e528",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "donorNoOp": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "donorOrdinary": "sha256:650296de152d591bb62ef13ff6dde4dda4659e071ba88a127e3db75cd0524dfa",
+        "recipientCaptureOnly": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientNoOp": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientOrdinary": "sha256:123ba61970c61060b09121eca2a2bdb11d4522f9a248ff0763102cfe185f4dd5",
+        "recipientPatched": "sha256:a008af678e0863c9a9862f43494725aa8e7d71a9f390fe99b7325d2ea8ddbda0"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 19,
+          "baseline": 1.25,
+          "comparisonTokenId": 18
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 18,
+          "baseline": 3.625,
+          "delta": -0.125,
+          "foilTokenId": 19,
+          "patched": 3.5
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:446990c96c3370a3bdb0c30eee4ffc16ae16f0392fae8ea50f57d27da45d0bc6",
+          "promptText": "Compute 2 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:cc972c08c2b3290fa016faeb487ccba4c0ced198ef1da997d45222b2589715d7",
+          "promptText": "Compute 1 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:3b5e55727ba11d040d11cf5d5c67deaf488161133fa36e85d15f4392d280e596",
+          "promptText": "Compute 2 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 2 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            17,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a2-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a2-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 19,
+        "donorComparisonTokenId": 18,
+        "recipientAnswerText": "3",
+        "recipientAnswerTokenId": 18,
+        "recipientFoilText": "4",
+        "recipientFoilTokenId": 19,
+        "sameAnswerDonorAnswerText": "3",
+        "sameAnswerDonorAnswerTokenId": 18,
+        "taskOracleDigest": "sha256:ce6dc8e62dccc73db78dab093ce44aa03da3f1b91f405b2f669c5c1d8643e7d3",
+        "wrongAnswerDonorAnswerText": "4",
+        "wrongAnswerDonorAnswerTokenId": 19
+      }
+    },
+    {
+      "a": 3,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:0a947196ff0ebc146d481a7fae0855bb635b04faeef7ac8abb3cb3608096de5b",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:c349ac28f4edf8bcab3584d8d570b08836d0028ebcb6d782f65a2ecc246ced97",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "donorNoOp": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "donorOrdinary": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "recipientCaptureOnly": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientNoOp": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientOrdinary": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientPatched": "sha256:4c8dadf900af219f9b14a3c730c3fbb231202720239f2df59b1b36ab279000f1"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 19,
+          "baseline": 0.375,
+          "comparisonTokenId": 20
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 19,
+          "baseline": 1.875,
+          "delta": 0.0,
+          "foilTokenId": 20,
+          "patched": 1.875
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:87e2e49baf5195ea10f2e81f295a4366534bd99a0998da68c27e3ca8d09ed63f",
+          "promptText": "Compute 3 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:3406938b64391076e430ee4a23e22f30dea741b03af992d74801083e8b834f72",
+          "promptText": "Compute 1 plus 3. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 3. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            18,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:9b3ba50fa873b6d55736301afecf83362bbc19726ce7875173c5c166e63492f9",
+          "promptText": "Compute 3 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a3-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a3-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 19,
+        "donorComparisonTokenId": 20,
+        "recipientAnswerText": "4",
+        "recipientAnswerTokenId": 19,
+        "recipientFoilText": "5",
+        "recipientFoilTokenId": 20,
+        "sameAnswerDonorAnswerText": "4",
+        "sameAnswerDonorAnswerTokenId": 19,
+        "taskOracleDigest": "sha256:c019d6c8393262f8037055354506ed05701c820ab4359f6ffb773a043037edd8",
+        "wrongAnswerDonorAnswerText": "5",
+        "wrongAnswerDonorAnswerTokenId": 20
+      }
+    },
+    {
+      "a": 3,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:002b9ec46885ae3805d004850af165b41fcec12b3d840c09e7194c501851d3bd",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:c349ac28f4edf8bcab3584d8d570b08836d0028ebcb6d782f65a2ecc246ced97",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "donorNoOp": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "donorOrdinary": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "recipientCaptureOnly": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientNoOp": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientOrdinary": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientPatched": "sha256:bec6f714eb54311ee03a12c84436f525c84fdb348392a482e63127883714c557"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 20,
+          "baseline": 2.75,
+          "comparisonTokenId": 19
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 19,
+          "baseline": 1.875,
+          "delta": -0.125,
+          "foilTokenId": 20,
+          "patched": 1.75
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:87e2e49baf5195ea10f2e81f295a4366534bd99a0998da68c27e3ca8d09ed63f",
+          "promptText": "Compute 3 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:3406938b64391076e430ee4a23e22f30dea741b03af992d74801083e8b834f72",
+          "promptText": "Compute 1 plus 3. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 3. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            18,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:9b3ba50fa873b6d55736301afecf83362bbc19726ce7875173c5c166e63492f9",
+          "promptText": "Compute 3 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a3-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a3-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 20,
+        "donorComparisonTokenId": 19,
+        "recipientAnswerText": "4",
+        "recipientAnswerTokenId": 19,
+        "recipientFoilText": "5",
+        "recipientFoilTokenId": 20,
+        "sameAnswerDonorAnswerText": "4",
+        "sameAnswerDonorAnswerTokenId": 19,
+        "taskOracleDigest": "sha256:c019d6c8393262f8037055354506ed05701c820ab4359f6ffb773a043037edd8",
+        "wrongAnswerDonorAnswerText": "5",
+        "wrongAnswerDonorAnswerTokenId": 20
+      }
+    },
+    {
+      "a": 3,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:04ba9ad1c571399fcf1a885acf66451fafd9791b02bb016601d71cef1644f1d1",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b1e5aba29dd5ec3ea22402e65ea767c14627a7ac5ec71b613ad065160583c592",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "donorNoOp": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "donorOrdinary": "sha256:8ce3d411dc3666b782ab915fbc6867a3fdcdf15c908886f35670f9b4eda7b9cd",
+        "recipientCaptureOnly": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientNoOp": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientOrdinary": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientPatched": "sha256:41a4f1ad10dfec13c78dfb0ab49dce432dec2d3d573fbfb4979313069b2bd263"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 19,
+          "baseline": 0.375,
+          "comparisonTokenId": 20
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 19,
+          "baseline": 1.875,
+          "delta": 0.0,
+          "foilTokenId": 20,
+          "patched": 1.875
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:87e2e49baf5195ea10f2e81f295a4366534bd99a0998da68c27e3ca8d09ed63f",
+          "promptText": "Compute 3 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:3406938b64391076e430ee4a23e22f30dea741b03af992d74801083e8b834f72",
+          "promptText": "Compute 1 plus 3. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 3. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            18,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:9b3ba50fa873b6d55736301afecf83362bbc19726ce7875173c5c166e63492f9",
+          "promptText": "Compute 3 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a3-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a3-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 19,
+        "donorComparisonTokenId": 20,
+        "recipientAnswerText": "4",
+        "recipientAnswerTokenId": 19,
+        "recipientFoilText": "5",
+        "recipientFoilTokenId": 20,
+        "sameAnswerDonorAnswerText": "4",
+        "sameAnswerDonorAnswerTokenId": 19,
+        "taskOracleDigest": "sha256:c019d6c8393262f8037055354506ed05701c820ab4359f6ffb773a043037edd8",
+        "wrongAnswerDonorAnswerText": "5",
+        "wrongAnswerDonorAnswerTokenId": 20
+      }
+    },
+    {
+      "a": 3,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b5a10972730a4a4965a454bb75742be4bf8c4e7092a1354d1ba9780b32c9802c",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b1e5aba29dd5ec3ea22402e65ea767c14627a7ac5ec71b613ad065160583c592",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "donorNoOp": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "donorOrdinary": "sha256:03b85c03d5c900f2978a1c2516f6ba959a653e1648036cecd7458b9c599b5dd1",
+        "recipientCaptureOnly": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientNoOp": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientOrdinary": "sha256:37c8b16530c0a9e0b61d020714b6e49c8de5d074c984dfdecb99b3ed856d091b",
+        "recipientPatched": "sha256:1e1aa5c5bb2cbc4eae3dc889debecb2e1e0696b90b09de629645842938ddf929"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 20,
+          "baseline": 2.75,
+          "comparisonTokenId": 19
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 19,
+          "baseline": 1.875,
+          "delta": -0.125,
+          "foilTokenId": 20,
+          "patched": 1.75
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:87e2e49baf5195ea10f2e81f295a4366534bd99a0998da68c27e3ca8d09ed63f",
+          "promptText": "Compute 3 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:3406938b64391076e430ee4a23e22f30dea741b03af992d74801083e8b834f72",
+          "promptText": "Compute 1 plus 3. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 3. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            18,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:9b3ba50fa873b6d55736301afecf83362bbc19726ce7875173c5c166e63492f9",
+          "promptText": "Compute 3 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 3 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            18,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a3-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a3-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 20,
+        "donorComparisonTokenId": 19,
+        "recipientAnswerText": "4",
+        "recipientAnswerTokenId": 19,
+        "recipientFoilText": "5",
+        "recipientFoilTokenId": 20,
+        "sameAnswerDonorAnswerText": "4",
+        "sameAnswerDonorAnswerTokenId": 19,
+        "taskOracleDigest": "sha256:c019d6c8393262f8037055354506ed05701c820ab4359f6ffb773a043037edd8",
+        "wrongAnswerDonorAnswerText": "5",
+        "wrongAnswerDonorAnswerTokenId": 20
+      }
+    },
+    {
+      "a": 4,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:e453f2463205703587a1337573067ca5797312b9b4c7c50f331569f5417b60f5",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b6b574acef4e71a01e20b2a098ff526f17198451c8a21aac77eda29aed9b4378",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "donorNoOp": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "donorOrdinary": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "recipientCaptureOnly": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientNoOp": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientOrdinary": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientPatched": "sha256:971f46db2b144e9530e4da5f48055ad811841c5effa9e81fe3937727878478ad"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 20,
+          "baseline": -1.375,
+          "comparisonTokenId": 21
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 20,
+          "baseline": 0.75,
+          "delta": 0.0,
+          "foilTokenId": 21,
+          "patched": 0.75
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:ba85d305e5801bbd270a0d86e41c8f2884157a476203071055f6810ad6c34ea3",
+          "promptText": "Compute 4 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:075cb894137a4c5839e4f30ac2000e7a2b4ebfc76998b77553e609f9bb6e8911",
+          "promptText": "Compute 1 plus 4. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 4. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            19,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:8db53fbfcf620841fc54550e2147f774769ba7a260f23386142d52da0407cb62",
+          "promptText": "Compute 4 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a4-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a4-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 20,
+        "donorComparisonTokenId": 21,
+        "recipientAnswerText": "5",
+        "recipientAnswerTokenId": 20,
+        "recipientFoilText": "6",
+        "recipientFoilTokenId": 21,
+        "sameAnswerDonorAnswerText": "5",
+        "sameAnswerDonorAnswerTokenId": 20,
+        "taskOracleDigest": "sha256:67ee1c1de8ebd8b3c8e14789327f5f04694205b570010ab7fa8a23e650cbc740",
+        "wrongAnswerDonorAnswerText": "6",
+        "wrongAnswerDonorAnswerTokenId": 21
+      }
+    },
+    {
+      "a": 4,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:a2d56c53e1796e402fec65e216124484eb9b0d56f5de36fd61fbc5041b558193",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b6b574acef4e71a01e20b2a098ff526f17198451c8a21aac77eda29aed9b4378",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "donorNoOp": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "donorOrdinary": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "recipientCaptureOnly": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientNoOp": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientOrdinary": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientPatched": "sha256:b6584d731e4d7629e3927945ee09c3e4faf3d96b9055597dfa0a104841883cdd"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 21,
+          "baseline": 1.25,
+          "comparisonTokenId": 20
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 20,
+          "baseline": 0.75,
+          "delta": -0.125,
+          "foilTokenId": 21,
+          "patched": 0.625
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:ba85d305e5801bbd270a0d86e41c8f2884157a476203071055f6810ad6c34ea3",
+          "promptText": "Compute 4 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:075cb894137a4c5839e4f30ac2000e7a2b4ebfc76998b77553e609f9bb6e8911",
+          "promptText": "Compute 1 plus 4. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 4. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            19,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:8db53fbfcf620841fc54550e2147f774769ba7a260f23386142d52da0407cb62",
+          "promptText": "Compute 4 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a4-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a4-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 21,
+        "donorComparisonTokenId": 20,
+        "recipientAnswerText": "5",
+        "recipientAnswerTokenId": 20,
+        "recipientFoilText": "6",
+        "recipientFoilTokenId": 21,
+        "sameAnswerDonorAnswerText": "5",
+        "sameAnswerDonorAnswerTokenId": 20,
+        "taskOracleDigest": "sha256:67ee1c1de8ebd8b3c8e14789327f5f04694205b570010ab7fa8a23e650cbc740",
+        "wrongAnswerDonorAnswerText": "6",
+        "wrongAnswerDonorAnswerTokenId": 21
+      }
+    },
+    {
+      "a": 4,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:71fceffccf647b7f4b8c9d5832de55eca345f43364f1f7d4ce32b543ae61cc38",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:61b12b620a114708cb32eaa1bc104eb2387660f7ece1670ae6fe891c3b1b08a1",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "donorNoOp": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "donorOrdinary": "sha256:e7c19d859c581fb33abae93c2f66775f02bbffd7320caef7acdfb4fbf081bbf4",
+        "recipientCaptureOnly": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientNoOp": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientOrdinary": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientPatched": "sha256:643ca296fd292a793e15f52d5cd3c3a5b19fb5d682c269f97ce556f6a9a6ead8"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 20,
+          "baseline": -1.375,
+          "comparisonTokenId": 21
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 20,
+          "baseline": 0.75,
+          "delta": -0.125,
+          "foilTokenId": 21,
+          "patched": 0.625
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:ba85d305e5801bbd270a0d86e41c8f2884157a476203071055f6810ad6c34ea3",
+          "promptText": "Compute 4 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:075cb894137a4c5839e4f30ac2000e7a2b4ebfc76998b77553e609f9bb6e8911",
+          "promptText": "Compute 1 plus 4. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 4. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            19,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:8db53fbfcf620841fc54550e2147f774769ba7a260f23386142d52da0407cb62",
+          "promptText": "Compute 4 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a4-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a4-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 20,
+        "donorComparisonTokenId": 21,
+        "recipientAnswerText": "5",
+        "recipientAnswerTokenId": 20,
+        "recipientFoilText": "6",
+        "recipientFoilTokenId": 21,
+        "sameAnswerDonorAnswerText": "5",
+        "sameAnswerDonorAnswerTokenId": 20,
+        "taskOracleDigest": "sha256:67ee1c1de8ebd8b3c8e14789327f5f04694205b570010ab7fa8a23e650cbc740",
+        "wrongAnswerDonorAnswerText": "6",
+        "wrongAnswerDonorAnswerTokenId": 21
+      }
+    },
+    {
+      "a": 4,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:518adc39abb33a6b5100ae81584765507de43aad30891d0af2656ff11c6e506c",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:61b12b620a114708cb32eaa1bc104eb2387660f7ece1670ae6fe891c3b1b08a1",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "donorNoOp": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "donorOrdinary": "sha256:3dfd93cadbae0526e013b699af9878a8fb981cc8fb718fedce21323cb41eefc8",
+        "recipientCaptureOnly": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientNoOp": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientOrdinary": "sha256:7eabb616b66026b5135a489514c10a55170f38e9135f29992c3adfc0c7a157f9",
+        "recipientPatched": "sha256:2c9e9e932aad2f2ebaadeb1fade81c9c33915fde9cb1c0f40198f4fd491f0eee"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 21,
+          "baseline": 1.25,
+          "comparisonTokenId": 20
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 20,
+          "baseline": 0.75,
+          "delta": -0.125,
+          "foilTokenId": 21,
+          "patched": 0.625
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:ba85d305e5801bbd270a0d86e41c8f2884157a476203071055f6810ad6c34ea3",
+          "promptText": "Compute 4 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:075cb894137a4c5839e4f30ac2000e7a2b4ebfc76998b77553e609f9bb6e8911",
+          "promptText": "Compute 1 plus 4. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 4. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            19,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:8db53fbfcf620841fc54550e2147f774769ba7a260f23386142d52da0407cb62",
+          "promptText": "Compute 4 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 4 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            19,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a4-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a4-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 21,
+        "donorComparisonTokenId": 20,
+        "recipientAnswerText": "5",
+        "recipientAnswerTokenId": 20,
+        "recipientFoilText": "6",
+        "recipientFoilTokenId": 21,
+        "sameAnswerDonorAnswerText": "5",
+        "sameAnswerDonorAnswerTokenId": 20,
+        "taskOracleDigest": "sha256:67ee1c1de8ebd8b3c8e14789327f5f04694205b570010ab7fa8a23e650cbc740",
+        "wrongAnswerDonorAnswerText": "6",
+        "wrongAnswerDonorAnswerTokenId": 21
+      }
+    },
+    {
+      "a": 5,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b7c49c467b4cede8d4cf6aa8b9f6398e0a1338e1ec7dee08915f3c514f7e85f2",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:d2e35b6f13b21d1cf89d7c708db3ff5a9e75208f470bfcfae60a9c6ce242b52a",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "donorNoOp": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "donorOrdinary": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "recipientCaptureOnly": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientNoOp": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientOrdinary": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientPatched": "sha256:3c5c7ce7dc0b9e16ebb3944797bfc6496c7a60e0e8f2caa9e559ad4038e2c053"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 21,
+          "baseline": 2.125,
+          "comparisonTokenId": 22
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 21,
+          "baseline": 4.0,
+          "delta": -0.125,
+          "foilTokenId": 22,
+          "patched": 3.875
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:38ef1e3d6917d72756202a4224386a9e679fe520a4eb9c68fbcddc2b8a2a7b85",
+          "promptText": "Compute 5 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:ca2d31b69420b6c754743c48c389f3f231da52df4854b25762e9dd896456b877",
+          "promptText": "Compute 1 plus 5. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 5. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            20,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:b3b2020ba0116b310ebc60029ec8a09462ec2e785ceb90133106cc7c192a750b",
+          "promptText": "Compute 5 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a5-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a5-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 21,
+        "donorComparisonTokenId": 22,
+        "recipientAnswerText": "6",
+        "recipientAnswerTokenId": 21,
+        "recipientFoilText": "7",
+        "recipientFoilTokenId": 22,
+        "sameAnswerDonorAnswerText": "6",
+        "sameAnswerDonorAnswerTokenId": 21,
+        "taskOracleDigest": "sha256:2ef4b74bc9764a77fb31bd11469dc25b0f5c7876043996d11c519f02a623acf1",
+        "wrongAnswerDonorAnswerText": "7",
+        "wrongAnswerDonorAnswerTokenId": 22
+      }
+    },
+    {
+      "a": 5,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:f843db0041255945d2ea17241f25cbc51208698333a0a74840391c9a4d1c169d",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:d2e35b6f13b21d1cf89d7c708db3ff5a9e75208f470bfcfae60a9c6ce242b52a",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "donorNoOp": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "donorOrdinary": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "recipientCaptureOnly": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientNoOp": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientOrdinary": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientPatched": "sha256:0b380c3cec31a53181e420eb4119589a5cb937eac7a1d78f9b41b6c5998a3e4c"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 22,
+          "baseline": -2.25,
+          "comparisonTokenId": 21
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 21,
+          "baseline": 4.0,
+          "delta": -0.25,
+          "foilTokenId": 22,
+          "patched": 3.75
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:38ef1e3d6917d72756202a4224386a9e679fe520a4eb9c68fbcddc2b8a2a7b85",
+          "promptText": "Compute 5 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:ca2d31b69420b6c754743c48c389f3f231da52df4854b25762e9dd896456b877",
+          "promptText": "Compute 1 plus 5. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 5. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            20,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:b3b2020ba0116b310ebc60029ec8a09462ec2e785ceb90133106cc7c192a750b",
+          "promptText": "Compute 5 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a5-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a5-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 22,
+        "donorComparisonTokenId": 21,
+        "recipientAnswerText": "6",
+        "recipientAnswerTokenId": 21,
+        "recipientFoilText": "7",
+        "recipientFoilTokenId": 22,
+        "sameAnswerDonorAnswerText": "6",
+        "sameAnswerDonorAnswerTokenId": 21,
+        "taskOracleDigest": "sha256:2ef4b74bc9764a77fb31bd11469dc25b0f5c7876043996d11c519f02a623acf1",
+        "wrongAnswerDonorAnswerText": "7",
+        "wrongAnswerDonorAnswerTokenId": 22
+      }
+    },
+    {
+      "a": 5,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:4ba5d005dfd5c31463b7aba994ffe49d78da2ecd1d3235a843dea727b7f8ac96",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:d7af8d6101e91e15828a87a96041be4473c5a111501a816730e870b0fddd72c1",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "donorNoOp": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "donorOrdinary": "sha256:f3fc76ae2520c21d0e42bd76dfa0cccbd54e2b501fe4166620d91eaf29a0552a",
+        "recipientCaptureOnly": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientNoOp": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientOrdinary": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientPatched": "sha256:4c67ceadea776381eeb91526100906db2fa099ad518a4278e34b3481cd269c32"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 21,
+          "baseline": 2.125,
+          "comparisonTokenId": 22
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 21,
+          "baseline": 4.0,
+          "delta": -0.125,
+          "foilTokenId": 22,
+          "patched": 3.875
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:38ef1e3d6917d72756202a4224386a9e679fe520a4eb9c68fbcddc2b8a2a7b85",
+          "promptText": "Compute 5 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:ca2d31b69420b6c754743c48c389f3f231da52df4854b25762e9dd896456b877",
+          "promptText": "Compute 1 plus 5. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 5. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            20,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:b3b2020ba0116b310ebc60029ec8a09462ec2e785ceb90133106cc7c192a750b",
+          "promptText": "Compute 5 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a5-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a5-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 21,
+        "donorComparisonTokenId": 22,
+        "recipientAnswerText": "6",
+        "recipientAnswerTokenId": 21,
+        "recipientFoilText": "7",
+        "recipientFoilTokenId": 22,
+        "sameAnswerDonorAnswerText": "6",
+        "sameAnswerDonorAnswerTokenId": 21,
+        "taskOracleDigest": "sha256:2ef4b74bc9764a77fb31bd11469dc25b0f5c7876043996d11c519f02a623acf1",
+        "wrongAnswerDonorAnswerText": "7",
+        "wrongAnswerDonorAnswerTokenId": 22
+      }
+    },
+    {
+      "a": 5,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:7075d99ea0d18c5ff67d3aa531cd32f38b10aecdbc79025d9facd603c51df1c7",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:d7af8d6101e91e15828a87a96041be4473c5a111501a816730e870b0fddd72c1",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "donorNoOp": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "donorOrdinary": "sha256:1e319081f7d409e25eb82fa06333f0ff2fc96c97edb63d3c47ca96fd3938220f",
+        "recipientCaptureOnly": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientNoOp": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientOrdinary": "sha256:695adba445e037cde10375b962f8903059d1cd22d2cce74853e7c0ac64f46b96",
+        "recipientPatched": "sha256:fc3b95a575d509b6a133633d71bfb5ce19ffb7bc1c400c3c57ed8309e0d9585d"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 22,
+          "baseline": -2.25,
+          "comparisonTokenId": 21
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 21,
+          "baseline": 4.0,
+          "delta": -0.125,
+          "foilTokenId": 22,
+          "patched": 3.875
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:38ef1e3d6917d72756202a4224386a9e679fe520a4eb9c68fbcddc2b8a2a7b85",
+          "promptText": "Compute 5 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:ca2d31b69420b6c754743c48c389f3f231da52df4854b25762e9dd896456b877",
+          "promptText": "Compute 1 plus 5. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 5. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            20,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:b3b2020ba0116b310ebc60029ec8a09462ec2e785ceb90133106cc7c192a750b",
+          "promptText": "Compute 5 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 5 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            20,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a5-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a5-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 22,
+        "donorComparisonTokenId": 21,
+        "recipientAnswerText": "6",
+        "recipientAnswerTokenId": 21,
+        "recipientFoilText": "7",
+        "recipientFoilTokenId": 22,
+        "sameAnswerDonorAnswerText": "6",
+        "sameAnswerDonorAnswerTokenId": 21,
+        "taskOracleDigest": "sha256:2ef4b74bc9764a77fb31bd11469dc25b0f5c7876043996d11c519f02a623acf1",
+        "wrongAnswerDonorAnswerText": "7",
+        "wrongAnswerDonorAnswerTokenId": 22
+      }
+    },
+    {
+      "a": 6,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:6dbecf9d776d568c4bfef65ab2de2576bcb14916d097bbb01e399ec36f3b466e",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:3c65b4db11a44a83c0f95759dfd43bd0a02d366471c99347e2239bfb06c6cb1d",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "donorNoOp": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "donorOrdinary": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "recipientCaptureOnly": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientNoOp": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientOrdinary": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientPatched": "sha256:c75a695505657f992f241894c05a3173de5be941a5d820b43e5238cb79f0a762"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 22,
+          "baseline": -0.75,
+          "comparisonTokenId": 23
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 22,
+          "baseline": 1.25,
+          "delta": 0.0,
+          "foilTokenId": 23,
+          "patched": 1.25
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:202d832d14c325993ab4281cd7fa3e8d92bfd79f5dd2e4b931cfc3159314b36d",
+          "promptText": "Compute 6 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:b5694e62c522d201ee95b4dced74d44ee496cf1203e8bf44eb1867bb2847dab7",
+          "promptText": "Compute 1 plus 6. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 6. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            21,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:4df75057de43b2ca9c42638055783bf15815159aaf4f204b22fb3e347de083a8",
+          "promptText": "Compute 6 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a6-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a6-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 22,
+        "donorComparisonTokenId": 23,
+        "recipientAnswerText": "7",
+        "recipientAnswerTokenId": 22,
+        "recipientFoilText": "8",
+        "recipientFoilTokenId": 23,
+        "sameAnswerDonorAnswerText": "7",
+        "sameAnswerDonorAnswerTokenId": 22,
+        "taskOracleDigest": "sha256:6f26ff6054c4bc9f06b2ad4e8ec042521a1a2984890350bb4c5f2fed7e05d3ec",
+        "wrongAnswerDonorAnswerText": "8",
+        "wrongAnswerDonorAnswerTokenId": 23
+      }
+    },
+    {
+      "a": 6,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:3425469bbcb20965df0a6a27b9b826dfc1d0c10429947d8b53e4fb50ec025841",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:3c65b4db11a44a83c0f95759dfd43bd0a02d366471c99347e2239bfb06c6cb1d",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "donorNoOp": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "donorOrdinary": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "recipientCaptureOnly": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientNoOp": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientOrdinary": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientPatched": "sha256:db462756e44b518054668372ee1b9580946319a7c083f39cb5c04e66ded3ca44"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 23,
+          "baseline": -0.875,
+          "comparisonTokenId": 22
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 22,
+          "baseline": 1.25,
+          "delta": 0.0,
+          "foilTokenId": 23,
+          "patched": 1.25
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:202d832d14c325993ab4281cd7fa3e8d92bfd79f5dd2e4b931cfc3159314b36d",
+          "promptText": "Compute 6 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:b5694e62c522d201ee95b4dced74d44ee496cf1203e8bf44eb1867bb2847dab7",
+          "promptText": "Compute 1 plus 6. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 6. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            21,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:4df75057de43b2ca9c42638055783bf15815159aaf4f204b22fb3e347de083a8",
+          "promptText": "Compute 6 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a6-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a6-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 23,
+        "donorComparisonTokenId": 22,
+        "recipientAnswerText": "7",
+        "recipientAnswerTokenId": 22,
+        "recipientFoilText": "8",
+        "recipientFoilTokenId": 23,
+        "sameAnswerDonorAnswerText": "7",
+        "sameAnswerDonorAnswerTokenId": 22,
+        "taskOracleDigest": "sha256:6f26ff6054c4bc9f06b2ad4e8ec042521a1a2984890350bb4c5f2fed7e05d3ec",
+        "wrongAnswerDonorAnswerText": "8",
+        "wrongAnswerDonorAnswerTokenId": 23
+      }
+    },
+    {
+      "a": 6,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:508e43dd963d45c79df7eb071108396760788a3b848d0c057fa04b4bf4f56ebc",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b96e1eef2f43d929b743353086338dbb16a7ccead54821ebf9d2d292d9ebf3fa",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "donorNoOp": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "donorOrdinary": "sha256:0345719e4a152e7089255199708148c2cd1e6aee3aa2f2da805b2f1517d79e62",
+        "recipientCaptureOnly": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientNoOp": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientOrdinary": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientPatched": "sha256:b2fc948e1bd6d1ad2019aecb112117124a0d69679031f888c9991dde0bdcce7b"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 22,
+          "baseline": -0.75,
+          "comparisonTokenId": 23
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 22,
+          "baseline": 1.25,
+          "delta": -0.125,
+          "foilTokenId": 23,
+          "patched": 1.125
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:202d832d14c325993ab4281cd7fa3e8d92bfd79f5dd2e4b931cfc3159314b36d",
+          "promptText": "Compute 6 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:b5694e62c522d201ee95b4dced74d44ee496cf1203e8bf44eb1867bb2847dab7",
+          "promptText": "Compute 1 plus 6. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 6. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            21,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:4df75057de43b2ca9c42638055783bf15815159aaf4f204b22fb3e347de083a8",
+          "promptText": "Compute 6 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a6-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a6-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 22,
+        "donorComparisonTokenId": 23,
+        "recipientAnswerText": "7",
+        "recipientAnswerTokenId": 22,
+        "recipientFoilText": "8",
+        "recipientFoilTokenId": 23,
+        "sameAnswerDonorAnswerText": "7",
+        "sameAnswerDonorAnswerTokenId": 22,
+        "taskOracleDigest": "sha256:6f26ff6054c4bc9f06b2ad4e8ec042521a1a2984890350bb4c5f2fed7e05d3ec",
+        "wrongAnswerDonorAnswerText": "8",
+        "wrongAnswerDonorAnswerTokenId": 23
+      }
+    },
+    {
+      "a": 6,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:eef6a5b70da3f761aabd85781ac31c677019856511523c62f0b172065dcd7bf6",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b96e1eef2f43d929b743353086338dbb16a7ccead54821ebf9d2d292d9ebf3fa",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "donorNoOp": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "donorOrdinary": "sha256:ba742a2c8c2cdb24a2f69b31fd0cfe31690dba1b7fc80c9add638bec5953f687",
+        "recipientCaptureOnly": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientNoOp": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientOrdinary": "sha256:39827ddcd1a6c4f709d5627e28e165311aa5988eb6037e00c6377b060caee139",
+        "recipientPatched": "sha256:6a1d56b06c5c6887b46799b4c5835bc7502ea436bbbf1c067b3d8e6030a9a48e"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 23,
+          "baseline": -0.875,
+          "comparisonTokenId": 22
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 22,
+          "baseline": 1.25,
+          "delta": 0.25,
+          "foilTokenId": 23,
+          "patched": 1.5
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:202d832d14c325993ab4281cd7fa3e8d92bfd79f5dd2e4b931cfc3159314b36d",
+          "promptText": "Compute 6 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:b5694e62c522d201ee95b4dced74d44ee496cf1203e8bf44eb1867bb2847dab7",
+          "promptText": "Compute 1 plus 6. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 6. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            21,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:4df75057de43b2ca9c42638055783bf15815159aaf4f204b22fb3e347de083a8",
+          "promptText": "Compute 6 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 6 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            21,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a6-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a6-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 23,
+        "donorComparisonTokenId": 22,
+        "recipientAnswerText": "7",
+        "recipientAnswerTokenId": 22,
+        "recipientFoilText": "8",
+        "recipientFoilTokenId": 23,
+        "sameAnswerDonorAnswerText": "7",
+        "sameAnswerDonorAnswerTokenId": 22,
+        "taskOracleDigest": "sha256:6f26ff6054c4bc9f06b2ad4e8ec042521a1a2984890350bb4c5f2fed7e05d3ec",
+        "wrongAnswerDonorAnswerText": "8",
+        "wrongAnswerDonorAnswerTokenId": 23
+      }
+    },
+    {
+      "a": 7,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:31a5e02b3c5a9794fc35ad2fb284d6506a9b26b695ba94bb00d2267a14d7b7ec",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b3165f1214fa9932e498da5c8f1390aa5a6d316b911b0e5787ac1584c447c4ab",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "donorNoOp": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "donorOrdinary": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "recipientCaptureOnly": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientNoOp": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientOrdinary": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientPatched": "sha256:b6ab211c0644f258d69234511397b194603efa0c7cfec5951b04d5db9d2495f0"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 23,
+          "baseline": -0.375,
+          "comparisonTokenId": 24
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 23,
+          "baseline": 0.125,
+          "delta": 0.125,
+          "foilTokenId": 24,
+          "patched": 0.25
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:c6d2d07bb9ba4c872238fd00bbd666827b784104f4034e466d19780b52b01214",
+          "promptText": "Compute 7 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:e5a50860ebdfa054a2121ca6e3ea4620a3e1a524899396dc2bf6399df25f54fc",
+          "promptText": "Compute 1 plus 7. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 7. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            22,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:727afdef818f2ec825974638da8421ecbc889a37816e5b04b2d26cd85f3e4143",
+          "promptText": "Compute 7 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a7-layer3-same_answer",
+      "status": "completed",
+      "taskId": "addition-a7-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 23,
+        "donorComparisonTokenId": 24,
+        "recipientAnswerText": "8",
+        "recipientAnswerTokenId": 23,
+        "recipientFoilText": "9",
+        "recipientFoilTokenId": 24,
+        "sameAnswerDonorAnswerText": "8",
+        "sameAnswerDonorAnswerTokenId": 23,
+        "taskOracleDigest": "sha256:f1cf6aed00e4bed6d4f90a710a935a97447973f52f6d7e8e2c4e8d2de1011123",
+        "wrongAnswerDonorAnswerText": "9",
+        "wrongAnswerDonorAnswerTokenId": 24
+      }
+    },
+    {
+      "a": 7,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:a4bed7364ce12c62c1100a5c1bae56354af9d7bc3fa1166eb5dece9d14d698ea",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:b3165f1214fa9932e498da5c8f1390aa5a6d316b911b0e5787ac1584c447c4ab",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 3,
+      "layerRole": "primary",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "donorNoOp": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "donorOrdinary": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "recipientCaptureOnly": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientNoOp": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientOrdinary": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientPatched": "sha256:def0b493d0a9ddf6a509106c70cdeb70c7914fa5e4cccf4ef81c77877e1a717a"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 24,
+          "baseline": 0.25,
+          "comparisonTokenId": 23
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 23,
+          "baseline": 0.125,
+          "delta": 0.125,
+          "foilTokenId": 24,
+          "patched": 0.25
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:c6d2d07bb9ba4c872238fd00bbd666827b784104f4034e466d19780b52b01214",
+          "promptText": "Compute 7 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:e5a50860ebdfa054a2121ca6e3ea4620a3e1a524899396dc2bf6399df25f54fc",
+          "promptText": "Compute 1 plus 7. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 7. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            22,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:727afdef818f2ec825974638da8421ecbc889a37816e5b04b2d26cd85f3e4143",
+          "promptText": "Compute 7 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a7-layer3-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a7-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 24,
+        "donorComparisonTokenId": 23,
+        "recipientAnswerText": "8",
+        "recipientAnswerTokenId": 23,
+        "recipientFoilText": "9",
+        "recipientFoilTokenId": 24,
+        "sameAnswerDonorAnswerText": "8",
+        "sameAnswerDonorAnswerTokenId": 23,
+        "taskOracleDigest": "sha256:f1cf6aed00e4bed6d4f90a710a935a97447973f52f6d7e8e2c4e8d2de1011123",
+        "wrongAnswerDonorAnswerText": "9",
+        "wrongAnswerDonorAnswerTokenId": 24
+      }
+    },
+    {
+      "a": 7,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:06756be26fc52d978eca570cf382a9d8b607e7905aadc5cbf89e64649a821f02",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:f85b6b9b43adcecf385e96490fd61ab54d171887ffbd14450808525e155aca1d",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "same_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "donorNoOp": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "donorOrdinary": "sha256:0766762f7929f657a5bf6d8f3b12296ee9339c7dd2f352b7fd3b55947c738ff1",
+        "recipientCaptureOnly": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientNoOp": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientOrdinary": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientPatched": "sha256:b3ecbb4d5a94788b12ab28e06157f71190852caa425dc845c051132392690479"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 23,
+          "baseline": -0.375,
+          "comparisonTokenId": 24
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 23,
+          "baseline": 0.125,
+          "delta": 0.25,
+          "foilTokenId": 24,
+          "patched": 0.375
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:c6d2d07bb9ba4c872238fd00bbd666827b784104f4034e466d19780b52b01214",
+          "promptText": "Compute 7 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:e5a50860ebdfa054a2121ca6e3ea4620a3e1a524899396dc2bf6399df25f54fc",
+          "promptText": "Compute 1 plus 7. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 7. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            22,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:727afdef818f2ec825974638da8421ecbc889a37816e5b04b2d26cd85f3e4143",
+          "promptText": "Compute 7 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a7-layer13-same_answer",
+      "status": "completed",
+      "taskId": "addition-a7-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 23,
+        "donorComparisonTokenId": 24,
+        "recipientAnswerText": "8",
+        "recipientAnswerTokenId": 23,
+        "recipientFoilText": "9",
+        "recipientFoilTokenId": 24,
+        "sameAnswerDonorAnswerText": "8",
+        "sameAnswerDonorAnswerTokenId": 23,
+        "taskOracleDigest": "sha256:f1cf6aed00e4bed6d4f90a710a935a97447973f52f6d7e8e2c4e8d2de1011123",
+        "wrongAnswerDonorAnswerText": "9",
+        "wrongAnswerDonorAnswerTokenId": 24
+      }
+    },
+    {
+      "a": 7,
+      "activations": {
+        "donor": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:c3ae25bd4fd65b7e4d12d3e2b9c59f6fc572673e0a57493bdd49d1ccaf68167a",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        },
+        "recipient": {
+          "dtype": "mlx.core.bfloat16",
+          "sha256": "sha256:f85b6b9b43adcecf385e96490fd61ab54d171887ffbd14450808525e155aca1d",
+          "shape": [
+            1,
+            1,
+            2048
+          ]
+        }
+      },
+      "controls": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "donorCondition": "wrong_answer",
+      "failure": null,
+      "forwardCalls": 7,
+      "forwardCallsByPhase": {
+        "captureOnly": 2,
+        "interchange": 1,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interpretation": "single synthetic task-family engineering observation; no inference or mechanism claim",
+      "layerIndex": 13,
+      "layerRole": "control",
+      "logitDigests": {
+        "donorCaptureOnly": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "donorNoOp": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "donorOrdinary": "sha256:f8f78aeb7f616061ac74925e47c0959c5305b9779d7e7eefded1f9c913dde501",
+        "recipientCaptureOnly": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientNoOp": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientOrdinary": "sha256:bf0cc855aa6b59d374ea0466a927442ebdaf8829215f85dc653b3a575c041e5a",
+        "recipientPatched": "sha256:cde9ca4b090cb1c5b997b9f0869b96379f142f98121030f54329625f836048c4"
+      },
+      "logitMargins": {
+        "donorAnswerMinusComparison": {
+          "answerTokenId": 24,
+          "baseline": 0.25,
+          "comparisonTokenId": 23
+        },
+        "recipientTargetMinusFoil": {
+          "answerTokenId": 23,
+          "baseline": 0.125,
+          "delta": 0.125,
+          "foilTokenId": 24,
+          "patched": 0.25
+        }
+      },
+      "position": 24,
+      "promptBindings": {
+        "recipient": {
+          "promptDigest": "sha256:c6d2d07bb9ba4c872238fd00bbd666827b784104f4034e466d19780b52b01214",
+          "promptText": "Compute 7 plus 1. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 1. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            16,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "same_answer": {
+          "promptDigest": "sha256:e5a50860ebdfa054a2121ca6e3ea4620a3e1a524899396dc2bf6399df25f54fc",
+          "promptText": "Compute 1 plus 7. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 1 plus 7. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            16,
+            5519,
+            220,
+            22,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        },
+        "wrong_answer": {
+          "promptDigest": "sha256:727afdef818f2ec825974638da8421ecbc889a37816e5b04b2d26cd85f3e4143",
+          "promptText": "Compute 7 plus 2. Reply with the integer only.",
+          "renderedText": "<|im_start|>user\nCompute 7 plus 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "tokenIds": [
+            151644,
+            872,
+            198,
+            46254,
+            220,
+            22,
+            5519,
+            220,
+            17,
+            13,
+            17841,
+            448,
+            279,
+            7546,
+            1172,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198,
+            151667,
+            271,
+            151668,
+            271
+          ]
+        }
+      },
+      "promptTokenCounts": {
+        "donor": 25,
+        "recipient": 25
+      },
+      "rowId": "a7-layer13-wrong_answer",
+      "status": "completed",
+      "taskId": "addition-a7-v1",
+      "tokenBindings": {
+        "donorAnswerTokenId": 24,
+        "donorComparisonTokenId": 23,
+        "recipientAnswerText": "8",
+        "recipientAnswerTokenId": 23,
+        "recipientFoilText": "9",
+        "recipientFoilTokenId": 24,
+        "sameAnswerDonorAnswerText": "8",
+        "sameAnswerDonorAnswerTokenId": 23,
+        "taskOracleDigest": "sha256:f1cf6aed00e4bed6d4f90a710a935a97447973f52f6d7e8e2c4e8d2de1011123",
+        "wrongAnswerDonorAnswerText": "9",
+        "wrongAnswerDonorAnswerTokenId": 24
+      }
+    }
+  ],
+  "schema": "aleph-synthetic-qwen3-interchange-matrix/0.1.0",
+  "scientificUse": false,
+  "scope": "synthetic-only one-family engineering screen; excluded from scientific and benchmark denominators",
+  "summary": {
+    "actualForwardCalls": 168,
+    "completedRows": 24,
+    "failedRows": 0,
+    "plannedRows": 24
+  }
+}
