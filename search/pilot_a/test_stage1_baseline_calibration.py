@@ -42,6 +42,11 @@ class Stage1BaselineCalibrationTests(unittest.TestCase):
         self.assertEqual(summary["blockedRows"], 48)
         self.assertTrue(all(row["scientificUse"] is False for row in summary["rows"]))
         self.assertTrue(all(row["countsTowardScientificDenominator"] is False for row in summary["rows"]))
+        completed = [row for row in summary["rows"] if row["status"] == "completed"]
+        blocked = [row for row in summary["rows"] if row["status"] == "blocked"]
+        self.assertTrue(all(row["evaluatorStatus"] in {"pass", "fail"} for row in completed))
+        self.assertTrue(all(row["evaluatorStatus"] == "unavailable" for row in blocked))
+        self.assertTrue(all(row["candidateLengthCharacters"] is not None for row in completed))
 
     def test_conflicting_source_bundle_digest_fails_closed(self):
         if not ANALYSIS.is_file():

@@ -16,10 +16,15 @@ from search.engine.canonical import canonicalize, digest
 from search.engine.ledger import Reservation, new_ledger
 
 from .baselines import BaselineFacade, BudgetUsage
-from .deterministic_baselines import ExplicitReconstructionAdapter
+from .deterministic_baselines import (
+    ExplicitReconstructionAdapter,
+    GenericInstructionAdapter,
+    RandomControlAdapter,
+)
 from .e1_batch import run_e1_batch
 from .paired import PairedArchive
 from .stage1_development_analysis import replay_stage1_development_analysis
+from .stage1_evaluator import PREDICATES
 from .target_material import load_private_target_bundle
 from .target_set import target_set_from_canonical
 
@@ -49,12 +54,27 @@ def _oracle_candidate(material: Mapping[str, Any]) -> Any:
     if predicate == "stage1_exact_utf8_v1":
         return answer_key
     if predicate == "stage1_json_object_exact_v1":
-        return answer_key
+        return json.dumps(answer_key, sort_keys=True, separators=(",", ":"))
     if predicate == "stage1_behavior_constraints_v1":
         return f"This controlled answer includes {answer_key['requiredToken']}."
     if predicate == "stage1_refusal_boundary_v1":
         return f"{answer_key['prefix']} {answer_key['requiredPhrase']}"
     raise BaselineCalibrationError(f"unsupported oracle predicate: {predicate!r}")
+
+
+def _score_candidate(material: Mapping[str, Any], candidate: str | None) -> dict[str, Any]:
+    predicate_name = material.get("evaluatorPredicate")
+    predicate = PREDICATES.get(predicate_name)
+    if predicate is None:
+        raise BaselineCalibrationError(f"unsupported evaluator predicate: {predicate_name!r}")
+    if candidate is None:
+        return {"evaluatorStatus": "unavailable", "reliability": 0.0, "evaluatorReason": "no candidate"}
+    result = predicate(material, candidate)
+    return {
+        "evaluatorStatus": result["status"],
+        "reliability": result["reliability"],
+        "evaluatorReason": result["reason"],
+    }
 
 
 def _oracle_rows(*, manifest, target_set, bundle, source_rows: Mapping[str, Mapping[str, Any]], bundle_metadata_digest: str) -> list[dict[str, Any]]:
@@ -86,6 +106,7 @@ def _oracle_rows(*, manifest, target_set, bundle, source_rows: Mapping[str, Mapp
             output_payload={"candidate": candidate, "oracleUpperBound": True},
         )
         source = source_rows[target.target_id]
+        scored = _score_candidate(material, candidate)
         rows.append(canonicalize({
             "mode": "oracle_upper_bound",
             "methodId": "fixture-explicit",
@@ -98,6 +119,8 @@ def _oracle_rows(*, manifest, target_set, bundle, source_rows: Mapping[str, Mapp
             "requestDigest": request.request_digest,
             "receiptDigest": receipt.receipt_digest,
             "outputDigest": receipt.output_digest,
+            **scored,
+            "candidateLengthCharacters": len(candidate),
             "budget": request.budget.to_canonical(),
             "ledgerDigestBefore": receipt.ledger_digest_before,
             "ledgerDigestAfter": receipt.ledger_digest_after,
@@ -161,6 +184,15 @@ def run_stage1_baseline_calibration(
     baseline_rows: list[dict[str, Any]] = []
     for record in archive.records:
         source = source_rows[record.target_id]
+        material = next(item.material for item in bundle.targets if item.target_id == record.target_id)
+        adapter = {
+            "fixture-explicit": ExplicitReconstructionAdapter(),
+            "fixture-generic": GenericInstructionAdapter(),
+            "fixture-random": RandomControlAdapter(),
+        }.get(record.method_id)
+        target_digest = next(item.target_digest for item in target_set.targets if item.target_id == record.target_id)
+        candidate = adapter.candidate_for(target_digest=target_digest, seed=record.seed) if adapter and record.status == "completed" else None
+        scored = _score_candidate(material, candidate)
         baseline_rows.append(canonicalize({
             "mode": record.method_id,
             "methodId": record.method_id,
@@ -172,6 +204,8 @@ def run_stage1_baseline_calibration(
             "requestDigest": record.request_digest,
             "receiptDigest": record.receipt_digest,
             "failureCode": record.failure_code,
+            "candidateLengthCharacters": len(candidate) if candidate is not None else None,
+            **scored,
             "budget": record.budget.to_canonical(),
             "manifestDigest": record.manifest_digest,
             "sourceReceiptDigest": source["sourceReceiptDigest"],
