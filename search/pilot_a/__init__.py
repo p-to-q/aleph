@@ -342,3 +342,33 @@ __all__ += [
     "stage2_bundle_from_canonical", "canonical_stage2_bundle", "DenominatorValidation",
     "validate_failure_inclusive_denominator", "assert_failure_inclusive_denominator",
 ]
+
+from .controlled_synthetic_generator import (
+    STUDY_SCHEMA as CONTROLLED_SYNTHETIC_STUDY_SCHEMA,
+    STUDY_ID as CONTROLLED_SYNTHETIC_STUDY_ID,
+    generate_study,
+    enumerate_prompt_grammar,
+    exhaustive_optimum,
+    power_sensitivity_plan,
+)
+from .controlled_synthetic_evaluator import (
+    EVALUATOR_SCHEMA as CONTROLLED_SYNTHETIC_EVALUATOR_SCHEMA,
+    evaluate_exact,
+    evaluate_receipt,
+)
+from .controlled_synthetic_runner import (
+    RUN_SCHEMA as CONTROLLED_SYNTHETIC_RUN_SCHEMA,
+    RECEIPT_SCHEMA as CONTROLLED_SYNTHETIC_RECEIPT_SCHEMA,
+    build_evaluator_receipt,
+    build_seed_receipts,
+    run_controlled_study,
+    verify_run_replay,
+)
+
+__all__ += [
+    "CONTROLLED_SYNTHETIC_STUDY_SCHEMA", "CONTROLLED_SYNTHETIC_STUDY_ID",
+    "generate_study", "enumerate_prompt_grammar", "exhaustive_optimum", "power_sensitivity_plan",
+    "CONTROLLED_SYNTHETIC_EVALUATOR_SCHEMA", "evaluate_exact", "evaluate_receipt",
+    "CONTROLLED_SYNTHETIC_RUN_SCHEMA", "CONTROLLED_SYNTHETIC_RECEIPT_SCHEMA",
+    "build_evaluator_receipt", "build_seed_receipts", "run_controlled_study", "verify_run_replay",
+]

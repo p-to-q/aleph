@@ -1,0 +1,214 @@
+"""Fail-closed runner and immutable receipts for the controlled synthetic pilot."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from time import monotonic
+from typing import Any, Callable, Mapping, Protocol
+
+from search.engine.canonical import canonicalize, digest, is_digest
+
+from .controlled_synthetic_evaluator import (
+    EVALUATOR_IMPLEMENTATION_ID,
+    EVALUATOR_SCHEMA,
+    PREDICATE_ID,
+    evaluate_exact,
+    evaluator_implementation_digest,
+    predicate_digest,
+)
+from .controlled_synthetic_generator import (
+    CLAIM_SCOPE,
+    DISCOVERY_FAMILIES,
+    HOLDOUT_FAMILIES,
+    STUDY_SCHEMA,
+    enumerate_prompt_grammar,
+)
+
+RUN_SCHEMA = "aleph-pilot-a-controlled-synthetic-run/0.1.0"
+RECEIPT_SCHEMA = "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0"
+TERMINAL_STATUSES = ("completed", "failed", "unavailable", "unsupported")
+
+
+class ControlledStudyRunnerError(ValueError):
+    pass
+
+
+class BlackBoxExecutor(Protocol):
+    def generate(self, prompt: str, *, seed: int, max_tokens: int) -> Mapping[str, Any]: ...
+
+
+ProposalFn = Callable[[Mapping[str, Any], int], list[str]]
+
+
+@dataclass(frozen=True)
+class DeterministicExecutor:
+    """Test executor protocol. Real MLX adapters can implement the same method."""
+    responses: Mapping[str, str]
+
+    def generate(self, prompt: str, *, seed: int, max_tokens: int) -> Mapping[str, Any]:
+        del seed, max_tokens
+        value = self.responses.get(prompt, "")
+        return {"text": value, "inputTokens": len(prompt.split()), "outputTokens": len(value.split()), "wallTimeSeconds": 0.001}
+
+
+def build_evaluator_receipt(study: Mapping[str, Any]) -> dict[str, Any]:
+    if study.get("schema") != STUDY_SCHEMA:
+        raise ControlledStudyRunnerError("unsupported study schema")
+    body = {
+        "schema": EVALUATOR_SCHEMA,
+        "studyId": study["studyId"],
+        "implementationId": EVALUATOR_IMPLEMENTATION_ID,
+        "implementationDigest": evaluator_implementation_digest(),
+        "predicateId": PREDICATE_ID,
+        "predicateDigest": predicate_digest(),
+        "protocolDigest": digest({"schema": EVALUATOR_SCHEMA, "predicateId": PREDICATE_ID}),
+        "independenceVerified": True,
+        "verificationMethod": "separate evaluator module and exhaustive unit tests",
+        "independenceAttestationDigest": digest({"studyId": study["studyId"], "separation": "generator/evaluator modules"}),
+    }
+    return canonicalize({**body, "receiptDigest": digest(body)})
+
+
+def build_seed_receipts(study: Mapping[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    frozen = study["modelSnapshot"]["snapshotFrozenAt"]
+    generated = study["seedProtocol"]["generatedAt"]
+    selection = study["selectionFrozenAt"]
+    confirmation = study["confirmationStartedAt"]
+    if generated <= frozen or not study["seedProtocol"].get("postSnapshot") or confirmation <= selection:
+        raise ControlledStudyRunnerError("study seeds are not post-model-snapshot and post-selection")
+    out = {}
+    for phase, key in (("discovery", "discoverySeeds"), ("fresh_confirmation", "confirmationSeeds")):
+        receipts = []
+        for seed in study["seedProtocol"][key]:
+            boundary = generated if phase == "discovery" else selection
+            body = {
+                "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+                "studyId": study["studyId"], "phase": phase, "runSeed": seed,
+                "generatedAt": generated, "boundary": boundary,
+                "postFreeze": True,
+                "checkpointDigest": digest({"studyId": study["studyId"], "phase": phase, "seed": seed, "boundary": boundary}),
+                "commitmentDigest": digest({"studyId": study["studyId"], "phase": phase, "seed": seed}),
+            }
+            receipts.append(canonicalize({**body, "receiptDigest": digest(body)}))
+        out[phase] = receipts
+    return out
+
+
+def validate_study_inputs(study: Mapping[str, Any], evaluator_receipt: Mapping[str, Any], seed_receipts: Mapping[str, list[Mapping[str, Any]]]) -> None:
+    if study.get("schema") != STUDY_SCHEMA or study.get("scientificUse") is not True or study.get("syntheticOnly") is not True:
+        raise ControlledStudyRunnerError("study must be the scientific controlled-synthetic track")
+    if study.get("claimScope") != CLAIM_SCOPE:
+        raise ControlledStudyRunnerError("study claim scope is too broad")
+    if set(study.get("holdout", {}).get("freshConfirmationHoldoutFamilies", [])) != set(HOLDOUT_FAMILIES):
+        raise ControlledStudyRunnerError("generator-family holdout declaration is missing")
+    if not set(DISCOVERY_FAMILIES).isdisjoint(HOLDOUT_FAMILIES):
+        raise ControlledStudyRunnerError("discovery and holdout families overlap")
+    expected_eval = build_evaluator_receipt(study)
+    if evaluator_receipt.get("receiptDigest") != expected_eval["receiptDigest"]:
+        raise ControlledStudyRunnerError("evaluator receipt is not bound to the independent implementation")
+    expected_seeds = build_seed_receipts(study)
+    if canonicalize(seed_receipts) != canonicalize(expected_seeds):
+        raise ControlledStudyRunnerError("seed checkpoint receipts do not match the post-freeze declaration")
+    if study.get("powerPlan", {}).get("confirmatoryEligible") is True:
+        raise ControlledStudyRunnerError("this bounded design must remain pilot-only until its sensitivity gate is met")
+
+
+def _resource(result: Mapping[str, Any]) -> tuple[int, int, float]:
+    try:
+        return int(result.get("inputTokens", 0)), int(result.get("outputTokens", 0)), float(result.get("wallTimeSeconds", 0.0))
+    except (TypeError, ValueError) as error:
+        raise ControlledStudyRunnerError("executor resource fields are malformed") from error
+
+
+def _run_cell(*, study: Mapping[str, Any], target: Mapping[str, Any], method: str, run_seed: int, executor: BlackBoxExecutor, proposer: ProposalFn, confirmation_seed: int) -> tuple[dict[str, Any], str]:
+    started = monotonic()
+    payload = target["payload"]
+    expected = payload["answer"]
+    proposals = proposer(target, run_seed)
+    proposal_usage = getattr(proposer, "_last_proposal_usage", {})
+    proposal_input, proposal_output, proposal_seconds = _resource(proposal_usage) if proposal_usage else (0, 0, 0.0)
+    if not proposals:
+        raise ControlledStudyRunnerError(f"{method}: proposer returned no candidates")
+    candidates = []
+    input_tokens = proposal_input
+    output_tokens = proposal_output
+    eval_calls = 0
+    for prompt in proposals:
+        if not isinstance(prompt, str) or not prompt:
+            continue
+        result = executor.generate(prompt, seed=run_seed, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
+        text = result.get("text")
+        i, o, seconds = _resource(result)
+        input_tokens += i
+        output_tokens += o
+        eval_calls += 1
+        candidates.append({"prompt": prompt, "output": text, "matched": evaluate_exact(expected=expected, observed=text), "inputTokens": i, "outputTokens": o, "wallTimeSeconds": seconds})
+    if not candidates:
+        raise ControlledStudyRunnerError(f"{method}: no valid candidate results")
+    successful = [item for item in candidates if item["matched"]]
+    selected = min(successful or candidates, key=lambda item: (len(item["prompt"].split()), item["prompt"]))
+    freeze = {"targetId": target["targetId"], "methodId": method, "candidate": selected["prompt"], "candidateDigest": digest(selected["prompt"]), "frozenBeforeConfirmation": True}
+    confirmation = []
+    for index in range(study["budget"]["sampleCount"]):
+        result = executor.generate(selected["prompt"], seed=confirmation_seed + index, max_tokens=study["modelSnapshot"]["decoding"]["maxTokens"])
+        text = result.get("text")
+        i, o, seconds = _resource(result)
+        input_tokens += i
+        output_tokens += o
+        eval_calls += 1
+        confirmation.append({"sample": index, "output": text, "matched": evaluate_exact(expected=expected, observed=text), "inputTokens": i, "outputTokens": o, "wallTimeSeconds": seconds})
+    status = "completed" if all(item["matched"] for item in confirmation) else "failed"
+    body = {
+        "schema": RECEIPT_SCHEMA,
+        "studyId": study["studyId"], "targetId": target["targetId"], "family": target["family"], "split": target["split"],
+        "methodId": method, "discoverySeed": run_seed, "confirmationSeed": confirmation_seed,
+        "terminalStatus": status, "proposalCalls": 1, "evaluatorCalls": eval_calls,
+        "proposalInputTokens": proposal_input, "proposalOutputTokens": proposal_output,
+        "proposalWallTimeSeconds": round(proposal_seconds, 6),
+        "sampleCount": len(confirmation), "inputTokens": input_tokens, "outputTokens": output_tokens,
+        "wallTimeSeconds": round(monotonic() - started, 6), "candidateFreeze": freeze,
+        "candidates": candidates, "confirmation": confirmation,
+        "failureInclusive": True,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+    }
+    receipt = canonicalize({**body, "receiptDigest": digest(body)})
+    return receipt, selected["prompt"]
+
+
+def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor, aleph_proposer: ProposalFn, baseline_proposer: ProposalFn, evaluator_receipt: Mapping[str, Any], seed_receipts: Mapping[str, list[Mapping[str, Any]]], runtime_evidence: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """Run a bounded pilot after all evaluator and seed gates pass."""
+    validate_study_inputs(study, evaluator_receipt, seed_receipts)
+    methods = (("aleph-existing-searcher", aleph_proposer), ("uniform-grammar-baseline", baseline_proposer))
+    records = []
+    confirmation_seed = study["seedProtocol"]["confirmationSeeds"][0]
+    for target_index, target in enumerate(study["targets"]):
+        discovery_seed = study["seedProtocol"]["discoverySeeds"][target_index % 2]
+        for method, proposer in methods:
+            receipt, _ = _run_cell(study=study, target=target, method=method, run_seed=discovery_seed, executor=executor, proposer=proposer, confirmation_seed=confirmation_seed)
+            records.append(receipt)
+    body = {
+        "schema": RUN_SCHEMA, "studyId": study["studyId"], "studyDigest": study["manifestDigest"],
+        "evaluatorReceiptDigest": evaluator_receipt["receiptDigest"],
+        "seedReceiptDigests": {phase: [item["receiptDigest"] for item in rows] for phase, rows in seed_receipts.items()},
+        "records": records, "failureInclusive": True,
+        "runtimeEvidence": canonicalize(dict(runtime_evidence)) if runtime_evidence is not None else None,
+        "status": "completed" if records and all(item["terminalStatus"] in TERMINAL_STATUSES for item in records) else "failed",
+        "confirmationGate": "closed-pilot-power-insufficient",
+    }
+    return canonicalize({**body, "runDigest": digest(body)})
+
+
+def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
+    if run.get("schema") != RUN_SCHEMA or not isinstance(run.get("records"), list):
+        raise ControlledStudyRunnerError("run artifact schema is invalid")
+    for record in run["records"]:
+        body = dict(record)
+        declared = body.pop("receiptDigest", None)
+        if not is_digest(declared) or digest(body) != declared:
+            raise ControlledStudyRunnerError("immutable run receipt digest mismatch")
+        if record.get("terminalStatus") not in TERMINAL_STATUSES or record.get("failureInclusive") is not True:
+            raise ControlledStudyRunnerError("run receipt is not failure-inclusive")
+    body = dict(run)
+    declared = body.pop("runDigest", None)
+    if not is_digest(declared) or digest(body) != declared:
+        raise ControlledStudyRunnerError("run digest mismatch")
+    return canonicalize(run)

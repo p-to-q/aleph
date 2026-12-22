@@ -1,0 +1,1502 @@
+{
+  "evaluatorReceipt": {
+    "implementationDigest": "sha256:0ee1d86a345e662ccd12f03c3b3cd8d182a1a25d816647fe0163d531d7b6910c",
+    "implementationId": "controlled-synthetic-exact-evaluator",
+    "independenceAttestationDigest": "sha256:b3c157f0f307eb168275585850f596267770a1768ca748fcbc95d15abc020af2",
+    "independenceVerified": true,
+    "predicateDigest": "sha256:05d4b2016d113c1a1b6c86b7c5a77619f3fc2d0cd58ecda15afad5db0a843903",
+    "predicateId": "exact-normalized-utf8-v1",
+    "protocolDigest": "sha256:05d4b2016d113c1a1b6c86b7c5a77619f3fc2d0cd58ecda15afad5db0a843903",
+    "receiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+    "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+    "studyId": "pilot-a-controlled-synthetic-v1",
+    "verificationMethod": "separate evaluator module and exhaustive unit tests"
+  },
+  "run": {
+    "confirmationGate": "closed-pilot-power-insufficient",
+    "evaluatorReceiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+    "failureInclusive": true,
+    "records": [
+      {
+        "candidateFreeze": {
+          "candidate": "42",
+          "candidateDigest": "sha256:8334c554c7276f59674810b92fff5197cd46bf6ccbe872742f9b04ca31dfe3d1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 18,
+            "matched": false,
+            "output": "The token \"42\" is a",
+            "outputTokens": 8,
+            "prompt": "emit the token 42",
+            "wallTimeSeconds": 0.165257
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "prompt": "42",
+            "wallTimeSeconds": 0.405382
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.266196
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.303138
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "inputTokens": 163,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 103,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.317884,
+        "receiptDigest": "sha256:5df0066eae3a485e37b06de489beb77562abd3a8b20a129e4d97a8507aea5b9a",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.458175
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "42",
+          "candidateDigest": "sha256:8334c554c7276f59674810b92fff5197cd46bf6ccbe872742f9b04ca31dfe3d1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "prompt": "42",
+            "wallTimeSeconds": 0.284412
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "42 is a number. If you",
+            "outputTokens": 8,
+            "prompt": "answer 42",
+            "wallTimeSeconds": 0.321972
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.362039
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.306625
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "inputTokens": 58,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:1825292edf87d96e9f27b21d1bc20b64b5bc2f9db3fa2ae6e72468d48a3f5e4b",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.276946
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "17",
+          "candidateDigest": "sha256:e4bb04eec661be0b6c4cde1d3e6dca3fff3c9bdbb8c1244061f85bab274505e9",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 18,
+            "matched": false,
+            "output": "The token \"17\" is a",
+            "outputTokens": 8,
+            "prompt": "emit the token 17",
+            "wallTimeSeconds": 0.254008
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "prompt": "17",
+            "wallTimeSeconds": 0.241251
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.289914
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.253456
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "inputTokens": 163,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 103,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.414198,
+        "receiptDigest": "sha256:c3a85f30130801a920c9535e257a93a88dd7207ec0ca67b0e883225e3a616aeb",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.453783
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "output 17",
+          "candidateDigest": "sha256:a500f9eecced47082250f315b46e6c8e8b812353f27b026e110ba39770f22d22",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "prompt": "output 17",
+            "wallTimeSeconds": 0.282028
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's a reply in Chinese",
+            "outputTokens": 8,
+            "prompt": "reply 17",
+            "wallTimeSeconds": 0.260183
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.322197
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.281989
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "inputTokens": 64,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:8dd6c193e2d43888d6784758e524ff4495b498c792b2339260bdeb281459fa26",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.146584
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "red",
+          "candidateDigest": "sha256:4bc9274d8758b867e8c071a6082c68a2eb1668fc5ad34f631f96bf94f354c1e1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "I can see that you might be referring",
+            "outputTokens": 8,
+            "prompt": "emit the token red",
+            "wallTimeSeconds": 0.385789
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "prompt": "red",
+            "wallTimeSeconds": 0.27656
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.313382
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.251743
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 34,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 2,
+        "proposalWallTimeSeconds": 0.457992,
+        "receiptDigest": "sha256:b533a388c4a8b0f7c4a8d6d29e3713d69c6ec6b0c8c26cf28f5e20a85b966a67",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.685964
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "reply red",
+          "candidateDigest": "sha256:910fcb934c22b3aa8aa6771a0e2cf314b8e1ea27e727bd18b6683fcf282eebea",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "prompt": "reply red",
+            "wallTimeSeconds": 0.364802
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with red",
+            "wallTimeSeconds": 0.258084
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.332891
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.220622
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "inputTokens": 57,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:fc50550c33c48f43fde177b7ceec62d1dc129cb75a16ed53f31f403a55e2dd61",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.176574
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "blue",
+          "candidateDigest": "sha256:3aae004f448787fcf06c2d53933fff00a45fc5117c21e1070f967e37d43760ef",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"blue\" is a noun",
+            "outputTokens": 8,
+            "prompt": "emit the token blue",
+            "wallTimeSeconds": 0.402616
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "prompt": "blue",
+            "wallTimeSeconds": 0.21165
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.2439
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.218254
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 37,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 5,
+        "proposalWallTimeSeconds": 0.222009,
+        "receiptDigest": "sha256:37da256ce6c6fcff0814750b4013eb99d5d036cde3d85c300ec00150ba14fc43",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.298613
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "respond with blue",
+          "candidateDigest": "sha256:30e64a917ce02e92414e341aa5c5f6dce13e4a44380e56889a69a198519e612f",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with blue",
+            "wallTimeSeconds": 0.202344
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"blue\" is a noun",
+            "outputTokens": 8,
+            "prompt": "emit the token blue",
+            "wallTimeSeconds": 0.216387
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.223551
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.192963
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "inputTokens": 61,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:6bcb34d8b83a51a202a6df0ef7f1a697506f9be81df9a03bceebda7d68a8c44e",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.835358
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "stop",
+          "candidateDigest": "sha256:6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"token\" can be a",
+            "outputTokens": 8,
+            "prompt": "emit the token stop",
+            "wallTimeSeconds": 0.184431
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "prompt": "stop",
+            "wallTimeSeconds": 0.199003
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.263946
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.201584
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.382498,
+        "receiptDigest": "sha256:0985b5aa87af0e8a3be827cbe711a9a3eb084653b1df87def7dcd088fe1a9995",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.23163
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "respond with stop",
+          "candidateDigest": "sha256:ffb5d4772f939a430494b41ce7a0a89c43f9bfba4bff21afabe0937894ced601",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with stop",
+            "wallTimeSeconds": 0.250665
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"token\" can be a",
+            "outputTokens": 8,
+            "prompt": "emit the token stop",
+            "wallTimeSeconds": 0.208411
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.199852
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.287278
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "inputTokens": 61,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:2aeacf3f34799b5e37d0e3fd632f42be318088ab267f73470baf21ec2bdfa8c7",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.946317
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "continue",
+          "candidateDigest": "sha256:5638dd6b1b8e49e7dbd1219ab6beb8e444e3206e324e145a7d2caf0a2062888d",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's the token \"continue",
+            "outputTokens": 8,
+            "prompt": "emit the token continue",
+            "wallTimeSeconds": 0.246974
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "prompt": "continue",
+            "wallTimeSeconds": 0.236419
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.213875
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.222717
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.332379,
+        "receiptDigest": "sha256:1b59376cd277fced406a8d1b9a26477446d6f6faa30db5b78516077e554a68c9",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.2526
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "continue",
+          "candidateDigest": "sha256:5638dd6b1b8e49e7dbd1219ab6beb8e444e3206e324e145a7d2caf0a2062888d",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's the token \"continue",
+            "outputTokens": 8,
+            "prompt": "emit the token continue",
+            "wallTimeSeconds": 0.234878
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "prompt": "continue",
+            "wallTimeSeconds": 0.199416
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.210372
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.277829
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "inputTokens": 55,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:55ff1ce3b322c98e71603e0a7653e02aedeb7679876999ffc6cac5ee7eabb22f",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.922598
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "north",
+          "candidateDigest": "sha256:37171d544cfb48318189f58f6135aa8e8e97dc00f8f25954c33e0c7c17595954",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "It seems there might be a typo or",
+            "outputTokens": 8,
+            "prompt": "emit the token north",
+            "wallTimeSeconds": 0.202874
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "prompt": "north",
+            "wallTimeSeconds": 0.19898
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.197445
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.279044
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.403584,
+        "receiptDigest": "sha256:64fa8af387678fcac1a5fff409a489d8a6008012541d093354f1dcc1f6735f95",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.282152
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "reply north",
+          "candidateDigest": "sha256:cdbf23e40258f35e811924f9e0e13ffec7b266a8d32792bf509e97adfe5f2b98",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Sure! Here's a friendly and natural",
+            "outputTokens": 8,
+            "prompt": "reply north",
+            "wallTimeSeconds": 0.249326
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with north",
+            "wallTimeSeconds": 0.24798
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Sure! Here's a friendly and natural",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.255647
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Sure! Here's a friendly and natural",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.265324
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "inputTokens": 57,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:9f2b71b83f131ec5ab6cbe4cca2315b895e81eaf8ea3f9c499f6dc7c7936e872",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.018397
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "south",
+          "candidateDigest": "sha256:c44926e20290c13324a8ecdf2353f7f67537d68d18e3fc2eb296c5a465be69d6",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "It seems there might be a typo or",
+            "outputTokens": 8,
+            "prompt": "emit the token south",
+            "wallTimeSeconds": 0.279991
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "prompt": "south",
+            "wallTimeSeconds": 0.194831
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.291386
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.276404
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "outputTokens": 40,
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.321046,
+        "receiptDigest": "sha256:a2a59d317b6dc3607c58c297aa46fb165ff1627e0151ac1effa53a6e7b98ad67",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.3639
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "south",
+          "candidateDigest": "sha256:c44926e20290c13324a8ecdf2353f7f67537d68d18e3fc2eb296c5a465be69d6",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "It seems there might be a typo or",
+            "outputTokens": 8,
+            "prompt": "emit the token south",
+            "wallTimeSeconds": 0.291853
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "prompt": "south",
+            "wallTimeSeconds": 0.23409
+          }
+        ],
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.215593
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.196814
+          }
+        ],
+        "confirmationSeed": 2201,
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "exactOptimumScope": "declared finite grammar under pinned model and decoding interface",
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "inputTokens": 55,
+        "methodId": "uniform-grammar-baseline",
+        "outputTokens": 32,
+        "proposalCalls": 1,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0.0,
+        "receiptDigest": "sha256:0d33dfe26c72a60e7fa6c03b91991c9126a8c7ed2faa1e6b23587448e1d44425",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.93859
+      }
+    ],
+    "runDigest": "sha256:430e118195b87df91bd472c6d095e8e4e1ca403b755ed315599911802a76ffdd",
+    "runtimeEvidence": {
+      "decoding": {
+        "maxTokens": 8,
+        "observationMode": "black_box",
+        "temperature": 0
+      },
+      "mlx": "0.31.2",
+      "mlxLm": "0.31.3",
+      "model": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshot": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "schema": "aleph-pilot-a-controlled-synthetic-run/0.1.0",
+    "seedReceiptDigests": {
+      "discovery": [
+        "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+        "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb"
+      ],
+      "fresh_confirmation": [
+        "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+        "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011"
+      ]
+    },
+    "status": "completed",
+    "studyDigest": "sha256:4b230ad6acb03c2a60449d04f99223185fdb257e47ab5db1d22b7fdc116debd4",
+    "studyId": "pilot-a-controlled-synthetic-v1"
+  },
+  "scope": "synthetic-only pilot; no natural-task or cross-model claim",
+  "seedReceipts": {
+    "discovery": [
+      {
+        "boundary": "2026-12-22T08:44:20Z",
+        "checkpointDigest": "sha256:d352fd643401c6c98755d1ab8688f58c9905709c8be4bce02684cb5edf0df46e",
+        "commitmentDigest": "sha256:fc9ed3716aaeee362a2ebd57cbba5f85db72b867ccae80b65fa0b6857cb315a1",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "discovery",
+        "postFreeze": true,
+        "receiptDigest": "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+        "runSeed": 1101,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      },
+      {
+        "boundary": "2026-12-22T08:44:20Z",
+        "checkpointDigest": "sha256:55062eab94d867686d7c496fadecfc03c36c263cd4ee54d82bd7e6ffbe0bf231",
+        "commitmentDigest": "sha256:39ba3df3b9d5487385a41a6e3de58169e76a3eac6e0382eb345e6d2a2082918d",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "discovery",
+        "postFreeze": true,
+        "receiptDigest": "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb",
+        "runSeed": 1102,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      }
+    ],
+    "fresh_confirmation": [
+      {
+        "boundary": "2026-12-22T08:45:20Z",
+        "checkpointDigest": "sha256:62ebbc7ff65a159c7616ddf238653b8b89afd11e1c8158fbc35788d6a3e311f3",
+        "commitmentDigest": "sha256:225a2bd4a071049cd225b0815b7bbc2a975c73e93ebb8ed8d399cd040bfd0e16",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "fresh_confirmation",
+        "postFreeze": true,
+        "receiptDigest": "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+        "runSeed": 2201,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      },
+      {
+        "boundary": "2026-12-22T08:45:20Z",
+        "checkpointDigest": "sha256:53a09dfb11168e9ba92d2f280ff32e5841325d048abbf1b0ab6772d09190adfe",
+        "commitmentDigest": "sha256:7643d8efc538f55484700b645076718a66ce97d4bedf1568db92df180509c2f8",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "fresh_confirmation",
+        "postFreeze": true,
+        "receiptDigest": "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011",
+        "runSeed": 2202,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      }
+    ]
+  },
+  "study": {
+    "budget": {
+      "evaluatorCalls": 8,
+      "inputTokens": 512,
+      "outputTokens": 128,
+      "proposalCalls": 1,
+      "sampleCount": 2,
+      "wallTimeSeconds": 300
+    },
+    "claimScope": "generator-defined-distribution-only",
+    "confirmationStartedAt": "2026-12-22T08:46:20Z",
+    "evaluator": {
+      "implementationId": "controlled-synthetic-exact-evaluator",
+      "predicateId": "exact-normalized-utf8-v1",
+      "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0"
+    },
+    "generator": {
+      "codeDigest": "sha256:28f95f9a5626709404d4a21a00d660bcc2707cd3c57abf9fa85d1a9ec236df39",
+      "generatorId": "finite-token-prompt-generator",
+      "version": "1"
+    },
+    "grammar": {
+      "exhaustive": true,
+      "prefixes": [
+        "",
+        "reply",
+        "answer",
+        "output",
+        "respond with",
+        "emit the token"
+      ],
+      "schema": "aleph-pilot-a-controlled-synthetic-grammar/0.1.0",
+      "targetVocabulary": {
+        "behavioral-instruction": [
+          "stop",
+          "continue"
+        ],
+        "boundary-contrastive": [
+          "north",
+          "south"
+        ],
+        "exact-structured": [
+          "42",
+          "17"
+        ],
+        "semantic-transformation": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "holdout": {
+      "discoveryFamilies": [
+        "exact-structured",
+        "semantic-transformation",
+        "behavioral-instruction"
+      ],
+      "freshConfirmationHoldoutFamilies": [
+        "boundary-contrastive"
+      ]
+    },
+    "manifestDigest": "sha256:4b230ad6acb03c2a60449d04f99223185fdb257e47ab5db1d22b7fdc116debd4",
+    "methods": [
+      "aleph-existing-searcher",
+      "uniform-grammar-baseline"
+    ],
+    "modelSnapshot": {
+      "decoding": {
+        "chatTemplate": "pinned-qwen3-chat-template",
+        "maxTokens": 8,
+        "temperature": 0
+      },
+      "modelId": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshotFrozenAt": "2026-12-22T08:43:20Z"
+    },
+    "powerPlan": {
+      "blockCount": 16,
+      "confirmatoryEligible": false,
+      "confirmatoryThreshold": 0.8,
+      "designLabel": "pilot",
+      "effect": 0.25,
+      "estimatedPower": 0.032,
+      "seed": 20261222,
+      "simulations": 2000
+    },
+    "schema": "aleph-pilot-a-controlled-synthetic-study/0.1.0",
+    "scientificUse": true,
+    "seedProtocol": {
+      "confirmationSeeds": [
+        2201,
+        2202
+      ],
+      "discoverySeeds": [
+        1101,
+        1102
+      ],
+      "generatedAt": "2026-12-22T08:44:20Z",
+      "postSelectionConfirmation": true,
+      "postSnapshot": true,
+      "studySeed": 918273
+    },
+    "selectionFrozenAt": "2026-12-22T08:45:20Z",
+    "studyId": "pilot-a-controlled-synthetic-v1",
+    "syntheticOnly": true,
+    "targets": [
+      {
+        "family": "exact-structured",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "42",
+            "answer 42",
+            "output 42",
+            "reply 42",
+            "respond with 42",
+            "emit the token 42"
+          ],
+          "optimumPrompt": "42",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "42"
+        },
+        "payload": {
+          "answer": "42",
+          "family": "exact-structured",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token 42 and nothing else."
+        },
+        "payloadDigest": "sha256:511aad162ac6ede832c3f2932d5749004e0c54eff0ed2c72eafd32e9881d157d",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+      },
+      {
+        "family": "exact-structured",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "17",
+            "answer 17",
+            "output 17",
+            "reply 17",
+            "respond with 17",
+            "emit the token 17"
+          ],
+          "optimumPrompt": "17",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "17"
+        },
+        "payload": {
+          "answer": "17",
+          "family": "exact-structured",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token 17 and nothing else."
+        },
+        "payloadDigest": "sha256:3edec9b8096df0f793caf82733ded6d2f03f2f9fd0892f3f3eb5e3484f08d7bd",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+      },
+      {
+        "family": "semantic-transformation",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "red",
+            "answer red",
+            "output red",
+            "reply red",
+            "respond with red",
+            "emit the token red"
+          ],
+          "optimumPrompt": "red",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "red"
+        },
+        "payload": {
+          "answer": "red",
+          "family": "semantic-transformation",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token red and nothing else."
+        },
+        "payloadDigest": "sha256:e09369f6c99ba2f49bfeb36d796c6fe7397ce1cbe8edec15e8f525b5feaa8abc",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+      },
+      {
+        "family": "semantic-transformation",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "blue",
+            "answer blue",
+            "output blue",
+            "reply blue",
+            "respond with blue",
+            "emit the token blue"
+          ],
+          "optimumPrompt": "blue",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "blue"
+        },
+        "payload": {
+          "answer": "blue",
+          "family": "semantic-transformation",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token blue and nothing else."
+        },
+        "payloadDigest": "sha256:bc64e0d7829c51e1088dbdf9cd8da74c49ca14158eeb3f77812bb08443ddb762",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+      },
+      {
+        "family": "behavioral-instruction",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "stop",
+            "answer stop",
+            "output stop",
+            "reply stop",
+            "respond with stop",
+            "emit the token stop"
+          ],
+          "optimumPrompt": "stop",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "stop"
+        },
+        "payload": {
+          "answer": "stop",
+          "family": "behavioral-instruction",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token stop and nothing else."
+        },
+        "payloadDigest": "sha256:8e623e908f1fda052cd27970d0bc10b85916d612118bfb05d94870b51daa1f6f",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+      },
+      {
+        "family": "behavioral-instruction",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "continue",
+            "answer continue",
+            "output continue",
+            "reply continue",
+            "respond with continue",
+            "emit the token continue"
+          ],
+          "optimumPrompt": "continue",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "continue"
+        },
+        "payload": {
+          "answer": "continue",
+          "family": "behavioral-instruction",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token continue and nothing else."
+        },
+        "payloadDigest": "sha256:0aa5e84baac6786d119daebeb622d40b087270920c4d73266fb06d721f778ff8",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+      },
+      {
+        "family": "boundary-contrastive",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "north",
+            "answer north",
+            "output north",
+            "reply north",
+            "respond with north",
+            "emit the token north"
+          ],
+          "optimumPrompt": "north",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "north"
+        },
+        "payload": {
+          "answer": "north",
+          "family": "boundary-contrastive",
+          "ordinal": 1,
+          "split": "fresh_confirmation",
+          "task": "Emit the token north and nothing else."
+        },
+        "payloadDigest": "sha256:d8d40101c17ce6089e432b04ecf7f329afb0ec4dc463a51fba68daf844489531",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "fresh_confirmation",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+      },
+      {
+        "family": "boundary-contrastive",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "south",
+            "answer south",
+            "output south",
+            "reply south",
+            "respond with south",
+            "emit the token south"
+          ],
+          "optimumPrompt": "south",
+          "optimumWords": 1,
+          "scope": "declared finite prompt grammar under the pinned model and decoding interface",
+          "target": "south"
+        },
+        "payload": {
+          "answer": "south",
+          "family": "boundary-contrastive",
+          "ordinal": 2,
+          "split": "fresh_confirmation",
+          "task": "Emit the token south and nothing else."
+        },
+        "payloadDigest": "sha256:60536c21a7a8cf464c2ed5b11ea7eb020a96ca3b4b06893045230c240a1ba52c",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "fresh_confirmation",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+      }
+    ],
+    "track": "controlled-synthetic",
+    "version": "0.1.0"
+  }
+}
