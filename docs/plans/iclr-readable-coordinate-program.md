@@ -48,7 +48,7 @@ Historical proposal title:
 
 > **Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases**
 
-The current paper title is maintained in [`notes/aleph-final-positioning-v1.md`](../../notes/aleph-final-positioning-v1.md): *Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases*.
+The current paper title is maintained in [`notes/aleph-paper-candidate-v1.md`](../../notes/aleph-paper-candidate-v1.md): *Target-Conditioned Prompt Search: Measuring Typed Prompt Coordinates Across Criteria and Confirmation Phases*. This title is provisional and result-contingent.
 
 This plan is deliberately a claim boundary, not a claim of success. Either evidence program may be
 narrowed if its decisive pilot fails. In particular, Pilot B may demote source attribution without
@@ -87,7 +87,7 @@ benchmark-ready.
 
 ## Literature recheck and claim boundary — 2026-12-22
 
-The primary-source recheck is recorded in [`docs/research/prior-art.md`](../research/prior-art.md). It distinguishes direct overlap with ACR/MiniPrompt (NeurIPS 2024) and Prompting Complexity (arXiv:2607.06145) from adjacent scope in The Value of a Prompt (arXiv:2608.16438), GACC-Bench (arXiv:2610.21893), CAVEWOMAN (EMNLP 2026, Anthology 2026.emnlp-main.1235), ProCut (EMNLP Industry 2025, Anthology 2025.emnlp-industry.20), and benchmark reuse under richer feedback (arXiv:2609.32109). Preserve those links and identifiers in any paper draft.
+The primary-source recheck is recorded in [`docs/research/prior-art.md`](../research/prior-art.md). It distinguishes direct overlap with ACR/MiniPrompt (NeurIPS 2024), Prompting Complexity (arXiv:2607.06145), and output-to-prompt inversion work from supplied-context compression benchmarks including Nagle et al. (NeurIPS 2024, arXiv:2407.15504), Kummer et al. (arXiv:2604.02985), Cmprsr (arXiv:2511.12281), BenchPress (arXiv:2510.20797), GACC-Bench (arXiv:2610.21893), and CAVEWOMAN (EMNLP 2026, Anthology 2026.emnlp-main.1235). Preserve those links and identifiers in any paper draft.
 
 Do not use “first prompt-compression benchmark.” A tightly defined subcategory is only discussable if the category is operationally specified and a documented search supports the distinction. The present literature map does not establish such priority.
 
@@ -444,6 +444,34 @@ Every distortion \(\delta\) is named and versioned. The primary text experiment 
 reproduction \(\delta_{\mathrm{exact}}\); edit, semantic, or execution-based distortion is a separate
 regime with its own blind calibration and can never appear as a silent fallback.
 
+#### Paper-facing estimand and finite-oracle boundary
+
+For the paper's compact notation, let \(I\) pin the checkpoint, tokenizer and chat template,
+decoder, runtime, and declared compute/resource budget. Let \(c\) be an executable criterion
+predicate with implementation \(P_{\phi_c}\), let \(F_I(p;\xi)\) be the decoder output under fresh
+randomness \(\xi\), and define
+
+\[
+r_I(p,z,c)=\Pr_{\xi}\left[P_{\phi_c}\big(F_I(p;\xi),z\big)=1\right].
+\]
+
+For a declared finite grammar \(G\) and token-count function \(\operatorname{token}_\tau\), the
+finite-oracle quantity is
+
+\[
+\ell^*_{I,c,G}(z,\rho)=\min_{p\in G}\left\{\operatorname{token}_\tau(p):r_I(p,z,c)\ge\rho\right\},
+\]
+
+with \(+\infty\) for an empty feasible set. This is a grammar-relative, model/interface-relative
+minimum and is never a global shortest prompt. Keep four outputs separate: discovery output from the
+adaptive search, the frozen-candidate fresh-confirmation estimate with its confidence interval, the
+exact finite-oracle optimum when the finite grammar and deterministic pinned decoder/criterion make
+enumeration exact, and human readability/target-link constructs. On a stochastic decoder, finite
+samples on a frozen seed set can yield an empirical finite-set optimum and a confidence interval, but
+cannot establish the exact true reliability frontier. State decoder and seed identities for every
+frontier. Transfer is conditional on common support across target, interface, criterion, and grammar
+domains, and the report must retain a vector frontier rather than inventing a single score.
+
 For formal comparisons define a total computable typed encoder
 \(E_{\tau,\iota}:\mathcal P_\iota\to\mathcal A_{\tau,\iota}^*\) that is strictly injective over exact
 legal prompt objects and has a computable decoder included in \(\bar c\). No renderer-equivalence
@@ -473,6 +501,22 @@ subsidy; cross-interface compression claims use full cost unless a conditional c
 Report tokenizer tokens, UTF-8 bytes, and Unicode scalar counts as separate operational views. Raw
 token count is not invariant to tokenizer or placement and must not be treated as Kolmogorov
 complexity.
+
+Prompt-coordinate length and end-to-end lifecycle cost are separate estimands. If resource or monetary
+savings are discussed, the ledger must separate discovery proposal/search calls and tokens, evaluator
+calls and tokens, frozen-candidate confirmation calls and samples, input/output generation, wall time,
+hardware or GPU-seconds, retries, peak memory, and billed cost where available. Discovery and
+confirmation budgets are reported separately. Against an explicit baseline with per-use cost
+\(C_{0}\), a reuse claim requires a predeclared break-even count
+
+\[
+N_{\mathrm{BE}}=\left\lceil\frac{C_{\mathrm{disc}}+C_{\mathrm{conf}}}
+{C_{0}-C_{\mathrm{reuse}}}\right\rceil
+\]
+
+when \(C_{0}>C_{\mathrm{reuse}}\); otherwise no break-even savings claim is defined. In the absence of
+that evidence, restrict wording to prompt-coordinate length, reliability, and legibility, and do not
+imply net inference or monetary savings.
 
 When \(c,\delta,\epsilon,\beta\), or readability thresholds are suppressed later, they are fixed by
 the surrounding preregistered regime rather than silently changed.

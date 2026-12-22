@@ -7,7 +7,7 @@ Status: positioning note, not a scientific result
 
 **Recommended title**
 
-> *Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases*
+> *Target-Conditioned Prompt Search: Measuring Typed Prompt Coordinates Across Criteria and Confirmation Phases*
 
 This title matches the current research question and does not presuppose a
 readability effect, a transfer effect, or a provenance result. The older title

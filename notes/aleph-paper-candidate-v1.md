@@ -9,7 +9,7 @@ pull requests. It is intended to guide a later paper draft after the missing exp
 
 ## Candidate title
 
-**Provisional, result-contingent title: Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases**
+**Provisional, result-contingent title: Target-Conditioned Prompt Search: Measuring Typed Prompt Coordinates Across Criteria and Confirmation Phases**
 
 Keep this title only if the paper reports criterion/interface/phase distinctions as tested axes, not
 solely schema fields. If a protected primary effect is established, revise the title to name that
@@ -37,18 +37,25 @@ Current evidence does not justify one.
 ## Abstract-level framing
 
 Language-model prompting is usually evaluated in the forward direction: a prompt is supplied and its
-output is scored. We study the inverse measurement problem of finding prompt coordinates for a
-declared target under a fixed model interface, evaluator criterion, and resource budget. We introduce
-a typed, failure-inclusive protocol that keeps target and criterion identity, model and tokenizer,
-search budget, candidate-selection phase, and fresh confirmation evidence linked in a replayable
-archive. Our empirical question is whether changing the acceptance criterion changes the observed
-target-first frontier, and whether candidates selected during discovery retain their declared
-reliability under independent confirmation. We compare matched search conditions against explicit
-reconstruction, target-blind controls, finite-domain enumeration, and the closest applicable
-target-first raw-coordinate baseline. We treat exact, structured, semantic, and behavioral criteria
-as separate estimands, retain blocked and failed cells in the declared denominator, and report
-coordinate length alongside reliability and resource use. The protocol supplies finite-domain
-certificates only where exhaustive enumeration applies. Any natural-language shortest-found value is
+output is scored. We propose to study target-conditioned prompt search, an inverse measurement problem
+that starts from a declared target and finds prompt coordinates under a fixed model interface, evaluator
+criterion, and resource budget. Most prompt-compression benchmarks instead shorten a supplied source
+prompt or context while preserving downstream utility, so Aleph should not present those operations as
+the same task. We introduce
+a typed, failure-inclusive protocol that would keep target and criterion identity, model and
+tokenizer, search budget, candidate-selection phase, and fresh confirmation evidence linked in a
+replayable archive. The planned empirical question is whether changing the acceptance criterion
+changes the observed target-first frontier, and whether candidates selected during discovery retain
+their declared reliability under independent confirmation. The planned study would compare matched
+search conditions against explicit reconstruction, target-blind controls, finite-domain enumeration,
+and the closest applicable target-first raw-coordinate baseline. It would treat exact, structured,
+semantic, and behavioral criteria as separate estimands, retain blocked and failed cells in the
+declared denominator, and report coordinate length alongside reliability and resource use. Prompt-coordinate
+length is a separate estimand from end-to-end lifecycle cost. Any claim about savings would require a
+ledger for proposal/search, evaluator, confirmation, input/output generation, runtime, retries, hardware,
+and billed cost, plus a predeclared break-even reuse count against an explicit baseline. Without that
+evidence, claims are restricted to coordinate length, reliability, and legibility. Such a protocol could
+supply finite-domain certificates only where exhaustive enumeration applies. Any natural-language shortest-found value is
 conditional on the searcher, budget, tokenizer, candidate archive, criterion, and confirmation
 procedure. The study will report its primary contrast only if protected targets, frozen selection,
 fresh confirmation, and complete denominator coverage are established. The present repository
@@ -67,7 +74,11 @@ contains calibration and measurement infrastructure, but no such result is yet a
 Engineering protocol is the means by which observations become interpretable. The scientific
 contribution, if any, is the protected empirical result or a useful calibrated null produced under
 that protocol. Do not describe archive schemas, canonicalization, digest binding, CI, or reproducible
-packaging as standalone scientific novelty.
+packaging as standalone scientific novelty. Cosma's July 2026 Prompting Complexity already defines
+exact and behavioral shortest-prompt quantities and explicitly calls for empirical study. Aleph's
+empirical protocol is distinguishable only if actual search, a faithful observed archive,
+frozen-selection/fresh-confirmation separation, and construct-validity evidence are completed and
+shown to change or sharpen interpretation. These are candidate contributions, not current results.
 
 ## Experiment and cohort section
 
@@ -149,11 +160,12 @@ state that the result is conditional on that checkpoint.
 |---|---|---|
 | “This is ACR/MiniPrompt under new terminology.” | Identify the narrow additional object, preserve a pinned closest-baseline reproduction, and show a matched result that cannot be explained by a different budget or success predicate. | The novelty boundary is acknowledged. No protected matched result is available. |
 | “The coordinate is just a prompt, and the frontier is just a score curve.” | Define the target, evaluator, coordinate domain, budget, phase, and terminal state. Show criterion-indexed feasible sets and observed archive membership. | Definitions and contracts exist across research notes and open PRs. Natural-task validation remains pending. |
+| “This is ordinary prompt compression or output-to-prompt inversion.” | Distinguish shortening a supplied source context from searching from a target, and distinguish recovering a historical hidden prompt from finding any typed target-satisfying coordinate. | Nagle, Cmprsr, BenchPress, GACC-Bench, and CAVEWOMAN cover supplied-context compression. output2prompt, RPE, end-to-end inversion, PTP, and PILS cover inversion neighbors. Aleph's distinction remains conditional on completed evidence. |
 | “You are claiming the shortest prompt without proving optimality.” | Use “shortest found” for open natural-language search. Reserve exact optimum language for exhaustive finite domains. | This distinction is already part of the repository thesis and must remain in title, abstract, and plots. |
 | “Your optimizer selected on the same data used to certify it.” | Freeze candidates and confirm with fresh independent evidence; provide simultaneous coverage and a complete frozen-candidate denominator. | Promotion and confirmation infrastructure is under review. The current development bundle does not satisfy this scientific gate. |
 | “The protected targets are a tiny or biased owner-authored cohort.” | Provide independent review, rights and contamination records, target-family strata, and a preregistered sampling rationale. Use broader cohorts only when actually acquired and screened. | No legally reviewed, independently screened protected payload is currently present. |
 | “A target-aware evaluator leaks the answer or rewards formatting.” | Bind evaluator and target identities, test target-material exclusivity, include target-blind controls, and separately audit evaluator validity. | Fail-closed contracts are being added, but digest identity does not prove evaluator correctness or eliminate leakage. |
-| “Your baseline comparison is unfair.” | Pin method snapshots and preserve original baseline semantics. Match resource vectors and report incompatible capabilities explicitly. | MiniPrompt reproduction and matched-budget work exist in prior notes, but the current Pilot A comparison is not complete. |
+| “Your baseline comparison is unfair.” | Pin method snapshots and preserve original baseline semantics. Match resource vectors and report incompatible capabilities explicitly. Include RPE only if it is reproducible under the same access and budget. | MiniPrompt reproduction and matched-budget work exist in prior notes, but the current Pilot A comparison is not complete. |
 | “Your ‘typed’ contribution is software engineering.” | Show that criterion/phase typing changes empirical interpretation, prevents a concrete selection error, or yields a useful calibrated null. | At present typing is protocol infrastructure. Its empirical value is unestablished. |
 | “The result generalizes beyond one model or target family.” | Add independent target families and a second model, with separate transfer estimands and uncertainty. | No denominator-complete second-model result or blind human validity result is available. Keep claims checkpoint-conditional. |
 | “The theory is routine concentration and set inclusion.” | Say so. Use these as protocol support and boundary results. Claim a new theorem only after identifying and proving a genuinely additional result. | The December theory audit explicitly classifies current confirmation and frontier facts as standard/supporting, not novel theory. |
@@ -162,17 +174,22 @@ state that the result is conditional on that checkpoint.
 
 ## Literature boundary
 
-- [ACR / MiniPrompt, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/66453d578afae006252d2ea090e151c9-Abstract-Conference.html) is direct empirical overlap for target-first short-input search, model-as-decompressor framing, and compression-based memorization. Do not claim the bare inverse search as new.
-- [Prompting Complexity, arXiv:2607.06145](https://arxiv.org/abs/2607.06145) is direct formal overlap for shortest plausible prompts, approximate outputs, and behaviors under a fixed model interface. Do not claim the bare model-relative construct as new.
+- [ACR / MiniPrompt, Schwarzschild et al., NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/66453d578afae006252d2ea090e151c9-Abstract-Conference.html) ([arXiv:2404.15146](https://arxiv.org/abs/2404.15146)) is a memorization metric and direct overlap for target-first short-prompt elicitation. It is not a generic input/context-compression benchmark. Do not claim the bare inverse search as new.
+- [Prompting Complexity, Adrian Cosma, arXiv:2607.06145](https://arxiv.org/abs/2607.06145), submitted July 7, 2026, directly defines exact and behavioral shortest-prompt quantities and explicitly calls for empirical study. Empirical estimation alone is not a distinction. A possible Aleph contribution depends on completed search, faithful archive, frozen-selection/fresh-confirmation separation, and construct-validity evidence.
+- [Fundamental Limits of Prompt Compression, Nagle et al., NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ac8fbba029dadca99d6b8c3f913d3ed6-Abstract-Conference.html) ([arXiv:2407.15504](https://arxiv.org/abs/2407.15504)) formalizes mapping an input sequence x to a shorter m while preserving downstream response behavior for query q, characterizes query-aware and query-agnostic rate-distortion limits, and evaluates synthetic and small natural-language settings. It is direct input-compression theory/benchmark prior art, while its source-input-shortening task differs from Aleph's inverse target-conditioned elicitation.
+- [Prompt Compression in the Wild, Kummer et al., arXiv:2604.02985](https://arxiv.org/abs/2604.02985), submitted April 3, 2026, studies 30,000 queries across several open models and three GPU classes, tracking quality, latency, rate adherence, and memory. It is adjacent input/context-compression benchmark and systems scope, not inverse target-conditioned elicitation.
+- [Cmprsr, arXiv:2511.12281](https://arxiv.org/abs/2511.12281), submitted November 15, 2025 and revised January 8, 2026, presents a comprehensive LLM-as-compressor benchmark over 25 open and closed models. It compresses supplied inputs and measures semantic preservation and rate adherence, so it is a close benchmark precedent but not target-conditioned prompt search.
+- [BenchPress / No Mean Feat, arXiv:2510.20797](https://arxiv.org/abs/2510.20797), submitted October 23, 2025, provides a standardized context-compression suite across datasets, model scales, compression ratios, and short-to-mid-range contexts. It evaluates supplied-context compression rather than synthesis from a target.
 - [The Value of a Prompt, arXiv:2608.16438](https://arxiv.org/abs/2608.16438) studies prompt value using LLM-relative probabilistic Levin-Kolmogorov complexity and probability/computation tradeoffs. This is adjacent formal scope, with a distinct stated estimand.
-- [GACC-Bench, arXiv:2610.21893](https://arxiv.org/abs/2610.21893) evaluates goal-adaptive compression of an existing source context against downstream questions. It is adjacent benchmark scope, not the same inverse-synthesis task.
-- [CAVEWOMAN, EMNLP 2026, Anthology 2026.emnlp-main.1235](https://aclanthology.org/2026.emnlp-main.1235/) evaluates input/output linguistic compression using task accuracy, realized cost, and output agreement. This is adjacent multi-axis evaluation scope.
+- [GACC-Bench, arXiv:2610.21893](https://arxiv.org/abs/2610.21893), submitted October 15, 2026, evaluates goal-adaptive compression over 500 goals, 2,571 questions, 281 contexts, and 10 compressors with evaluator questions withheld. It is a close goal-conditioned source-context benchmark, not inverse target-conditioned prompt synthesis.
+- [CAVEWOMAN, EMNLP 2026, Anthology 2026.emnlp-main.1235](https://aclanthology.org/2026.emnlp-main.1235/) evaluates linguistic input and output compression on nine models and five short-answer benchmarks, including task accuracy, output agreement, and realized cost. It is adjacent multi-axis compression evaluation and reinforces the need to separate prompt-coordinate length from end-to-end lifecycle cost.
 - [ProCut, EMNLP Industry 2025, Anthology 2025.emnlp-industry.20](https://aclanthology.org/2025.emnlp-industry.20/) prunes segments of an existing prompt template by attribution. It is directly adjacent to prompt compression and must be distinguished by operation, not ignored.
 - [How Reusable Are Benchmarks with Richer Feedback?, arXiv:2609.32109](https://arxiv.org/abs/2609.32109) studies adaptive reuse under multi-criteria feedback, including nondominated profiles. It informs feedback-release and holdout policy, not Aleph's inverse-access construct.
+- [Extracting Prompts by Inverting LLM Outputs, Zhang et al., EMNLP 2024](https://aclanthology.org/2024.emnlp-main.819/) ([arXiv:2405.15012](https://arxiv.org/abs/2405.15012)) recovers prompts from observed outputs and evaluates functional re-generation. [Reverse Prompt Engineering, Li and Klabjan, EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1333/) uses a black-box genetic algorithm for semantic prompt recovery. [Language Model Inversion through End-to-End Differentiation](https://arxiv.org/abs/2602.11044) optimizes prompts through white-box differentiation. [PTP](https://arxiv.org/abs/2607.29378) performs black-box near-exact prompt reconstruction, and [PILS](https://arxiv.org/abs/2506.17090) recovers hidden prompts from logprob sequences. These are direct inversion neighbors. Aleph must state that it searches for any prompt satisfying a typed target predicate and minimizing a declared coordinate length, rather than recovering an original hidden prompt or matching an observed output. RPE is a matched baseline only if the same access and budget can be reproduced; otherwise it is unavailable, with no unrelated substitute.
 
-These sources establish that prompt/context compression and prompt-compression benchmarks already exist across several operational settings. “First prompt-compression benchmark” is rejected. A narrower subcategory requires an explicit definition and documented literature search. The current evidence does not establish one. These are literature facts, not Aleph results. The criterion-sensitive frontier and confirmation-retention questions remain hypotheses; protected-target behavior and benchmark contribution remain unknown.
+These sources establish that input/context compression has formal rate-distortion results and substantial empirical benchmark/system evaluations, while direct shortest-prompt work already includes an explicit empirical agenda. “First prompt-compression benchmark” is rejected. A narrower subcategory requires an explicit definition and documented literature search. The current evidence does not establish one. These are literature facts, not Aleph results. The criterion-sensitive frontier and confirmation-retention questions remain hypotheses; protected-target behavior and benchmark contribution remain unknown.
 
-Recommended claim sentence for submission planning:
+A permissible result-contingent claim, only if the planned work is completed and passes its evidence gates, could be:
 
 > We evaluate a typed, selection-aware protocol for measuring target-conditioned prompt coordinates
 > across declared criteria and confirmation phases; any claim of criterion-sensitive behavior is
