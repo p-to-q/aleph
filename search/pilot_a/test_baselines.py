@@ -114,6 +114,32 @@ class BaselineTests(unittest.TestCase):
                 estimand_unit="target_block",
                 scientific_use=True,
             )
+        with self.assertRaisesRegex(BaselineError, "held_out fairness contract requires candidateFreezeDigest"):
+            BaselineFairnessContract(
+                target_visibility="predicate_only",
+                copy_policy="copy_restricted",
+                phase="held_out",
+                candidate_freeze_digest=None,
+                evaluator_protocol_digest=digest({"evaluator": "v1"}),
+                criterion_family="semantic",
+                tokenizer_digest=self.manifest.tokenizer_digest,
+                selection_schedule_digest=digest({"schedule": "fixed"}),
+                estimand_unit="target_block",
+                scientific_use=True,
+            )
+        with self.assertRaisesRegex(BaselineError, "synthetic-only fairness contracts are discovery-only"):
+            BaselineFairnessContract(
+                target_visibility="digest_only",
+                copy_policy="copy_restricted",
+                phase="held_out",
+                candidate_freeze_digest=digest({"candidate": "frozen"}),
+                evaluator_protocol_digest=digest({"evaluator": "synthetic"}),
+                criterion_family="structured",
+                tokenizer_digest=self.manifest.tokenizer_digest,
+                selection_schedule_digest=digest({"schedule": "synthetic"}),
+                estimand_unit="target",
+                scientific_use=False,
+            )
 
     def test_parser_rejects_missing_fairness_and_tampered_fairness_digest(self):
         request = self.facade.request("dev-1", "seed-1", request_payload={}, ledger=self.ledger, reservation_id="r1")
@@ -175,6 +201,30 @@ class BaselineTests(unittest.TestCase):
                 reservation_id="r2",
                 fairness=confirmation,
             )
+
+    def test_held_out_phase_binds_frozen_candidate_and_held_out_split(self):
+        fairness = BaselineFairnessContract(
+            target_visibility="predicate_only",
+            copy_policy="copy_restricted",
+            phase="held_out",
+            candidate_freeze_digest=digest({"candidate": "frozen"}),
+            evaluator_protocol_digest=digest({"evaluator": "v1"}),
+            criterion_family="semantic",
+            tokenizer_digest=self.manifest.tokenizer_digest,
+            selection_schedule_digest=digest({"schedule": "fixed"}),
+            estimand_unit="target_block",
+            scientific_use=True,
+        )
+        request = self.facade.request(
+            "heldout-1",
+            "seed-1",
+            request_payload={},
+            ledger=self.ledger,
+            reservation_id="r1",
+            fairness=fairness,
+        )
+        self.assertEqual(request.fairness.phase, "held_out")
+        self.assertTrue(request.fairness.scientific_use)
 
 
 if __name__ == "__main__":

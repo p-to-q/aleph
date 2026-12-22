@@ -45,7 +45,7 @@ FAILURE_CODES = (
 
 TARGET_VISIBILITIES = ("none", "digest_only", "predicate_only", "text")
 COPY_POLICIES = ("copy_restricted", "copy_allowed")
-PHASES = ("discovery", "confirmation")
+PHASES = ("discovery", "confirmation", "held_out")
 CRITERION_FAMILIES = ("exact", "semantic", "structured", "behavioral")
 ESTIMAND_UNITS = ("target", "target_block", "tetrad")
 
@@ -84,8 +84,8 @@ class BaselineFairnessContract:
             raise BaselineError(f"fairness.phase: expected one of {PHASES!r}")
         if self.candidate_freeze_digest is not None and not is_digest(self.candidate_freeze_digest):
             raise BaselineError("fairness.candidate_freeze_digest: expected null or sha256 digest")
-        if self.phase == "confirmation" and self.candidate_freeze_digest is None:
-            raise BaselineError("confirmation fairness contract requires candidateFreezeDigest")
+        if self.phase in ("confirmation", "held_out") and self.candidate_freeze_digest is None:
+            raise BaselineError(f"{self.phase} fairness contract requires candidateFreezeDigest")
         for name, value in (
             ("evaluator_protocol_digest", self.evaluator_protocol_digest),
             ("tokenizer_digest", self.tokenizer_digest),
@@ -407,7 +407,11 @@ class BaselineFacade:
         except Exception as exc:
             raise BaselineError(str(exc)) from exc
         effective_fairness = fairness or synthetic_fairness_contract(tokenizer_digest=self.manifest.tokenizer_digest)
-        expected_split = "development" if effective_fairness.phase == "discovery" else "confirmation"
+        expected_split = {
+            "discovery": "development",
+            "confirmation": "confirmation",
+            "held_out": "held_out",
+        }[effective_fairness.phase]
         if effective_fairness.scientific_use and targets[0].split != expected_split:
             raise BaselineError(
                 f"fairness.phase {effective_fairness.phase!r} requires target split {expected_split!r}"
