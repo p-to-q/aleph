@@ -79,11 +79,14 @@ Any post-results report must state the protected interaction, block-level estima
 unit, uncertainty interval, and failure-inclusive coverage, alongside the frozen decision rule.
 These are proposed design requirements, not results. Aleph has a 16-target,
 owner-authored development calibration on one pinned local model. The `receipt-v2-live-20261222.json` artifact remains a historical feasibility receipt bound to
-source commit `c5327616fb9382cef4852d1d22d130281439d1d0`; the fairness-invalid rerun documented at commit `3ae755d` is superseded. The current budget-compliant runtime artifact is
+source commit `c5327616fb9382cef4852d1d22d130281439d1d0`; the fairness-invalid rerun associated with source commit `3ae755dd74725c19fb8abc0b70515dc7bb5916c4` is superseded and not a scientific comparison. The current budget-compliant runtime artifact is
 `search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json`, with
 immutable wrapper
 `search/pilot_a/controlled-synthetic/execution-v3-live-qwen-budget128-probeOK-20261222.json` bound to
-source commit `463a57ef75bc9a777d6e234fb943ea3fed7dd286`. It contains 16 failure-inclusive rows, 12
+source commit `463a57ef75bc9a777d6e234fb943ea3fed7dd286`, wrapper digest
+`sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf`, raw run digest
+`sha256:ffe468f32423dc9424f279e16c4c19e903eb456ca8b73194ba103463cc184f08`, and raw artifact digest
+`sha256:c470fe7742ca84c5bb7945511a2b98d102475fa0c8d6529d5296f0c15d804d99`. It contains 16 failure-inclusive rows, 12
 discovery and 4 fresh-confirmation holdout rows, all `failed` under the exact predicate. Replay,
 evaluator, seed, source-commit, raw-artifact, and budget-accounting checks verify, but the gate remains
 `closed-pilot-power-insufficient`; this supports feasibility and accounting only, with no optimizer or

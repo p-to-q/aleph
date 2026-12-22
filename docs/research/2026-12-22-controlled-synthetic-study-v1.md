@@ -105,8 +105,12 @@ of optimizer advantage.
 ## Historical and current feasibility-pilot receipts
 
 The historical corrected receipt at source commit `c5327616fb9382cef4852d1d22d130281439d1d0` is
-retained as `search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`. The fairness-invalid
-rerun documented at commit `3ae755d` is superseded. The current budget-compliant rerun is
+retained as `search/pilot_a/controlled-synthetic/receipt-v2-live-20261222.json`, execution ID
+`5d3b410f-07c3-41db-ad47-9ad2df66a950`, receipt digest
+`sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, and run digest
+`sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`. The fairness-invalid
+rerun associated with source commit `3ae755dd74725c19fb8abc0b70515dc7bb5916c4` is superseded and
+must not be cited as a matched scientific comparison. The current budget-compliant rerun is
 `search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json`, with
 immutable execution wrapper
 `search/pilot_a/controlled-synthetic/execution-v3-live-qwen-budget128-probeOK-20261222.json` bound to
@@ -119,6 +123,7 @@ blind accounting probe is fixed at `Return exactly OK.` with `maxTokens=8`; it i
 generation result. The baseline proposal budget is charged, and holdout rows have no discovery proposer
 calls or discovery seed.
 
+The wrapper digest is `sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf`.
 The wrapper binds the source commit, run digest, evaluator and seed receipts, runtime evidence, raw
 artifact digest, and `protectedNaturalDataUsed=false`. Replay, evaluator, seed, source-commit, and
 budget-accounting checks verify. The run remains a feasibility pilot with `confirmationGate`

@@ -23,7 +23,13 @@ state: Aleph has development and promotion infrastructure, but Stage-1 is calibr
 protected scientific result or readiness claim is established.
 
 The `receipt-v2-live-20261222.json` artifact is retained as historical feasibility evidence for
-source commit `c5327616fb9382cef4852d1d22d130281439d1d0` and is not the current rerun. The fairness-invalid rerun documented at commit `3ae755d` is superseded and must not be cited.
+source commit `c5327616fb9382cef4852d1d22d130281439d1d0`, execution ID
+`5d3b410f-07c3-41db-ad47-9ad2df66a950`, receipt digest
+`sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab`, and run digest
+`sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad`. It is not the current
+rerun. The fairness-invalid rerun associated with source commit
+`3ae755dd74725c19fb8abc0b70515dc7bb5916c4` is superseded and must not be cited as a matched
+comparison or scientific result.
 The current budget-compliant run is
 `search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json`, bound
 by the immutable execution wrapper
