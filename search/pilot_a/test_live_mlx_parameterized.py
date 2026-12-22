@@ -141,6 +141,28 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             self.assertIsNone(receipt.output_digest)
             self.assertNotEqual(receipt.ledger_digest_before, receipt.ledger_digest_after)
 
+    def test_v02_manifest_rejects_mismatched_bundle_target_set_digest(self):
+        manifest_value = make_manifest()
+        target_set_digest = digest({"targetSet": "authoritative-v0"})
+        manifest_value["schema"] = "aleph-pilot-a-manifest/0.2.0"
+        manifest_value["targetSetDigest"] = target_set_digest
+        manifest = manifest_from_canonical(manifest_value)
+        _legacy_manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "targetSetDigest"):
+                run_parameterized_development_target(
+                    manifest=manifest,
+                    bundle=bundle,
+                    target_id="dev-1",
+                    method_id="aleph",
+                    output_dir=Path(tmp),
+                    created_at="2026-12-22T00:00:00Z",
+                    evaluator_predicate="exact_match_v0",
+                    evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                    renderer=Renderer(),
+                    adapter=Adapter(),
+                )
+
     def test_confirmation_and_held_out_targets_are_rejected(self):
         manifest, bundle = _manifest_and_bundle()
         with self.assertRaisesRegex(ValueError, "development targets"):

@@ -664,6 +664,8 @@ def run_parameterized_development_target(
         raise LiveBindingError("parameterized MLX binding is limited to development targets")
     if bundle.target_set_id != manifest.target_set_id:
         raise LiveBindingError("private target bundle targetSetId does not match the Pilot-A manifest")
+    if manifest.target_set_digest is not None and bundle.target_set_digest != manifest.target_set_digest:
+        raise LiveBindingError("private target bundle targetSetDigest does not match the Pilot-A manifest")
     private_target = next((item for item in bundle.targets if item.target_id == target_id), None)
     if private_target is None:
         raise LiveBindingError(f"private target bundle has no targetId: {target_id!r}")
