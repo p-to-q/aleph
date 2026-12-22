@@ -21,6 +21,33 @@ exercise the receipt path, failure mapping, usage accounting, retry handling, an
 independence before any protected target is submitted. The calibration is not a benchmark score and
 does not enter the scientific denominator.
 
+## Dated candidate shortlist
+
+The following are concrete provider-documentation examples checked on 2026-12-23 Asia/Shanghai
+(2026-12-22 UTC). They are
+shortlist entries only. They do not establish account access, quota, contractual eligibility, or
+authorization to make a paid call.
+
+| Candidate | Exact API model ID | Published standard text price per MTok | Design consequence |
+|---|---|---:|---|
+| Claude Opus 5.6 | `claude-opus-5-6` | $4 input / $20 output | Adaptive thinking is always on, with effort control. Treat reported usage and hidden reasoning behavior as provider-specific and do not equate it with local MLX forward passes. |
+| GPT-6.3 Astra | `gpt-6.3-astra` | $8 input / $40 output | Freeze reasoning effort and endpoint. The provider documents separate cached-input, cache-write, batch, and long-context rates, so the run must avoid accidental tier changes or record them explicitly. |
+| Claude Sonnet 5.6, optional cost control | `claude-sonnet-5-6` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
+| GPT-6.2 Sol, optional cost control | `gpt-6.2-sol` | $2 input / $10 output | A lower-cost same-provider comparison candidate if the question requires it. |
+
+Prices and model availability can change. Recheck the live provider pages immediately before any
+future budget freeze. The Opus 5.6 documentation also states a 30-day data-retention requirement
+unless the organization is eligible for zero data retention. OpenAI's API documentation describes
+up to 30-day default abuse-monitoring retention and says zero-retention controls require approval.
+Those documented defaults are not evidence of this project's account settings or eligibility.
+
+The next hosted step, if separately authorized, is a no-protected-data synthetic calibration. Before
+even that request, verify the project account, endpoint entitlement, billing state, spend cap, current
+price schedule, retention settings, and request logging in the provider console. Do not enable
+billing or send a paid request from this plan. Protected or natural payloads remain barred from
+provider transfer until legal rights, provider-specific retention, account controls, and an explicit
+protected-data release protocol are independently cleared.
+
 ## Access-tier contract
 
 Each hosted arm receives a frozen access declaration before requests begin.
@@ -132,6 +159,15 @@ renaming the receipt or by adding more models.
 6. Run the preregistered matched-budget discovery and fresh confirmation study.
 7. Report local mechanism diagnostics, hosted black-box replication, and protected confirmation as
    separate result families.
+
+## Provider references checked 2026-12-23 Asia/Shanghai (2026-12-22 UTC)
+
+- Anthropic, [Claude Opus 5.6 model card and API specification](https://platform.claude.com/docs/en/models/opus-5-6/overview), including model ID, release date, adaptive-thinking behavior, price, and retention requirement.
+- Anthropic, [Claude Sonnet 5.6 model card](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), for the optional same-provider cost control.
+- Anthropic, [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), for provider retention conditions.
+- OpenAI, [GPT-6.3 Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra), including model ID, standard price, reasoning-effort options, and rate-tier notes.
+- OpenAI, [GPT-6.2 Sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol), for the optional same-provider cost control.
+- OpenAI, [API data controls](https://developers.openai.com/api/docs/guides/your-data), for default abuse-monitoring retention and approval-gated retention controls.
 
 The provisional working title can remain result-contingent. This plan does not create a benchmark
 claim, a model ranking, or a population reliability claim.

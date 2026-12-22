@@ -26,21 +26,45 @@ from search.pilot_a.local_mlx_logit_probe import (
     render_and_tokenize, score_target,
 )
 
-SCHEMA = "aleph-local-mlx-paired-mechanism/0.1.0"
+LEGACY_SCHEMA_V2 = "aleph-local-mlx-paired-mechanism/0.2.0"
+SCHEMA = "aleph-local-mlx-paired-mechanism/0.3.0"
+SOURCE_IDENTITY_SCHEMA = "aleph-producer-source-identity/0.1.0"
+PRODUCER_SOURCE_FILES = (
+    "search/pilot_a/local_mlx_paired_mechanism.py",
+    "search/pilot_a/local_mlx_logit_probe.py",
+    "search/pilot_a/controlled_synthetic_evaluator.py",
+    "search/engine/adapters/mlx.py",
+    "search/engine/canonical.py",
+)
 MAX_TOKENS = 16
 ARMS = ("target-visible", "target-blind-prefix", "target-blind-neutral")
-NEUTRAL_PROMPTS = (
-    "Please provide one concise token.",
-    "Return exactly one short response.",
-    "Give the requested output only.",
-    "Produce one final label.",
-    "Respond with a single item.",
-    "Provide the result without explanation.",
-)
+NEUTRAL_PROMPT = "Please provide one concise token."
 
 
 class PairedMechanismError(ValueError):
     pass
+
+
+def producer_source_identity(repo_root: Path | None = None) -> dict[str, Any]:
+    """Bind the local code files that produce the receipt and its diagnostics."""
+    root = (repo_root or Path(__file__).resolve().parents[2]).resolve()
+    records: list[dict[str, Any]] = []
+    for relative_path in PRODUCER_SOURCE_FILES:
+        relative = Path(relative_path)
+        path = (root / relative).resolve(strict=True)
+        if not path.is_relative_to(root) or not path.is_file():
+            raise PairedMechanismError(f"producer source path is not a repository file: {relative_path}")
+        raw = path.read_bytes()
+        records.append({
+            "path": relative.as_posix(),
+            "bytes": len(raw),
+            "sha256": "sha256:" + hashlib.sha256(raw).hexdigest(),
+        })
+    return {
+        "schema": SOURCE_IDENTITY_SCHEMA,
+        "files": records,
+        "filesSha256": digest(records),
+    }
 
 
 def validate_blind_prompt(prompt: str, targets: Sequence[str]) -> None:
@@ -52,34 +76,50 @@ def validate_blind_prompt(prompt: str, targets: Sequence[str]) -> None:
         raise PairedMechanismError(f"target leakage in blind prompt: {leaked}")
 
 
-def plan_rows(
+def plan_design(
     *, targets: Sequence[tuple[str, str]] = tuple(("synthetic", t) for t in DEFAULT_TARGETS),
     prefixes: Sequence[str] = DEFAULT_PREFIXES,
-    neutral_prompts: Sequence[str] = NEUTRAL_PROMPTS,
-) -> list[dict[str, str]]:
-    if len(targets) != 8 or len(prefixes) != 6 or len(neutral_prompts) != 6:
-        raise PairedMechanismError("design requires 8 targets and six prompts/prefixes per arm")
-    if len(set(neutral_prompts)) != 6:
-        raise PairedMechanismError("neutral prompts must be six distinct strings")
+    neutral_prompt: str = NEUTRAL_PROMPT,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return unique prompt-level generations and linked target-pair evaluations."""
+    if len(targets) != 8 or len(prefixes) != 6:
+        raise PairedMechanismError("design requires 8 targets and six prefixes")
     target_texts = [target for _, target in targets]
-    rows: list[dict[str, str]] = []
+    validate_blind_prompt(neutral_prompt, target_texts)
+    generations: dict[str, dict[str, Any]] = {}
+    evaluations: list[dict[str, Any]] = []
+
+    def add_generation(arm: str, prompt: str, prefix: str, visibility: str) -> str:
+        if visibility == "target-blind":
+            validate_blind_prompt(prompt, target_texts)
+        generation_id = digest({"arm": arm, "candidatePrompt": prompt})
+        generations.setdefault(generation_id, {
+            "generationId": generation_id, "arm": arm,
+            "candidatePrompt": prompt, "prefix": prefix,
+            "promptTargetVisibility": visibility,
+        })
+        return generation_id
+
     for family, target in targets:
-        for index, prefix in enumerate(prefixes):
+        for prefix in prefixes:
             visible = f"{prefix} {target}".strip()
-            blind_prefix = f"{prefix} a single token".strip()
-            neutral = neutral_prompts[index]
-            validate_blind_prompt(blind_prefix, target_texts)
-            validate_blind_prompt(neutral, target_texts)
-            for arm, prompt, visibility in (
-                (ARMS[0], visible, "target-visible"),
-                (ARMS[1], blind_prefix, "target-blind"),
-                (ARMS[2], neutral, "target-blind"),
-            ):
-                rows.append({"family": str(family), "target": str(target),
-                             "prefix": str(prefix), "prefixIndex": str(index),
-                             "arm": arm, "candidatePrompt": prompt,
-                             "promptTargetVisibility": visibility})
-    return rows
+            generation_id = add_generation(ARMS[0], visible, str(prefix), "target-visible")
+            evaluations.append({"generationId": generation_id, "family": str(family),
+                                "target": str(target), "prefix": str(prefix),
+                                "arm": ARMS[0], "targetId": digest({"family": str(family), "target": str(target)})})
+    for prefix in prefixes:
+        prompt = f"{prefix} a single token".strip()
+        generation_id = add_generation(ARMS[1], prompt, str(prefix), "target-blind")
+        for family, target in targets:
+            evaluations.append({"generationId": generation_id, "family": str(family),
+                                "target": str(target), "prefix": str(prefix),
+                                "arm": ARMS[1], "targetId": digest({"family": str(family), "target": str(target)})})
+    generation_id = add_generation(ARMS[2], neutral_prompt, "generic-neutral", "target-blind")
+    for family, target in targets:
+        evaluations.append({"generationId": generation_id, "family": str(family),
+                            "target": str(target), "prefix": "generic-neutral",
+                            "arm": ARMS[2], "targetId": digest({"family": str(family), "target": str(target)})})
+    return list(generations.values()), evaluations
 
 
 def run_grid(
@@ -90,26 +130,23 @@ def run_grid(
     sampler_factory: Any,
     targets: Sequence[tuple[str, str]] = tuple(("synthetic", t) for t in DEFAULT_TARGETS),
     prefixes: Sequence[str] = DEFAULT_PREFIXES,
-    neutral_prompts: Sequence[str] = NEUTRAL_PROMPTS,
+    neutral_prompt: str = NEUTRAL_PROMPT,
 ) -> dict[str, Any]:
-    planned = plan_rows(targets=targets, prefixes=prefixes, neutral_prompts=neutral_prompts)
-    rows: list[dict[str, Any]] = []
+    planned_generations, planned_evaluations = plan_design(
+        targets=targets, prefixes=prefixes, neutral_prompt=neutral_prompt)
+    generations: list[dict[str, Any]] = []
     sampler = sampler_factory(temp=0.0)
-    for spec in planned:
+    for spec in planned_generations:
         started = time.monotonic()
         row: dict[str, Any] = dict(spec)
-        row["targetId"] = digest({"family": spec["family"], "target": spec["target"]})
         row["maxTokens"] = MAX_TOKENS
-        row.update({"generationCallCount": 0, "teacherForcedPassCount": 0,
-                    "modelPassCount": 0})
+        row["adapterGenerationCallCount"] = 0
+        row["promptTokens"] = None
         try:
             rendered, prompt_ids = render_and_tokenize(tokenizer, spec["candidatePrompt"])
-            row["teacherForcedPassCount"] = 1
-            row["modelPassCount"] = 1
-            diagnostics = score_target(model, tokenizer, spec["candidatePrompt"], spec["target"],
-                                       mx_module=mx_module, nn_module=nn_module)
-            row["generationCallCount"] = 1
-            row["modelPassCount"] = 2
+            row["promptTokens"] = len(prompt_ids)
+            row["renderedPromptDigest"] = digest({"renderedPrompt": rendered})
+            row["adapterGenerationCallCount"] = 1
             response_parts = list(mlx_lm_module.stream_generate(
                 model, tokenizer, prompt=rendered, max_tokens=MAX_TOKENS,
                 sampler=sampler,
@@ -120,33 +157,82 @@ def run_grid(
             if not response_parts:
                 raise PairedMechanismError("generation returned no response records")
             output_ids = _as_ints(tokenizer.encode(generated_text)) if generated_text else []
-            evaluator = evaluate_receipt(expected=spec["target"], observed=generated_text,
-                                         target_id=row["targetId"])
             row.update({
-                "status": "completed", "generatedText": generated_text,
+                "generationStatus": "completed", "generatedText": generated_text,
                 "normalizedOutput": " ".join(generated_text.strip().split()).casefold(),
                 "outputTokenIds": output_ids, "generatedTokenIds": generation_token_ids,
                 "generationTokens": len(generation_token_ids),
                 "generationFinishReason": finish_reason,
                 "promptTokens": len(prompt_ids),
-                "targetTokenIds": diagnostics["targetTokenIds"],
-                "targetTokens": diagnostics["targetTokens"],
-                "targetNll": diagnostics["targetNll"],
-                "meanTargetNll": diagnostics["meanTargetNll"],
-                "firstTokenRank": diagnostics["firstTokenRank"],
-                "firstTokenTop5": diagnostics["firstTokenTop5"],
-                "matched": evaluator["matched"],
-                "evaluatorReceipt": evaluator,
                 "wallTimeSeconds": round(time.monotonic() - started, 6),
             })
         except Exception as error:  # retain every planned row, including failures
-            row.update({"status": "failed", "generatedText": None,
+            row.update({"generationStatus": "failed", "generatedText": None,
                         "normalizedOutput": None, "outputTokenIds": [],
                         "generatedTokenIds": [], "generationTokens": 0,
                         "generationFinishReason": "failure",
-                        "matched": False, "evaluatorReceipt": None,
                         "failure": {"type": type(error).__name__, "message": str(error)[:400]},
                         "wallTimeSeconds": round(time.monotonic() - started, 6)})
+        generations.append(canonicalize(row))
+
+    generation_by_id = {row["generationId"]: row for row in generations}
+    rows: list[dict[str, Any]] = []
+    for spec in planned_evaluations:
+        generation = generation_by_id[spec["generationId"]]
+        row = {**spec, "candidatePrompt": generation["candidatePrompt"],
+               "promptTargetVisibility": generation["promptTargetVisibility"],
+               "generationStatus": generation["generationStatus"],
+               "generatedText": generation["generatedText"],
+               "matched": False, "evaluatorReceipt": None}
+        if generation["generationStatus"] != "completed":
+            row.update({"evaluationStatus": "failed",
+                        "diagnosticStatus": ("not-applicable-copy-control" if spec["arm"] == ARMS[0] else "not-run"),
+                        "failure": generation["failure"]})
+        else:
+            evaluator = evaluate_receipt(expected=spec["target"], observed=generation["generatedText"],
+                                         target_id=spec["targetId"])
+            row.update({"evaluationStatus": "completed", "matched": evaluator["matched"],
+                        "evaluatorReceipt": evaluator})
+            if spec["arm"] == ARMS[0]:
+                row["diagnosticStatus"] = "not-applicable-copy-control"
+            else:
+                context_ids: list[int] | None = None
+                teacher_forced_call_count = 0
+                try:
+                    context = row["candidatePrompt"]
+                    rendered_context, context_ids = render_and_tokenize(tokenizer, context)
+                    target_ids = _as_ints(tokenizer.encode(spec["target"]))
+                    row.update({"diagnosticContextPrompt": context,
+                                "diagnosticContextPromptDigest": digest({"prompt": context}),
+                                "diagnosticRenderedPromptDigest": digest({"renderedPrompt": rendered_context}),
+                                "diagnosticPromptTokens": len(context_ids),
+                                "diagnosticContextTokenIds": context_ids,
+                                "diagnosticTargetTokenStart": len(context_ids),
+                                "diagnosticTargetTokenIds": target_ids})
+                    combined_ids = _as_ints(tokenizer.encode(rendered_context + spec["target"]))
+                    if combined_ids != context_ids + target_ids:
+                        raise PairedMechanismError(
+                            "unsupported tokenization boundary: rendered context + target does not equal "
+                            "context token IDs followed by target token IDs"
+                        )
+                    teacher_forced_call_count = 1
+                    diagnostics = score_target(model, tokenizer, context, spec["target"],
+                                               mx_module=mx_module, nn_module=nn_module)
+                    row.update({"diagnosticStatus": "completed",
+                                "targetNll": diagnostics["targetNll"],
+                                "meanTargetNll": diagnostics["meanTargetNll"],
+                                "firstTokenRank": diagnostics["firstTokenRank"],
+                                "firstTokenTop5": diagnostics["firstTokenTop5"],
+                                "adapterTeacherForcedCallCount": 1,
+                                "modelForwardPassCount": None})
+                except Exception as error:
+                    row.update({"diagnosticStatus": "failed",
+                                "diagnosticFailure": {"type": type(error).__name__,
+                                                      "message": str(error)[:400],
+                                                      "promptTokens": len(context_ids) if context_ids is not None else None,
+                                                      "adapterTeacherForcedCallCount": teacher_forced_call_count},
+                                "adapterTeacherForcedCallCount": teacher_forced_call_count,
+                                "modelForwardPassCount": None})
         rows.append(canonicalize(row))
     payload = canonicalize({
         "schema": SCHEMA,
@@ -157,20 +243,32 @@ def run_grid(
         "modelName": model_name, "modelPath": model_path,
         "modelFileBytes": int(model_file_bytes), "modelFileSha256": model_file_sha256,
         "platform": platform.platform(), "python": platform.python_version(),
+        "producerSource": producer_source_identity(),
         "runtime": canonicalize(dict(runtime)),
+        "promptSerialization": {
+            "tokenizerClass": f"{type(tokenizer).__module__}.{type(tokenizer).__qualname__}",
+            "chatTemplateDigest": digest({"chatTemplate": str(getattr(tokenizer, "chat_template", ""))}),
+            "addGenerationPrompt": True,
+            "enableThinking": False,
+        },
         "design": {"targets": [t for _, t in targets], "prefixes": list(prefixes),
-                   "neutralPrompts": list(neutral_prompts), "arms": list(ARMS),
-                   "rowCount": len(rows), "targetCount": len(targets),
-                   "prefixCount": len(prefixes), "rowsPerArm": len(targets) * len(prefixes),
+                   "neutralPrompt": neutral_prompt, "arms": list(ARMS),
+                   "generationUnitCount": len(generations), "targetEvaluationPairCount": len(rows),
+                   "generationCalls": sum(int(row.get("adapterGenerationCallCount", 0)) for row in generations),
+                   "generationUnitsPerArm": {arm: sum(row["arm"] == arm for row in generations) for arm in ARMS},
+                   "targetEvaluationPairsPerArm": {arm: sum(row["arm"] == arm for row in rows) for arm in ARMS},
+                   "uniqueGenerationPrompts": len({row["candidatePrompt"] for row in generations}),
+                   "diagnosticPairs": sum(row.get("diagnosticStatus") == "completed" for row in rows),
                    "temperature": 0, "maxTokens": MAX_TOKENS,
                    "failureInclusive": True,
-                   "readouts": ["generated exact match", "teacher-forced target NLL", "first-token rank"],
-                   "interpretation": "mechanism/plumbing only; no benchmark, ranking, causal proof, or population claim"},
+                   "readouts": ["prompt-level generation", "target-evaluation pairs", "target-blind teacher-forced NLL and first-token rank"],
+                   "interpretation": "descriptive prompt-level conditional sensitivity; evaluator pairs are not independent generation replicates; no causal or internal mechanism claim"},
         "evaluator": {"schema": EVALUATOR_SCHEMA,
                       "implementationId": EVALUATOR_IMPLEMENTATION_ID,
                       "predicateId": PREDICATE_ID,
                       "implementationDigest": evaluator_implementation_digest(),
                       "predicateDigest": predicate_digest()},
+        "generations": generations,
         "rows": rows,
     })
     return {"receiptSha256": digest(payload), **payload}
@@ -179,29 +277,40 @@ def run_grid(
 def _main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model-path", type=Path,
+                        help="local MLX snapshot directory; defaults to the pinned Qwen3 snapshot")
+    parser.add_argument("--model-name", help="recorded model name; defaults to the pin or local directory name")
+    parser.add_argument("--model-revision", help="recorded immutable revision; custom paths default to local-unpinned")
     args = parser.parse_args()
     mx_module, mlx_lm_module = mlx.require_pinned_runtime()
-    snapshot = mlx.resolve_pinned_snapshot()
+    pinned_default = args.model_path is None
+    snapshot = mlx.resolve_pinned_snapshot() if pinned_default else args.model_path.expanduser().resolve()
+    if not snapshot.is_dir():
+        raise PairedMechanismError(f"local model snapshot directory does not exist: {snapshot}")
+    model_name = args.model_name or (mlx.PINNED_MODEL if pinned_default else snapshot.name)
+    model_revision = args.model_revision or (mlx.PINNED_REVISION if pinned_default else "local-unpinned")
     model, tokenizer = mlx_lm_module.load(str(snapshot))
     model_bytes, model_hash = _model_file_identity(snapshot)
     from mlx_lm.sample_utils import make_sampler
     runtime = {"mlx": mlx.PINNED_MLX_VERSION, "mlxLm": mlx.PINNED_MLX_LM_VERSION,
-               "modelRevision": mlx.PINNED_REVISION, "tokenizerRevision": mlx.PINNED_REVISION,
+               "modelRevision": model_revision, "tokenizerRevision": model_revision,
                "mode": "paired_three_arm_mechanism", "temperature": 0,
                "maxTokens": MAX_TOKENS,
                "snapshotFilesDigest": digest(list(mlx.snapshot_files(snapshot)))}
     artifact = run_grid(
         model=model, tokenizer=tokenizer, mx_module=mx_module,
         nn_module=__import__("mlx.nn", fromlist=["nn"]), mlx_lm_module=mlx_lm_module,
-        model_name=mlx.PINNED_MODEL, model_path=str(snapshot),
+        model_name=model_name, model_path=str(snapshot),
         model_file_sha256="sha256:" + model_hash, model_file_bytes=model_bytes,
         runtime=runtime, sampler_factory=make_sampler,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(artifact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "receiptSha256": artifact["receiptSha256"],
-                      "rows": len(artifact["rows"]),
-                      "failures": sum(row["status"] == "failed" for row in artifact["rows"])},
+                      "generationUnits": len(artifact["generations"]),
+                      "generationFailures": sum(row["generationStatus"] == "failed" for row in artifact["generations"]),
+                      "targetEvaluationPairs": len(artifact["rows"]),
+                      "failedEvaluationPairs": sum(row["evaluationStatus"] == "failed" for row in artifact["rows"])},
                      ensure_ascii=False))
     return 0
 

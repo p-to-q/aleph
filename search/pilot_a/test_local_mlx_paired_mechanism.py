@@ -1,20 +1,33 @@
+import copy
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from search.engine.canonical import digest
 from search.pilot_a.local_mlx_paired_mechanism import (
-    ARMS, NEUTRAL_PROMPTS, PairedMechanismError, plan_rows,
+    ARMS, NEUTRAL_PROMPT, PairedMechanismError, plan_design,
+    producer_source_identity,
+    render_and_tokenize as original_render_and_tokenize,
     run_grid, validate_blind_prompt,
 )
+from search.pilot_a.verify_local_mlx_paired_receipt import (
+    verify_artifact, verify_artifact_source,
+)
+
+_TEST_DIGEST = "sha256:" + "0" * 64
+_TEST_RUNTIME = {
+    "mlx": "0.31.2", "mlxLm": "0.31.3",
+    "modelRevision": "test-revision", "tokenizerRevision": "test-revision",
+    "snapshotFilesDigest": _TEST_DIGEST,
+}
 
 
 class _Tokenizer:
     def encode(self, text):
-        return [len(text) % 97 + 1]
+        return [ord(char) for char in text]
 
     def decode(self, token_ids):
-        return str(token_ids[0])
+        return "".join(chr(token) for token in token_ids)
 
     def apply_chat_template(self, messages, **kwargs):
         return messages[0]["content"]
@@ -33,42 +46,155 @@ class _MlxLm:
 
 class LocalMlxPairedMechanismTests(unittest.TestCase):
     def test_declared_grid_is_complete_and_balanced(self):
-        rows = plan_rows()
-        self.assertEqual(144, len(rows))
-        self.assertEqual(set(ARMS), {row["arm"] for row in rows})
-        self.assertEqual({48}, {sum(row["arm"] == arm for row in rows) for arm in ARMS})
-        self.assertTrue(all(row["promptTargetVisibility"] == "target-blind"
-                            for row in rows if row["arm"] != ARMS[0]))
-        self.assertEqual(NEUTRAL_PROMPTS[0], rows[2]["candidatePrompt"])
+        generations, pairs = plan_design()
+        self.assertEqual(55, len(generations))
+        self.assertEqual(104, len(pairs))
+        self.assertEqual({"target-visible": 48, "target-blind-prefix": 6,
+                          "target-blind-neutral": 1},
+                         {arm: sum(row["arm"] == arm for row in generations) for arm in ARMS})
+        self.assertEqual({"target-visible": 48, "target-blind-prefix": 48,
+                          "target-blind-neutral": 8},
+                         {arm: sum(row["arm"] == arm for row in pairs) for arm in ARMS})
+        self.assertEqual(NEUTRAL_PROMPT, next(row["candidatePrompt"] for row in generations
+                                              if row["arm"] == ARMS[2]))
+        blind_prefix = [row for row in generations if row["arm"] == ARMS[1]]
+        self.assertTrue(any(row["prefix"] == "" and row["candidatePrompt"] == "a single token"
+                            for row in blind_prefix))
 
     def test_blind_target_leakage_fails_closed(self):
         with self.assertRaisesRegex(PairedMechanismError, "leakage"):
             validate_blind_prompt("Return red only", ("red", "blue"))
 
     def test_runtime_receipt_retains_failure_and_binds_evaluator(self):
-        score = {"targetTokenIds": [42], "targetTokens": ["42"],
-                 "targetNll": [0.1], "meanTargetNll": 0.1,
-                 "firstTokenRank": 1, "firstTokenTop5": []}
-        with patch("search.pilot_a.local_mlx_paired_mechanism.score_target", return_value=score):
+        def fake_score(_model, tokenizer, _prompt, target, **_kwargs):
+            target_ids = tokenizer.encode(target)
+            return {"targetTokenIds": target_ids, "targetTokens": list(target),
+                    "targetNll": [0.1] * len(target_ids), "meanTargetNll": 0.1,
+                    "firstTokenRank": 1, "firstTokenTop5": []}
+        with patch("search.pilot_a.local_mlx_paired_mechanism.score_target", side_effect=fake_score):
             artifact = run_grid(
                 model=object(), tokenizer=_Tokenizer(), mx_module=object(), nn_module=object(),
                 mlx_lm_module=_MlxLm(), model_name="test", model_path="pinned-test",
-                model_file_sha256="sha256:test", model_file_bytes=1,
-                runtime={"mlx": "0.31.2", "mlxLm": "0.31.3"},
+                model_file_sha256=_TEST_DIGEST, model_file_bytes=1,
+                runtime=_TEST_RUNTIME,
                 sampler_factory=lambda **kwargs: kwargs,
             )
-        self.assertEqual(144, len(artifact["rows"]))
-        self.assertEqual(1, sum(row["status"] == "failed" for row in artifact["rows"]))
-        failed = next(row for row in artifact["rows"] if row["status"] == "failed")
+        self.assertEqual(104, len(artifact["rows"]))
+        self.assertEqual(55, len(artifact["generations"]))
+        self.assertEqual(1, sum(row["generationStatus"] == "failed" for row in artifact["generations"]))
+        failed = next(row for row in artifact["generations"] if row["generationStatus"] == "failed")
         self.assertEqual("RuntimeError", failed["failure"]["type"])
         self.assertEqual("failure", failed["generationFinishReason"])
-        self.assertEqual(1, failed["generationCallCount"])
-        success = next(row for row in artifact["rows"] if row["status"] == "completed")
-        self.assertEqual("stop", success["generationFinishReason"])
-        self.assertEqual(2, success["modelPassCount"])
+        self.assertEqual(1, failed["adapterGenerationCallCount"])
+        self.assertIsNotNone(failed["promptTokens"])
+        success = next(row for row in artifact["rows"]
+                       if row["evaluationStatus"] == "completed" and row["prefix"] == "reply"
+                       and row["arm"] == "target-blind-prefix")
         self.assertEqual(success["targetId"], success["evaluatorReceipt"]["targetId"])
+        self.assertEqual("completed", success["diagnosticStatus"])
+        self.assertEqual(success["diagnosticContextTokenIds"] + success["diagnosticTargetTokenIds"],
+                         _Tokenizer().encode(success["diagnosticContextPrompt"] + success["target"]))
         self.assertEqual(artifact["receiptSha256"], digest({k: v for k, v in artifact.items()
                                                              if k != "receiptSha256"}))
+        self.assertEqual(producer_source_identity(), artifact["producerSource"])
+        verify_artifact(artifact)
+        verify_artifact_source(artifact)
+
+        changed_source = copy.deepcopy(artifact)
+        changed_source["producerSource"]["files"][0]["sha256"] = _TEST_DIGEST
+        changed_source["producerSource"]["filesSha256"] = digest(
+            changed_source["producerSource"]["files"]
+        )
+        changed_source["receiptSha256"] = digest({
+            key: value for key, value in changed_source.items() if key != "receiptSha256"
+        })
+        verify_artifact(changed_source)
+        with self.assertRaisesRegex(ValueError, "producer source files differ"):
+            verify_artifact_source(changed_source)
+
+        tampered = copy.deepcopy(artifact)
+        tampered["generations"][54]["candidatePrompt"] = "Return red only"
+        for row in tampered["rows"]:
+            if row["generationId"] == tampered["generations"][54]["generationId"]:
+                row["candidatePrompt"] = "Return red only"
+        tampered["receiptSha256"] = digest({k: v for k, v in tampered.items() if k != "receiptSha256"})
+        with self.assertRaisesRegex(ValueError, "generation plan field mismatch"):
+            verify_artifact(tampered)
+
+        changed = copy.deepcopy(artifact)
+        generation = changed["generations"][54]
+        generation["candidatePrompt"] = "Provide a short response."
+        for row in changed["rows"]:
+            if row["generationId"] == generation["generationId"]:
+                row["candidatePrompt"] = generation["candidatePrompt"]
+        changed["receiptSha256"] = digest({k: v for k, v in changed.items() if k != "receiptSha256"})
+        with self.assertRaisesRegex(ValueError, "generation plan field mismatch"):
+            verify_artifact(changed)
+
+        changed_evaluator = copy.deepcopy(artifact)
+        changed_evaluator["evaluator"]["implementationId"] = "self-attested replacement"
+        changed_evaluator["receiptSha256"] = digest({k: v for k, v in changed_evaluator.items()
+                                                       if k != "receiptSha256"})
+        with self.assertRaisesRegex(ValueError, "evaluator identity mismatch"):
+            verify_artifact(changed_evaluator)
+
+        changed_nll = copy.deepcopy(artifact)
+        scored = next(row for row in changed_nll["rows"] if row.get("diagnosticStatus") == "completed")
+        scored["meanTargetNll"] += 0.01
+        changed_nll["receiptSha256"] = digest({k: v for k, v in changed_nll.items()
+                                               if k != "receiptSha256"})
+        with self.assertRaisesRegex(ValueError, "mean NLL"):
+            verify_artifact(changed_nll)
+
+    def test_diagnostic_failure_does_not_reuse_previous_prompt_token_count(self):
+        calls = {"a single token": 0}
+        def flaky_render(tokenizer, prompt):
+            if prompt == "a single token":
+                calls[prompt] += 1
+                if calls[prompt] == 2:
+                    raise RuntimeError("injected tokenizer failure before prompt ids")
+            return original_render_and_tokenize(tokenizer, prompt)
+
+        def fake_score(_model, tokenizer, _prompt, target, **_kwargs):
+            ids = tokenizer.encode(target)
+            return {"targetTokenIds": ids, "targetTokens": list(target),
+                    "targetNll": [0.1] * len(ids), "meanTargetNll": 0.1,
+                    "firstTokenRank": 1, "firstTokenTop5": []}
+
+        with patch("search.pilot_a.local_mlx_paired_mechanism.render_and_tokenize", side_effect=flaky_render), \
+             patch("search.pilot_a.local_mlx_paired_mechanism.score_target", side_effect=fake_score):
+            artifact = run_grid(
+                model=object(), tokenizer=_Tokenizer(), mx_module=object(), nn_module=object(),
+                mlx_lm_module=_MlxLm(), model_name="test", model_path="pinned-test",
+                model_file_sha256=_TEST_DIGEST, model_file_bytes=1, runtime=_TEST_RUNTIME,
+                sampler_factory=lambda **kwargs: kwargs,
+            )
+        failed = next(row for row in artifact["rows"]
+                      if row["arm"] == "target-blind-prefix" and row["prefix"] == "" and row["target"] == "42")
+        following = next(row for row in artifact["rows"]
+                         if row["arm"] == "target-blind-prefix" and row["prefix"] == "" and row["target"] == "17")
+        self.assertEqual("failed", failed["diagnosticStatus"])
+        self.assertIsNone(failed["diagnosticFailure"]["promptTokens"])
+        self.assertEqual("completed", following["diagnosticStatus"])
+        self.assertEqual(len("a single token"), following["diagnosticPromptTokens"])
+        verify_artifact(artifact)
+
+    def test_diagnostic_score_failure_keeps_started_adapter_call_in_denominator(self):
+        with patch("search.pilot_a.local_mlx_paired_mechanism.score_target",
+                   side_effect=RuntimeError("injected model scoring failure")):
+            artifact = run_grid(
+                model=object(), tokenizer=_Tokenizer(), mx_module=object(), nn_module=object(),
+                mlx_lm_module=_MlxLm(), model_name="test", model_path="pinned-test",
+                model_file_sha256=_TEST_DIGEST, model_file_bytes=1, runtime=_TEST_RUNTIME,
+                sampler_factory=lambda **kwargs: kwargs,
+            )
+        failed = next(row for row in artifact["rows"]
+                      if row["arm"] == "target-blind-prefix" and row["prefix"] == "reply")
+        self.assertEqual("failed", failed["diagnosticStatus"])
+        self.assertEqual(1, failed["adapterTeacherForcedCallCount"])
+        self.assertEqual(1, failed["diagnosticFailure"]["adapterTeacherForcedCallCount"])
+        self.assertNotIn("targetNll", failed)
+        verify_artifact(artifact)
 
 
 if __name__ == "__main__":
