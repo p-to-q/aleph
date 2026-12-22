@@ -232,6 +232,16 @@ class BlockAnalysisArtifact:
             if pair.block_id in seen_blocks:
                 raise BlockAnalysisError(f"duplicate blockId {pair.block_id!r}")
             seen_blocks.add(pair.block_id)
+            if pair.included:
+                actions = (
+                    self.denominator_policy.status_actions[pair.status_a],
+                    self.denominator_policy.status_actions[pair.status_b],
+                )
+                if actions != ("include", "include"):
+                    raise BlockAnalysisError(
+                        "included pairs require denominatorPolicy action 'include' "
+                        "for both method statuses"
+                    )
 
     def to_canonical(self, *, include_digest: bool = True) -> dict[str, Any]:
         value: dict[str, Any] = {

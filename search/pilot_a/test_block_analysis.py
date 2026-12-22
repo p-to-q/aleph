@@ -150,6 +150,29 @@ class BlockAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(BlockAnalysisError, "must be null"):
             block_analysis_from_canonical(value)
 
+    def test_included_pair_must_match_denominator_policy_actions(self):
+        policy = DenominatorPolicy(
+            mode="failure-inclusive-v1",
+            status_actions={status: ("report_only" if status == "completed" else "include") for status in RUN_STATUSES},
+            missing_pair_action="block",
+        )
+        with self.assertRaisesRegex(BlockAnalysisError, "denominatorPolicy action 'include'"):
+            BlockAnalysisArtifact(
+                analysis_id="analysis-1",
+                independent_unit="target_block",
+                metric_id="confirmed-reliability",
+                method_a="method-a",
+                method_b="method-b",
+                effect_sign="a_minus_b",
+                equivalence_margin=0.1,
+                uncertainty_method="paired-sign-interval-v1",
+                uncertainty_digest=UNCERTAINTY_DIGEST,
+                denominator_policy=policy,
+                manifest_digest=MANIFEST_DIGEST,
+                archive_digest=ARCHIVE_DIGEST,
+                pairs=(_pair(),),
+            )
+
     def test_included_pair_cannot_contain_failure_status(self):
         with self.assertRaisesRegex(BlockAnalysisError, "included pairs require completed"):
             _pair(status_a="blocked", outcome_a=None, included=True)
