@@ -76,6 +76,8 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
                 replay_stage1_development_analysis(report_path)
 
     def test_tampered_full_metadata_fails_closed(self):
+        if not REAL_OUTPUT_ROOT.is_dir():
+            self.skipTest("canonical local Stage-1 development archive is not present")
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
@@ -92,6 +94,8 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
                 )
 
     def test_tampered_private_records_fail_closed(self):
+        if not REAL_OUTPUT_ROOT.is_dir():
+            self.skipTest("canonical local Stage-1 development archive is not present")
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             bundle_root = REPO_ROOT / "search" / "pilot_a" / "bundles" / "pilot-a-stage1-v1"
