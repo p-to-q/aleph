@@ -1,0 +1,41 @@
+{
+  "schema": "aleph-local-mlx-target-blind-grid/0.1.0",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "purpose": "target-blind negative-control grid; mechanism/calibration only",
+  "modelCount": 6,
+  "receipts": [
+    {
+      "modelName": "mlx-community/Qwen3-1.7B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-Qwen3-1.7B-4bit.json",
+      "receiptSha256": "sha256:e926c7ac9f415805bc3432262b464efa46c108565cf59350528174d0e9ea22c0"
+    },
+    {
+      "modelName": "mlx-community/Qwen3-4B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-Qwen3-4B-4bit.json",
+      "receiptSha256": "sha256:c7ec8bb1ab5b5b4b4a7a2c53d404ddd62ece0a78cab93eb87b1722c8122fa459"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-4bit.json",
+      "receiptSha256": "sha256:e608b63f8731011d11ba1df8703e4b38993c56aada4fa78e32cd2220901d61b8"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-8bit.json",
+      "receiptSha256": "sha256:151a5e5706988f9b506108192ba7bf19e33ef7a55b67c2e825bd47710bc1c5d2"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+      "receiptSha256": "sha256:132059f5bc47687e0ba372a124fe64a3f86503500910a9e81b31250be1e52688"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-20261222/receipts/mlx-community-Llama-3.2-3B-Instruct-4bit.json",
+      "receiptSha256": "sha256:e268e8471b7cf999c1bafb63b60918d5e1b643cdb7ec9f3fee168f44fa04e8ef"
+    }
+  ],
+  "gridSha256": "sha256:9d6ae9f28f8ae8318d00bc33be4d23cf23cc22b4e147c474a6a0e484e55fce18"
+}

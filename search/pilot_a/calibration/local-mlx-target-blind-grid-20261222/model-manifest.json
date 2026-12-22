@@ -1,0 +1,60 @@
+{
+  "schema": "aleph-local-mlx-target-blind-grid-manifest/0.1.0",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "purpose": "local model inventory and target-blind mechanism control only",
+  "python": "3.13.2",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "models": [
+    {
+      "modelName": "mlx-community/Qwen3-1.7B-4bit",
+      "modelPath": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "weightsBytes": 968080210,
+      "weightsSha256": "sha256:0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+      "configSha256": "sha256:507a6701220524eb8b283425bf0856a9ae4f21f4052e563896ddd668994b1dc7",
+      "tokenizerSha256": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "modelName": "mlx-community/Qwen3-4B-4bit",
+      "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Qwen3-4B-4bit",
+      "weightsBytes": 2263022529,
+      "weightsSha256": "sha256:e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d",
+      "configSha256": "sha256:b5efdcf3b0035a3638e7228dad4d85f5c4a23f156eb7cdb0b44c8366a5d34d9b",
+      "tokenizerSha256": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "weightsBytes": 999901724,
+      "weightsSha256": "sha256:52809782c0af2ebd9c8a4269baaa3f219daab4f9bdd4f54c0d5d84352dc53edd",
+      "configSha256": "sha256:6acfef5ca4034c20cbdecc3ae28458235b6612574b0dee8ce75b37c11a68f6b3",
+      "tokenizerSha256": "sha256:e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "weightsBytes": 1888373967,
+      "weightsSha256": "sha256:fcaf9e5f931799b433d58ada2ab84d5c3dfc159f131a9029b06e350322d23c60",
+      "configSha256": "sha256:e694e59b888ca13d0570d1dd1fe0d457185b5ef7b50fb758bb7a347885d0e011",
+      "tokenizerSha256": "sha256:e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "weightsBytes": 695283921,
+      "weightsSha256": "sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd",
+      "configSha256": "sha256:73bfb89e5a43c76ada2d7a9609862139578a71cfbb43e30bf5d4571026dd3741",
+      "tokenizerSha256": "sha256:6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "weightsBytes": 1807496278,
+      "weightsSha256": "sha256:d75e1ee0ea653cc5b76191ec934c7c0d568e94d4e47846619f1f4bc715b7b265",
+      "configSha256": "sha256:c546925585e48f43890d9dc5150df4fec73dd3780d92961c5ace451934cc4cd6",
+      "tokenizerSha256": "sha256:6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    }
+  ],
+  "manifestSha256": "sha256:012ede36d5d177e5703c07160ada51b1a49e84acb8685fa5bd8d3728b6620df6"
+}
