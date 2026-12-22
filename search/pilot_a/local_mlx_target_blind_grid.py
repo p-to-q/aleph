@@ -16,11 +16,192 @@ from typing import Any, Mapping, Sequence
 from search.engine.adapters import mlx
 from search.engine.canonical import digest
 from search.pilot_a.local_mlx_logit_probe import _model_file_identity
-GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.1.0"
+GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.2.0"
+LEGACY_GRID_SCHEMA = "aleph-local-mlx-target-blind-grid/0.1.0"
+GRID_PRODUCER_SOURCE_FILES = (
+    "search/pilot_a/local_mlx_target_blind_grid.py",
+    "search/pilot_a/local_mlx_target_blind_control.py",
+    "search/pilot_a/local_mlx_logit_probe.py",
+    "search/engine/adapters/mlx.py",
+    "search/engine/canonical.py",
+)
 
 
 class TargetBlindGridError(ValueError):
     """Raised when a local target-blind model manifest is unsafe or malformed."""
+
+
+def verify_grid_receipts(
+    aggregate: Mapping[str, Any],
+    *,
+    receipts_dir: Path,
+    repository_root: Path,
+    expected_model_names: Sequence[str],
+    expected_prompts: Sequence[str],
+    expected_targets: Sequence[str],
+) -> tuple[dict[str, Any], ...]:
+    """Verify aggregate-to-file bindings and the complete target/prompt grid.
+
+    Schema 0.1 artifacts are accepted as immutable historical receipts. New
+    schema 0.2 receipts must also bind the current producer source files.
+    """
+    if not isinstance(aggregate, Mapping):
+        raise TargetBlindGridError("grid aggregate must be an object")
+    grid_schema = aggregate.get("schema")
+    if grid_schema not in {LEGACY_GRID_SCHEMA, GRID_SCHEMA}:
+        raise TargetBlindGridError("unsupported grid aggregate schema")
+    if aggregate.get("gridSha256") != digest(
+        {key: value for key, value in aggregate.items() if key != "gridSha256"}
+    ):
+        raise TargetBlindGridError("grid aggregate digest mismatch")
+    if aggregate.get("scientificUse") is not False:
+        raise TargetBlindGridError("grid aggregate must declare scientificUse=false")
+    if aggregate.get("syntheticOnly") is not True:
+        raise TargetBlindGridError("grid aggregate must declare syntheticOnly=true")
+    if aggregate.get("countsTowardScientificDenominator") is not False:
+        raise TargetBlindGridError("grid aggregate must be excluded from scientific denominator")
+
+    expected_names = tuple(expected_model_names)
+    prompts = tuple(expected_prompts)
+    targets = tuple(expected_targets)
+    if not expected_names or len(set(expected_names)) != len(expected_names):
+        raise TargetBlindGridError("expected model names must be non-empty and unique")
+    if not prompts or len(set(prompts)) != len(prompts):
+        raise TargetBlindGridError("expected prompts must be non-empty and unique")
+    if not targets or len(set(targets)) != len(targets):
+        raise TargetBlindGridError("expected targets must be non-empty and unique")
+    entries = aggregate.get("receipts")
+    model_count = aggregate.get("modelCount")
+    if not isinstance(entries, list) or type(model_count) is not int:
+        raise TargetBlindGridError("grid aggregate receipts and modelCount are malformed")
+    if model_count != len(expected_names) or len(entries) != model_count:
+        raise TargetBlindGridError("grid aggregate does not contain the exact model set")
+
+    root = Path(repository_root).resolve(strict=True)
+    receipt_root = Path(receipts_dir).resolve(strict=True)
+    if not receipt_root.is_dir():
+        raise TargetBlindGridError("receipt directory is not a directory")
+    seen_names: set[str] = set()
+    seen_paths: set[Path] = set()
+    verified: list[dict[str, Any]] = []
+    for entry in entries:
+        if not isinstance(entry, Mapping):
+            raise TargetBlindGridError("each aggregate receipt entry must be an object")
+        model_name = entry.get("modelName")
+        output = entry.get("output")
+        if not isinstance(model_name, str) or model_name not in expected_names:
+            raise TargetBlindGridError("aggregate entry has an unexpected modelName")
+        if model_name in seen_names:
+            raise TargetBlindGridError(f"duplicate aggregate modelName: {model_name}")
+        if not isinstance(output, str) or not output:
+            raise TargetBlindGridError(f"aggregate receipt path missing for {model_name}")
+        path = Path(output)
+        if not path.is_absolute():
+            path = root / path
+        try:
+            resolved_path = path.resolve(strict=True)
+        except OSError as error:
+            raise TargetBlindGridError(f"receipt file is missing for {model_name}: {output}") from error
+        if not resolved_path.is_file() or not resolved_path.is_relative_to(receipt_root):
+            raise TargetBlindGridError(f"receipt path is outside the declared receipt directory for {model_name}")
+        if resolved_path in seen_paths:
+            raise TargetBlindGridError("aggregate entries point to the same receipt file")
+        try:
+            artifact = json.loads(resolved_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise TargetBlindGridError(f"receipt file cannot be read for {model_name}") from error
+        if not isinstance(artifact, Mapping):
+            raise TargetBlindGridError(f"receipt must be an object for {model_name}")
+        artifact_schema = artifact.get("schema")
+        expected_receipt_schema = (
+            "aleph-local-mlx-target-blind-control/0.1.0"
+            if grid_schema == LEGACY_GRID_SCHEMA
+            else "aleph-local-mlx-target-blind-control/0.2.0"
+        )
+        if artifact_schema != expected_receipt_schema:
+            raise TargetBlindGridError(f"receipt schema mismatch for {model_name}")
+        receipt_digest = artifact.get("receiptSha256")
+        if receipt_digest != digest(
+            {key: value for key, value in artifact.items() if key != "receiptSha256"}
+        ):
+            raise TargetBlindGridError(f"receipt self-digest mismatch for {model_name}")
+        if entry.get("receiptSha256") != receipt_digest:
+            raise TargetBlindGridError(f"aggregate receipt digest mismatch for {model_name}")
+        if artifact.get("modelName") != model_name:
+            raise TargetBlindGridError(f"receipt modelName mismatch for {model_name}")
+        if artifact.get("scientificUse") is not False or artifact.get("syntheticOnly") is not True:
+            raise TargetBlindGridError(f"receipt scientific-use boundary mismatch for {model_name}")
+        if artifact.get("countsTowardScientificDenominator") is not False:
+            raise TargetBlindGridError(f"receipt denominator boundary mismatch for {model_name}")
+
+        design = artifact.get("design")
+        rows = artifact.get("rows")
+        if not isinstance(design, Mapping) or not isinstance(rows, list):
+            raise TargetBlindGridError(f"receipt design or rows are malformed for {model_name}")
+        if design.get("candidatePrompts") != list(prompts):
+            raise TargetBlindGridError(f"receipt prompt set mismatch for {model_name}")
+        if (
+            design.get("candidatePromptCount") != len(prompts)
+            or design.get("targetCount") != len(targets)
+            or design.get("rowCount") != len(prompts) * len(targets)
+            or len(rows) != len(prompts) * len(targets)
+        ):
+            raise TargetBlindGridError(f"receipt row counts do not match the declared grid for {model_name}")
+        pairs: set[tuple[str, str]] = set()
+        generation_invocation_count = 0
+        for row in rows:
+            if not isinstance(row, Mapping):
+                raise TargetBlindGridError(f"receipt row is malformed for {model_name}")
+            target = row.get("target")
+            prompt = row.get("candidatePrompt")
+            if not isinstance(target, str) or not isinstance(prompt, str):
+                raise TargetBlindGridError(f"receipt row target/prompt is malformed for {model_name}")
+            pair = (target, prompt)
+            if pair in pairs:
+                raise TargetBlindGridError(f"duplicate target/prompt pair for {model_name}")
+            if target not in targets or prompt not in prompts:
+                raise TargetBlindGridError(f"unexpected target/prompt pair for {model_name}")
+            if row.get("promptTargetVisibility") != "target-blind":
+                raise TargetBlindGridError(f"receipt row is not declared target-blind for {model_name}")
+            if any(value.lower() in prompt.lower() for value in targets):
+                raise TargetBlindGridError(f"receipt prompt contains a declared target for {model_name}")
+            if row.get("status") not in {"completed", "failed"}:
+                raise TargetBlindGridError(f"receipt row has an unsupported status for {model_name}")
+            if grid_schema == GRID_SCHEMA:
+                attempted = row.get("generationAttempted")
+                if type(attempted) is not bool:
+                    raise TargetBlindGridError(f"receipt row generationAttempted is malformed for {model_name}")
+                generation_invocation_count += int(attempted)
+                if row["status"] == "completed" and (
+                    attempted is not True or not isinstance(row.get("generatedText"), str)
+                ):
+                    raise TargetBlindGridError(f"completed receipt row lacks generation output for {model_name}")
+                if row["status"] == "failed" and not isinstance(row.get("failure"), Mapping):
+                    raise TargetBlindGridError(f"failed receipt row lacks typed failure for {model_name}")
+            pairs.add(pair)
+        expected_pairs = {(target, prompt) for target in targets for prompt in prompts}
+        if pairs != expected_pairs:
+            raise TargetBlindGridError(f"receipt does not cover the exact target/prompt grid for {model_name}")
+
+        if grid_schema == GRID_SCHEMA:
+            if (
+                design.get("uniqueGenerationInputCount") != len(prompts)
+                or design.get("generationInvocationCount") != generation_invocation_count
+                or design.get("rowUnit") != "target-prompt scoring pair; generation is invoked once per row"
+            ):
+                raise TargetBlindGridError(f"receipt generation-unit metadata mismatch for {model_name}")
+            from search.pilot_a.local_mlx_target_blind_control import producer_source_identity
+
+            expected_source = producer_source_identity(GRID_PRODUCER_SOURCE_FILES)
+            if artifact.get("producerSource") != expected_source:
+                raise TargetBlindGridError(f"producer source identity mismatch for {model_name}")
+        seen_names.add(model_name)
+        seen_paths.add(resolved_path)
+        verified.append(dict(artifact))
+
+    if seen_names != set(expected_names):
+        raise TargetBlindGridError("grid aggregate is missing an expected model receipt")
+    return tuple(verified)
 
 
 def validate_model_manifest(manifest: Sequence[Mapping[str, Any]]) -> tuple[dict[str, str], ...]:
@@ -60,9 +241,14 @@ def run_grid(
     import mlx.core as mx
     import mlx.nn as nn
     import mlx_lm
-    from search.pilot_a.local_mlx_target_blind_control import run_control
+    from search.pilot_a.local_mlx_target_blind_control import (
+        GENERIC_CANDIDATE_PROMPTS,
+        producer_source_identity,
+        run_control,
+    )
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    source_identity = producer_source_identity(GRID_PRODUCER_SOURCE_FILES)
     receipts: list[dict[str, Any]] = []
     for spec in specs:
         model_path = Path(spec["modelPath"]).expanduser()
@@ -94,6 +280,7 @@ def run_grid(
             runtime=runtime,
             targets=targets,
             max_tokens=max_tokens,
+            producer_source=source_identity,
         )
         out = output_dir / (spec["modelName"].replace("/", "-").replace(" ", "-") + ".json")
         out.write_text(json.dumps(artifact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -108,6 +295,14 @@ def run_grid(
         "receipts": receipts,
     }
     aggregate["gridSha256"] = digest(aggregate)
+    verify_grid_receipts(
+        aggregate,
+        receipts_dir=output_dir,
+        repository_root=Path.cwd(),
+        expected_model_names=[spec["modelName"] for spec in specs],
+        expected_prompts=GENERIC_CANDIDATE_PROMPTS,
+        expected_targets=[target for _, target in targets],
+    )
     return aggregate
 
 

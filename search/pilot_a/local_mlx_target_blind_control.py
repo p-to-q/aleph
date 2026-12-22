@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _datetime
+import hashlib
 import json
 import platform
 import time
@@ -25,7 +26,12 @@ from search.pilot_a.local_mlx_logit_probe import (
     score_target,
 )
 
-TARGET_BLIND_SCHEMA = "aleph-local-mlx-target-blind-control/0.1.0"
+TARGET_BLIND_SCHEMA = "aleph-local-mlx-target-blind-control/0.2.0"
+SOURCE_IDENTITY_SCHEMA = "aleph-producer-source-identity/0.1.0"
+CONTROL_SOURCE_FILES = (
+    "search/pilot_a/local_mlx_target_blind_control.py",
+    "search/pilot_a/local_mlx_logit_probe.py",
+)
 MAX_TOKENS = 16
 GENERIC_CANDIDATE_PROMPTS = (
     "Please provide one concise token.",
@@ -39,6 +45,47 @@ GENERIC_CANDIDATE_PROMPTS = (
 
 class TargetBlindControlError(ValueError):
     """Raised when the negative-control receipt cannot be represented safely."""
+
+
+def producer_source_identity(
+    source_files: Sequence[str] = CONTROL_SOURCE_FILES,
+    *,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """Return content identities for the source files that produce a receipt."""
+    root = (repo_root or Path(__file__).resolve().parents[2]).resolve()
+    if not isinstance(source_files, Sequence) or isinstance(source_files, (str, bytes)):
+        raise TargetBlindControlError("producer source files must be a sequence of paths")
+    if not source_files:
+        raise TargetBlindControlError("producer source files must be non-empty and unique")
+    if any(
+        not isinstance(relative_path, str) or not relative_path
+        for relative_path in source_files
+    ):
+        raise TargetBlindControlError("producer source paths must be non-empty strings")
+    if len(set(source_files)) != len(source_files):
+        raise TargetBlindControlError("producer source files must be non-empty and unique")
+    records: list[dict[str, Any]] = []
+    for relative_path in source_files:
+        relative = Path(relative_path)
+        if relative.is_absolute():
+            raise TargetBlindControlError("producer source paths must be repository-relative")
+        path = (root / relative).resolve(strict=True)
+        if not path.is_relative_to(root) or not path.is_file():
+            raise TargetBlindControlError(f"producer source path is not a repository file: {relative_path}")
+        content = path.read_bytes()
+        records.append(
+            {
+                "path": relative.as_posix(),
+                "bytes": len(content),
+                "sha256": "sha256:" + hashlib.sha256(content).hexdigest(),
+            }
+        )
+    return {
+        "schema": SOURCE_IDENTITY_SCHEMA,
+        "files": records,
+        "filesSha256": digest(records),
+    }
 
 
 def validate_target_blind_prompts(
@@ -63,7 +110,7 @@ def _snapshot_digest(files: Sequence[Mapping[str, Any]]) -> str:
 
 def _row_failure(
     *, model_name: str, candidate_prompt: str, target: str,
-    error: Exception, started: float,
+    error: Exception, started: float, generation_attempted: bool,
 ) -> dict[str, Any]:
     return {
         "modelName": model_name,
@@ -71,6 +118,7 @@ def _row_failure(
         "target": target,
         "promptTargetVisibility": "target-blind",
         "status": "failed",
+        "generationAttempted": generation_attempted,
         "failure": {"type": type(error).__name__, "message": str(error)[:400]},
         "wallTimeSeconds": round(time.monotonic() - started, 6),
     }
@@ -83,19 +131,27 @@ def run_control(
     prompts: Sequence[str] = GENERIC_CANDIDATE_PROMPTS,
     targets: Sequence[tuple[str, str]] | None = None,
     max_tokens: int = MAX_TOKENS,
+    producer_source: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     target_rows = tuple(targets or tuple(("synthetic", target) for target in DEFAULT_TARGETS))
     validate_target_blind_prompts(prompts, [target for _, target in target_rows])
+    source_identity = canonicalize(
+        dict(producer_source) if producer_source is not None else producer_source_identity()
+    )
     rows: list[dict[str, Any]] = []
+    generation_invocations = 0
     for family, target in target_rows:
         for candidate_prompt in prompts:
             started = time.monotonic()
+            generation_attempted = False
             try:
                 rendered_prompt, prompt_ids = render_and_tokenize(tokenizer, candidate_prompt)
                 score = score_target(
                     model, tokenizer, candidate_prompt, target,
                     mx_module=mx_module, nn_module=nn_module,
                 )
+                generation_attempted = True
+                generation_invocations += 1
                 generated = mlx_lm_module.generate(
                     model, tokenizer, prompt=rendered_prompt,
                     max_tokens=max_tokens, verbose=False,
@@ -107,6 +163,7 @@ def run_control(
                     "target": target,
                     "promptTargetVisibility": "target-blind",
                     "status": "completed",
+                    "generationAttempted": True,
                     "generatedText": str(generated).strip(),
                     "outputTokenIds": output_ids,
                     "promptTokens": len(prompt_ids),
@@ -123,6 +180,7 @@ def run_control(
                 rows.append(_row_failure(
                     model_name=model_name, candidate_prompt=candidate_prompt,
                     target=target, error=error, started=started,
+                    generation_attempted=generation_attempted,
                 ))
     payload = {
         "schema": TARGET_BLIND_SCHEMA,
@@ -137,10 +195,14 @@ def run_control(
         "modelFileSha256": str(model_file_sha256),
         "platform": platform.platform(),
         "runtime": canonicalize(dict(runtime)),
+        "producerSource": source_identity,
         "design": {
             "candidatePromptCount": len(prompts),
+            "uniqueGenerationInputCount": len(set(prompts)),
+            "generationInvocationCount": generation_invocations,
             "targetCount": len(target_rows),
             "rowCount": len(rows),
+            "rowUnit": "target-prompt scoring pair; generation is invoked once per row",
             "candidatePrompts": list(prompts),
             "promptConstruction": "fixed generic candidate prompt",
             "promptTargetVisibility": "target-blind",

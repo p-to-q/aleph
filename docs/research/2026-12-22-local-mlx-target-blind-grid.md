@@ -13,15 +13,19 @@ result, a model ranking, or a scientific denominator. Every receipt declares
   `/Users/dujiayi/code/aleph/.venv/bin/python` (Python 3.13.2).
 - The runtime reported MLX 0.31.2 and mlx-lm 0.31.3.
 - Each model received the same six generic candidate prompts and the same
-  eight synthetic diagnostic targets, for 48 rows per model and 288 rows in
-  total.
+  eight synthetic diagnostic targets, for 48 target-prompt scoring pairs per
+  model and 288 pairs in total. The runner invokes generation once per pair,
+  so each model has 48 recorded generation calls but only six distinct
+  generation inputs, with each prompt reused across eight target-scoring rows.
+  These are not 48 independent prompt inputs.
 - Prompts were constructed before the target loop and were checked to contain
   none of the target strings. `temperature=0` and `maxTokens=16` were fixed
   across models.
 - Each row retained either a completed generation plus teacher-forced target
   likelihood diagnostics or a typed failure. No row was dropped.
-- The manifest and each receipt bind model path, weight size and SHA-256,
-  tokenizer/config digests, runtime versions, and the target-blind design.
+- The manifest records model paths plus weight, config, and tokenizer hashes.
+  Each receipt records its model path, weight size and SHA-256,
+  `snapshotFilesDigest`, runtime versions, and the target-blind design.
 
 ## Observed runtime outcome
 
@@ -62,3 +66,16 @@ target-blind, failure-inclusive grid and emit replayable receipts. It does not
 unlock the scientific experiment. A scientific Pilot-A run still requires the
 legally screened target payload, evaluator predicates, frozen split, and the
 separate confirmation and human-panel protocols.
+
+## Receipt and source-version boundary
+
+The checked-in aggregate and per-model receipts use schema `0.1.0`. They are
+preserved as historical artifacts and do not identify the exact producer source
+files that produced them. Newly generated grid receipts use schema `0.2.0` and
+include a digest over the grid runner, target-blind control, logit-probe helper,
+MLX adapter, and canonical digest implementation source files. The offline
+verifier accepts historical schema `0.1.0` without retroactively assigning
+source provenance, while requiring the current source-file identity for schema
+`0.2.0` receipts. For either schema, it resolves each aggregate path to a
+receipt file, checks its canonical digest, and requires exactly one row for
+every frozen target-prompt pair.
