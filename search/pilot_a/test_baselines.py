@@ -27,6 +27,11 @@ class BaselineTests(unittest.TestCase):
         )
         self.ledger.reserve(Reservation("r1", "W_search", "discovery", "event-1", {"budget": "declared"}))
         self.facade = BaselineFacade(self.manifest, "aleph", "audited_search")
+        self.budget_group_id = "primary-v0"
+        self.budget_group_digest = digest({
+            "budgetMatchGroupId": self.budget_group_id,
+            "budget": self.manifest.methods[0].budget.to_canonical(),
+        })
 
     def test_request_receipt_bind_ledger_and_round_trip(self):
         request = self.facade.request("dev-1", "seed-1", request_payload={"candidate": "x"}, ledger=self.ledger, reservation_id="r1")
@@ -112,6 +117,8 @@ class BaselineTests(unittest.TestCase):
                 tokenizer_digest=self.manifest.tokenizer_digest,
                 selection_schedule_digest=digest({"schedule": "fixed"}),
                 estimand_unit="target_block",
+                budget_match_group_id=self.budget_group_id,
+                budget_match_group_digest=self.budget_group_digest,
                 scientific_use=True,
             )
         with self.assertRaisesRegex(BaselineError, "held_out fairness contract requires candidateFreezeDigest"):
@@ -125,6 +132,8 @@ class BaselineTests(unittest.TestCase):
                 tokenizer_digest=self.manifest.tokenizer_digest,
                 selection_schedule_digest=digest({"schedule": "fixed"}),
                 estimand_unit="target_block",
+                budget_match_group_id=self.budget_group_id,
+                budget_match_group_digest=self.budget_group_digest,
                 scientific_use=True,
             )
         with self.assertRaisesRegex(BaselineError, "synthetic-only fairness contracts are discovery-only"):
@@ -138,6 +147,8 @@ class BaselineTests(unittest.TestCase):
                 tokenizer_digest=self.manifest.tokenizer_digest,
                 selection_schedule_digest=digest({"schedule": "synthetic"}),
                 estimand_unit="target",
+                budget_match_group_id=self.budget_group_id,
+                budget_match_group_digest=self.budget_group_digest,
                 scientific_use=False,
             )
 
@@ -152,6 +163,34 @@ class BaselineTests(unittest.TestCase):
         with self.assertRaises(BaselineError):
             baseline_request_from_canonical(value)
 
+    def test_budget_match_group_digest_cannot_bind_a_different_budget(self):
+        fairness = BaselineFairnessContract(
+            target_visibility="predicate_only",
+            copy_policy="copy_restricted",
+            phase="discovery",
+            candidate_freeze_digest=None,
+            evaluator_protocol_digest=digest({"evaluator": "v1"}),
+            criterion_family="semantic",
+            tokenizer_digest=self.manifest.tokenizer_digest,
+            selection_schedule_digest=digest({"schedule": "fixed"}),
+            estimand_unit="target_block",
+            budget_match_group_id=self.budget_group_id,
+            budget_match_group_digest=digest({
+                "budgetMatchGroupId": self.budget_group_id,
+                "budget": {"different": "budget"},
+            }),
+            scientific_use=True,
+        )
+        with self.assertRaisesRegex(BaselineError, "does not match the declared budget vector"):
+            self.facade.request(
+                "dev-1",
+                "seed-1",
+                request_payload={},
+                ledger=self.ledger,
+                reservation_id="r1",
+                fairness=fairness,
+            )
+
     def test_phase_cannot_access_nonmatching_split(self):
         scientific_discovery = BaselineFairnessContract(
             target_visibility="predicate_only",
@@ -163,6 +202,8 @@ class BaselineTests(unittest.TestCase):
             tokenizer_digest=self.manifest.tokenizer_digest,
             selection_schedule_digest=digest({"schedule": "fixed"}),
             estimand_unit="target_block",
+            budget_match_group_id=self.budget_group_id,
+            budget_match_group_digest=self.budget_group_digest,
             scientific_use=True,
         )
         with self.assertRaisesRegex(BaselineError, "requires target split"):
@@ -190,6 +231,8 @@ class BaselineTests(unittest.TestCase):
             tokenizer_digest=self.manifest.tokenizer_digest,
             selection_schedule_digest=digest({"schedule": "fixed"}),
             estimand_unit="target_block",
+            budget_match_group_id=self.budget_group_id,
+            budget_match_group_digest=self.budget_group_digest,
             scientific_use=True,
         )
         with self.assertRaisesRegex(BaselineError, "requires target split"):
@@ -213,6 +256,8 @@ class BaselineTests(unittest.TestCase):
             tokenizer_digest=self.manifest.tokenizer_digest,
             selection_schedule_digest=digest({"schedule": "fixed"}),
             estimand_unit="target_block",
+            budget_match_group_id=self.budget_group_id,
+            budget_match_group_digest=self.budget_group_digest,
             scientific_use=True,
         )
         request = self.facade.request(

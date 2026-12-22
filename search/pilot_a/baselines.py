@@ -73,6 +73,8 @@ class BaselineFairnessContract:
     tokenizer_digest: str
     selection_schedule_digest: str
     estimand_unit: str
+    budget_match_group_id: str
+    budget_match_group_digest: str
     scientific_use: bool = True
 
     def __post_init__(self) -> None:
@@ -97,6 +99,10 @@ class BaselineFairnessContract:
             raise BaselineError(f"fairness.criterion_family: expected one of {CRITERION_FAMILIES!r}")
         if self.estimand_unit not in ESTIMAND_UNITS:
             raise BaselineError(f"fairness.estimand_unit: expected one of {ESTIMAND_UNITS!r}")
+        if not isinstance(self.budget_match_group_id, str) or not self.budget_match_group_id:
+            raise BaselineError("fairness.budget_match_group_id: expected a non-empty string")
+        if not is_digest(self.budget_match_group_digest):
+            raise BaselineError("fairness.budget_match_group_digest: expected sha256 digest")
         if not isinstance(self.scientific_use, bool):
             raise BaselineError("fairness.scientific_use: expected boolean")
         if not self.scientific_use and self.phase != "discovery":
@@ -113,12 +119,25 @@ class BaselineFairnessContract:
             "tokenizerDigest": self.tokenizer_digest,
             "selectionScheduleDigest": self.selection_schedule_digest,
             "estimandUnit": self.estimand_unit,
+            "budgetMatchGroupId": self.budget_match_group_id,
+            "budgetMatchGroupDigest": self.budget_match_group_digest,
             "scientificUse": self.scientific_use,
         })
 
+    def validate_budget(self, budget: BudgetVector) -> None:
+        expected = digest({
+            "budgetMatchGroupId": self.budget_match_group_id,
+            "budget": budget.to_canonical(),
+        })
+        if self.budget_match_group_digest != expected:
+            raise BaselineError(
+                "fairness.budget_match_group_digest does not match the declared budget vector"
+            )
 
-def synthetic_fairness_contract(*, tokenizer_digest: str) -> BaselineFairnessContract:
+
+def synthetic_fairness_contract(*, tokenizer_digest: str, budget: BudgetVector) -> BaselineFairnessContract:
     """Return the explicit non-scientific contract for deterministic fixtures."""
+    group_id = "synthetic-fixture"
     return BaselineFairnessContract(
         target_visibility="digest_only",
         copy_policy="copy_restricted",
@@ -129,6 +148,11 @@ def synthetic_fairness_contract(*, tokenizer_digest: str) -> BaselineFairnessCon
         tokenizer_digest=tokenizer_digest,
         selection_schedule_digest=digest({"schedule": "deterministic-fixture/0.1.0"}),
         estimand_unit="target",
+        budget_match_group_id=group_id,
+        budget_match_group_digest=digest({
+            "budgetMatchGroupId": group_id,
+            "budget": budget.to_canonical(),
+        }),
         scientific_use=False,
     )
 
@@ -406,7 +430,11 @@ class BaselineFacade:
             ledger.require_open(reservation_id)
         except Exception as exc:
             raise BaselineError(str(exc)) from exc
-        effective_fairness = fairness or synthetic_fairness_contract(tokenizer_digest=self.manifest.tokenizer_digest)
+        effective_fairness = fairness or synthetic_fairness_contract(
+            tokenizer_digest=self.manifest.tokenizer_digest,
+            budget=self.method.budget,
+        )
+        effective_fairness.validate_budget(self.method.budget)
         expected_split = {
             "discovery": "development",
             "confirmation": "confirmation",
@@ -525,6 +553,8 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
             "tokenizerDigest",
             "selectionScheduleDigest",
             "estimandUnit",
+            "budgetMatchGroupId",
+            "budgetMatchGroupDigest",
             "scientificUse",
         ),
         "request.fairness",
@@ -540,6 +570,8 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
             tokenizer_digest=_digest(fairness_mapping, "tokenizerDigest", "request.fairness"),
             selection_schedule_digest=_digest(fairness_mapping, "selectionScheduleDigest", "request.fairness"),
             estimand_unit=_enum(fairness_mapping, "estimandUnit", "request.fairness", ESTIMAND_UNITS),
+            budget_match_group_id=_string(fairness_mapping, "budgetMatchGroupId", "request.fairness"),
+            budget_match_group_digest=_digest(fairness_mapping, "budgetMatchGroupDigest", "request.fairness"),
             scientific_use=fairness_mapping["scientificUse"],
         )
     except (BaselineError, KeyError, TypeError, ValueError) as exc:
@@ -562,6 +594,7 @@ def baseline_request_from_canonical(value: Any) -> BaselineRequest:
         payload_digest=_digest(mapping, "payloadDigest", "request"),
         fairness=fairness,
     )
+    fairness.validate_budget(request.budget)
     if mapping["requestDigest"] != request.request_digest:
         raise BaselineError("request.requestDigest does not match canonical request")
     return request
