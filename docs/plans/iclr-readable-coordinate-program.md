@@ -139,9 +139,9 @@ arms. All 144 rows completed. Association cues produced five normalized exact ma
 association-cue rows, literal-copy controls produced 32/48, and neutral prompts produced 0/48.
 Teacher-forced target NLL was lower under the association cue than under the neutral prompt on 35 of 48
 checkpoint-by-target comparisons. These are finite descriptive tallies over hand-authored cases,
-not independent-family estimates or model rankings. The frequent likelihood shift alongside failed
-exact generation motivates keeping likelihood and behavior separate in future designs. Nonmatching
-output text is redacted in the archived receipts. The full design, identities, results, and
+not independent-family estimates, model rankings, or a causal semantic-cue estimate. The frequent
+likelihood shift alongside failed exact generation motivates keeping likelihood and behavior
+separate in future designs. Nonmatching output text is redacted in the archived receipts. The full design, identities, results, and
 limitations are in [`2026-12-23-local-mlx-association-probe.md`](../research/2026-12-23-local-mlx-association-probe.md).
 
 These local model experiments do not alter the primary accessibility estimand or the protected

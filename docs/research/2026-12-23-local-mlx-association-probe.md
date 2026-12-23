@@ -106,7 +106,9 @@ copy matches among 48, and no neutral matches among 48. The association cue prod
 per-target mean NLL than the neutral prompt on the listed number of eight-item comparisons for each
 checkpoint. These are ledger counts over hand-authored prompts, not estimated success rates. The
 likelihood shifts often co-occurred with failed exact generation, so teacher-forced target NLL and
-greedy exact behavior remain separate outcomes. The two DeepSeek checkpoints had no exact outputs
+greedy exact behavior remain separate outcomes. The association-to-neutral contrast changes prompt
+content and length and uses one hand-authored wording per target, so it does not isolate a causal
+effect of semantic information. The two DeepSeek checkpoints had no exact outputs
 even in their literal-copy arm. Since nonmatching text was deliberately not retained, this receipt
 does not diagnose their failure format. Four checkpoints produced the association target `42`, and
 the Llama 3.2 1B checkpoint also produced `blue`. The other six fixed association items had no
