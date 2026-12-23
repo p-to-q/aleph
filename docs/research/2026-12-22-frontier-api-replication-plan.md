@@ -29,6 +29,11 @@ top-five next-token log-probabilities. The target ranked first in one row. It ex
 activations and chain-of-thought and remains discovery-only diagnostic evidence. Exact identities
 and limitations are in
 [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
+The post hoc first-token-down/second-token-up pattern appears in all ten two-target-by-prefix cells
+for Qwen3-1.7B, but only one of ten for DeepSeek 1.5B 8-bit and none for Qwen3-4B or DeepSeek 1.5B
+4-bit. The two Llama tokenizers represent every target in this grid as one token, so those rows
+cannot test a second-position contrast. The observed pattern is checkpoint- and tokenizer-conditional
+and should not be presented as a local-model-wide mechanism.
 
 A separate six-checkpoint semantic-cue grid completed 144 synthetic rows. It produced five exact
 association matches among 48, 32/48 literal-copy matches, and 0/48 neutral matches. A Qwen-only

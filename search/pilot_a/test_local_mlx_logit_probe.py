@@ -74,6 +74,30 @@ class _FakeModel:
         return _FakeArray([rows])
 
 
+class _BoundaryTieTokenizer:
+    def apply_chat_template(self, messages, *, add_generation_prompt, tokenize, enable_thinking=False):
+        del messages, add_generation_prompt, enable_thinking
+        return [0] if tokenize else "<prompt>"
+
+    def encode(self, text, *, add_special_tokens=True):
+        del add_special_tokens
+        encoded = {"<prompt>": [0], "target": [6], "<prompt>target": [0, 6]}
+        return encoded[text]
+
+    def decode(self, ids):
+        return "".join(f"<{int(token_id)}>" for token_id in ids)
+
+
+class _BoundaryTieModel:
+    def __call__(self, values):
+        ids = values.tolist()[0]
+        # Four tokens strictly outrank target ID 6. IDs 5 and 6 tie at the
+        # top-five boundary, so competition rank is 5 while ID 5 wins the
+        # deterministic token-ID tie-break in the fixed-size top-five list.
+        distribution = [0.0, -1.0, -2.0, -3.0, -5.0, -4.0, -4.0]
+        return _FakeArray([[distribution for _ in ids]])
+
+
 class LocalMlxLogitProbeTests(unittest.TestCase):
     def test_teacher_forced_score_keeps_token_level_evidence(self):
         tokenizer = _FakeTokenizer()
@@ -93,6 +117,20 @@ class LocalMlxLogitProbeTests(unittest.TestCase):
         self.assertEqual(len(result["firstTokenTop5"]), 5)
         self.assertIn(("42", False), tokenizer.encode_calls)
         self.assertNotIn("_renderedPrompt", {key for key in result if not key.startswith("_")})
+
+    def test_competition_rank_and_top_five_use_distinct_tie_conventions(self):
+        result = score_target(
+            _BoundaryTieModel(),
+            _BoundaryTieTokenizer(),
+            "ignored",
+            "target",
+            mx_module=_FakeMX,
+            nn_module=_FakeNN,
+        )
+        self.assertEqual(result["firstTokenRank"], 5)
+        self.assertEqual(result["firstTokenTop5"][-1]["tokenId"], 5)
+        self.assertNotIn(6, [item["tokenId"] for item in result["firstTokenTop5"]])
+        self.assertEqual(result["firstTokenTop5"][-1]["logProb"], result["targetNll"][0] * -1)
 
     def test_run_probe_retains_complete_grid_and_marks_design(self):
         artifact = run_probe(

@@ -20,6 +20,14 @@ mean target NLL, first-target-token rank, and the top five next-token candidates
 IDs, decoded text, and log-probabilities. Every row is retained. A scoring or
 serialization failure would remain as a typed failure row.
 
+First-token rank is competition rank, computed as one plus the number of tokens with
+strictly greater log-probability. The fixed-size top-five list sorts by raw
+log-probability and breaks exact ties by ascending token ID. A tied token can have
+competition rank 5 while being omitted from that five-entry list because another
+same-score token wins the deterministic tie-break. Stored log-probabilities are
+rounded to six decimals, so displayed equality alone does not establish a raw-score
+tie.
+
 The receipt deliberately does not retain hidden activations, attention maps, chain
 of thought, or arbitrary model dumps. The portable artifact keeps the fields needed
 to replay the query-level diagnostic and to audit its tokenization and digest. Raw

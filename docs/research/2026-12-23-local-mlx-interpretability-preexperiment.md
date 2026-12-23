@@ -115,11 +115,53 @@ sensitivity, not evidence of a circuit, a general mechanism, or population behav
 would need tokenizer-aware multi-token targets sampled across independent task/template families,
 predeclared position-level metrics and output rules, and untouched confirmation families.
 
+A post hoc cross-receipt check limits this pattern further. It counts a contrast when first-token
+NLL falls and second-token NLL rises relative to the suffix-only reference. Only `17` and `42` have
+two continuation tokens in the Qwen and DeepSeek receipts. All eight fixed targets are single-token
+under the two Llama tokenizers, so those checkpoints have no second position in this grid.
+
+| Checkpoint | Two-token targets | First-down / second-up contrasts |
+| --- | --- | ---: |
+| Qwen3-1.7B-4bit | `17`, `42` | 10/10 |
+| Qwen3-4B-4bit | `17`, `42` | 0/10 |
+| DeepSeek-R1-Distill-Qwen-1.5B-4bit | `17`, `42` | 0/10 |
+| DeepSeek-R1-Distill-Qwen-1.5B-8bit | `17`, `42` | 1/10 |
+| Llama-3.2-1B-Instruct-4bit | none | not applicable |
+| Llama-3.2-3B-Instruct-4bit | none | not applicable |
+
+The ten contrasts per eligible checkpoint are two repeated targets crossed with five fixed
+prefixes. They are neither independent observations nor a sample from a target population. This is
+a finite tokenizer- and checkpoint-conditional description, and it shows that the Qwen3-1.7B
+pattern does not transfer uniformly to the other inspected checkpoints.
+
+The model-free recomputation verifies every paired receipt and its producer-source identity before
+forming this table. Run it from the repository root with
+
+```sh
+python3 -m search.pilot_a.local_mlx_token_position_audit \
+  search/pilot_a/calibration/local-mlx-paired-mechanism-20261223-v040/grid.json \
+  --raw-sha256 sha256:9d2d956bf2a81cd207b872ae2c6a483a5f648ac1972673425580db2cdcc47f55
+```
+
+The self-excluding derived-analysis digest is
+`sha256:199a4926541f22a69dd071b07b9797691eb79308851da4568faf168bf450b50c`. It binds the paired
+grid digest `sha256:99e48891d68aa030c0c19c8ef0cba0b310d44b2ffffa1a01367eb5467555da61`. The command
+replays receipts without loading MLX or model weights.
+
 NLL and token ranks are interpreted only within the same model, tokenizer, chat template, prompt
 serialization, and finite target set. The table reports the count of lower values rather than raw
 cross-model likelihoods. There is no model ranking, confidence interval, p-value, or population
 generalization claim. Each model uses one local checkpoint and one quantization. The same eight
 strings recur across all arms and models and do not become independent units through repetition.
+
+The stored first-token rank uses competition ranking, `1 + the number of vocabulary tokens with a
+strictly greater log-probability`. The fixed-size top-five list orders raw log-probabilities and
+breaks exact ties by ascending token ID. A target can therefore have competition rank 5 while a
+same-score token with a lower ID takes the fifth list position. This occurs in the Qwen3-1.7B v0.4
+row for target `42` under `output a single token`: target token ID 19 has rank 5, while token ID 17
+appears at the cutoff with the same displayed six-decimal log-probability. The top-five list is a
+deterministic truncation, not a complete tie set. This is a tie convention, not a target-rank
+recalculation or likelihood mismatch.
 
 ### Associative-cue and output-format audit
 
