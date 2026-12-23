@@ -10,6 +10,22 @@ The Stage-A Qwen3 run in [`2026-12-23-local-mlx-causal-intervention-design.md`](
 
 The first Stage-B execution should use the pinned local Qwen3-1.7B-4bit snapshot and the existing pinned MLX runtime. Other local MLX checkpoints may later receive the frozen protocol as separate model-conditional replications. Scores and raw logits must not be pooled across different tokenizers or checkpoints. This protocol uses synthetic, exact-evaluator tasks only. It does not open the protected Pilot-A scientific cohort or its denominator.
 
+## Relationship to Aleph's fixed-target construct
+
+This task-level study is a **secondary method probe**. It asks whether a short instruction can
+preserve a rule's behavior over multiple queries. Aleph's primary construct instead fixes one target
+output and searches for prompt coordinates that reproduce that output under a declared interface.
+The two objects are related, but they are not interchangeable. Even a positive Stage-B result would
+not estimate a fixed-target shortest-coordinate frontier, validate target-conditioned search, or
+count toward the main Aleph denominator. It would support only the feasibility of a local
+white-box method for comparing behaviorally equivalent instructions.
+
+Keep the main paper's working title and target-first framing. A later local mechanism study that is
+intended to inform the primary construct must pair coordinates for the same fixed target output,
+include explicit reconstruction and target-blind controls, bind candidate-search and evaluator
+budgets, and separate discovery from fresh confirmation. The current Stage-B protocol does not
+satisfy those conditions and must be reported as a distinct secondary study.
+
 ## Prior art and contribution boundary
 
 Activation-space prompt compression is already direct prior art. Ardoin et al.'s 2026 preprint, “Prompt Compression via Activation Aggregation” ([arXiv:2607.08399](https://arxiv.org/abs/2607.08399)), proposes compressing a fixed instruction prompt into a learned weighted sum of intermediate-layer activations and injecting the vector into an early layer. Its abstract reports under a two-percent accuracy drop relative to full-prompt processing. Aleph must not claim the first prompt-compression, semantic-preservation, or activation-compression method. The different candidate contribution, if independently confirmed, is narrower. It would measure whether a **searched discrete text coordinate** can be shorter than an explicit text prompt while preserving an exact-evaluator-defined task across unseen queries and templates, then test task-specific internal interchange as supporting evidence. This design does not learn or deploy a continuous activation compressor.

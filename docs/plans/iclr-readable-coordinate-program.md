@@ -143,6 +143,15 @@ before any confirmation run. Broader open-model comparisons follow only after th
 stable. Frontier API models remain a separate black-box tier and require a separate synthetic
 calibration and explicit call-cost authorization.
 
+The proposed compressed-coordinate Stage-B probe is secondary because it studies instructions for
+functions over queries rather than a fixed target output. It must not be presented as a result about
+Aleph's target-first frontier or included in its scientific denominator. A local white-box experiment
+intended to inform the primary construct must instead pair candidate prompts for the same fixed
+target output, include explicit-reconstruction and target-blind controls, bind proposer and
+evaluator budgets, and use fresh confirmation. See
+[`2026-12-23-local-mlx-compressed-coordinate-protocol.md`](../research/2026-12-23-local-mlx-compressed-coordinate-protocol.md)
+for the narrower Stage-B scope.
+
 ## Research role, north star, and operating principles
 
 The owner role is not “paper writer” or “demo maintainer.” It is a combined research and engineering
