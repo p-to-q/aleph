@@ -89,6 +89,32 @@ successful extraction or compression result in this grid. It does not establish 
 likelihood-success relationship. Target-visible prompts disclose the target by design and serve
 only as a copy-control arm.
 
+### Post hoc token-position readout
+
+The retained token-level NLL values show that a whole-string mean can hide opposite changes across
+continuation positions. In the Qwen3-1.7B-4bit receipt, the numeral targets `42` and `17` each have
+two continuation tokens. For each fixed prefix, the table gives the per-position change from the
+same target under the suffix-only reference `a single token`, computed as
+`targetNll[prefix][position] - targetNll[reference][position]`. Negative values mean lower NLL.
+Values are in nats and remain finite-grid diagnostics.
+
+| Prefix | `42`, first token | `42`, second token | `17`, first token | `17`, second token |
+| --- | ---: | ---: | ---: | ---: |
+| `reply` | -8.7037 | +6.1463 | -7.3131 | +13.2665 |
+| `answer` | -11.3194 | +7.1606 | -9.8663 | +14.7638 |
+| `output` | -18.5613 | +2.5604 | -14.8582 | +3.6468 |
+| `respond with` | -11.5230 | +8.1690 | -12.1948 | +14.8885 |
+| `emit the token` | -6.7066 | +10.5941 | -5.8785 | +13.5757 |
+
+For both two-token strings, every prefix lowered the first-token NLL and raised the second-token
+NLL. Under `output a single token`, the target-blind generation was `3.` and matched none of the
+eight declared strings. The teacher-forced score therefore describes selected continuation tokens
+at their aligned positions, while free generation follows its own next-token choices and can fail
+the complete-string predicate. This two-string pattern is a post hoc hypothesis about continuation
+sensitivity, not evidence of a circuit, a general mechanism, or population behavior. A follow-up
+would need tokenizer-aware multi-token targets sampled across independent task/template families,
+predeclared position-level metrics and output rules, and untouched confirmation families.
+
 NLL and token ranks are interpreted only within the same model, tokenizer, chat template, prompt
 serialization, and finite target set. The table reports the count of lower values rather than raw
 cross-model likelihoods. There is no model ranking, confidence interval, p-value, or population
