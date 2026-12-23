@@ -30,6 +30,15 @@ activations and chain-of-thought and remains discovery-only diagnostic evidence.
 and limitations are in
 [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md).
 
+A separate six-checkpoint semantic-cue grid completed 144 synthetic rows. It produced five exact
+association matches among 48, 32/48 literal-copy matches, and 0/48 neutral matches. A Qwen-only
+visible-output replay reproduced the earlier raw-output digests for all 24 rows and showed why
+exact and semantic endpoints must remain separately specified: five nonmatching association
+outputs contain the target with additional formatting or explanation, while two stop before the
+target at the 16-token cap. This is post hoc diagnostic evidence, not a semantic score or
+independent replication. The local stage therefore has useful output- and logit-level hypotheses,
+but no supported mechanism, benchmark, or frontier-model comparison result.
+
 This local stage is a completed plumbing and descriptive pre-experiment. It does not satisfy the
 protected-cohort scientific gates and does not need to be enlarged by adding models to the current
 denominator. Any later open-model comparison should use frozen natural or legally cleared targets,

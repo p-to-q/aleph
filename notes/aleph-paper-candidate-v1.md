@@ -53,6 +53,15 @@ with first-token target rank 1 in one row. It retains target token IDs and token
 omitting hidden activations and chain-of-thought. These fixed-grid observations remain exploratory
 and outside the protected scientific denominator.
 
+A Qwen3-1.7B visible-output audit replayed the 24 associative-cue, literal-copy, and neutral rows.
+It reproduced all 24 earlier raw-output digests. Under the frozen exact evaluator, the association
+arm still has 1/8 matches. Five of the seven nonmatching outputs visibly contain the expected target
+with additional formatting or explanation, while two stop at the 16-token cap. This is a narrow
+output-format audit, not an independent replication or semantic score. It reinforces that any later
+benchmark must freeze exact and semantic-validity endpoints separately before model calls. The
+receipt and output-level limits are documented in
+[`2026-12-23-local-qwen-visible-output-audit.md`](../docs/research/2026-12-23-local-qwen-visible-output-audit.md).
+
 **Hypotheses** are that criterion changes may alter the observed target-first frontier and that
 frozen candidates may differ between discovery eligibility and independent fresh confirmation.
 These remain untested claims.

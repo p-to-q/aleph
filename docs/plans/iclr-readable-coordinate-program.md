@@ -141,8 +141,14 @@ Teacher-forced target NLL was lower under the association cue than under the neu
 checkpoint-by-target comparisons. These are finite descriptive tallies over hand-authored cases,
 not independent-family estimates, model rankings, or a causal semantic-cue estimate. The frequent
 likelihood shift alongside failed exact generation motivates keeping likelihood and behavior
-separate in future designs. Nonmatching output text is redacted in the archived receipts. The full design, identities, results, and
-limitations are in [`2026-12-23-local-mlx-association-probe.md`](../research/2026-12-23-local-mlx-association-probe.md).
+separate in future designs. The original six-model receipts redact nonmatching output text. A
+separate Qwen-only replay of its same 24 rows matches all 24 original raw-output digests and
+retains visible completions. Five of seven association nonmatches contain the target string with
+additional text or punctuation, while two reach the output cap before the target. This is an
+evaluator-format audit, not a semantic endpoint, independent replication, or change to the
+historical counts. See the full
+[`association probe`](../research/2026-12-23-local-mlx-association-probe.md) and
+[`Qwen visible-output audit`](../research/2026-12-23-local-qwen-visible-output-audit.md).
 
 These local model experiments do not alter the primary accessibility estimand or the protected
 scientific denominator. The next mechanism step is a separately frozen, family-blocked Qwen design

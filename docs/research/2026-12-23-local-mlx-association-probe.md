@@ -114,6 +114,16 @@ does not diagnose their failure format. Four checkpoints produced the associatio
 the Llama 3.2 1B checkpoint also produced `blue`. The other six fixed association items had no
 exact-output success.
 
+A Qwen3-1.7B-only visible-output audit later replayed the same 24 prompts and
+matched all 24 prior raw-output digests. It preserves the former exact-match
+counts but shows that five of the seven nonmatching association completions
+contain the expected text with extra formatting or explanation, while two stop
+at the token cap before the target appears. This is a post hoc format audit,
+not a new semantic score or independent replicate. Other models' nonmatching
+outputs remain digest-only. See
+[`2026-12-23-local-qwen-visible-output-audit.md`](2026-12-23-local-qwen-visible-output-audit.md)
+for the visible rows and exact-evaluator boundary.
+
 ## Receipt identity and replay
 
 The receipt bundle is in

@@ -95,6 +95,24 @@ cross-model likelihoods. There is no model ranking, confidence interval, p-value
 generalization claim. Each model uses one local checkpoint and one quantization. The same eight
 strings recur across all arms and models and do not become independent units through repetition.
 
+### Associative-cue and output-format audit
+
+A separate fixed-grid probe supplied a semantic question or relation for each of the same eight
+targets, alongside literal-copy and neutral controls. Across six checkpoints, all 144 planned rows
+completed. Association prompts produced 5/48 exact matches, copy prompts produced 32/48, and the
+neutral arm produced 0/48. Teacher-forced target NLL was lower for the association prompt than for
+the generic neutral prompt on 35/48 model-by-target rows. This arm differs from the target-blind
+prefix test because each association prompt directly asks the question whose answer is the target.
+It is hand-authored, has one wording per case, and is not a candidate discovered by Aleph.
+
+A Qwen-only replay retained visible completions for the original 24 rows and reproduced all 24
+stored raw-output digests. It confirms 1/8 association exact matches for Qwen. Five of the seven
+failed association completions contain the target string with extra punctuation or explanation;
+two stop at the 16-token cap before the target appears. The fixed exact evaluator therefore mixes
+answer content with output format by design. The substring observation is not a semantic-validity
+score. The replay, full outputs, and evaluator boundary are in
+[`2026-12-23-local-qwen-visible-output-audit.md`](2026-12-23-local-qwen-visible-output-audit.md).
+
 ## Activation-interchange feasibility readout
 
 A separate Qwen3-1.7B-4bit engineering receipt captures one activation pair at block 3 for two
