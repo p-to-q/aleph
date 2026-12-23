@@ -24,6 +24,7 @@ from search.pilot_a.calibration_observations import (
     CalibrationEvaluatorReceipt,
     CalibrationObservationError,
     CalibrationObservationArtifact,
+    SYNTHETIC_RELIABILITY_METRIC_ID,
     SYNTHETIC_EVALUATOR_PROTOCOL_DIGEST,
     calibration_observations_from_canonical,
 )
@@ -247,7 +248,7 @@ class CrossModuleRehearsalTests(unittest.TestCase):
         return BlockAnalysisArtifact(
             analysis_id="synthetic-cross-module-rehearsal-v1",
             independent_unit="target_block",
-            metric_id="fixture-reliability",
+            metric_id=SYNTHETIC_RELIABILITY_METRIC_ID,
             method_a="raw-coordinate",
             method_b="readable-search",
             effect_sign="a_minus_b",

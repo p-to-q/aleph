@@ -230,6 +230,29 @@ class PairedEstimatorTests(unittest.TestCase):
                 independent_units_attested=True,
             )
 
+    def test_public_entry_point_rejects_recomputed_outcome_tamper(self):
+        from search.pilot_a import test_cross_module_rehearsal as rehearsal
+
+        rehearsal.CrossModuleRehearsalTests.setUpClass()
+        helper = rehearsal.CrossModuleRehearsalTests(
+            "test_block_analysis_replays_included_and_excluded_pairs_and_rejects_tamper"
+        )
+        archive, _, parsed = helper._build_archive_and_observations()
+        artifact = helper._block_artifact(archive, parsed).to_canonical()
+        artifact["pairs"][0]["outcomeA"] = 0.0
+        from search.engine.canonical import digest
+        artifact["analysisDigest"] = digest({key: value for key, value in artifact.items() if key != "analysisDigest"})
+
+        with self.assertRaisesRegex(PairedEstimatorError, "outcomeA disagrees with evaluator receipt metric"):
+            estimate_paired_blocks(
+                artifact,
+                archive,
+                helper.manifest,
+                parsed,
+                helper.coverage,
+                independent_units_attested=True,
+            )
+
     def test_extra_methods_are_allowed_only_with_pair_specific_scope_evidence(self):
         artifact = self._six_blocks((0.0,) * 6)
         result = self._estimate(artifact, method_ids=("method-a", "method-b", "method-extra"))

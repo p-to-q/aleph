@@ -73,3 +73,16 @@ completed, failed, indeterminate, or blocked status. Usage is checked against
 the declared `BudgetVector` without collapsing access tiers into one scalar.
 Unsupported, blocked, and indeterminate failure codes remain in the archive,
 and request/receipt binding is validated by digest and reservation identity.
+
+## Archive-aware paired analysis
+
+`search.pilot_a.paired_estimator` checks the block grid, archive records,
+observation sidecars, Stage-2 split, and family map before reporting a paired
+estimate. Its input metric ID must also be registered to a value carried by the
+bound evaluator receipt. The current synthetic calibration sidecar supports
+`synthetic-calibration/reliability-v1` and
+`synthetic-calibration/prompt-length-tokens-v1`. An arbitrary caller-supplied
+metric or an outcome that disagrees with its evaluator receipt is rejected,
+even when the caller recomputes the block-analysis digest. New scientific
+metrics need a versioned evaluator-receipt field and binding before entering
+the public estimator.

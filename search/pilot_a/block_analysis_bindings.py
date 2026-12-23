@@ -3,9 +3,12 @@
 ``block_analysis`` intentionally validates only the self-contained analysis
 schema.  This module adds the cross-artifact checks needed before an analysis
 is allowed to consume an archive-bound calibration sidecar.  It performs no
-scoring and never changes denominator policy.  A mismatch anywhere in the
-manifest, archive, source record, source receipt, evaluator receipt, or target
-block fails closed.
+new scoring and never changes denominator policy.  For the two registered
+synthetic metrics, it also checks each completed numeric outcome against the
+value in its bound evaluator receipt.  A mismatch anywhere in the manifest,
+archive, source record, source receipt, evaluator receipt, metric value, or
+target block fails closed.  New metrics require a receipt schema and binding
+before they can be passed to the public estimator.
 """
 
 from __future__ import annotations
@@ -22,6 +25,8 @@ from .block_analysis import (
 from .calibration_observations import (
     CalibrationObservationError,
     ParsedCalibrationObservations,
+    SYNTHETIC_PROMPT_LENGTH_METRIC_ID,
+    SYNTHETIC_RELIABILITY_METRIC_ID,
     calibration_observations_from_canonical,
 )
 from .paired import PairedArchive
@@ -64,6 +69,7 @@ def _observations(
 def _check_pair(
     pair: PairedOutcome,
     *,
+    metric_id: str,
     archive_by_id: dict[str, Any],
     observation_by_id: dict[str, Any],
     used_record_ids: set[str],
@@ -118,6 +124,29 @@ def _check_pair(
                 f"pair {pair.block_id!r} blockId disagrees with observation targetBlock"
             )
 
+        if record.status == "completed":
+            if metric_id == SYNTHETIC_RELIABILITY_METRIC_ID:
+                if row.reliable is None:
+                    raise BlockAnalysisBindingError(
+                        f"pair {pair.block_id!r} completed reliability receipt has no value"
+                    )
+                expected_outcome = float(row.reliable)
+            elif metric_id == SYNTHETIC_PROMPT_LENGTH_METRIC_ID:
+                if row.length_tokens is None:
+                    raise BlockAnalysisBindingError(
+                        f"pair {pair.block_id!r} completed prompt-length receipt has no value"
+                    )
+                expected_outcome = float(row.length_tokens)
+            else:
+                raise BlockAnalysisBindingError(
+                    f"metricId {metric_id!r} has no registered evaluator-receipt binding"
+                )
+            observed_outcome = getattr(pair, f"outcome_{suffix}")
+            if observed_outcome != expected_outcome:
+                raise BlockAnalysisBindingError(
+                    f"pair {pair.block_id!r} outcome{suffix.upper()} disagrees with evaluator receipt metric"
+                )
+
         if getattr(pair, f"source_receipt_digest_{suffix}") != observation.source_receipt_digest:
             raise BlockAnalysisBindingError(
                 f"pair {pair.block_id!r} sourceReceiptDigest{suffix.upper()} disagrees with observation"
@@ -162,6 +191,13 @@ def validate_archive_aware_block_analysis(
     if not isinstance(archive, PairedArchive):
         raise BlockAnalysisBindingError("archive must be a PairedArchive")
     artifact = _analysis(analysis)
+    if artifact.metric_id not in {
+        SYNTHETIC_RELIABILITY_METRIC_ID,
+        SYNTHETIC_PROMPT_LENGTH_METRIC_ID,
+    }:
+        raise BlockAnalysisBindingError(
+            f"metricId {artifact.metric_id!r} has no registered evaluator-receipt binding"
+        )
     if artifact.manifest_digest != archive.manifest_digest:
         raise BlockAnalysisBindingError("analysis.manifestDigest disagrees with paired archive")
     if artifact.archive_digest != archive.digest:
@@ -188,6 +224,7 @@ def validate_archive_aware_block_analysis(
         before_records = set(used_record_ids)
         _check_pair(
             pair,
+            metric_id=artifact.metric_id,
             archive_by_id=archive_by_id,
             observation_by_id=observation_by_id,
             used_record_ids=used_record_ids,

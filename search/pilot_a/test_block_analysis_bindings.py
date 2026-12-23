@@ -6,6 +6,9 @@ from search.pilot_a.block_analysis_bindings import (
     BlockAnalysisBindingError,
     validate_archive_aware_block_analysis,
 )
+from search.pilot_a.calibration_observations import (
+    SYNTHETIC_PROMPT_LENGTH_METRIC_ID,
+)
 from search.pilot_a import test_cross_module_rehearsal as rehearsal
 
 
@@ -111,6 +114,35 @@ class BlockAnalysisBindingTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 with self.assertRaisesRegex(BlockAnalysisBindingError, expected):
                     validate_archive_aware_block_analysis(value, self.archive, self.parsed)
+
+    def test_rejects_recomputed_outcome_tamper_against_evaluator_metric(self):
+        value = self.analysis.to_canonical()
+        value["pairs"][0]["outcomeA"] = 0.0
+        value["analysisDigest"] = self._analysis_digest(value)
+        with self.assertRaisesRegex(BlockAnalysisBindingError, "outcomeA disagrees with evaluator receipt metric"):
+            validate_archive_aware_block_analysis(value, self.archive, self.parsed)
+
+    def test_prompt_length_metric_is_bound_to_receipt_value(self):
+        value = self.analysis.to_canonical()
+        value["metricId"] = SYNTHETIC_PROMPT_LENGTH_METRIC_ID
+        value["pairs"][0]["outcomeA"] = 7.0
+        value["pairs"][0]["outcomeB"] = 5.0
+        value["pairs"][1]["outcomeA"] = 7.0
+        value["analysisDigest"] = self._analysis_digest(value)
+        bound = validate_archive_aware_block_analysis(value, self.archive, self.parsed)
+        self.assertEqual(bound.metric_id, SYNTHETIC_PROMPT_LENGTH_METRIC_ID)
+
+        value["pairs"][0]["outcomeB"] = 6.0
+        value["analysisDigest"] = self._analysis_digest(value)
+        with self.assertRaisesRegex(BlockAnalysisBindingError, "outcomeB disagrees with evaluator receipt metric"):
+            validate_archive_aware_block_analysis(value, self.archive, self.parsed)
+
+    def test_rejects_unregistered_metric_id(self):
+        value = self.analysis.to_canonical()
+        value["metricId"] = "caller-defined-unbound-metric"
+        value["analysisDigest"] = self._analysis_digest(value)
+        with self.assertRaisesRegex(BlockAnalysisBindingError, "no registered evaluator-receipt binding"):
+            validate_archive_aware_block_analysis(value, self.archive, self.parsed)
 
     def test_rejects_reusing_one_archive_record_in_two_pairs(self):
         value = self.analysis.to_canonical()
