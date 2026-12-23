@@ -134,6 +134,16 @@ first-token rank 1 in one of the 48 rows. The source-bound receipt excludes hidd
 chain-of-thought. This is a finite query diagnostic for discovery; it does not provide an
 intervention-based mechanism result.
 
+A later six-checkpoint follow-up froze a separate 64-string tokenizer-conditioned construction grid
+and one shared set of six prompts. It completed 2,304 target-prompt rows and 4,608 model calls
+across generation and teacher-forced diagnostics, with no execution failures and zero exact matches.
+It retains NLL and top-five token alternatives at both continuation positions. The first-down,
+second-up pattern varies by checkpoint, from 25/320 to 86/320 fixed target-by-prefix contrasts.
+The strings were not lexically screened, and the four construction families are not sampled
+independent task families. This adds inspectable output-layer diagnostics, but no mechanism,
+benchmark, population, or Aleph-compression result. See the full
+[`local position follow-up`](../research/2026-12-23-local-mlx-position-followup.md).
+
 A separate associative-cue probe crossed six checkpoints with eight fixed targets and three prompt
 arms. All 144 rows completed. Association cues produced five normalized exact matches among 48
 association-cue rows, literal-copy controls produced 32/48, and neutral prompts produced 0/48.

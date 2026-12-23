@@ -77,8 +77,9 @@ the predeclared pattern in which first-position NLL falls and second-position NL
 | Qwen3 1.7B 4-bit | 0/34 | 0/42 | 37/31 | 0/33 | 45/41 | 34/320 |
 | Qwen3 4B 4-bit | 7/54 | 1/52 | 64/46 | 56/54 | 40/53 | 35/320 |
 
-The finite readout is heterogeneous across prompts and checkpoints. It does not show a common
-first-down/second-up pattern across the six models. Cells reuse the same targets and prompt
+The finite readout is heterogeneous across prompts and checkpoints. The predeclared
+first-down/second-up pattern appears in every checkpoint, but only in 25/320 to 86/320
+target-by-prefix contrasts and at different frequencies. Cells reuse the same targets and prompt
 templates. The four generator families are construction blocks, not sampled independent task
 families. These are descriptive counts with no p-values, confidence intervals, population
 estimates, or model ranking. Raw NLL magnitudes are interpreted within each model and tokenizer

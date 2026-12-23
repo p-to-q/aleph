@@ -112,7 +112,8 @@ difference, and these descriptive differences support no causal or scientific cl
 
 The corrected December 23 target-blind v0.3 run and paired v0.4 prompt-sensitivity run both bind
 the current six snapshot digests. All six full snapshot digests recomputed from the recorded local
-paths matched both source-bound artifact sets. The corrected target-blind grid records 288 rows,
+paths matched both source-bound artifact sets and the separately frozen v0.20 token-position
+follow-up receipts. The corrected target-blind grid records 288 rows,
 zero exact target matches, and no generation or diagnostic failures. The paired probe records 55
 generation units and 104 evaluator pairs per model. Its per-checkpoint digests and the activation
 screen boundaries are in

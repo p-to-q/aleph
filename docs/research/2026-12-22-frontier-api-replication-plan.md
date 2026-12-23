@@ -35,6 +35,19 @@ for Qwen3-1.7B, but only one of ten for DeepSeek 1.5B 8-bit and none for Qwen3-4
 cannot test a second-position contrast. The observed pattern is checkpoint- and tokenizer-conditional
 and should not be presented as a local-model-wide mechanism.
 
+A later follow-up froze a separate 64-string, four-family tokenizer-conditioned target map and ran
+all six checkpoints against one reference query and five fixed prefixes. All 2,304 rows completed,
+with no generation or diagnostic failures, and the exact-match evaluator returned
+0/2,304 matches. Two-position target NLL and deterministic top-five token traces were retained for
+each row. The first-down/second-up direction occurred in 25 to 86 of 320 fixed target-by-prefix cells per
+checkpoint. It appeared in every checkpoint but at different frequencies, so these counts do not
+support a uniform model-level pattern. The generated strings were not
+lexically screened, so the set is not described as verified nonwords. The full receipt and limits
+are in
+[`2026-12-23-local-mlx-position-followup.md`](2026-12-23-local-mlx-position-followup.md). This
+adds token-level exploratory visibility but no hidden-state, causal, or compression-mechanism
+evidence.
+
 A separate six-checkpoint semantic-cue grid completed 144 synthetic rows. It produced five exact
 association matches among 48, 32/48 literal-copy matches, and 0/48 neutral matches. A Qwen-only
 visible-output replay reproduced the earlier raw-output digests for all 24 rows and showed why

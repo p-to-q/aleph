@@ -53,6 +53,15 @@ with first-token target rank 1 in one row. It retains target token IDs and token
 omitting hidden activations and chain-of-thought. These fixed-grid observations remain exploratory
 and outside the protected scientific denominator.
 
+A separate, larger tokenizer-conditioned position diagnostic then crossed 64 syllable-shaped
+synthetic strings, six fixed prompts, and all six checkpoints. All 2,304 rows completed with zero
+exact matches and no execution failures. Each row retains per-position target NLL and deterministic
+top-five vocabulary traces. The first-down, second-up pattern varied from 25 to 86 of 320 fixed
+target-by-prefix contrasts across checkpoints. Because the strings are not lexically screened and
+the four generator families are not sampled independent task families, this remains an exploratory
+output-layer probe. It provides no hidden-state, causal, compression-performance, or population
+evidence. See the [full receipt and limits](../docs/research/2026-12-23-local-mlx-position-followup.md).
+
 A Qwen3-1.7B visible-output audit replayed the 24 associative-cue, literal-copy, and neutral rows.
 It reproduced all 24 earlier raw-output digests. Under the frozen exact evaluator, the association
 arm still has 1/8 matches. Five of the seven nonmatching outputs visibly contain the expected target
