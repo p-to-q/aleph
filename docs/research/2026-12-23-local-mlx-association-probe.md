@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-23 Asia/Shanghai
 
-**Status:** frozen synthetic exploratory design; run receipts are recorded separately
+**Status:** completed synthetic exploratory run with six per-checkpoint receipts
 
 **Scientific use:** excluded from the Pilot-A denominator
 
@@ -85,3 +85,49 @@ budget-matched proposal and evaluation controls. Only after a short candidate pa
 fresh input and template families should a local activation-interchange study compare that
 candidate to the explicit coordinate. Neither this probe nor the earlier arithmetic patch screen
 supplies that evidence.
+
+## Recorded outcomes
+
+The six pinned checkpoints completed all 144 planned rows. Each checkpoint had eight rows in each
+arm, one generation call and one teacher-forced diagnostic per row. No row failed. The normalized
+exact-output counts are fixed-grid observations.
+
+| Checkpoint | Association cue | Literal copy | Neutral | Association NLL lower than neutral |
+| --- | ---: | ---: | ---: | ---: |
+| DeepSeek-R1-Distill-Qwen 1.5B 4-bit | 0/8 | 0/8 | 0/8 | 4/8 |
+| DeepSeek-R1-Distill-Qwen 1.5B 8-bit | 0/8 | 0/8 | 0/8 | 2/8 |
+| Llama 3.2 1B Instruct 4-bit | 2/8 | 8/8 | 0/8 | 8/8 |
+| Llama 3.2 3B Instruct 4-bit | 1/8 | 8/8 | 0/8 | 8/8 |
+| Qwen3 1.7B 4-bit | 1/8 | 8/8 | 0/8 | 7/8 |
+| Qwen3 4B 4-bit | 1/8 | 8/8 | 0/8 | 6/8 |
+
+The fixed grid therefore contains five association-cue exact matches among 48 such rows, 32 literal
+copy matches among 48, and no neutral matches among 48. The association cue produced lower
+per-target mean NLL than the neutral prompt on the listed number of eight-item comparisons for each
+checkpoint. These are ledger counts over hand-authored prompts, not estimated success rates. The
+likelihood shifts often co-occurred with failed exact generation, so teacher-forced target NLL and
+greedy exact behavior remain separate outcomes. The two DeepSeek checkpoints had no exact outputs
+even in their literal-copy arm. Since nonmatching text was deliberately not retained, this receipt
+does not diagnose their failure format. Four checkpoints produced the association target `42`, and
+the Llama 3.2 1B checkpoint also produced `blue`. The other six fixed association items had no
+exact-output success.
+
+## Receipt identity and replay
+
+The receipt bundle is in
+`search/pilot_a/calibration/local-mlx-association-probe-20261223/`. Its aggregate binds all six
+receipts and is marked `scientificUse=false`, `syntheticOnly=true`, and
+`countsTowardScientificDenominator=false`.
+
+- Source commit `8d37326e964682e8bd00c3d289a75d8a7994f93a`
+- Runtime MLX 0.31.2 and mlx-lm 0.31.3 under Python 3.13.2
+- Model manifest digest `sha256:012ede36d5d177e5703c07160ada51b1a49e84acb8685fa5bd8d3728b6620df6`
+- Grid digest `sha256:efb423259556ca5b3c4edecc977a933df8e8fcd5e722fc517555a51cee28ec16`
+- Grid raw-file SHA-256 `sha256:09d27b8dd79da4ecef38b00cfb17b2dd4c5e04a9b28e9039151f7ebfa8f3df6b`
+
+Each model receipt has both a canonical digest and a raw-file `.sha256` sidecar. Grid replay,
+receipt replay, exact-match evaluator checks, and sidecar hashes passed. A separate read-only check
+recomputed the six complete snapshot file lists from the current local model directories and
+matched them to the receipt digests and manifest weight hashes. This local file check depends on
+those model directories and is not portable to a machine without the same checkpoints. The run
+emitted a nonfatal BPE cleanup warning from the tokenizer library. No cleanup override was applied.

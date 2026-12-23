@@ -134,6 +134,16 @@ first-token rank 1 in one of the 48 rows. The source-bound receipt excludes hidd
 chain-of-thought. This is a finite query diagnostic for discovery; it does not provide an
 intervention-based mechanism result.
 
+A separate associative-cue probe crossed six checkpoints with eight fixed targets and three prompt
+arms. All 144 rows completed. Association cues produced five normalized exact matches among 48
+association-cue rows, literal-copy controls produced 32/48, and neutral prompts produced 0/48.
+Teacher-forced target NLL was lower under the association cue than under the neutral prompt on 35 of 48
+checkpoint-by-target comparisons. These are finite descriptive tallies over hand-authored cases,
+not independent-family estimates or model rankings. The frequent likelihood shift alongside failed
+exact generation motivates keeping likelihood and behavior separate in future designs. Nonmatching
+output text is redacted in the archived receipts. The full design, identities, results, and
+limitations are in [`2026-12-23-local-mlx-association-probe.md`](../research/2026-12-23-local-mlx-association-probe.md).
+
 These local model experiments do not alter the primary accessibility estimand or the protected
 scientific denominator. The next mechanism step is a separately frozen, family-blocked Qwen design
 with same-answer and wrong-answer donors, permutation and sham controls, a predeclared site and

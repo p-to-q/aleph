@@ -1,0 +1,130 @@
+{
+  "countsTowardScientificDenominator": false,
+  "gridDigest": "sha256:efb423259556ca5b3c4edecc977a933df8e8fcd5e722fc517555a51cee28ec16",
+  "modelManifestDigest": "sha256:012ede36d5d177e5703c07160ada51b1a49e84acb8685fa5bd8d3728b6620df6",
+  "receipts": [
+    {
+      "modelName": "mlx-community/Qwen3-1.7B-4bit",
+      "path": "mlx-community-Qwen3-1.7B-4bit.json",
+      "rawFileSha256": "sha256:2836521b1ea2d10db0102a0494b05a95fd09b60b18200da0c6d91997a305e1ca",
+      "receiptDigest": "sha256:94e55cd2d2d024bbdcb963006213a43bbd79384a1fc74376b6c6fde0413c025d",
+      "summary": {
+        "associationExactMatches": 1,
+        "completedRows": 24,
+        "copyExactMatches": 8,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    },
+    {
+      "modelName": "mlx-community/Qwen3-4B-4bit",
+      "path": "mlx-community-Qwen3-4B-4bit.json",
+      "rawFileSha256": "sha256:baf3e7d99b8a959495db074cddecb9be8eee936cc77e971a4f318eccdf7923d2",
+      "receiptDigest": "sha256:1eb1e41023d70e2c9d8af6de4b4742c47452a3ed7b362fd12ea0d4dc31e0e284",
+      "summary": {
+        "associationExactMatches": 1,
+        "completedRows": 24,
+        "copyExactMatches": 8,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+      "path": "mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-4bit.json",
+      "rawFileSha256": "sha256:f8cf792a84bfb741610cac3788b79f644761d1b3317cc24fdea30d84a6e0279c",
+      "receiptDigest": "sha256:bda8cdc14f2efd347047b52b2a2e519f3473c51356e68fb20c9b45f5fd1a16a6",
+      "summary": {
+        "associationExactMatches": 0,
+        "completedRows": 24,
+        "copyExactMatches": 0,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    },
+    {
+      "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+      "path": "mlx-community-DeepSeek-R1-Distill-Qwen-1.5B-8bit.json",
+      "rawFileSha256": "sha256:4fc85d599c99180504d2a699fdbe30b99e5fd0513d955d2aaec7b064bed6ffe1",
+      "receiptDigest": "sha256:a36df5e4fd12d1ef928b7decb3793c2e38bfa892c8dbf3db41240c30f7289161",
+      "summary": {
+        "associationExactMatches": 0,
+        "completedRows": 24,
+        "copyExactMatches": 0,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "path": "mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+      "rawFileSha256": "sha256:bb1d48495e74657e706a3d28a793cd1dd47dc9618fa26c789ca6efae9fb8dd1d",
+      "receiptDigest": "sha256:1924334bbd78832d7e98c7a48d1e6d0d8dd2bccacdf394db570d2abd5ac4e076",
+      "summary": {
+        "associationExactMatches": 2,
+        "completedRows": 24,
+        "copyExactMatches": 8,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    },
+    {
+      "modelName": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "path": "mlx-community-Llama-3.2-3B-Instruct-4bit.json",
+      "rawFileSha256": "sha256:dd8173bd637b9847cfe7a4f1f8083188181e80afe10365af07ece9a72d55491c",
+      "receiptDigest": "sha256:15dae64df6bea014edd29f1fce99a45359a71d7c0525fc883cb625f303c3e3d6",
+      "summary": {
+        "associationExactMatches": 1,
+        "completedRows": 24,
+        "copyExactMatches": 8,
+        "failedRows": 0,
+        "generationCalls": 24,
+        "neutralExactMatches": 0,
+        "plannedRows": 24,
+        "scientificUse": false,
+        "teacherForcedCalls": 24,
+        "thinkTagRedactedRows": 0
+      }
+    }
+  ],
+  "schema": "aleph-local-mlx-association-probe-grid/0.1.0",
+  "scientificUse": false,
+  "sourceCommit": "8d37326e964682e8bd00c3d289a75d8a7994f93a",
+  "summary": {
+    "associationExactMatches": 5,
+    "completedRows": 144,
+    "copyExactMatches": 32,
+    "failedRows": 0,
+    "generationCalls": 144,
+    "modelCount": 6,
+    "neutralExactMatches": 0,
+    "plannedRows": 144,
+    "teacherForcedCalls": 144
+  },
+  "syntheticOnly": true
+}

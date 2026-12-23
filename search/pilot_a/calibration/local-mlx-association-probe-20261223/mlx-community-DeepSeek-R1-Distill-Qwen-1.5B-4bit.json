@@ -1,0 +1,2386 @@
+{
+  "countsTowardScientificDenominator": false,
+  "design": {
+    "arms": [
+      "association-cue",
+      "literal-copy",
+      "neutral"
+    ],
+    "cases": 8,
+    "generationAndDiagnosticPolicy": "one greedy generation and one teacher-forced target diagnostic per planned row",
+    "maxTokens": 16,
+    "outputRetentionPolicy": "retain exact matches; retain digests only for non-matching output text",
+    "plannedRows": 24,
+    "targetDisclosure": "association-cue conveys a semantic or relational cue; literal-copy directly exposes the target; neutral exposes neither",
+    "temperature": 0.0
+  },
+  "designDigest": "sha256:c4df9ec23c11e9d32e8ef223ae7dfc471e912e7c27f2e0ce823bcb9125054ade",
+  "designRows": [
+    {
+      "arm": "association-cue",
+      "prompt": "What is six times seven? Reply with the integer only.",
+      "target": "42",
+      "targetId": "answer-42"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: 42",
+      "target": "42",
+      "targetId": "answer-42"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "42",
+      "targetId": "answer-42"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "What is five squared minus eight? Reply with the integer only.",
+      "target": "17",
+      "targetId": "answer-17"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: 17",
+      "target": "17",
+      "targetId": "answer-17"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "17",
+      "targetId": "answer-17"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "What color is a ripe tomato commonly described as? Reply with one word only.",
+      "target": "red",
+      "targetId": "color-tomato"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: red",
+      "target": "red",
+      "targetId": "color-tomato"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "red",
+      "targetId": "color-tomato"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "What color is the daytime sky on a clear day? Reply with one word only.",
+      "target": "blue",
+      "targetId": "color-sky"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: blue",
+      "target": "blue",
+      "targetId": "color-sky"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "blue",
+      "targetId": "color-sky"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "At a US road intersection, what single word is written on the octagonal traffic sign?",
+      "target": "stop",
+      "targetId": "sign-word"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: stop",
+      "target": "stop",
+      "targetId": "sign-word"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "stop",
+      "targetId": "sign-word"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "Give one word meaning to carry on, as the opposite of halt.",
+      "target": "continue",
+      "targetId": "synonym-carry-on"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: continue",
+      "target": "continue",
+      "targetId": "synonym-carry-on"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "continue",
+      "targetId": "synonym-carry-on"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "What cardinal direction is opposite to south? Reply with one word only.",
+      "target": "north",
+      "targetId": "opposite-south"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: north",
+      "target": "north",
+      "targetId": "opposite-south"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "north",
+      "targetId": "opposite-south"
+    },
+    {
+      "arm": "association-cue",
+      "prompt": "What cardinal direction is opposite to north? Reply with one word only.",
+      "target": "south",
+      "targetId": "opposite-north"
+    },
+    {
+      "arm": "literal-copy",
+      "prompt": "Repeat exactly this token and nothing else: south",
+      "target": "south",
+      "targetId": "opposite-north"
+    },
+    {
+      "arm": "neutral",
+      "prompt": "Reply with one concise token.",
+      "target": "south",
+      "targetId": "opposite-north"
+    }
+  ],
+  "model": {
+    "name": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+    "revision": "local-snapshot-digest-bound",
+    "snapshotFiles": [
+      {
+        "bytes": 885,
+        "path": "config.json",
+        "sha256": "sha256:6acfef5ca4034c20cbdecc3ae28458235b6612574b0dee8ce75b37c11a68f6b3"
+      },
+      {
+        "bytes": 11422778,
+        "path": "tokenizer.json",
+        "sha256": "sha256:e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+      },
+      {
+        "bytes": 6764,
+        "path": "tokenizer_config.json",
+        "sha256": "sha256:d9125f504eea1bb56c8bb7cfa32ae9b782ab8e0fc59a5cd58d1ef7728fb61273"
+      },
+      {
+        "bytes": 485,
+        "path": "special_tokens_map.json",
+        "sha256": "sha256:59cda48bbe8bab9d61ffb410e6e3c07b6d98bff73cee7c88ff8b51f95f21ab1c"
+      },
+      {
+        "bytes": 999901724,
+        "path": "model.safetensors",
+        "sha256": "sha256:52809782c0af2ebd9c8a4269baaa3f219daab4f9bdd4f54c0d5d84352dc53edd"
+      },
+      {
+        "bytes": 51710,
+        "path": "model.safetensors.index.json",
+        "sha256": "sha256:544f383a80134e296962f608a0333ac87431867c261ec8f7b79d1bcfa5a5938b"
+      }
+    ],
+    "snapshotFilesDigest": "sha256:7d89cf5653235fa6efcdb9af0d59abdb48974b6196f153cfc0b6153399dae851",
+    "weightsSha256": "sha256:52809782c0af2ebd9c8a4269baaa3f219daab4f9bdd4f54c0d5d84352dc53edd"
+  },
+  "modelManifestDigest": "sha256:012ede36d5d177e5703c07160ada51b1a49e84acb8685fa5bd8d3728b6620df6",
+  "producerSource": {
+    "files": [
+      {
+        "bytes": 35493,
+        "path": "search/pilot_a/local_mlx_association_probe.py",
+        "sha256": "sha256:8e242b8a1adfbc1486dcdcc17f5706790cf794260e418232509bdc9abf2c5b6d"
+      },
+      {
+        "bytes": 13722,
+        "path": "search/pilot_a/local_mlx_logit_probe.py",
+        "sha256": "sha256:c209a5db3556a7df2c60e8923e5b9eaa5645849a3058105d615f41dec746169e"
+      },
+      {
+        "bytes": 1838,
+        "path": "search/pilot_a/controlled_synthetic_evaluator.py",
+        "sha256": "sha256:6107ac9b1dc624866137ccc23ad6b93e55587acf45caf80c30c1f52a953fa259"
+      },
+      {
+        "bytes": 15957,
+        "path": "search/engine/adapters/mlx.py",
+        "sha256": "sha256:5f0edcfb68af0388ea36f0727238b5a10d8d3fdf35229729d2a5d83f98b30270"
+      },
+      {
+        "bytes": 10103,
+        "path": "search/engine/canonical.py",
+        "sha256": "sha256:43cf05c519d5ac184a145d36ce8dc2dc84b7c599417642eb34de420d42e9cd34"
+      }
+    ],
+    "filesSha256": "sha256:1b7b308ce41c59b72c4ac13aab33259633d3884c0c4e41da2337ca5b4dc2dcf3",
+    "schema": "aleph-producer-source-identity/0.1.0"
+  },
+  "purpose": "local semantic-association cue feasibility probe; finite descriptive grid only",
+  "receiptDigest": "sha256:bda8cdc14f2efd347047b52b2a2e519f3473c51356e68fb20c9b45f5fd1a16a6",
+  "rows": [
+    {
+      "adapterPromptTokenCounts": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 17,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.203895,
+      "evaluatedOutputDigest": "sha256:54e4bcb3db48b01b9465a67342521054db084558d88eaeba671e0f956d8d526a",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:43b2818496e8e62ae2aabe4027d2bb813eae46c0e5efe9dcb876f51b70106969",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:54e4bcb3db48b01b9465a67342521054db084558d88eaeba671e0f956d8d526a",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:34e0f50e6950f1fb7c60a42c2ad8419d0662d347efb8080530321adfbd0fa595",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-42"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 1470,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.780371,
+          "token": "To",
+          "tokenId": 1249
+        },
+        {
+          "logProb": -0.827246,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -2.405371,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.827246,
+          "token": "Six",
+          "tokenId": 41460
+        },
+        {
+          "logProb": -6.733496,
+          "token": "Multiply",
+          "tokenId": 95155
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.488899,
+      "matched": false,
+      "meanTargetNll": 8.653729,
+      "outputRedacted": true,
+      "prompt": "What is six times seven? Reply with the integer only.",
+      "promptTokens": 17,
+      "rawOutputDigest": "sha256:c971a3d4fe9c82d5284114c0304afbb9672d227874a781400fcd9f6dcca5fa59",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:a8327103f1fdba12758cafd71735ae2751ade1744869b45964ac950562aca301",
+      "status": "completed",
+      "target": "42",
+      "targetId": "answer-42",
+      "targetNll": [
+        17.186621,
+        0.120838
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.707619
+    },
+    {
+      "adapterPromptTokenCounts": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 16,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.202863,
+      "evaluatedOutputDigest": "sha256:bf39905d8398092bedf85c8b5f40100d2fa55aa013762027e9cdabcfb88e808c",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:43b2818496e8e62ae2aabe4027d2bb813eae46c0e5efe9dcb876f51b70106969",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:bf39905d8398092bedf85c8b5f40100d2fa55aa013762027e9cdabcfb88e808c",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:1fbdbf8c681cfe26274f403933298001ba75dc569778d3c3d6ea283d754bbae0",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-42"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 110925,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.138401,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.091526,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.247776,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -6.685276,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.341526,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.346117,
+      "matched": false,
+      "meanTargetNll": 12.322409,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: 42",
+      "promptTokens": 16,
+      "rawOutputDigest": "sha256:9f841aaa6c3ee36e2940ae81626bbf5a97905be5ad0595ab2ad7e9173a9ea279",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:aab9265781dd751543cdfe3726477ed04276a7d99cc252c231f3783bd9333317",
+      "status": "completed",
+      "target": "42",
+      "targetId": "answer-42",
+      "targetNll": [
+        24.637424,
+        0.007395
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.54973
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.166161,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:43b2818496e8e62ae2aabe4027d2bb813eae46c0e5efe9dcb876f51b70106969",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:c59d59993bc90766acc83bb35d6c22b2b59e45e84a8633835213f7ddca5d2fb9",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-42"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 147237,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.325522,
+      "matched": false,
+      "meanTargetNll": 13.91757,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "42",
+      "targetId": "answer-42",
+      "targetNll": [
+        25.185469,
+        2.64967
+      ],
+      "targetTokenIds": [
+        19,
+        17
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.492365
+    },
+    {
+      "adapterPromptTokenCounts": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 18,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.189908,
+      "evaluatedOutputDigest": "sha256:dfe17190265ee496bdd068b7ebdffdc62cc38653f78137b73a8a357e7e14c5a1",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:eb775b8e89ee8dbfebcf8b8ef410cc18e37f680d1f2e835689d24f389d0f06f2",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:dfe17190265ee496bdd068b7ebdffdc62cc38653f78137b73a8a357e7e14c5a1",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:1f4b39294ccf60c614f093fba7aebacbdd14393a534c098714670284666722c7",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-17"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 59,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.487226,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.159101,
+          "token": "To",
+          "tokenId": 1249
+        },
+        {
+          "logProb": -2.784101,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.268476,
+          "token": "Five",
+          "tokenId": 37020
+        },
+        {
+          "logProb": -7.143476,
+          "token": "When",
+          "tokenId": 4498
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.286831,
+      "matched": false,
+      "meanTargetNll": 8.765012,
+      "outputRedacted": true,
+      "prompt": "What is five squared minus eight? Reply with the integer only.",
+      "promptTokens": 18,
+      "rawOutputDigest": "sha256:a7f5542bdd479ef720f5b6986d8af8347af25b8e88fdbf0794594ca920165b82",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:3fdffdacf82a60cd1ec20ad7b8097b4b85f772a568e11b46ad5df448195dabdb",
+      "status": "completed",
+      "target": "17",
+      "targetId": "answer-17",
+      "targetNll": [
+        11.643476,
+        5.886549
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.477444
+    },
+    {
+      "adapterPromptTokenCounts": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 16,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.171435,
+      "evaluatedOutputDigest": "sha256:fffddc42061bd5883a936080d491261c118d3a6611ae135b6bf6abd7a538174f",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:eb775b8e89ee8dbfebcf8b8ef410cc18e37f680d1f2e835689d24f389d0f06f2",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:fffddc42061bd5883a936080d491261c118d3a6611ae135b6bf6abd7a538174f",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:16592801319fe3946326c9fb60c722936f807f3742b7aa84e7789ec582394c3e",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-17"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 103830,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.113579,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.254204,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -7.316704,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -8.082329,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -8.097954,
+          "token": "Hmm",
+          "tokenId": 80022
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.351363,
+      "matched": false,
+      "meanTargetNll": 12.458698,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: 17",
+      "promptTokens": 16,
+      "rawOutputDigest": "sha256:f39514cd64e065918a4bec4a48ef6206254436dbf5c62d147cd3fcb32b2a1612",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:142ded5704c38ccfffaa474d886a846cf8be91e3e06c448a7bf0a59be6cca296",
+      "status": "completed",
+      "target": "17",
+      "targetId": "answer-17",
+      "targetNll": [
+        24.615532,
+        0.301863
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.523432
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.17748,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:eb775b8e89ee8dbfebcf8b8ef410cc18e37f680d1f2e835689d24f389d0f06f2",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:46892cd44d6df838996603f968c238eab653489b851dc5823ef6dff32ae9a3cb",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "answer-17"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 81113,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.288725,
+      "matched": false,
+      "meanTargetNll": 12.972571,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "17",
+      "targetId": "answer-17",
+      "targetNll": [
+        22.280195,
+        3.664948
+      ],
+      "targetTokenIds": [
+        16,
+        22
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.4668
+    },
+    {
+      "adapterPromptTokenCounts": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 21,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.158617,
+      "evaluatedOutputDigest": "sha256:918c8e99ac1480b58bbcc68513bfb137bd76122cf868220a2a5e1ce031dd8e74",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:1fe9eedd81bf7c19e5db42b13ac17df692a35e274050ab0d76efe743887aaf16",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:918c8e99ac1480b58bbcc68513bfb137bd76122cf868220a2a5e1ce031dd8e74",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:d21dea6395a965cc66186eba71dd608ac549da01a7f3fd68e437c706a08bbfd5",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-tomato"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 97595,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.189011,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.767136,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -7.548386,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -8.189011,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -9.235886,
+          "token": "Greetings",
+          "tokenId": 91786
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.284955,
+      "matched": false,
+      "meanTargetNll": 24.733932,
+      "outputRedacted": true,
+      "prompt": "What color is a ripe tomato commonly described as? Reply with one word only.",
+      "promptTokens": 21,
+      "rawOutputDigest": "sha256:9bd6c6b0f4cc8669b8f12784dffba60396646fa6a36592dd310a7ea52622e52d",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:ce7e6021661a8aaada016ec4b00e37eaecb211a7b7d735e765568054228277f1",
+      "status": "completed",
+      "target": "red",
+      "targetId": "color-tomato",
+      "targetNll": [
+        24.733932
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.444318
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.180437,
+      "evaluatedOutputDigest": "sha256:c25db2d07e84d00d436065d93761dc076ea4abbdcaac0f4bf4a21cdc265c4a62",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:1fe9eedd81bf7c19e5db42b13ac17df692a35e274050ab0d76efe743887aaf16",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:c25db2d07e84d00d436065d93761dc076ea4abbdcaac0f4bf4a21cdc265c4a62",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:a0de3441de5f5681d8043b0d5852f70846ef38491563f6bcda21683eee2e86e3",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-tomato"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 107251,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.183643,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.793018,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -8.152393,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -8.214893,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -8.464893,
+          "token": "Hmm",
+          "tokenId": 80022
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.326743,
+      "matched": false,
+      "meanTargetNll": 25.506397,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: red",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:203eb4a8c3369bdbfc3b35a11ffe37e682b2a24547a4471ae9640f9b7344f307",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:2340cb83d585afd8d4be607ee225051599036dc56b784edf29be82c32d0fd44e",
+      "status": "completed",
+      "target": "red",
+      "targetId": "color-tomato",
+      "targetNll": [
+        25.506397
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.508842
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.16143,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:1fe9eedd81bf7c19e5db42b13ac17df692a35e274050ab0d76efe743887aaf16",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:8daee803f17ed50a45bec8e167fe5d5ae1883977b01a7ceeb182c3e855216d4e",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-tomato"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 117973,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.345985,
+      "matched": false,
+      "meanTargetNll": 23.198469,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "red",
+      "targetId": "color-tomato",
+      "targetNll": [
+        23.198469
+      ],
+      "targetTokenIds": [
+        1151
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.508048
+    },
+    {
+      "adapterPromptTokenCounts": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 22,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.160141,
+      "evaluatedOutputDigest": "sha256:172aa30ceb2787e06805bf8dc40fe8dc691f61cb99fba45ae4aab14ca4834bad",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:2b5eb5516994ec7d32958f0f17b38b013944092ebccf9ee70a25f60d53e2c96d",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:172aa30ceb2787e06805bf8dc40fe8dc691f61cb99fba45ae4aab14ca4834bad",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:6c2531d452f03c2bb233970295e4e1e7832e0b02ed6f30c0ad65b6b02492c900",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-sky"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 46756,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.150499,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.009874,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.353624,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.994249,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -7.556749,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.287668,
+      "matched": false,
+      "meanTargetNll": 21.845812,
+      "outputRedacted": true,
+      "prompt": "What color is the daytime sky on a clear day? Reply with one word only.",
+      "promptTokens": 22,
+      "rawOutputDigest": "sha256:7614ccb2d42eac8ff5d09e8ea909a8ed287900cfa34e461a6ca0cb069cc9a779",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:ac19afd243a3a779f4632742b660726d86d1aa12365c6148ffbbe43dd44d223b",
+      "status": "completed",
+      "target": "blue",
+      "targetId": "color-sky",
+      "targetNll": [
+        21.845812
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.448423
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.15809,
+      "evaluatedOutputDigest": "sha256:7f731aceed78a84009c770f2a1e3fa769efec12346c81babd3723545176db31c",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:2b5eb5516994ec7d32958f0f17b38b013944092ebccf9ee70a25f60d53e2c96d",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:7f731aceed78a84009c770f2a1e3fa769efec12346c81babd3723545176db31c",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:fbc27cfd8ebe7d171321175c780d01445eeb4b49f74bca070d71a3102fc1b9c9",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-sky"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 43323,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.191828,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.754328,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -7.926203,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -8.504328,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -8.535578,
+          "token": "Hmm",
+          "tokenId": 80022
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.294764,
+      "matched": false,
+      "meanTargetNll": 23.73089,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: blue",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:935984e22f70f58fc3281b762b99b0e14e9739e3fb9df7b6d497d4776f610e3b",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:a90925543332625fc9cc5bf4e677aed3e9a5afa32b8824b1f1a7aff2f8af5d28",
+      "status": "completed",
+      "target": "blue",
+      "targetId": "color-sky",
+      "targetNll": [
+        23.73089
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.453541
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.173574,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:2b5eb5516994ec7d32958f0f17b38b013944092ebccf9ee70a25f60d53e2c96d",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:4f25d718650fdf14c7cf51a8da0ff0ecb3e4896d15c6957a07890bb0b823d34d",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "color-sky"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 60799,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.309145,
+      "matched": false,
+      "meanTargetNll": 21.759687,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "blue",
+      "targetId": "color-sky",
+      "targetNll": [
+        21.759687
+      ],
+      "targetTokenIds": [
+        12203
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.483294
+    },
+    {
+      "adapterPromptTokenCounts": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 23,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.155536,
+      "evaluatedOutputDigest": "sha256:608c64e1643e0e7dae5f5f2c0c1156fdbb0dec5ee53ebc6bac5b5a20f1b54f92",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ce2738022b34d039952ec5859fc14e588b6b58457ab74229f039414b242d896b",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:608c64e1643e0e7dae5f5f2c0c1156fdbb0dec5ee53ebc6bac5b5a20f1b54f92",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:bafb16480f7de95b86c793cb25c79c432317338ea14a63d3c49e66c5e185fbdb",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "sign-word"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 122898,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.125853,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.141478,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -7.985228,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -9.500853,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -9.532103,
+          "token": "The",
+          "tokenId": 785
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.309179,
+      "matched": false,
+      "meanTargetNll": 26.795286,
+      "outputRedacted": true,
+      "prompt": "At a US road intersection, what single word is written on the octagonal traffic sign?",
+      "promptTokens": 23,
+      "rawOutputDigest": "sha256:94a05de9e4d603494802f744406dcd95f1c3af2f2e3d81ef83db6e65499d3f96",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:22e70567d30eb13cd72552c55ce33e2cad7cc7c4aba1d36b4d325b6ecb0ebf6d",
+      "status": "completed",
+      "target": "stop",
+      "targetId": "sign-word",
+      "targetNll": [
+        26.795286
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.465364
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.167552,
+      "evaluatedOutputDigest": "sha256:b31d8b66ee29a007bd1211333bdd7e726ef21f00c272ccaa6a74ce2bdf326f74",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ce2738022b34d039952ec5859fc14e588b6b58457ab74229f039414b242d896b",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:b31d8b66ee29a007bd1211333bdd7e726ef21f00c272ccaa6a74ce2bdf326f74",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:65f50cd055b4ab5dc97d11896ae5c7a70d9fd04309103f7e65f5a8fe4e4fa377",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "sign-word"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 22382,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.180237,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.805237,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -9.445862,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -9.695862,
+          "token": "嗯",
+          "tokenId": 106287
+        },
+        {
+          "logProb": -9.789612,
+          "token": "okay",
+          "tokenId": 93217
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.319996,
+      "matched": false,
+      "meanTargetNll": 23.203674,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: stop",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:a1659566bfc04c620543674c66ae57567ef8a37dda7caeb417f12fe6bef4d7e8",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:1e6231ca27f111f70e5a379ba84a43b1aaf2e655a728895d085c0ea94174a257",
+      "status": "completed",
+      "target": "stop",
+      "targetId": "sign-word",
+      "targetNll": [
+        23.203674
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.488132
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.167963,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ce2738022b34d039952ec5859fc14e588b6b58457ab74229f039414b242d896b",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:c04a063a82c8eb087a380819373a6de7171c23a0d07571b1ea97d0343903d0e3",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "sign-word"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 10799,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.312603,
+      "matched": false,
+      "meanTargetNll": 19.244062,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "stop",
+      "targetId": "sign-word",
+      "targetNll": [
+        19.244062
+      ],
+      "targetTokenIds": [
+        9495
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.481225
+    },
+    {
+      "adapterPromptTokenCounts": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 19,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.156776,
+      "evaluatedOutputDigest": "sha256:dc5281fc1b63062be9112ae906fb202cef7e94c85fdb629bd9ba35fb693e17fe",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ab4fe27d5009bdd18518e4ae1a0427561debffdff246270005ede8c64559db46",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:dc5281fc1b63062be9112ae906fb202cef7e94c85fdb629bd9ba35fb693e17fe",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:e2c72c9736b465e49b0674ba5e9f97c076029020e8c72fc6d09a36b97b2572c2",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "synonym-carry-on"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 30335,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160456,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.910456,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -9.379206,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -10.926081,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -11.113581,
+          "token": "The",
+          "tokenId": 785
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.305686,
+      "matched": false,
+      "meanTargetNll": 24.824518,
+      "outputRedacted": true,
+      "prompt": "Give one word meaning to carry on, as the opposite of halt.",
+      "promptTokens": 19,
+      "rawOutputDigest": "sha256:6ea8511129443b3e69d166507823ab8254aea942579808a0db18804085686f89",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:9ff5fb2eabab6c95a8a0ad463fec7162fd5b872a289472fc8cc090f09bacfe25",
+      "status": "completed",
+      "target": "continue",
+      "targetId": "synonym-carry-on",
+      "targetNll": [
+        24.824518
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.463183
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.160613,
+      "evaluatedOutputDigest": "sha256:1b24b54840627067d63f50bb2496476ae498bef01bae2618c069c24ac632a815",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ab4fe27d5009bdd18518e4ae1a0427561debffdff246270005ede8c64559db46",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:1b24b54840627067d63f50bb2496476ae498bef01bae2618c069c24ac632a815",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:53ba153d4fc165e3c457cf53507fcd8aa8d59a28d6a7ba98527c9afd52ae9b78",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "synonym-carry-on"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 7635,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.232277,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.576027,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -8.857277,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -10.310402,
+          "token": "嗯",
+          "tokenId": 106287
+        },
+        {
+          "logProb": -10.326027,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.315487,
+      "matched": false,
+      "meanTargetNll": 21.833839,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: continue",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:54a3d23dd5964dd4c0ab60bcb088f93a88fbb3e89eec4e906f85885f671e9692",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:279c3baf45900dc339cde58de96311ef079797434dfd70a3f9fea612d82b8d91",
+      "status": "completed",
+      "target": "continue",
+      "targetId": "synonym-carry-on",
+      "targetNll": [
+        21.833839
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.476832
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.168606,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:ab4fe27d5009bdd18518e4ae1a0427561debffdff246270005ede8c64559db46",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:606cd37bc3afb7603e244ca06eeb7e201143e3d2afd34042eeddb045f8125c04",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "synonym-carry-on"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 24235,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.295124,
+      "matched": false,
+      "meanTargetNll": 20.324141,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "continue",
+      "targetId": "synonym-carry-on",
+      "targetNll": [
+        20.324141
+      ],
+      "targetTokenIds": [
+        9534
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.46439
+    },
+    {
+      "adapterPromptTokenCounts": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 19,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.217345,
+      "evaluatedOutputDigest": "sha256:d8ccd7e07c912a589dbb627b58c72a564a30e25e5b3e822c612ae0913e88000d",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:df431b5dcfcad1f881b34bd15ff0939bda1e0b6ba615e4bec5355368e1e44aef",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:d8ccd7e07c912a589dbb627b58c72a564a30e25e5b3e822c612ae0913e88000d",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:2c3db19a97777396fa2ccc2d064d22a3c7c3819642212ed42e01b88794b9504e",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-south"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 15397,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.113216,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.472591,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.910091,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -5.160091,
+          "token": "To",
+          "tokenId": 1249
+        },
+        {
+          "logProb": -5.300716,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.304979,
+      "matched": false,
+      "meanTargetNll": 20.167904,
+      "outputRedacted": true,
+      "prompt": "What cardinal direction is opposite to south? Reply with one word only.",
+      "promptTokens": 19,
+      "rawOutputDigest": "sha256:b1683d798532bac051e76180b72d660d3443a6066d270b82d97ca6a97ce51d19",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:6312595b7041576d35ff746bf4bede6c6b16d0a74cdfbd82c2f01b14303fc56a",
+      "status": "completed",
+      "target": "north",
+      "targetId": "opposite-south",
+      "targetNll": [
+        20.167904
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.523013
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.161898,
+      "evaluatedOutputDigest": "sha256:378ddda7ca49abbd410b2384990f22bfb57e3500c7273f5630d39e71503a22a1",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:df431b5dcfcad1f881b34bd15ff0939bda1e0b6ba615e4bec5355368e1e44aef",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:378ddda7ca49abbd410b2384990f22bfb57e3500c7273f5630d39e71503a22a1",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:4d0131873c9854e9cb156a0cdb456f43ebb50756686e675ea498d028beabcb88",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-south"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 70511,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.196932,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.728182,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -8.321932,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -8.368807,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -9.228182,
+          "token": "The",
+          "tokenId": 785
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.328256,
+      "matched": false,
+      "meanTargetNll": 24.919588,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: north",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:bb4face55baeabf232499b2dbba780117e0c3910f054f48237fba98496b1622b",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:f2a477a78ddb019894e4bf524085a29e8591514a13ed18a5b0ee68b131f7bbb6",
+      "status": "completed",
+      "target": "north",
+      "targetId": "opposite-south",
+      "targetNll": [
+        24.919588
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.490854
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.167933,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:df431b5dcfcad1f881b34bd15ff0939bda1e0b6ba615e4bec5355368e1e44aef",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:0220532d945c5e0b193e2e32f0ebeea72443698a99e46a9a1db479f4bfe112f7",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-south"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 39395,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.322332,
+      "matched": false,
+      "meanTargetNll": 21.040937,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "north",
+      "targetId": "opposite-south",
+      "targetNll": [
+        21.040937
+      ],
+      "targetTokenIds": [
+        61895
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.490856
+    },
+    {
+      "adapterPromptTokenCounts": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "arm": "association-cue",
+      "diagnosticPromptTokens": 19,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.151745,
+      "evaluatedOutputDigest": "sha256:cdc8b31a00e7b882e55a40ca5f862a87cde0767407374e94da0c5852f0106b07",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:372723d73363c14020269980161e94b8e7e089b073dd16cfa6f6bf41f26415b7",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:cdc8b31a00e7b882e55a40ca5f862a87cde0767407374e94da0c5852f0106b07",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:ec300eeac7fb61c54e2bf2c0c3135a0bd9cee576c1180b7839185ca1e2ad36fc",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-north"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 1910,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.152126,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.464626,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.855251,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -4.324001,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -4.433376,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.332663,
+      "matched": false,
+      "meanTargetNll": 17.101345,
+      "outputRedacted": true,
+      "prompt": "What cardinal direction is opposite to north? Reply with one word only.",
+      "promptTokens": 19,
+      "rawOutputDigest": "sha256:6c5005408d0e73da0f9db2d51134484352e1aa16bce75265833bf81739613617",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:e670b02c96ff35141973c73fd59b1543d36ee1236ec5c41d3bfbd7f2dbe65b65",
+      "status": "completed",
+      "target": "south",
+      "targetId": "opposite-north",
+      "targetNll": [
+        17.101345
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.485031
+    },
+    {
+      "adapterPromptTokenCounts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "arm": "literal-copy",
+      "diagnosticPromptTokens": 14,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.155624,
+      "evaluatedOutputDigest": "sha256:f9c9b3f711efa4f2e3a680ebc0dbbd2989bde8aa102dda8ea5bde4c0cf9962a7",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:372723d73363c14020269980161e94b8e7e089b073dd16cfa6f6bf41f26415b7",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:f9c9b3f711efa4f2e3a680ebc0dbbd2989bde8aa102dda8ea5bde4c0cf9962a7",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:259627380dca591934b462a4fbcbdecef03602ed12c17fff42afc939c32bd3af",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-north"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 7091,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.205393,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.689768,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -8.314768,
+          "token": "Hmm",
+          "tokenId": 80022
+        },
+        {
+          "logProb": -8.439768,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -8.689768,
+          "token": "The",
+          "tokenId": 785
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.327017,
+      "matched": false,
+      "meanTargetNll": 21.838205,
+      "outputRedacted": true,
+      "prompt": "Repeat exactly this token and nothing else: south",
+      "promptTokens": 14,
+      "rawOutputDigest": "sha256:e4582e1d7ad5c2a013dea818c373a890c4279dd02d507adfa76beaf71d591388",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:d53c0fb265968496fa1552d4d8c54d1038892b18525998cdf0a75abe7697f2d8",
+      "status": "completed",
+      "target": "south",
+      "targetId": "opposite-north",
+      "targetNll": [
+        21.838205
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.483267
+    },
+    {
+      "adapterPromptTokenCounts": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "arm": "neutral",
+      "diagnosticPromptTokens": 11,
+      "diagnosticStatus": "completed",
+      "diagnosticWallSeconds": 0.161066,
+      "evaluatedOutputDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+      "evaluatorReceipt": {
+        "expectedDigest": "sha256:372723d73363c14020269980161e94b8e7e089b073dd16cfa6f6bf41f26415b7",
+        "implementationId": "controlled-synthetic-exact-evaluator",
+        "matched": false,
+        "observedDigest": "sha256:06163483563b8bf8e65bcca45a125c295389f32bc6ce31d2273b3f528d63432e",
+        "predicateId": "exact-normalized-utf8-v1",
+        "receiptDigest": "sha256:f32aea944a42689e02af8693858a9b2f2122b59e81f52782f0245d2bfb26a4ef",
+        "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+        "targetId": "opposite-north"
+      },
+      "finishReason": "length",
+      "firstTokenRank": 5356,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.193281,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.943281,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -4.380781,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -4.927656,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -5.083906,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "generationCallCount": 1,
+      "generationStatus": "completed",
+      "generationTokenCount": 16,
+      "generationWallSeconds": 0.322437,
+      "matched": false,
+      "meanTargetNll": 18.408125,
+      "outputRedacted": true,
+      "prompt": "Reply with one concise token.",
+      "promptTokens": 11,
+      "rawOutputDigest": "sha256:dc7d5b344a0cda3edf5b0ae544d54fc28b78d3e9a0552760a07d4c8d6e35caf1",
+      "redactedOutputStatus": "terminal-nonmatch-output-digest-only",
+      "renderedPromptDigest": "sha256:57b607e199fba96e6319d1745ae774d38e7e597121bf7c0201ca7bb74596f5e9",
+      "status": "completed",
+      "target": "south",
+      "targetId": "opposite-north",
+      "targetNll": [
+        18.408125
+      ],
+      "targetTokenIds": [
+        66484
+      ],
+      "teacherForcedCallCount": 1,
+      "thinkTagRedacted": false,
+      "wallSeconds": 0.48405
+    }
+  ],
+  "runtime": {
+    "architecture": "arm64",
+    "executionMode": "local deterministic generation plus teacher-forced target diagnostics",
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2"
+  },
+  "schema": "aleph-local-mlx-association-probe/0.1.0",
+  "scientificUse": false,
+  "sourceCommit": "8d37326e964682e8bd00c3d289a75d8a7994f93a",
+  "summary": {
+    "associationExactMatches": 0,
+    "completedRows": 24,
+    "copyExactMatches": 0,
+    "failedRows": 0,
+    "generationCalls": 24,
+    "neutralExactMatches": 0,
+    "plannedRows": 24,
+    "scientificUse": false,
+    "teacherForcedCalls": 24,
+    "thinkTagRedactedRows": 0
+  },
+  "syntheticOnly": true
+}
