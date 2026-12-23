@@ -85,7 +85,7 @@ def _fake_manifest_context():
     def fake_identity(name, path):
         return {
             "modelName": name,
-            "modelPath": str(Path(path).resolve()),
+            "modelLocator": followup.MODEL_LOCATORS[name],
             "modelRevision": followup.mlx_adapter.PINNED_REVISION if name == followup.mlx_adapter.PINNED_MODEL else "local-path-unpinned",
             "snapshotFilesDigest": snapshot_digest,
             "snapshotFiles": [],
@@ -199,6 +199,11 @@ class LocalMlxPositionFollowupTests(unittest.TestCase):
                 tampered["manifestSha256"] = digest({key: item for key, item in tampered.items() if key != "manifestSha256"})
                 with self.assertRaises(followup.PositionFollowupError):
                     followup.validate_manifest(tampered, model_paths=paths, tokenizers=tokenizers)
+            tampered = copy.deepcopy(manifest)
+            tampered["models"][0]["modelLocator"] = "/Users/example/private-model-store"
+            tampered["manifestSha256"] = digest({key: item for key, item in tampered.items() if key != "manifestSha256"})
+            with self.assertRaisesRegex(followup.PositionFollowupError, "portable model locator"):
+                followup.validate_manifest(tampered, model_paths=paths, tokenizers=tokenizers)
 
     def test_six_model_receipts_and_paired_analysis_are_failure_inclusive(self):
         manifest, paths, _tokenizers, snapshot_digest = _make_manifest()

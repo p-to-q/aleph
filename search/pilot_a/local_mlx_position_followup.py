@@ -76,6 +76,13 @@ MODEL_PATHS = {
     "mlx-community/Qwen3-1.7B-4bit": mlx_adapter.pinned_snapshot_path(),
     "mlx-community/Qwen3-4B-4bit": FULLMOON_ROOT / "Qwen3-4B-4bit",
 }
+MODEL_LOCATORS = {
+    name: f"fullmoon-mlx-community/{name.rsplit('/', 1)[1]}"
+    for name in EXPECTED_MODELS
+    if name != mlx_adapter.PINNED_MODEL
+} | {
+    mlx_adapter.PINNED_MODEL: f"huggingface-mlx-community/Qwen3-1.7B-4bit@{mlx_adapter.PINNED_REVISION}",
+}
 EXPECTED_SNAPSHOT_DIGESTS = {
     "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit": "sha256:7d89cf5653235fa6efcdb9af0d59abdb48974b6196f153cfc0b6153399dae851",
     "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit": "sha256:99786f5c102130a43298492af822006823015c59fd2058ae30ef5c7550e73034",
@@ -286,7 +293,7 @@ def _model_identity(model_name: str, path: Path) -> dict[str, Any]:
     model_revision = mlx_adapter.PINNED_REVISION if model_name == mlx_adapter.PINNED_MODEL else "local-path-unpinned"
     return {
         "modelName": model_name,
-        "modelPath": str(path),
+        "modelLocator": MODEL_LOCATORS[model_name],
         "modelRevision": model_revision,
         "snapshotFilesDigest": expected,
         "snapshotFiles": list(files),
@@ -392,13 +399,13 @@ def validate_manifest(
     by_name = {item["modelName"]: item for item in models}
     if set(by_name) != set(EXPECTED_MODELS):
         raise PositionFollowupError("manifest model identities are duplicated or incomplete")
+    if model_paths is not None and set(model_paths) != set(EXPECTED_MODELS):
+        raise PositionFollowupError("runtime model path map does not contain the exact six frozen checkpoints")
     for name, model in by_name.items():
         if model.get("snapshotFilesDigest") != EXPECTED_SNAPSHOT_DIGESTS[name] or not is_digest(model.get("snapshotFilesDigest")):
             raise PositionFollowupError(f"manifest snapshot identity is invalid for {name}")
-        if model_paths is not None:
-            expected_path = str(Path(model_paths[name]).resolve())
-            if model.get("modelPath") != expected_path:
-                raise PositionFollowupError(f"manifest model path differs from the frozen local inventory for {name}")
+        if model.get("modelLocator") != MODEL_LOCATORS[name]:
+            raise PositionFollowupError(f"manifest portable model locator differs from the frozen local inventory for {name}")
         if model.get("modelRevision") != (mlx_adapter.PINNED_REVISION if name == mlx_adapter.PINNED_MODEL else "local-path-unpinned"):
             raise PositionFollowupError(f"manifest model revision identity is invalid for {name}")
         snapshot_files = model.get("snapshotFiles")
@@ -519,7 +526,8 @@ def run_model_artifact(
     model_spec = next((item for item in manifest.get("models", []) if item.get("modelName") == model_name), None)
     if not isinstance(model_spec, Mapping):
         raise PositionFollowupError(f"model is absent from frozen manifest: {model_name}")
-    if digest(list(mlx_adapter.snapshot_files(Path(model_spec["modelPath"])))) != model_spec["snapshotFilesDigest"]:
+    model_path = MODEL_PATHS[model_name]
+    if digest(list(mlx_adapter.snapshot_files(model_path))) != model_spec["snapshotFilesDigest"]:
         raise PositionFollowupError("current model snapshot differs from target manifest")
     validate_model_tokenizer(manifest, model_name, tokenizer)
     sampler = mlx_lm_module.make_sampler(temp=0)
@@ -1120,7 +1128,7 @@ def run_live_model(manifest_path: Path, *, model_name: str, output_path: Path) -
     validate_manifest(manifest, model_paths=MODEL_PATHS, tokenizers=tokenizers)
     tokenizer_wall = time.monotonic() - tokenizer_started
     model_spec = next(item for item in manifest["models"] if item["modelName"] == model_name)
-    snapshot = Path(model_spec["modelPath"])
+    snapshot = MODEL_PATHS[model_name]
     if digest(list(mlx_adapter.snapshot_files(snapshot))) != model_spec["snapshotFilesDigest"]:
         raise PositionFollowupError("snapshot changed since target generation")
     if importlib.metadata.version("mlx") != mlx_adapter.PINNED_MLX_VERSION or importlib.metadata.version("mlx-lm") != mlx_adapter.PINNED_MLX_LM_VERSION:
