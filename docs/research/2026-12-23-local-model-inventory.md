@@ -5,11 +5,14 @@
 benchmark, or scientific result.
 
 The six complete local MLX text-generation checkpoints in this bounded inventory were subsequently
-run through the source-bound, corrected synthetic prompt-sensitivity pre-experiment. See
+run through the source-bound, corrected synthetic prompt-sensitivity pre-experiment and the later
+token-position follow-up. See
 [`2026-12-23-local-mlx-interpretability-preexperiment.md`](2026-12-23-local-mlx-interpretability-preexperiment.md)
-for per-checkpoint receipt identities, exact-match outcomes, and the tokenization correction. The
-inventory and experiment cover the named Full Moon and cache locations below. They do not establish
-that every local directory or application store on the machine contains no additional model.
+for the earlier per-checkpoint receipts and tokenization correction, then
+[`2026-12-23-local-mlx-position-followup.md`](2026-12-23-local-mlx-position-followup.md) for the
+separately frozen position diagnostic. The inventory and experiments cover the named Full Moon and
+cache locations below. They do not establish that every local directory or application store on the
+machine contains no additional model.
 
 ## Scope and method
 

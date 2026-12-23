@@ -174,6 +174,8 @@ class LocalMlxPositionFollowupTests(unittest.TestCase):
 
     def test_manifest_contract_rejects_recomputed_family_and_payload_tampering(self):
         manifest, paths, tokenizers, snapshot_digest = _make_manifest()
+        self.assertTrue(all("modelPath" not in model for model in manifest["models"]))
+        self.assertTrue(all(model["modelLocator"] == followup.MODEL_LOCATORS[model["modelName"]] for model in manifest["models"]))
         with (
             patch.object(followup, "MODEL_PATHS", paths),
             patch.object(followup, "EXPECTED_SNAPSHOT_DIGESTS", {name: snapshot_digest for name in followup.EXPECTED_MODELS}),

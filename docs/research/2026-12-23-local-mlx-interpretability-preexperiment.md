@@ -134,6 +134,12 @@ prefixes. They are neither independent observations nor a sample from a target p
 a finite tokenizer- and checkpoint-conditional description, and it shows that the Qwen3-1.7B
 pattern does not transfer uniformly to the other inspected checkpoints.
 
+A later follow-up replaced the two-token numeral pair with a frozen 64-string tokenizer-conditioned
+construction grid, retained per-position top-five vocabulary traces, and reran all six checkpoints
+under one shared manifest. Its results and limits are documented in the separate
+[local MLX token-position follow-up](2026-12-23-local-mlx-position-followup.md). That diagnostic
+remains synthetic-only and does not add an activation or causal-mechanism result.
+
 The model-free recomputation verifies every paired receipt and its producer-source identity before
 forming this table. Run it from the repository root with
 
