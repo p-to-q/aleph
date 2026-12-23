@@ -162,6 +162,9 @@ class ScientificPromotionGateTests(unittest.TestCase):
         self.assertIn("invalid_replay_boundary", codes)
 
     def test_complete_scientific_declarations_can_pass_readiness_gate(self):
+        # This checks internal declaration and digest consistency only. Every
+        # value below is a test fixture and does not establish real payload
+        # rights, contamination-screen independence, or scientific evidence.
         def with_digest(payload, key):
             value = dict(payload)
             value[key] = digest(payload)

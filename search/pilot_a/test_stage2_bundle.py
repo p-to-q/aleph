@@ -23,35 +23,38 @@ from search.pilot_a.stage2_bundle import (
 class Stage2BundleTests(unittest.TestCase):
     @staticmethod
     def _bundle():
-        target_set_id = "pilot-a-stage2-private-v1"
+        # Schema-only test data. The identifiers and digest-shaped declarations
+        # below are fabricated to exercise parser invariants and do not attest
+        # to real rights, independent contamination screening, or scientific use.
+        target_set_id = "TEST-ONLY-stage2-private-fixture-v1"
         target_set_digest = digest({"targetSet": target_set_id, "version": "0.1.0"})
         protocol_digest = digest({"protocol": "stage2-evaluator-v1"})
         renderer = "stage2-renderer/0.1.0"
         records = []
         index = 0
         for split, family in (("development", "exact-structured"), ("confirmation", "semantic-transformation"), ("held_out", "behavioral-instruction")):
-            tetrad_id = f"tetrad-{split}"
+            tetrad_id = f"TEST-ONLY-tetrad-{split}"
             for source_kind in ("canonical", "paraphrase", "new-composition", "decoy"):
                 index += 1
                 material_digest = digest({"privateMaterial": index})
                 rights = Stage2RightsReceipt(
-                    source_uri=f"private://licensed-task-{index}", retrieved_at="2026-12-22T00:00:00Z",
-                    source_revision=f"revision-{index}", license_id="license-A", license_status="verified",
+                    source_uri=f"fixture://not-a-real-source/{index}", retrieved_at="2026-12-22T00:00:00Z",
+                    source_revision=f"test-revision-{index}", license_id="TEST-ONLY", license_status="verified",
                     source_digest=digest({"source": index}), payload_digest=material_digest,
                     evidence_digest=digest({"rights": index}), copy_policy="private_material_never_published",
                     access_tier="private",
                 )
                 contamination = Stage2ContaminationReceipt(
                     screen_version="contamination-screen/0.1.0", method="independent-lexicon-and-retrieval",
-                    corpus_scope="licensed-source-index-v1", screened_at="2026-12-22T00:01:00Z",
+                    corpus_scope="TEST-ONLY-corpus", screened_at="2026-12-22T00:01:00Z",
                     input_digest=material_digest, result="accepted", evidence_digest=digest({"screen": index}),
                 )
                 target = Stage2TargetRecord(
-                    target_id=f"stage2-target-{index}", target_digest="sha256:" + "0" * 64,
+                    target_id=f"TEST-ONLY-target-{index}", target_digest="sha256:" + "0" * 64,
                     tetrad_id=tetrad_id, family=family, split=split, source_kind=source_kind,
                     material_digest=material_digest, evaluator_code_digest=digest({"evaluator": index}),
                     evaluator_protocol_digest=protocol_digest, rights=rights, contamination=contamination,
-                    freeze_epoch="freeze-2026-12-22",
+                    freeze_epoch="TEST-ONLY-freeze-2026-12-22",
                 )
                 target = Stage2TargetRecord(**{**target.__dict__, "target_digest": digest(target.identity(target_set_id))})
                 records.append(target)
@@ -59,19 +62,19 @@ class Stage2BundleTests(unittest.TestCase):
         rights_ledger_digest = digest([record.rights.to_canonical() for record in records])
         contamination_ledger_digest = digest([record.contamination.to_canonical() for record in records])
         metadata_digest = digest({
-            "schema": STAGE2_BUNDLE_SCHEMA, "bundleId": "stage2-bundle-v1", "version": "0.1.0",
+            "schema": STAGE2_BUNDLE_SCHEMA, "bundleId": "TEST-ONLY-stage2-bundle-v1", "version": "0.1.0",
             "targetSetId": target_set_id, "targetSetDigest": target_set_digest, "scientificUse": True,
             "syntheticOnly": False, "evaluatorProtocolDigest": protocol_digest, "rendererRevision": renderer,
-            "splitCounts": split_counts, "freezeEpoch": "freeze-2026-12-22",
+            "splitCounts": split_counts, "freezeEpoch": "TEST-ONLY-freeze-2026-12-22",
         })
         freeze = Stage2SplitFreeze(
-            freeze_epoch="freeze-2026-12-22", frozen_at="2026-12-22T00:02:00Z", target_set_digest=target_set_digest,
+            freeze_epoch="TEST-ONLY-freeze-2026-12-22", frozen_at="2026-12-22T00:02:00Z", target_set_digest=target_set_digest,
             target_ids_digest=digest(sorted(record.target_id for record in records)), split_counts=split_counts,
             rights_ledger_digest=rights_ledger_digest, contamination_ledger_digest=contamination_ledger_digest,
             evaluator_protocol_digest=protocol_digest, renderer_revision=renderer, bundle_metadata_digest=metadata_digest,
         )
         return Stage2BundleManifest(
-            bundle_id="stage2-bundle-v1", version="0.1.0", target_set_id=target_set_id,
+            bundle_id="TEST-ONLY-stage2-bundle-v1", version="0.1.0", target_set_id=target_set_id,
             target_set_digest=target_set_digest, scientific_use=True, synthetic_only=False,
             evaluator_protocol_digest=protocol_digest, renderer_revision=renderer, targets=tuple(records), freeze=freeze,
             rights_ledger_digest=rights_ledger_digest, contamination_ledger_digest=contamination_ledger_digest,
@@ -85,6 +88,24 @@ class Stage2BundleTests(unittest.TestCase):
         self.assertEqual(parsed.freeze.split_counts, {"development": 4, "confirmation": 4, "held_out": 4})
         self.assertEqual(parsed.targets[0].rights.license_status, "verified")
         self.assertEqual(parsed.targets[0].contamination.result, "accepted")
+
+    def test_every_frozen_stage_split_must_be_non_empty(self):
+        bundle = self._bundle()
+        counts = dict(bundle.freeze.split_counts)
+        counts["confirmation"] = 0
+        with self.assertRaisesRegex(Stage2BundleError, "positive integers"):
+            Stage2SplitFreeze(
+                freeze_epoch=bundle.freeze.freeze_epoch,
+                frozen_at=bundle.freeze.frozen_at,
+                target_set_digest=bundle.freeze.target_set_digest,
+                target_ids_digest=bundle.freeze.target_ids_digest,
+                split_counts=counts,
+                rights_ledger_digest=bundle.freeze.rights_ledger_digest,
+                contamination_ledger_digest=bundle.freeze.contamination_ledger_digest,
+                evaluator_protocol_digest=bundle.freeze.evaluator_protocol_digest,
+                renderer_revision=bundle.freeze.renderer_revision,
+                bundle_metadata_digest=bundle.freeze.bundle_metadata_digest,
+            )
 
     def test_tampered_receipt_or_split_fails_closed(self):
         value = self._bundle().to_canonical()

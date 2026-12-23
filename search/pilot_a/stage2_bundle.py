@@ -309,8 +309,11 @@ class Stage2SplitFreeze:
     def __post_init__(self) -> None:
         if not self.split_counts or set(self.split_counts) != set(SPLITS):
             raise Stage2BundleError("freeze.splitCounts must contain development, confirmation, and held_out")
-        if any(isinstance(count, bool) or not isinstance(count, int) or count < 0 for count in self.split_counts.values()):
-            raise Stage2BundleError("freeze.splitCounts must contain non-negative integers")
+        if any(
+            isinstance(count, bool) or not isinstance(count, int) or count <= 0
+            for count in self.split_counts.values()
+        ):
+            raise Stage2BundleError("freeze.splitCounts must contain positive integers for every split")
         for name in ("target_set_digest", "target_ids_digest", "rights_ledger_digest", "contamination_ledger_digest", "evaluator_protocol_digest", "bundle_metadata_digest"):
             if not is_digest(getattr(self, name)):
                 raise Stage2BundleError(f"freeze.{name}: expected a sha256 digest")

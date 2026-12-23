@@ -27,7 +27,10 @@ Each tetrad is assigned exactly one family and one split. The initial balanced c
 | boundary-contrastive | paired boundary and near-miss predicate | 8 | 4 | 4 | 16 |
 | **Total tetrads** |  | **32** | **16** | **16** | **64** |
 
-The 32/16/16 split is frozen before discovery. A target may be marked `copy_allowed` or `copy_restricted`, but those strata are analyzed separately and never pooled silently.
+The 32/16/16 split is frozen before discovery. A target may be marked `copy_allowed` or
+`copy_restricted`, but those strata are analyzed separately and never pooled silently. Every
+required split must have positive frozen membership. A zero-count development, confirmation, or
+held-out split is invalid even when split-count and bundle digests are recomputed.
 
 ## Factorial evaluation cells
 
@@ -77,6 +80,13 @@ A scientific target record must bind:
 6. target family, tetrad ID, split, and freeze epoch
 
 The parser rejects missing fields, inconsistent digests, duplicate target IDs, split changes after freeze, unverified license status, and contamination status other than an explicit accepted state. A metadata-only target set cannot be promoted by relabeling.
+
+Receipt digests establish byte-level binding and internal consistency. They do not authenticate who
+issued a rights or contamination receipt, whether that issuer is independent, or whether its
+declaration is true. The current bundle schema has no trusted issuer-signature verification. Real
+cohort promotion therefore requires an independently reviewed source-evidence process outside these
+self-digests. The fabricated `TEST-ONLY` records in schema tests exercise parser structure and are
+never evidence of scientific readiness.
 
 ## Phase protocol
 
