@@ -99,6 +99,36 @@ corresponding model directory was present in the inspected Hugging Face root. Bo
 interpreters still report the versions listed above. This recheck read local metadata and hashes
 only. It did not load a model, run inference, modify model files, or alter receipts.
 
+### Target-blind v0.3 coverage recheck
+
+On 2026-12-25, the frozen target-blind v0.3 aggregate at
+`search/pilot_a/calibration/local-mlx-target-blind-grid-20261223-v030/receipts/grid.json`
+was replay-verified with canonical grid digest
+`sha256:2bae57e7f5a84bc472f8ab8d4a78b067ad12006a9c017c1f1ec8bfc63f640522`. It contains one
+verified 48-row receipt for each of the six complete local generation checkpoints. Each current
+on-disk full snapshot digest and model-weight byte SHA-256 matches its v0.3 receipt; the identities
+are kept distinct below. Receipt `modelRevision` and `tokenizerRevision` fields remain
+`local-path-unpinned`, so these file digests do not assert an upstream revision beyond the exact
+local snapshot evidence.
+
+| Checkpoint | Current full snapshot digest | Weight-file SHA-256 | v0.3 receipt digest |
+|---|---|---|---|
+| Qwen3-1.7B-4bit | `sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61` | `sha256:0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f` | `sha256:57cc2a885b7fcf6c884f3d86103dec79a48ae253258133346538d9ceef74b6df` |
+| Qwen3-4B-4bit | `sha256:02e9223bb02124e83481eade5d5908d777519d1a158a5ead40a0922b273ecdea` | `sha256:e240c0bdc0ebb0681bf0da0f98d9719fd6ebe269a3633f81542c13e81345651d` | `sha256:42b68391ef69e90ee3b1a85aa30f401fc4fde83a13e74dea27c16c71338254dd` |
+| DeepSeek-R1-Distill-Qwen-1.5B-4bit | `sha256:7d89cf5653235fa6efcdb9af0d59abdb48974b6196f153cfc0b6153399dae851` | `sha256:52809782c0af2ebd9c8a4269baaa3f219daab4f9bdd4f54c0d5d84352dc53edd` | `sha256:158058794d24757851ee7f82b6fed48dfdfe1432bba86742d6fb9d431c4cb88a` |
+| DeepSeek-R1-Distill-Qwen-1.5B-8bit | `sha256:99786f5c102130a43298492af822006823015c59fd2058ae30ef5c7550e73034` | `sha256:fcaf9e5f931799b433d58ada2ab84d5c3dfc159f131a9029b06e350322d23c60` | `sha256:6f4a8f4773c3b04bbcdd6db6412c3f5198143deac029de77b7c0fbc599ba4fab` |
+| Llama-3.2-1B-Instruct-4bit | `sha256:ae060c8253213c541157e53ad3d0d14481042fde41f405bc525b541a3aa7bfb7` | `sha256:35e396644bca888eec399f9c0f843ec7fa78b8f8c5e06841661be62b4edf96dd` | `sha256:fc5664af61f86622c10ee449f48c8a63a9f0b0f9932964357e05b49054abfbe4` |
+| Llama-3.2-3B-Instruct-4bit | `sha256:32cd6e9ecdf24f11051c694186f4e19f25bc21e5db8820b4758b40ce9a6755e4` | `sha256:d75e1ee0ea653cc5b76191ec934c7c0d568e94d4e47846619f1f4bc715b7b265` | `sha256:d460601b22b7b7c1dde43ef8c0cfc61333087fc6dc4e23bf84e1803083d03489` |
+
+Both adjacent repository Python 3.13.2 environments, `search/.venv/bin/python` and `.venv/bin/python`,
+provide MLX 0.31.2 and MLX-LM 0.31.3. The standard Hugging Face cache also contains the
+`duj626/ants-ts-periodic` entry, whose recorded files have no text-generation weight/config
+checkpoint; Qwen3-8B-4bit has only zero-byte lock files and no snapshot or weights. Neither is an
+eligible target-blind generation checkpoint. All complete local generative checkpoints in the
+bounded named stores are already covered by the six verified receipts, so no distinct eligible
+checkpoint remains and no additional calibration was run. These receipts remain synthetic-only and
+outside the scientific denominator; no model-performance or mechanism claim follows.
+
 ## Historical December 22 target-blind grid receipt identities
 
 For each of the six receipts in
