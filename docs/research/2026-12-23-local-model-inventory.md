@@ -1,6 +1,7 @@
 # Local model inventory snapshot
 
-**Date:** 2026-12-23  
+**Initial inventory:** 2026-12-23
+**Read-only boundary recheck:** 2026-12-25
 **Scope:** Read-only local file inventory and receipt-identity check. This is not a model ranking,
 benchmark, or scientific result.
 
@@ -85,6 +86,18 @@ The two repository interpreters reported Python 3.13.2, MLX 0.31.2, and MLX-LM 0
 
 Versions were queried through interpreter `--version` and `importlib.metadata`. No model was
 loaded in either environment.
+
+## December 25 boundary recheck
+
+On 2026-12-25, the named generation stores and auxiliary artifact path above were checked for
+continued presence. The scoped safetensors and index/header checks were not repeated. The six
+December 22 target-blind receipt snapshot digests were recomputed from the current local model
+files using the repository `snapshot_files` and canonical `digest` functions. Five still match.
+The Llama-3.2-1B weight SHA-256 still matches its historical receipt, while its complete snapshot
+digest remains different. The eleven inspected Qwen3-8B lock files remain zero bytes, and no
+corresponding model directory was present in the inspected Hugging Face root. Both specified
+interpreters still report the versions listed above. This recheck read local metadata and hashes
+only. It did not load a model, run inference, modify model files, or alter receipts.
 
 ## Historical December 22 target-blind grid receipt identities
 
