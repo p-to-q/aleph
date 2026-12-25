@@ -6,10 +6,12 @@ evaluation. It is invalid for exact-optimum claims. Historical files remain
 unchanged. See the [2026-12-25 oracle and replay boundary](2026-12-25-controlled-synthetic-oracle-replay-boundary.md)
 for the corrected synthetic-only scope.
 
-This is a separately identified `scientificUse=true`, `syntheticOnly=true`
-controlled-synthetic study. It is separate from Stage-2 protected/natural data
-and from `synthetic-calibration-v0.json`, whose `scientificUse=false` smoke
-boundary remains unchanged.
+This historical artifact is `syntheticOnly=true` and is non-scientific. The
+checked-in `study-v1.json` has a legacy `scientificUse=true` field. That field
+is incorrect metadata, does not authorize scientific inference, and must not
+be used to promote the run or its claims. The checked-in `run-v1.json` is a
+synthetic-only execution receipt, not a scientific result. It is separate from
+Stage-2 protected/natural data and from `synthetic-calibration-v0.json`.
 
 ## Generated scope and holdout
 
@@ -22,11 +24,17 @@ predicate ID. The independent evaluator lives in
 `controlled_synthetic_evaluator.py` and performs normalized UTF-8 exact match.
 Its implementation and predicate digests are bound in the evaluator receipt.
 
-The prompt grammar is finite. For each target token it exhaustively enumerates
-six prompts consisting of the token alone or one of five fixed prefixes plus
-the token. The exact optimum claim is limited to this declared grammar, the
-pinned Qwen3-1.7B-4bit model snapshot, and the declared greedy decoding/chat
-interface. It is not a global minimum claim.
+The prompt grammar has six candidates for each target token, consisting of the
+token alone or one of five fixed prefixes plus the token. The historical
+`run-v1.json` `finiteOracleUpperBound` values were selected by prompt-string
+length and did not evaluate candidates against the exact-success predicate or
+resource feasibility. Those values are superseded and invalid for
+exact-optimum interpretation. The corrected synthetic oracle enumerates the
+declared finite candidate set, evaluates outputs with its normalized exact
+synthetic predicate, and minimizes UTF-8 byte cost under explicit byte and
+synthetic evaluator-call costs. Word count is reported separately as words.
+This is not a model-tokenizer optimum and provides no evidence about pinned
+model performance, even though historical receipts include runtime metadata.
 
 ## Freeze, confirmation, and denominator
 
@@ -35,35 +43,40 @@ selection is frozen before fresh confirmation. Discovery families use proposal
 selection, while the boundary-contrastive holdout bypasses discovery and uses
 its predeclared finite-oracle candidate only during fresh confirmation.
 Confirmation uses separate seed receipts and never adds proposals after the
-candidate freeze. The runner writes
-immutable digest-bound receipts with proposal/evaluator calls, input/output
-tokens,
-wall time, candidate freeze metadata, confirmation samples, and terminal
-statuses. `failed`, `unavailable`, and `unsupported` remain explicit rows and
-are not removed from denominators. `verify_run_replay` recomputes every receipt
-and the enclosing run digest.
+candidate freeze. Historical receipts include proposal/evaluator calls,
+executor-reported input/output tokens, wall time, candidate freeze metadata,
+confirmation samples, and terminal statuses. `failed` and `unavailable` rows
+remain explicit. Replay checks receipt and enclosing digests, recomputes
+candidate/confirmation match summaries and terminal status from the declared
+raw observations, and checks candidate selection and budget summaries. A
+matching digest establishes consistency of the supplied bytes and summaries.
+It does not authenticate the raw observations or prove they came from the
+declared model or executor. A caller able to replace raw observations and
+recompute dependent digests can create a self-consistent artifact. Establishing
+observation origin requires trusted receipts or signed provenance from a
+trusted issuer.
 
 ## Design status and execution boundary
 
 A deterministic paired Bernoulli sensitivity simulation selected 16 blocks for
-this bounded design. The estimated power is below 0.8 under the declared effect
-scenario, so this is a pilot and the confirmation gate remains closed. The
-artifact contains generated payloads, evaluator receipt, and post-freeze seed
-receipts, but no Qwen scientific result. The runner accepts an injected
-black-box executor and two proposal functions for the existing Aleph searcher
-and a uniform finite-grammar baseline. A live Qwen run must use the pinned
-runtime and produce the same digest-bound receipts. No ACR/GCG result is
-fabricated when a differentiable runtime is unavailable.
+the historical design. The estimated power is below 0.8 under the declared
+effect scenario. The track remains a software/runtime feasibility exercise
+over generated synthetic payloads. Its `scientificUse=true` metadata value is
+legacy incorrect metadata, not an authorization or evidence of scientific
+validity. Runtime labels in an old receipt do not convert its synthetic tasks
+or invalid finite-oracle field into scientific model-performance evidence. No
+ACR/GCG result is fabricated when a differentiable runtime is unavailable.
 
 This study supports no natural-task, cross-model, human-validity, or
 model-independent/global-minimum claim.
 
 ## Bounded execution receipt
 
-The checked-in `run-v1.json` is a historical receipt from before the
-phase-aware holdout and budget-accounting fixes in the runner. Its digest is
-still replayable, but it is not a corrected scientific execution artifact and
-must be regenerated with the current runner before any study interpretation.
+The checked-in `run-v1.json` is a historical synthetic-only, non-scientific
+receipt from before phase-aware holdout and budget-accounting fixes. Its
+historical finite-oracle values are superseded and invalid for exact-optimum
+interpretation. Its digest can be recomputed, but that is an integrity check
+only and does not authenticate its observations. Preserve the receipt bytes.
 
 After the evaluator and seed gates passed, the runner executed the bounded
 Qwen3-1.7B-4bit snapshot at the exact pinned revision. It compared
@@ -78,11 +91,14 @@ pilot-only and no row reached confirmed success.
 
 ## Finite oracle versus reliability
 
-Exhaustive grammar enumeration identifies the lexicographic minimum prompt for
-the exact normalized-UTF-8 predicate under the declared temperature-zero model,
-chat template, and maximum-token interface. This finite oracle is a statement
-about the enumerated grammar and deterministic interface. It does not identify
-a population success-probability frontier under stochastic decoding.
+The corrected finite oracle is defined only over the six declared synthetic
+candidates for each target. It evaluates the normalized exact synthetic
+predicate and minimizes UTF-8 byte length subject to explicit byte and
+synthetic evaluator-call costs. If any feasible candidate is unevaluated, or
+none succeeds, no optimum is reported. It is not defined by a model tokenizer,
+temperature-zero model, chat template, or maximum-token interface, and it is
+not evidence about performance of the pinned Qwen snapshot. It says nothing
+about prompts outside the finite candidate set or population reliability.
 
 Fresh confirmation stores an empirical success rate on the explicitly bound
 seed set `{2201, 2202}`. Discovery selection and fresh-confirmation uncertainty
@@ -130,8 +146,9 @@ generation result. The baseline proposal budget is charged, and holdout rows hav
 calls or discovery seed.
 
 The wrapper digest is `sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf`.
-The wrapper binds the source commit, run digest, evaluator and seed receipts, runtime evidence, raw
-artifact digest, and `protectedNaturalDataUsed=false`. Replay, evaluator, seed, source-commit, and
-budget-accounting checks verify. The run remains a feasibility pilot with `confirmationGate`
-`closed-pilot-power-insufficient`. It uses `scientificUse=true` and `syntheticOnly=true` owner-authored
-payloads only, and supports no optimizer-performance, natural-task, or population-reliability claim.
+The wrapper records the source commit, run/evaluator/seed receipt digests, runtime evidence, and a
+SHA-256 digest of the raw artifact, with `protectedNaturalDataUsed=false`. Those digest and
+consistency checks do not authenticate the raw observations. This remains a synthetic-only, non-scientific
+feasibility record with `confirmationGate=closed-pilot-power-insufficient`; its legacy
+`scientificUse=true` field is incorrect metadata and cannot authorize scientific inference. The
+historical finite-oracle interpretation is superseded as described above.
