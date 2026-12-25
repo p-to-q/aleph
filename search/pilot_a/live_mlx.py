@@ -17,6 +17,7 @@ from typing import Any, Callable, Mapping
 
 from search.engine.canonical import canonicalize, digest, digest_bytes, is_digest
 from search.engine.canary import run_canary
+from search.engine.canary_evidence import check_canary_evidence
 from search.engine.fixtures import canary as canary_fixture
 from search.engine.ledger import Reservation, new_ledger
 
@@ -529,16 +530,6 @@ def run_development_canary(
             ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
             failure_code="blocked_missing_materialization", error=error, created_at=created_at,
         )
-    try:
-        _validate_canary_summary(summary, engine_manifest, projection, verification)
-    except LiveBindingError as error:
-        pilot_ledger.settle(reservation_id, "failed")
-        return _write_failure_receipt(
-            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
-            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
-            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
-            failure_code="blocked_invalid_canary_summary", error=error, created_at=created_at,
-        )
     model_manifest = engine_manifest.get("modelManifest")
     if not isinstance(model_manifest, Mapping):
         raise LiveBindingError("engine bundle has no modelManifest")
@@ -580,6 +571,41 @@ def run_development_canary(
     if not isinstance(adapter_digests, list) or expected_evaluator.adapter_digest not in adapter_digests:
         raise LiveBindingError("engine bundle does not declare the expected evaluator identity")
     target_material_digest = _target_material_digest(engine_bundle, engine_manifest)
+    try:
+        measurement_report = check_canary_evidence(engine_bundle)
+        if (measurement_report.get("ok") is True
+                and measurement_report.get("measurementReplay") == "retained_tokens_and_usage"
+                and measurement_report.get("evaluationsReplayed", 0) > 0):
+            replay_error = None
+        else:
+            replay_error = LiveBindingError(
+                "engine bundle failed independent measurement replay: "
+                + "; ".join(measurement_report.get("errors", []))
+            )
+    except Exception as cause:
+        replay_error = LiveBindingError(
+            f"engine bundle independent replay raised {type(cause).__name__}: {cause}"
+        )
+    if replay_error is not None:
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_invalid_engine_bundle", error=replay_error, created_at=created_at,
+        )
+    try:
+        _validate_canary_summary(
+            summary, engine_manifest, projection, verification, measurement_report
+        )
+    except LiveBindingError as error:
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_invalid_canary_summary", error=error, created_at=created_at,
+        )
     if not usage.within(method.budget):
         raise LiveBindingError("real canary usage exceeds the Pilot-A budget")
     pilot_ledger.search_work.add(
@@ -649,6 +675,7 @@ def _validate_canary_summary(
     engine_manifest: Mapping[str, Any],
     projection: Mapping[str, Any],
     materialized_verification: Mapping[str, Any],
+    measurement_report: Mapping[str, Any],
 ) -> None:
     """Bind the successful runner summary to the engine manifest and verifier."""
     run_id = summary.get("runId")
@@ -697,6 +724,10 @@ def _validate_canary_summary(
         raise LiveBindingError("canary summary verify report is missing")
     if canonicalize(dict(verification)) != canonicalize(dict(materialized_verification)):
         raise LiveBindingError("canary summary verify report does not match the materialized report")
+    summary_measurement = summary.get("measurementReplay")
+    if (not isinstance(summary_measurement, Mapping)
+            or canonicalize(dict(summary_measurement)) != canonicalize(dict(measurement_report))):
+        raise LiveBindingError("canary summary measurement replay does not match independent replay")
     if (verification.get("schemaVersion") != "aleph-verify/0.1.0"
             or verification.get("ok") is not True
             or verification.get("errors") != []):

@@ -3,8 +3,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from search.engine.adapters.mlx import canary_metrics
 from search.engine.canonical import digest, digest_bytes
+from search.engine.canary_evidence import check_canary_evidence
+from search.engine.contracts import EvaluationRequest, evaluation_receipt
+from search.engine.export_aleph_run import export_aleph_run
 from search.engine.fixtures import canary as canary_fixture
+from search.engine.hybrid_pareto import run_hybrid_search
+from search.engine.ledger import CoordinateCost
+from search.engine.verify import verify_bundle
 from search.pilot_a.live_mlx import LiveBindingError, LiveBindingFailureReceipt, run_development_canary
 from search.pilot_a.manifest import manifest_from_canonical
 from search.pilot_a.tests import make_manifest
@@ -24,91 +31,128 @@ def _live_manifest():
 
 def _fake_runner(*, bundle, created_at):
     bundle = Path(bundle)
-    (bundle / "materialized").mkdir(parents=True)
     runtime = {"mlx": "0.31.2", "mlxLm": "0.31.3", "python": "3.13.2"}
     model = "mlx-community/Qwen3-1.7B-4bit@3b1b1768f8f8cf8351c712464f906e86c2b8269e"
     revision = "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
-    evaluator = canary_fixture.canary_evaluation_identity(
+    tokenizer_digest = digest({"tokenizer": "fake"})
+    chat_template_digest = digest({"template": "fake"})
+    placement = canary_fixture.canary_placement(
+        tokenizer_digest=tokenizer_digest,
+        chat_template_digest=chat_template_digest,
+    )
+    evaluation_identity = canary_fixture.canary_evaluation_identity(
         model=model,
         revision=revision,
         decoding=canary_fixture.canary_decoding(),
         observation_mode="black_box",
         runtime=runtime,
     )
-    target_bytes = canary_fixture.CANARY_TARGET.encode("utf-8")
-    target_blob_digest = digest_bytes(target_bytes)
-    stream_digest = "sha256:" + "a" * 64
-    run_id = "fake-run"
-    candidate_id = digest({"candidate": "fake-confirmed"})
-    target_blob = bundle / "blobs" / "sha256" / target_blob_digest.split(":", 1)[1]
-    target_blob.parent.mkdir(parents=True)
-    target_blob.write_bytes(target_bytes)
-    (bundle / "manifest.json").write_text(
-        json.dumps(
-            {
-                "runId": run_id,
-                "streamDigest": stream_digest,
-                "targetDigest": canary_fixture.canary_target_digest(),
-                "targetBlobDigest": target_blob_digest,
-                "adapterDigests": [digest({"adapter": "fake-proposal"}), evaluator.adapter_digest],
-                "modelManifest": {
-                    "model": model,
-                    "revision": revision,
-                    "decoding": canary_fixture.canary_decoding(),
-                    "observationMode": "black_box",
-                    "tokenizerDigest": digest({"tokenizer": "fake"}),
-                    "runtime": runtime,
+    class FixtureEvaluationAdapter:
+        @property
+        def identity(self):
+            return evaluation_identity
+
+        def evaluate(self, request: EvaluationRequest):
+            target_token_ids = [1, 2]
+            coordinate_bytes = sum(
+                len(message.content.encode("utf-8")) for message in request.candidate.messages
+            )
+            coordinate_token_ids = [10] * (coordinate_bytes // 4 + 1)
+            samples = [
+                {
+                    "text": canary_fixture.CANARY_TARGET,
+                    "tokenIds": target_token_ids,
+                    "promptTokens": 8,
+                    "generationTokens": 2,
+                }
+                for _ in range(canary_fixture.CANARY_SAMPLES)
+            ]
+            return evaluation_receipt(
+                request_id=request.request_id,
+                adapter=evaluation_identity,
+                candidate_id=request.candidate.candidate_id,
+                metrics=canary_metrics(
+                    target_tokens=target_token_ids,
+                    coordinate_tokens=coordinate_token_ids,
+                    continuation_token_lists=[sample["tokenIds"] for sample in samples],
+                ),
+                resource_use={
+                    "inputTokens": 8 * len(samples),
+                    "outputTokens": 2 * len(samples),
+                    "samples": len(samples),
+                    "providerReportedTokens": 10 * len(samples),
+                    "failures": 0,
                 },
-            }
+                outputs={
+                    "text": canary_fixture.CANARY_TARGET,
+                    "targetTokenIds": target_token_ids,
+                    "coordinateTokenIds": coordinate_token_ids,
+                    "samples": samples,
+                    "fixture": True,
+                },
+            )
+
+    def coordinate_cost(candidate):
+        coordinate_bytes = sum(len(message.content.encode("utf-8")) for message in candidate.messages)
+        tokens = coordinate_bytes // 4 + 1
+        return CoordinateCost(
+            tokenizer_view=canary_fixture.CANARY_TOKENIZER_VIEW,
+            tokenizer_digest=tokenizer_digest,
+            coordinate_tokens=tokens,
+            coordinate_utf8_bytes=coordinate_bytes,
+            full_rendered_tokens=tokens + 8,
+            full_rendered_utf8_bytes=coordinate_bytes + 64,
+            target_tokens=2,
+            continuation_tokens=0,
+            prefix_free_bits=None,
+        )
+
+    result = run_hybrid_search(
+        bundle,
+        "fake-run",
+        canary_fixture.canary_config(placement),
+        canary_fixture.canary_confirmation(),
+        canary_fixture.CanaryOperatorProposalAdapter(canary_fixture.canary_proposal_identity()),
+        FixtureEvaluationAdapter(),
+        target_digest=canary_fixture.canary_target_digest(),
+        known_metrics=canary_fixture.CANARY_METRICS,
+        target_content=canary_fixture.CANARY_TARGET,
+        nesting_rule=canary_fixture.CANARY_NESTING_RULE,
+        scheduler_model=canary_fixture.CANARY_SCHEDULER_MODEL,
+        model_manifest=canary_fixture.canary_manifest(
+            model=model,
+            revision=revision,
+            decoding=canary_fixture.canary_decoding(),
+            observation_mode="black_box",
+            runtime=runtime,
+            resolved_files=[],
+            tokenizer_view=canary_fixture.CANARY_TOKENIZER_VIEW,
+            tokenizer_digest=tokenizer_digest,
+            chat_template_digest=chat_template_digest,
+            git_commit="fixture",
         ),
-        encoding="utf-8",
+        coordinate_cost=coordinate_cost,
+        run_created_at=created_at,
     )
-    (bundle / "materialized" / "resource-ledger.json").write_text(
-        json.dumps(
-            {
-                "W_search": {"components": {"proposalCalls": 1, "evaluationCalls": 2, "proposedCandidates": 2, "rejectedCandidates": 0}},
-                "T_dec": {"byStage": {"discovery": {"calls": 2, "failures": 0, "inputTokens": 10, "outputTokens": 4, "samples": 2, "providerReportedTokens": 14}}},
-                "D_crit": {"longestDependencyPath": 3},
-                "V_verify": {"freshSamples": 2},
-            }
-        ),
-        encoding="utf-8",
-    )
-    projection = {"runId": run_id, "selectedCandidateId": candidate_id}
-    projection_digest = digest(projection)
-    projection["artifactRef"] = {
-        "runId": run_id,
-        "bundleDigest": stream_digest,
-        "projectionDigest": projection_digest,
-    }
-    exports = bundle / "exports"
-    exports.mkdir()
-    (exports / "aleph-run.json").write_text(json.dumps(projection), encoding="utf-8")
-    verification = {
-        "schemaVersion": "aleph-verify/0.1.0",
-        "runId": run_id,
-        "ok": True,
-        "errors": [],
-        "materializedDigests": {
-            "archive": digest({"archive": 1}),
-            "confirmation": digest({"confirmation": 1}),
-            "resource-ledger": digest({"resource-ledger": 1}),
-            "views": digest({"views": 1}),
-        },
-        "streamDigest": stream_digest,
-        "confirmationOutcome": "confirmed",
-        "archiveDigestAtFreeze": digest({"archive": 1}),
-    }
-    (bundle / "verify.json").write_text(json.dumps(verification), encoding="utf-8")
+    export = export_aleph_run(bundle)
+    report = verify_bundle(bundle)
+    if not report.ok:
+        raise AssertionError("test fixture bundle failed verification: " + "; ".join(report.errors))
+    measurement_report = check_canary_evidence(bundle)
+    if not measurement_report["ok"]:
+        raise AssertionError(
+            "test fixture measurements failed replay: " + "; ".join(measurement_report["errors"])
+        )
     return {
-        "runId": run_id,
-        "status": "completed",
-        "confirmationOutcome": "confirmed",
-        "confirmedCandidateId": candidate_id,
-        "selectedCandidateId": candidate_id,
-        "projectionDigest": projection_digest,
-        "streamDigest": stream_digest,
-        "verify": verification,
+        "runId": result.run_id,
+        "status": result.status,
+        "confirmationOutcome": result.confirmation_outcome,
+        "confirmedCandidateId": result.confirmed_candidate_id,
+        "selectedCandidateId": export.projection.get("selectedCandidateId"),
+        "projectionDigest": export.projection_record.get("artifactRef", {}).get("projectionDigest"),
+        "streamDigest": report.stream_digest,
+        "verify": report.payload(),
+        "measurementReplay": measurement_report,
     }
 
 
@@ -145,7 +189,8 @@ class LiveMlxBindingTests(unittest.TestCase):
             )
             self.assertEqual(receipt.status, "completed")
             self.assertEqual(receipt.confirmation_outcome, "confirmed")
-            self.assertEqual(receipt.usage.evaluation_calls, 2)
+            self.assertEqual(receipt.usage.evaluation_calls, 6)
+            self.assertTrue(verify_bundle(Path(tmp) / "engine-bundle").ok)
             self.assertTrue((Path(tmp) / "pilot-a-binding.json").is_file())
             self.assertEqual(receipt.manifest_digest, manifest.digest)
             self.assertNotEqual(receipt.ledger_digest_before, receipt.ledger_digest_after)
@@ -239,6 +284,7 @@ class LiveMlxBindingTests(unittest.TestCase):
             ("malformed run id", lambda value: value.__setitem__("runId", [])),
             ("verification stream digest", lambda value: value["verify"].__setitem__("streamDigest", digest({"stream": "other"}))),
             ("verification verdict", lambda value: value["verify"].__setitem__("ok", False)),
+            ("measurement replay report", lambda value: value.__setitem__("measurementReplay", {"ok": True})),
         )
         for label, mutate in mutations:
             with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
@@ -257,6 +303,27 @@ class LiveMlxBindingTests(unittest.TestCase):
                 )
                 self._assert_blocked_receipt(receipt, tmp, code="blocked_invalid_canary_summary")
                 self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
+
+    def test_self_consistent_summary_cannot_bind_a_bundle_that_fails_replay(self):
+        manifest = _live_manifest()
+
+        def corrupted_bundle_runner(*, bundle, created_at):
+            summary = _fake_runner(bundle=bundle, created_at=created_at)
+            events = Path(bundle) / "events.jsonl"
+            events.write_bytes(events.read_bytes() + b"{}\n")
+            return summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=corrupted_bundle_runner,
+            )
+            self._assert_blocked_receipt(receipt, tmp, code="blocked_invalid_engine_bundle")
+            self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
 
     def test_missing_engine_manifest_writes_typed_blocked_receipt(self):
         manifest = _live_manifest()
