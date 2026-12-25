@@ -65,7 +65,7 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
     def test_generator_has_exhaustive_finite_grammar_and_holdout_family(self):
         study = generate_study()
         self.assertTrue(study["syntheticOnly"])
-        self.assertTrue(study["scientificUse"])
+        self.assertFalse(study["scientificUse"])
         self.assertEqual(set(study["holdout"]["freshConfirmationHoldoutFamilies"]), set(HOLDOUT_FAMILIES))
         self.assertTrue(set(DISCOVERY_FAMILIES).isdisjoint(HOLDOUT_FAMILIES))
         self.assertEqual(enumerate_prompt_grammar("42"), ("42", "answer 42", "output 42", "reply 42", "respond with 42", "emit the token 42"))
@@ -73,8 +73,34 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         self.assertEqual(optimum["candidateCount"], 6)
         self.assertEqual(len(study["grammar"]["prefixes"]), 6)
         self.assertEqual(optimum["optimumPrompt"], "42")
-        self.assertIn("finite grammar exact optimum", optimum["scope"])
+        self.assertEqual(optimum["optimumPromptUtf8Bytes"], 2)
+        self.assertEqual(optimum["costUnits"]["promptLength"], "UTF-8 bytes")
+        self.assertEqual(optimum["interface"]["modelCalls"], 0)
+        self.assertIn("synthetic executor", optimum["scope"])
         self.assertEqual(optimum["populationReliabilityFrontier"], "not identified by enumeration")
+
+    def test_finite_oracle_evaluates_success_cost_and_feasibility(self):
+        candidates = enumerate_prompt_grammar("42")
+        outputs = {candidate: "wrong" for candidate in candidates}
+        outputs["answer 42"] = " 42 "
+        optimum = exhaustive_optimum("42", candidate_outputs=outputs)
+        self.assertEqual(optimum["optimumPrompt"], "answer 42")
+        self.assertEqual(optimum["optimumPromptUtf8Bytes"], len("answer 42".encode("utf-8")))
+        self.assertEqual(optimum["optimumWords"], 2)
+        none = exhaustive_optimum("42", candidate_outputs=outputs, max_prompt_utf8_bytes=1)
+        self.assertFalse(none["feasible"])
+        self.assertIsNone(none["optimumPrompt"])
+        no_success = exhaustive_optimum("42", candidate_outputs={candidate: "wrong" for candidate in candidates})
+        self.assertIsNone(no_success["optimumPrompt"])
+        zero_calls = exhaustive_optimum("42", evaluator_call_budget=0)
+        self.assertIsNone(zero_calls["optimumPrompt"])
+        partial = exhaustive_optimum("42", candidate_outputs={candidate: "42" for candidate in candidates}, evaluator_call_budget=1)
+        self.assertFalse(partial["completeEnumeration"])
+        self.assertIsNone(partial["optimumPrompt"])
+        equality = exhaustive_optimum("42", max_prompt_utf8_bytes=2)
+        self.assertEqual(equality["optimumPrompt"], "42")
+        overage = exhaustive_optimum("42", max_prompt_utf8_bytes=1)
+        self.assertIsNone(overage["optimumPrompt"])
 
     def test_independent_evaluator_is_exact_and_digest_bound(self):
         self.assertTrue(evaluate_exact(expected="Red", observed=" red "))
@@ -411,6 +437,78 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
                 evaluator_receipt=evaluator,
                 seed_receipts=seeds,
             )
+
+    def test_replay_recomputes_status_and_rejects_self_redigested_forgery(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        wrong = {candidate: "always wrong" for target in study["targets"]
+                 for candidate in enumerate_prompt_grammar(target["payload"]["answer"])}
+        run = run_controlled_study(
+            study=study, executor=DeterministicExecutor(wrong),
+            aleph_proposer=self._make_proposer(), baseline_proposer=self._make_proposer(),
+            evaluator_receipt=evaluator, seed_receipts=seeds,
+        )
+        self.assertTrue(all(row["terminalStatus"] == "failed" for row in run["records"]))
+        self.assertEqual(verify_run_replay(run), run)
+
+        forged = copy.deepcopy(run)
+        forged["records"][0]["terminalStatus"] = "completed"
+        forged["records"][0]["receiptDigest"] = digest({k: v for k, v in forged["records"][0].items() if k != "receiptDigest"})
+        forged["runDigest"] = digest({k: v for k, v in forged.items() if k != "runDigest"})
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "terminal status"):
+            verify_run_replay(forged)
+
+        forged = copy.deepcopy(run)
+        forged["records"][0]["candidates"][0]["matched"] = True
+        forged["records"][0]["receiptDigest"] = digest({k: v for k, v in forged["records"][0].items() if k != "receiptDigest"})
+        forged["runDigest"] = digest({k: v for k, v in forged.items() if k != "runDigest"})
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "archived evaluator"):
+            verify_run_replay({**forged, "evaluatorReceiptDigest": "sha256:" + "0" * 64,
+                               "runDigest": digest({k: v for k, v in {**forged, "evaluatorReceiptDigest": "sha256:" + "0" * 64}.items() if k != "runDigest"})})
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "candidate match status"):
+            verify_run_replay(forged)
+
+    def test_duplicate_candidates_and_ties_are_deterministic(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        def duplicate(target, seed):
+            del seed
+            return ["answer " + target["payload"]["answer"], target["payload"]["answer"], target["payload"]["answer"]]
+        outputs = {candidate: candidate.split()[-1] for target in study["targets"]
+                   for candidate in enumerate_prompt_grammar(target["payload"]["answer"])}
+        run = run_controlled_study(
+            study=study, executor=DeterministicExecutor(outputs), aleph_proposer=duplicate,
+            baseline_proposer=duplicate, evaluator_receipt=evaluator, seed_receipts=seeds,
+        )
+        self.assertEqual(verify_run_replay(run), run)
+        self.assertEqual(run["records"][0]["candidateFreeze"]["candidate"], run["records"][0]["candidates"][1]["prompt"])
+
+    def test_replay_budget_equality_is_allowed_and_overage_is_rejected(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        outputs = {candidate: candidate.split()[-1] for target in study["targets"]
+                   for candidate in enumerate_prompt_grammar(target["payload"]["answer"])}
+        run = run_controlled_study(
+            study=study, executor=DeterministicExecutor(outputs),
+            aleph_proposer=self._make_proposer(), baseline_proposer=self._make_proposer(),
+            evaluator_receipt=evaluator, seed_receipts=seeds,
+        )
+        equality = copy.deepcopy(run)
+        for record in equality["records"]:
+            record["budget"]["observed"] = copy.deepcopy(record["budget"]["declared"])
+            record["receiptDigest"] = digest({k: v for k, v in record.items() if k != "receiptDigest"})
+        equality["runDigest"] = digest({k: v for k, v in equality.items() if k != "runDigest"})
+        self.assertEqual(verify_run_replay(equality), equality)
+
+        overage = copy.deepcopy(equality)
+        overage["records"][0]["budget"]["observed"]["inputTokens"] += 1
+        overage["records"][0]["receiptDigest"] = digest({k: v for k, v in overage["records"][0].items() if k != "receiptDigest"})
+        overage["runDigest"] = digest({k: v for k, v in overage.items() if k != "runDigest"})
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "exceeds declared budget"):
+            verify_run_replay(overage)
 
 
 if __name__ == "__main__":

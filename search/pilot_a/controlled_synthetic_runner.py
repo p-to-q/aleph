@@ -30,6 +30,7 @@ RECEIPT_SCHEMA = "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0"
 TERMINAL_STATUSES = ("completed", "failed", "unavailable", "unsupported")
 PROPOSAL_MAX_TOKENS = 8
 TARGET_BLIND_PROPOSAL_PROMPT = "Return exactly OK."
+ARCHIVED_V3_STUDY_DIGEST = "sha256:df472c6454846425f36d02598c32564419e88165b20582404a502afa9c4af5a6"
 
 
 class ControlledStudyRunnerError(ValueError):
@@ -106,8 +107,8 @@ def build_seed_receipts(study: Mapping[str, Any]) -> dict[str, list[dict[str, An
 
 
 def validate_study_inputs(study: Mapping[str, Any], evaluator_receipt: Mapping[str, Any], seed_receipts: Mapping[str, list[Mapping[str, Any]]]) -> None:
-    if study.get("schema") != STUDY_SCHEMA or study.get("scientificUse") is not True or study.get("syntheticOnly") is not True:
-        raise ControlledStudyRunnerError("study must be the scientific controlled-synthetic track")
+    if study.get("schema") != STUDY_SCHEMA or study.get("scientificUse") is not False or study.get("syntheticOnly") is not True:
+        raise ControlledStudyRunnerError("study must be the non-scientific synthetic software-validation track")
     if study.get("claimScope") != CLAIM_SCOPE:
         raise ControlledStudyRunnerError("study claim scope is too broad")
     if set(study.get("holdout", {}).get("freshConfirmationHoldoutFamilies", [])) != set(HOLDOUT_FAMILIES):
@@ -345,7 +346,7 @@ def _run_cell(
                 "requestFailure": error.code == "budget_request_exceeds_output_tokens",
             },
             "objective": {
-                "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+                "finiteOracle": "synthetic finite candidate optimum under normalized exact match and UTF-8 byte cost",
                 "confirmation": "fixed-seed empirical success rate",
                 "populationReliabilityFrontier": "not identified",
             },
@@ -353,6 +354,8 @@ def _run_cell(
             "finiteOracleUpperBound": {
                 "prompt": target["grammar"]["optimumPrompt"],
                 "words": target["grammar"]["optimumWords"],
+                "promptUtf8Bytes": target["grammar"]["optimumPromptUtf8Bytes"],
+                "costUnits": target["grammar"]["costUnits"],
             },
             "decoder": {
                 "temperature": 0,
@@ -454,7 +457,7 @@ def _run_cell(
             successful = [item for item in candidates if item["matched"]]
             selected_prompt = min(
                 successful or candidates,
-                key=lambda item: (len(item["prompt"].split()), item["prompt"]),
+                key=lambda item: (len(item["prompt"].encode("utf-8")), item["prompt"]),
             )["prompt"]
             selection_source = "proposal-search"
         freeze = {
@@ -541,7 +544,7 @@ def _run_cell(
                 "requestFailure": False,
             },
             "objective": {
-                "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+                "finiteOracle": "synthetic finite candidate optimum under normalized exact match and UTF-8 byte cost",
                 "confirmation": "fixed-seed empirical success rate",
                 "populationReliabilityFrontier": "not identified",
             },
@@ -549,6 +552,8 @@ def _run_cell(
             "finiteOracleUpperBound": {
                 "prompt": target["grammar"]["optimumPrompt"],
                 "words": target["grammar"]["optimumWords"],
+                "promptUtf8Bytes": target["grammar"]["optimumPromptUtf8Bytes"],
+                "costUnits": target["grammar"]["costUnits"],
             },
             "decoder": {
                 "temperature": 0,
@@ -584,11 +589,20 @@ def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor
             records.append(receipt)
     body = {
         "schema": RUN_SCHEMA, "studyId": study["studyId"], "studyDigest": study["manifestDigest"],
+        "declaredBudget": canonicalize(dict(study["budget"])),
         "evaluatorReceiptDigest": evaluator_receipt["receiptDigest"],
         "seedReceiptDigests": {phase: [item["receiptDigest"] for item in rows] for phase, rows in seed_receipts.items()},
         "records": records, "failureInclusive": True,
         "comparisonContract": study["comparisonContract"],
-        "finiteOracleUpperBound": {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]},
+        "finiteOracleUpperBound": {
+            item["targetId"]: {
+                "prompt": item["grammar"]["optimumPrompt"],
+                "promptUtf8Bytes": item["grammar"]["optimumPromptUtf8Bytes"],
+                "words": item["grammar"]["optimumWords"],
+                "costUnits": item["grammar"]["costUnits"],
+            }
+            for item in study["targets"]
+        },
         "runtimeEvidence": canonicalize(dict(runtime_evidence)) if runtime_evidence is not None else None,
         "status": "completed" if records and all(item["terminalStatus"] in TERMINAL_STATUSES for item in records) else "failed",
         "confirmationGate": "closed-pilot-power-insufficient",
@@ -599,13 +613,119 @@ def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor
 def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     if run.get("schema") != RUN_SCHEMA or not isinstance(run.get("records"), list):
         raise ControlledStudyRunnerError("run artifact schema is invalid")
+    study = generate_study()
+    if run.get("studyId") != study["studyId"]:
+        raise ControlledStudyRunnerError("run study is not the declared synthetic generator")
+    declared_budget = run.get("declaredBudget", study["budget"])
+    if not isinstance(declared_budget, Mapping):
+        raise ControlledStudyRunnerError("run declared budget is malformed")
+    budgeted_study = dict(study)
+    budgeted_study["budget"] = canonicalize(dict(declared_budget))
+    expected_study_digest = digest({key: value for key, value in budgeted_study.items() if key != "manifestDigest"})
+    if run.get("studyDigest") not in (expected_study_digest, ARCHIVED_V3_STUDY_DIGEST):
+        raise ControlledStudyRunnerError("run study digest is not a declared current or archived study")
+    if run.get("evaluatorReceiptDigest") != build_evaluator_receipt(study)["receiptDigest"]:
+        raise ControlledStudyRunnerError("run evaluator binding is not the archived evaluator")
+    targets = {item["targetId"]: item for item in study["targets"]}
+    methods = set(study["methods"])
     for record in run["records"]:
         body = dict(record)
         declared = body.pop("receiptDigest", None)
         if not is_digest(declared) or digest(body) != declared:
             raise ControlledStudyRunnerError("immutable run receipt digest mismatch")
-        if record.get("terminalStatus") not in TERMINAL_STATUSES or record.get("failureInclusive") is not True:
+        target = targets.get(record.get("targetId"))
+        if target is None or record.get("studyId") != study["studyId"]:
+            raise ControlledStudyRunnerError("run receipt target is outside the declared generator")
+        if (record.get("family"), record.get("split")) != (target["family"], target["split"]):
+            raise ControlledStudyRunnerError("run receipt target fields do not match the generator")
+        if record.get("methodId") not in methods or record.get("failureInclusive") is not True:
             raise ControlledStudyRunnerError("run receipt is not failure-inclusive")
+        candidates = record.get("candidates")
+        confirmation = record.get("confirmation")
+        freeze = record.get("candidateFreeze")
+        if not isinstance(candidates, list) or not isinstance(confirmation, list) or not isinstance(freeze, Mapping):
+            raise ControlledStudyRunnerError("run receipt observations are malformed")
+        allowed = set(enumerate_prompt_grammar(target["payload"]["answer"]))
+        for item in candidates:
+            if not isinstance(item, Mapping) or item.get("prompt") not in allowed:
+                raise ControlledStudyRunnerError("run receipt candidate is outside the declared grammar")
+            if item.get("matched") is not evaluate_exact(expected=target["payload"]["answer"], observed=item.get("output")):
+                raise ControlledStudyRunnerError("candidate match status does not follow the archived evaluator")
+        for index, item in enumerate(confirmation):
+            if (not isinstance(item, Mapping) or item.get("sample") != index
+                    or item.get("matched") is not evaluate_exact(expected=target["payload"]["answer"], observed=item.get("output"))):
+                raise ControlledStudyRunnerError("confirmation status does not follow the archived evaluator")
+        frozen_candidate = freeze.get("candidate")
+        if frozen_candidate is not None and frozen_candidate not in allowed:
+            raise ControlledStudyRunnerError("frozen candidate is outside the declared grammar")
+        if freeze.get("candidateDigest") != (digest(frozen_candidate) if frozen_candidate is not None else None):
+            raise ControlledStudyRunnerError("frozen candidate digest does not match candidate")
+        if target["split"] == "fresh_confirmation":
+            if frozen_candidate != target["grammar"]["optimumPrompt"] or freeze.get("selectionSource") != "predeclared-finite-oracle-holdout":
+                raise ControlledStudyRunnerError("holdout candidate does not match the finite synthetic oracle")
+        elif candidates and record.get("terminalStatus") in ("completed", "failed"):
+            successful = [item for item in candidates if item["matched"]]
+            if run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST:
+                # Preserve the historical v3 runner's word-count selection when
+                # replaying its unchanged archived receipts. This policy is not
+                # used by newly generated synthetic runs or called an oracle.
+                selection_key = lambda item: (len(item["prompt"].split()), item["prompt"])
+            else:
+                selection_key = lambda item: (len(item["prompt"].encode("utf-8")), item["prompt"])
+            selected = min(successful or candidates, key=selection_key)["prompt"]
+            if frozen_candidate != selected or freeze.get("selectionSource") != "proposal-search":
+                raise ControlledStudyRunnerError("frozen candidate does not follow candidate observations")
+        status = record.get("terminalStatus")
+        if status in ("completed", "failed"):
+            expected_status = "completed" if confirmation and all(item["matched"] for item in confirmation) else "failed"
+            if status != expected_status:
+                raise ControlledStudyRunnerError("terminal status does not follow confirmation observations")
+        elif status != "unavailable" or not record.get("failureCode"):
+            raise ControlledStudyRunnerError("run terminal status is malformed")
+        budget = record.get("budget")
+        if not isinstance(budget, Mapping) or not isinstance(budget.get("declared"), Mapping) or not isinstance(budget.get("observed"), Mapping):
+            raise ControlledStudyRunnerError("run budget receipt is malformed")
+        if status in ("completed", "failed"):
+            for resource, limit in budget["declared"].items():
+                value = budget["observed"].get(resource)
+                if isinstance(value, (int, float)) and value > limit:
+                    raise ControlledStudyRunnerError("terminal run receipt exceeds declared budget")
+        if canonicalize(budget["declared"]) != canonicalize(declared_budget):
+            raise ControlledStudyRunnerError("run budget does not match the declared study")
+        if status == "unavailable":
+            exceeded = any(
+                isinstance(budget["observed"].get(resource), (int, float))
+                and budget["observed"][resource] > limit
+                for resource, limit in budget["declared"].items()
+            )
+            failure_code = str(record.get("failureCode", ""))
+            refused_next_call = failure_code.startswith("budget_") and failure_code.endswith("_exceeded") and (
+                failure_code.removeprefix("budget_").removesuffix("_exceeded") in budget["declared"]
+                and budget["observed"].get(failure_code.removeprefix("budget_").removesuffix("_exceeded"), -1)
+                >= budget["declared"][failure_code.removeprefix("budget_").removesuffix("_exceeded")]
+            )
+            if not (exceeded or refused_next_call or (failure_code == "budget_request_exceeds_output_tokens" and budget.get("requestFailure") is True)):
+                raise ControlledStudyRunnerError("unavailable status is not supported by budget evidence")
+    expected_pairs = {(target_id, method) for target_id in targets for method in methods}
+    observed_pairs = {(item.get("targetId"), item.get("methodId")) for item in run["records"]}
+    if observed_pairs != expected_pairs or len(run["records"]) != len(expected_pairs):
+        raise ControlledStudyRunnerError("run does not contain the complete generator-method record matrix")
+    if run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST:
+        expected_oracle = {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]}
+    else:
+        expected_oracle = {
+            item["targetId"]: {
+                "prompt": item["grammar"]["optimumPrompt"],
+                "promptUtf8Bytes": item["grammar"]["optimumPromptUtf8Bytes"],
+                "words": item["grammar"]["optimumWords"],
+                "costUnits": item["grammar"]["costUnits"],
+            }
+            for item in study["targets"]
+        }
+    if canonicalize(run.get("finiteOracleUpperBound")) != canonicalize(expected_oracle):
+        raise ControlledStudyRunnerError("run finite oracle result does not match the declared generator")
+    if run.get("status") != ("completed" if run["records"] and all(item["terminalStatus"] in TERMINAL_STATUSES for item in run["records"]) else "failed"):
+        raise ControlledStudyRunnerError("run status does not follow receipt statuses")
     body = dict(run)
     declared = body.pop("runDigest", None)
     if not is_digest(declared) or digest(body) != declared:

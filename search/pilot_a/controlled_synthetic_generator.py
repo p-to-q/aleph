@@ -14,7 +14,7 @@ from search.engine.canonical import canonicalize, digest
 STUDY_SCHEMA = "aleph-pilot-a-controlled-synthetic-study/0.1.0"
 GRAMMAR_SCHEMA = "aleph-pilot-a-controlled-synthetic-grammar/0.1.0"
 STUDY_ID = "pilot-a-controlled-synthetic-v1"
-CLAIM_SCOPE = "generator-defined-distribution-only"
+CLAIM_SCOPE = "synthetic-software-validation-only"
 MODEL_ID = "mlx-community/Qwen3-1.7B-4bit"
 MODEL_REVISION = "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
 DISCOVERY_FAMILIES = ("exact-structured", "semantic-transformation", "behavioral-instruction")
@@ -51,18 +51,61 @@ def enumerate_prompt_grammar(target: str) -> tuple[str, ...]:
     return tuple(sorted(prompts, key=lambda item: (len(item.split()), item)))
 
 
-def exhaustive_optimum(target: str) -> dict[str, Any]:
+def exhaustive_optimum(
+    target: str,
+    *,
+    candidate_outputs: dict[str, Any] | None = None,
+    max_prompt_utf8_bytes: int | None = None,
+    evaluator_call_budget: int | None = None,
+) -> dict[str, Any]:
+    """Enumerate the declared finite grammar using a synthetic identity executor.
+
+    Prompt cost is measured in UTF-8 bytes. Each candidate evaluation costs one
+    synthetic evaluator call. ``candidate_outputs`` can provide explicit raw
+    synthetic observations for adversarial tests and replay fixtures.
+    """
     candidates = enumerate_prompt_grammar(target)
-    optimum = min(candidates, key=lambda item: (len(item.split()), item))
+    outputs = candidate_outputs if candidate_outputs is not None else {candidate: candidate for candidate in candidates}
+    if max_prompt_utf8_bytes is not None and (isinstance(max_prompt_utf8_bytes, bool) or not isinstance(max_prompt_utf8_bytes, int) or max_prompt_utf8_bytes < 0):
+        raise ValueError("max_prompt_utf8_bytes must be a non-negative integer")
+    if evaluator_call_budget is not None and (isinstance(evaluator_call_budget, bool) or not isinstance(evaluator_call_budget, int) or evaluator_call_budget < 0):
+        raise ValueError("evaluator_call_budget must be a non-negative integer")
+    evaluated = []
+    complete_enumeration = True
+    for candidate in candidates:
+        cost = len(candidate.encode("utf-8"))
+        feasible = max_prompt_utf8_bytes is None or cost <= max_prompt_utf8_bytes
+        if not feasible:
+            evaluated.append({"prompt": candidate, "eligible": False, "evaluated": False,
+                              "success": False, "promptUtf8Bytes": cost, "evaluatorCalls": 0})
+            continue
+        if evaluator_call_budget is not None and sum(item["evaluatorCalls"] for item in evaluated) >= evaluator_call_budget:
+            complete_enumeration = False
+            evaluated.append({"prompt": candidate, "eligible": True, "evaluated": False,
+                              "success": False, "promptUtf8Bytes": cost, "evaluatorCalls": 0})
+            continue
+        observed = outputs.get(candidate, "")
+        success = isinstance(observed, str) and " ".join(observed.strip().split()).casefold() == target.casefold()
+        evaluated.append({"prompt": candidate, "eligible": True, "evaluated": True,
+                          "observed": observed, "success": success,
+                          "promptUtf8Bytes": cost, "evaluatorCalls": 1})
+    successful = [item for item in evaluated if item["evaluated"] and item["success"]]
+    optimum = min(successful, key=lambda item: (item["promptUtf8Bytes"], item["prompt"])) if complete_enumeration and successful else None
     return canonicalize({
         "target": target,
         "candidateCount": len(candidates),
         "candidates": list(candidates),
-        "optimumPrompt": optimum,
-        "optimumWords": len(optimum.split()),
+        "evaluatedCandidates": evaluated,
+        "completeEnumeration": complete_enumeration,
+        "optimumPrompt": optimum["prompt"] if optimum else None,
+        "optimumPromptUtf8Bytes": optimum["promptUtf8Bytes"] if optimum else None,
+        "optimumWords": len(optimum["prompt"].split()) if optimum else None,
+        "costUnits": {"promptLength": "UTF-8 bytes", "evaluatorCalls": "synthetic candidate evaluations"},
+        "predicate": "normalized exact match between synthetic executor output and target",
+        "feasible": optimum is not None,
         "criterion": "exact-normalized-utf8-v1",
-        "interface": {"temperature": 0, "maxTokens": 8, "chatTemplate": "pinned-qwen3-chat-template"},
-        "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+        "interface": {"executor": "synthetic identity executor", "modelCalls": 0},
+        "scope": "finite grammar optimum for this synthetic executor and declared resource costs only",
         "populationReliabilityFrontier": "not identified by enumeration",
     })
 
@@ -100,7 +143,7 @@ def generate_study() -> dict[str, Any]:
         "studyId": STUDY_ID,
         "version": "0.1.0",
         "track": "controlled-synthetic",
-        "scientificUse": True,
+        "scientificUse": False,
         "syntheticOnly": True,
         "claimScope": CLAIM_SCOPE,
         "generator": {"generatorId": "finite-token-prompt-generator", "version": "1", "codeDigest": generator_digest()},
@@ -130,7 +173,7 @@ def generate_study() -> dict[str, Any]:
         "budget": {"proposalCalls": 1, "evaluatorCalls": 8, "sampleCount": 2, "inputTokens": 512, "outputTokens": 128, "wallTimeSeconds": 300},
         "methods": ["aleph-existing-searcher", "uniform-grammar-baseline"],
         "objective": {
-            "finiteOracle": "exact lexicographic minimum prompt in the declared finite grammar under temperature-zero decoding and exact predicate",
+            "finiteOracle": "minimum UTF-8-byte-cost candidate passing the synthetic exact-success predicate within the declared finite candidate-evaluation budget",
             "confirmation": "empirical success rate on the fixed confirmation seed set only",
             "populationReliabilityFrontier": "not identified",
             "seedSetBound": [2201, 2202],

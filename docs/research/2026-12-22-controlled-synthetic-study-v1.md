@@ -1,5 +1,11 @@
 # Controlled synthetic study v1
 
+**Superseded boundary notice.** The historical v1 finite-oracle field was
+selected by prompt string length without candidate success or feasibility
+evaluation. It is invalid for exact-optimum claims. Historical files remain
+unchanged. See the [2026-12-25 oracle and replay boundary](2026-12-25-controlled-synthetic-oracle-replay-boundary.md)
+for the corrected synthetic-only scope.
+
 This is a separately identified `scientificUse=true`, `syntheticOnly=true`
 controlled-synthetic study. It is separate from Stage-2 protected/natural data
 and from `synthetic-calibration-v0.json`, whose `scientificUse=false` smoke
