@@ -77,15 +77,26 @@ and the number of positive, negative, and zero lineage differences. This endpoin
 failure-inclusive confirmed success on this declared cohort. It does not by
 itself establish shorter prompts or general task usefulness.
 
-**Implementation gate:** the current `paired_estimator` requires every pair in
-every family to be completed and returns `inconclusive` if any family is
-incomplete. `PairedOutcome` requires numeric outcomes only for completed states.
-It therefore cannot yet implement the binary failure-as-zero endpoint above.
-Before scientific confirmation, either add a separately versioned estimator
-and tests that preserve both terminal status and binary score, or formally
-retain the current all-complete rule and accept `inconclusive` whenever any
-failure occurs. Do not retrofit failure scores into the existing estimator or
-change its semantics without a new schema/version and tests.
+**Implementation gate:** the legacy `paired_estimator` remains complete-case
+and unchanged. The separate `binary_endpoint_estimator/0.2.0` preserves
+terminal status and assigns zero only to an explicit non-completed terminal
+status after the canonical evaluator sidecar has been validated and bound to
+the archive. A missing row or receipt, or corrupt or malformed evidence, is an
+integrity/coverage defect and never becomes an observed zero.
+
+The binary estimator currently emits no lineage effects or interval and stays
+`inconclusive`. It may emit an estimate only when every target-to-lineage
+assignment is bound by a versioned frozen lineage receipt with exact target
+coverage and provenance, and that receipt is verified through an
+independently verifiable issuer credential or signature under a declared
+issuer-independence trust rule. Structural checks and self-digested
+attestation envelopes alone do not verify issuer independence and remain
+inconclusive. The repository does not yet define or implement that receipt,
+trust rule, or signature verifier, and this protocol note does not assert that
+such a receipt or any scientific result exists. Preserve failure-as-zero
+semantics separately from missing/corrupt-evidence handling when closing this
+gate. Do not retrofit failure scores into the existing estimator or change its
+semantics without a new schema/version and tests.
 
 ### Secondary endpoints
 
