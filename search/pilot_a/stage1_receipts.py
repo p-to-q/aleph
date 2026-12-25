@@ -8,7 +8,7 @@ from typing import Any, Mapping
 
 from search.engine.canonical import canonicalize, digest, is_digest
 
-from .live_mlx import ParameterizedLiveBindingReceipt
+from .live_mlx import PARAMETERIZED_LIVE_SCHEMA, ParameterizedLiveBindingReceipt
 from .manifest import _budget_from_canonical
 from .baselines import budget_usage_from_canonical
 from .target_runner import TargetRunnerResult
@@ -92,6 +92,8 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     if not binding_path.is_file():
         raise Stage1ReceiptError("missing parameterized binding receipt")
     binding_payload = json.loads(binding_path.read_text(encoding="utf-8"))
+    if binding_payload.get("schema") != PARAMETERIZED_LIVE_SCHEMA:
+        raise Stage1ReceiptError("parameterized binding schema mismatch")
     required = ("targetId", "targetDigest", "targetMaterialDigest", "targetSetDigest", "evaluatorProtocolDigest", "outputDigest", "sourceReceiptDigest", "evaluatorReceiptDigest", "declaredBudget", "usage", "status", "scientificUse", "countsTowardScientificDenominator")
     if any(field not in binding_payload for field in required):
         raise Stage1ReceiptError("binding receipt is missing required sidecar identity fields")
@@ -151,6 +153,15 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
         output_tokens += out_count
     if input_tokens != usage.decoder_input_tokens or output_tokens != usage.decoder_output_tokens:
         raise Stage1ReceiptError("output sample token totals disagree with bound usage")
+    nested_usage = results["output"]["payload"].get("usage")
+    if nested_usage is not None:
+        expected_nested = {
+            "inputTokens": usage.decoder_input_tokens,
+            "outputTokens": usage.decoder_output_tokens,
+            "samples": usage.decoder_samples,
+        }
+        if not isinstance(nested_usage, Mapping) or any(nested_usage.get(key) != value for key, value in expected_nested.items()):
+            raise Stage1ReceiptError("output nested usage disagrees with bound usage")
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
 

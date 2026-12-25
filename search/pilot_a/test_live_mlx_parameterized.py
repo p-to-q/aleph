@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from search.engine.canonical import digest
 from search.pilot_a.live_mlx import (
@@ -11,6 +12,7 @@ from search.pilot_a.live_mlx import (
 from search.pilot_a.manifest import manifest_from_canonical
 from search.pilot_a.stage1_receipts import replay_stage1_sidecars
 from search.pilot_a.stage1_receipts import Stage1ReceiptError
+from search.pilot_a.stage1_mlx_adapter import Stage1MLXAdapter
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
 from search.pilot_a.tests import make_manifest
 
@@ -20,6 +22,15 @@ class Renderer:
 
     def render(self, request):
         return "PROMPT::" + request["targetId"]
+
+
+class Tokenizer:
+    def apply_chat_template(self, messages, *, tokenize, add_generation_prompt, enable_thinking):
+        return [11, 12, 13]
+
+
+def stream_generate(model, tokenizer, prompt_ids, *, max_tokens, sampler):
+    yield SimpleNamespace(text=model["text"], prompt_tokens=len(prompt_ids), generation_tokens=1, finish_reason="stop")
 
 
 class Adapter:
@@ -71,6 +82,38 @@ def _manifest_and_bundle():
 
 
 class ParameterizedLiveBindingTests(unittest.TestCase):
+    def test_stage1_mlx_adapter_output_passes_parameterized_seam_offline(self):
+        manifest, bundle = _manifest_and_bundle()
+        private_target = bundle.targets[0]
+        material = {"question": "2+2", "answerKey": "4"}
+        updated_target = PrivateTargetMaterial(
+            target_id=private_target.target_id,
+            target_digest=private_target.target_digest,
+            material_kind="payload",
+            material=material,
+            material_digest=digest({"materialKind": "payload", "payload": material}),
+        )
+        bundle = PrivateTargetBundle(
+            target_set_id=bundle.target_set_id,
+            target_set_digest=bundle.target_set_digest,
+            split=bundle.split,
+            targets=(updated_target,),
+        )
+        adapter = Stage1MLXAdapter.from_components(
+            model={"text": "4"}, tokenizer=Tokenizer(), stream_generate=stream_generate,
+            runtime={"mlx": "0.31.2", "mlxLm": "0.31.3"}, tokenizer_digest=digest("tokenizer"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="stage1_exact_utf8_v1",
+                evaluator_protocol_digest=digest({"protocol": "stage1"}),
+                renderer=Renderer(), adapter=adapter,
+            )
+            self.assertEqual(receipt.status, "completed")
+            replay_stage1_sidecars(Path(tmp))
+
     def test_parameterized_target_binds_receipts_and_ledger(self):
         manifest, bundle = _manifest_and_bundle()
         evaluator_digest = digest({"protocol": "exact-v0"})
@@ -198,6 +241,51 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
                 sidecar_envelope["bindingReceiptDigest"] = binding_digest
                 envelope_path.write_text(json.dumps(sidecar_envelope), encoding="utf-8")
             with self.assertRaisesRegex(Stage1ReceiptError, "usage|token"):
+                replay_stage1_sidecars(Path(tmp))
+
+    def test_replay_rejects_binding_schema_mismatch(self):
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            path = Path(tmp) / "pilot-a-parameterized-binding.json"
+            binding = json.loads(path.read_text(encoding="utf-8"))
+            binding["schema"] = "aleph-pilot-a-parameterized-live-binding/0.1.0"
+            path.write_text(json.dumps(binding), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "schema mismatch"):
+                replay_stage1_sidecars(Path(tmp))
+
+    def test_replay_rejects_redundant_nested_usage_mismatch(self):
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            path = Path(tmp) / "stage1-output-receipt.json"
+            envelope = json.loads(path.read_text(encoding="utf-8"))
+            envelope["payload"]["usage"] = {"inputTokens": 999, "outputTokens": 1, "samples": 1}
+            envelope["outputDigest"] = digest(envelope["payload"])
+            path.write_text(json.dumps(envelope), encoding="utf-8")
+            binding_path = Path(tmp) / "pilot-a-parameterized-binding.json"
+            binding = json.loads(binding_path.read_text(encoding="utf-8"))
+            binding["outputDigest"] = envelope["outputDigest"]
+            binding_path.write_text(json.dumps(binding), encoding="utf-8")
+            binding_digest = digest(binding)
+            for kind in ("source", "output", "evaluator"):
+                sidecar_path = Path(tmp) / f"stage1-{kind}-receipt.json"
+                sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+                sidecar["bindingReceiptDigest"] = binding_digest
+                sidecar_path.write_text(json.dumps(sidecar), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "nested usage"):
                 replay_stage1_sidecars(Path(tmp))
 
     def test_sidecar_replay_rejects_each_envelope_identity_mismatch(self):

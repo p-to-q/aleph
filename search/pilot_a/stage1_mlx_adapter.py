@@ -11,6 +11,7 @@ from __future__ import annotations
 import importlib.metadata
 import json
 import platform
+import time
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -18,11 +19,12 @@ from search.engine.adapters import mlx as mlx_adapter
 from search.engine.canonical import canonicalize, digest, digest_bytes
 
 from .stage1_evaluator import PREDICATES
+from .baselines import BudgetUsage
 from .target_runner import TargetRunnerRequest
 
 
 STAGE1_MLX_ADAPTER_ID = "aleph-stage1-mlx/qwen3-1.7b-4bit"
-STAGE1_MLX_ADAPTER_REVISION = "0.1.0"
+STAGE1_MLX_ADAPTER_REVISION = "0.2.0"
 
 
 class Stage1MLXAdapterError(RuntimeError):
@@ -175,6 +177,7 @@ class Stage1MLXAdapter:
         }
 
     def run(self, request: TargetRunnerRequest) -> Mapping[str, Any]:
+        started = time.monotonic()
         if not isinstance(request, TargetRunnerRequest):
             raise Stage1MLXAdapterError("adapter request must be TargetRunnerRequest")
         predicate = PREDICATES.get(request.evaluator_predicate)
@@ -239,6 +242,10 @@ class Stage1MLXAdapter:
             "binding": binding,
             "text": output_text,
             "samples": samples,
+            "sampleTokenRows": [
+                {"inputTokens": item["promptTokens"], "outputTokens": item["generationTokens"]}
+                for item in samples
+            ],
             "usage": {
                 "inputTokens": sum(item["promptTokens"] for item in samples),
                 "outputTokens": sum(item["generationTokens"] for item in samples),
@@ -253,10 +260,20 @@ class Stage1MLXAdapter:
             "reliability": evaluation["reliability"],
             "reason": evaluation["reason"],
         }
+        usage = BudgetUsage(
+            proposal_calls=0,
+            evaluation_calls=1,
+            decoder_samples=len(samples),
+            decoder_input_tokens=sum(item["promptTokens"] for item in samples),
+            decoder_output_tokens=sum(item["generationTokens"] for item in samples),
+            wall_clock_seconds=max(1, int(time.monotonic() - started + 0.999999)),
+            human_minutes=0,
+        )
         return {
             "sourceReceipt": canonicalize(source_receipt),
             "output": canonicalize(output),
             "evaluatorReceipt": canonicalize(evaluator_receipt),
+            "usage": usage.to_canonical(),
         }
 
 

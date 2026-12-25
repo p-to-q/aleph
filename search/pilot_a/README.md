@@ -92,6 +92,10 @@ also carries the method's declared `BudgetVector`. Usage outside any declared
 dimension is recorded as a failed development run with observed usage and a
 failure digest, and cannot emit completed sidecars. Development bindings and
 their sidecars remain explicitly outside every scientific denominator.
+The pinned `Stage1MLXAdapter` emits that accounting at adapter revision
+`0.2.0`, retaining `output.samples` and nested `output.usage` for Stage-1
+analysis. Replay checks the nested token totals and sample count against the
+top-level bound usage when the nested summary is present.
 
 ## Archive-aware paired analysis
 
