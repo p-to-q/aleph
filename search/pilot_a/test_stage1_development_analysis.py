@@ -4,6 +4,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from search.pilot_a.stage1_bundle import build_stage1_records, build_stage1_target_set
+from search.pilot_a.stage1_bundle import build_stage1_bundle_metadata
+from search.pilot_a.stage1_mlx_adapter import Stage1MLXAdapter
+from search.pilot_a.stage1_renderer import Stage1PromptRenderer
+from search.pilot_a.stage1_receipts import derive_stage1_run_summary
+from search.pilot_a.manifest import MANIFEST_SCHEMA_V2, manifest_from_canonical
+from search.pilot_a.target_material import load_private_target_bundle
+from search.pilot_a.tests import make_manifest
+from search.pilot_a.live_mlx import run_parameterized_development_target
 from search.engine.canonical import digest
 from search.pilot_a.stage1_development_analysis import (
     Stage1AnalysisError,
@@ -22,6 +30,86 @@ REAL_OUTPUT_ROOT = Path("/private/tmp/aleph-pilot-a-stage1-development-001")
 
 
 class Stage1DevelopmentAnalysisTests(unittest.TestCase):
+    def test_analysis_preserves_completed_blocked_and_failed_targets(self):
+        target_set = build_stage1_target_set()
+        records = build_stage1_records(target_set)
+        development = [target for target in target_set.targets if target.split == "development"]
+        dev_ids = {target.target_id for target in development}
+        metadata = build_stage1_bundle_metadata(target_set, records)
+        manifest_value = make_manifest()
+        manifest_value["schema"] = MANIFEST_SCHEMA_V2
+        manifest_value["targetSetId"] = target_set.target_set_id
+        manifest_value["targetSetDigest"] = target_set.digest
+        manifest_value["targets"] = [target.to_canonical() for target in target_set.targets]
+        manifest = manifest_from_canonical(manifest_value)
+
+        class Tokenizer:
+            def apply_chat_template(self, messages, *, tokenize, add_generation_prompt, enable_thinking):
+                return [1, 2, 3]
+
+        def stream_generate(model, tokenizer, prompt_ids, *, max_tokens, sampler):
+            yield type("Response", (), {"text": model["text"], "prompt_tokens": len(prompt_ids), "generation_tokens": 1, "finish_reason": "stop"})()
+
+        adapter = Stage1MLXAdapter.from_components(
+            model={"text": "unrelated output"}, tokenizer=Tokenizer(), stream_generate=stream_generate,
+            runtime={"mlx": "0.31.2", "mlxLm": "0.31.3"}, tokenizer_digest=digest("offline-tokenizer"),
+        )
+
+        class OverBudgetAdapter:
+            def run(self, request):
+                result = adapter.run(request)
+                result["usage"]["decoderOutputTokens"] = 1001
+                result["output"]["sampleTokenRows"][0]["outputTokens"] = 1001
+                result["output"]["usage"]["outputTokens"] = 1001
+                return result
+
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target_set_path = root / "target-set.json"
+            target_set_path.write_text(json.dumps(target_set.to_canonical()), encoding="utf-8")
+            records_path = root / "records-development.jsonl"
+            records_path.write_text(
+                "".join(json.dumps(record) + "\n" for record in records if record["targetId"] in dev_ids),
+                encoding="utf-8",
+            )
+            metadata_path = root / "bundle.json"
+            metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+            bundle = load_private_target_bundle(records_path, target_set, split="development")
+            protocol_digest = metadata["evaluatorProtocolDigest"]
+            for index, target in enumerate(sorted(development, key=lambda item: item.target_id)):
+                material = next(item.material for item in bundle.targets if item.target_id == target.target_id)
+                run_parameterized_development_target(
+                    manifest=manifest,
+                    bundle=bundle,
+                    target_id=target.target_id,
+                    method_id="aleph",
+                    output_dir=root / "receipts" / target.target_id,
+                    created_at=f"2026-12-22T00:00:{index:02d}Z",
+                    evaluator_predicate=material["evaluatorPredicate"],
+                    evaluator_protocol_digest=protocol_digest,
+                    renderer=Stage1PromptRenderer(),
+                    adapter=adapter if index == 0 else OverBudgetAdapter() if index == 2 else None,
+                )
+            summary = derive_stage1_run_summary(root / "receipts")
+            (root / "receipts" / "run-summary.json").write_text(json.dumps(summary), encoding="utf-8")
+            report = analyze_stage1_development(
+                root / "receipts", target_set_path=target_set_path,
+                records_path=records_path, bundle_metadata_path=metadata_path,
+            )
+            statuses = {row["runnerStatus"] for row in report["rows"]}
+            self.assertEqual(statuses, {"completed", "blocked", "failed"})
+            failure_rows = [row for row in report["rows"] if row["runnerStatus"] == "blocked"]
+            self.assertEqual(len(failure_rows), 14)
+            terminal_rows = [row for row in report["rows"] if row["runnerStatus"] in {"blocked", "failed"}]
+            self.assertEqual(len(terminal_rows), 15)
+            self.assertTrue(all(row["evaluatorStatus"] == "not_run" for row in terminal_rows))
+            self.assertTrue(all(row["reliability"] is None and row["finiteOracle"]["modelPass"] is None for row in terminal_rows))
+            self.assertEqual(report["finiteOracle"]["trackedRows"], 1)
+            report_path = root / "analysis.json"
+            write_stage1_development_analysis(report, report_path)
+            replayed = replay_stage1_development_analysis(report_path)
+            self.assertEqual(len(replayed["rows"]), 16)
+
     def test_quantiles_are_deterministic_for_even_sample(self):
         self.assertEqual(
             _quantiles([1, 4, 9, 16]),
@@ -138,7 +226,7 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
             for target in targets
         ]
         report = {
-            "schema": "aleph-pilot-a-stage1-development-analysis/0.1.0",
+            "schema": "aleph-pilot-a-stage1-development-analysis/0.2.0",
             "scientificUse": False,
             "countsTowardScientificDenominator": False,
             "targetSetDigest": digest({"targetSet": "stage1"}),
@@ -183,6 +271,42 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
                 write_stage1_development_analysis(tampered, path)
                 with self.assertRaisesRegex(Stage1AnalysisError, expected_error):
                     replay_stage1_development_analysis(path)
+
+    def test_stage1_replay_accepts_failure_rows_without_invented_measurements(self):
+        report = self._valid_replay_report()
+        failed = report["rows"][0]
+        failed.update({
+            "sourceReceiptDigest": None,
+            "outputDigest": None,
+            "evaluatorReceiptDigest": None,
+            "runnerStatus": "blocked",
+            "failureCode": "blocked_missing_adapter",
+            "evaluatorStatus": "not_run",
+            "reliability": None,
+            "inputTokens": None,
+            "outputTokens": None,
+            "generationSamples": None,
+            "outputCharacters": None,
+            "finiteOracle": {
+                "kind": "owner-authored-finite-answer-key",
+                "available": False,
+                "expectedPass": None,
+                "modelPass": None,
+                "modelReason": "runner did not complete",
+            },
+        })
+        report["archiveDigest"] = digest({
+            "targetSetDigest": report["targetSetDigest"],
+            "privateBundleDigest": report["privateBundleDigest"],
+            "rows": report["rows"],
+        })
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "analysis.json"
+            write_stage1_development_analysis(report, path)
+            replayed = replay_stage1_development_analysis(path)
+            self.assertEqual(replayed["rows"][0]["runnerStatus"], "blocked")
+            self.assertEqual(replayed["rows"][0]["evaluatorStatus"], "not_run")
+            self.assertIsNone(replayed["rows"][0]["finiteOracle"]["modelPass"])
 
 
 if __name__ == "__main__":

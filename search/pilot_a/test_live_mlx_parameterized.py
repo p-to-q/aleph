@@ -10,7 +10,7 @@ from search.pilot_a.live_mlx import (
     run_parameterized_development_target,
 )
 from search.pilot_a.manifest import manifest_from_canonical
-from search.pilot_a.stage1_receipts import replay_stage1_sidecars
+from search.pilot_a.stage1_receipts import derive_stage1_run_summary, replay_stage1_sidecars
 from search.pilot_a.stage1_receipts import Stage1ReceiptError
 from search.pilot_a.stage1_mlx_adapter import Stage1MLXAdapter
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
@@ -56,6 +56,7 @@ class Adapter:
             },
             "evaluatorReceipt": {
                 "targetDigest": request.target_digest,
+                "status": "pass",
                 "reliability": 1.0,
             },
         }
@@ -82,6 +83,78 @@ def _manifest_and_bundle():
 
 
 class ParameterizedLiveBindingTests(unittest.TestCase):
+    def test_summary_preserves_completed_and_blocked_binding_rows(self):
+        manifest_value = make_manifest()
+        dev2 = json.loads(json.dumps(manifest_value["targets"][0]))
+        dev2["targetId"] = "dev-2"
+        dev2["targetDigest"] = digest({"target": "dev-2"})
+        dev2["contamination"]["evidenceDigest"] = digest({"screen": "dev-2"})
+        manifest_value["targets"].insert(1, dev2)
+        dev3 = json.loads(json.dumps(manifest_value["targets"][0]))
+        dev3["targetId"] = "dev-3"
+        dev3["targetDigest"] = digest({"target": "dev-3"})
+        dev3["contamination"]["evidenceDigest"] = digest({"screen": "dev-3"})
+        manifest_value["targets"].insert(2, dev3)
+        manifest = manifest_from_canonical(manifest_value)
+        first = _manifest_and_bundle()[1].targets[0]
+        second_material = {"question": "3+3"}
+        second = PrivateTargetMaterial(
+            target_id="dev-2", target_digest=dev2["targetDigest"], material_kind="payload",
+            material=second_material,
+            material_digest=digest({"materialKind": "payload", "payload": second_material}),
+        )
+        third_material = {"question": "4+4"}
+        third = PrivateTargetMaterial(
+            target_id="dev-3", target_digest=dev3["targetDigest"], material_kind="payload",
+            material=third_material,
+            material_digest=digest({"materialKind": "payload", "payload": third_material}),
+        )
+        bundle = PrivateTargetBundle(
+            target_set_id=manifest.target_set_id,
+            target_set_digest=digest({"targetSet": manifest.target_set_id}),
+            split="development", targets=(first, second, third),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=root / "completed", created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-2", method_id="aleph",
+                output_dir=root / "blocked", created_at="2026-12-22T00:00:01Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=None,
+            )
+            class OverBudgetAdapter:
+                def run(self, request):
+                    result = Adapter().run(request)
+                    result["usage"]["decoderOutputTokens"] = 1001
+                    result["output"]["sampleTokenRows"][0]["outputTokens"] = 1001
+                    return result
+
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-3", method_id="aleph",
+                output_dir=root / "failed", created_at="2026-12-22T00:00:02Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=OverBudgetAdapter(),
+            )
+            summary = derive_stage1_run_summary(root)
+            rows = {row["targetId"]: row for row in summary["rows"]}
+            self.assertEqual(summary["completed"], 1)
+            self.assertEqual(summary["blocked"], 1)
+            self.assertEqual(summary["failed"], 1)
+            self.assertEqual(rows["dev-1"]["evaluatorStatus"], "pass")
+            self.assertEqual(rows["dev-2"]["evaluatorStatus"], "not_run")
+            self.assertIsNone(rows["dev-2"]["evaluatorReliability"])
+            self.assertEqual(rows["dev-3"]["evaluatorStatus"], "not_run")
+            self.assertIsNone(rows["dev-3"]["evaluatorReliability"])
+
     def test_stage1_mlx_adapter_output_passes_parameterized_seam_offline(self):
         manifest, bundle = _manifest_and_bundle()
         private_target = bundle.targets[0]

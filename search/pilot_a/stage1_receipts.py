@@ -97,18 +97,28 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     required = ("targetId", "targetDigest", "targetMaterialDigest", "targetSetDigest", "evaluatorProtocolDigest", "outputDigest", "sourceReceiptDigest", "evaluatorReceiptDigest", "declaredBudget", "usage", "status", "scientificUse", "countsTowardScientificDenominator")
     if any(field not in binding_payload for field in required):
         raise Stage1ReceiptError("binding receipt is missing required sidecar identity fields")
-    if binding_payload["status"] != "completed" or binding_payload["scientificUse"] or binding_payload["countsTowardScientificDenominator"]:
-        raise Stage1ReceiptError("binding receipt is not a completed non-scientific Stage-1 run")
+    status = binding_payload["status"]
+    if status not in ("completed", "blocked", "failed", "unsupported"):
+        raise Stage1ReceiptError("binding receipt has unsupported runner status")
+    if binding_payload["scientificUse"] or binding_payload["countsTowardScientificDenominator"]:
+        raise Stage1ReceiptError("binding receipt is not a non-scientific Stage-1 run")
     try:
         declared_budget = _budget_from_canonical(binding_payload["declaredBudget"], "binding.declaredBudget")
-        usage = budget_usage_from_canonical(binding_payload["usage"])
+        usage = None if binding_payload["usage"] is None else budget_usage_from_canonical(binding_payload["usage"])
     except (KeyError, ValueError, TypeError) as error:
         raise Stage1ReceiptError(f"binding budget/usage is malformed: {error}") from error
-    if not usage.within(declared_budget):
+    if status == "completed" and usage is None:
+        raise Stage1ReceiptError("completed binding is missing measured usage")
+    if status == "completed" and usage is not None and not usage.within(declared_budget):
         raise Stage1ReceiptError("completed binding usage exceeds declared budget")
     binding = ParameterizedLiveBindingReceipt(
         manifest_digest=binding_payload["manifestDigest"], bundle_digest=binding_payload["bundleDigest"], target_set_id=binding_payload["targetSetId"], target_set_digest=binding_payload["targetSetDigest"], target_id=binding_payload["targetId"], target_split=binding_payload["targetSplit"], target_digest=binding_payload["targetDigest"], target_material_digest=binding_payload["targetMaterialDigest"], method_id=binding_payload["methodId"], adapter_id=binding_payload["adapterId"], model_id=binding_payload["model"]["id"], model_revision=binding_payload["model"]["revision"], tokenizer_digest=binding_payload["tokenizerDigest"], runtime_digest=binding_payload["runtimeDigest"], evaluator_protocol_digest=binding_payload["evaluatorProtocolDigest"], prompt_digest=binding_payload["promptDigest"], source_receipt_digest=binding_payload["sourceReceiptDigest"], output_digest=binding_payload["outputDigest"], evaluator_receipt_digest=binding_payload["evaluatorReceiptDigest"], declared_budget=declared_budget, usage=usage, ledger_digest_before=binding_payload["ledgerDigestBefore"], ledger_digest_after=binding_payload["ledgerDigestAfter"], status=binding_payload["status"], scientific_use=binding_payload["scientificUse"], failure_code=binding_payload["failureCode"], failure_detail_digest=binding_payload["failureDetailDigest"], created_at=binding_payload["createdAt"],
     )
+    if status != "completed":
+        sidecars = [output_dir / f"stage1-{kind}-receipt.json" for kind in ("source", "output", "evaluator")]
+        if any(path.exists() for path in sidecars):
+            raise Stage1ReceiptError("non-completed binding must not have completed sidecars")
+        return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": {}}
     results = {}
     for kind in ("source", "output", "evaluator"):
         path = output_dir / f"stage1-{kind}-receipt.json"
@@ -171,7 +181,7 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
 
-RUN_MANIFEST_SCHEMA = "aleph-pilot-a-stage1-development-run/0.1.0"
+RUN_MANIFEST_SCHEMA = "aleph-pilot-a-stage1-development-run/0.2.0"
 
 
 def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
@@ -188,23 +198,23 @@ def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
     )
     rows: list[dict[str, Any]] = []
     identities: dict[str, Any] | None = None
-    counts = {"completed": 0, "blocked": 0, "failed": 0}
+    counts = {"completed": 0, "blocked": 0, "failed": 0, "unsupported": 0}
     evaluator_counts = {"pass": 0, "fail": 0}
     replay_count = 0
     for directory in directories:
         replay = replay_stage1_sidecars(directory)
         replay_count += 1
         binding = json.loads((directory / "pilot-a-parameterized-binding.json").read_text(encoding="utf-8"))
-        evaluator = replay["sidecars"]["evaluator"]["payload"]
+        evaluator = replay["sidecars"].get("evaluator", {}).get("payload")
         status = binding.get("status")
         if status in counts:
             counts[status] += 1
         else:
             raise Stage1ReceiptError(f"unsupported runner status in {directory}: {status!r}")
-        evaluator_status = evaluator.get("status")
+        evaluator_status = evaluator.get("status") if evaluator is not None else "not_run"
         if evaluator_status in evaluator_counts:
             evaluator_counts[evaluator_status] += 1
-        else:
+        elif evaluator_status != "not_run":
             raise Stage1ReceiptError(f"unsupported evaluator status in {directory}: {evaluator_status!r}")
         if identities is None:
             identities = {
@@ -222,9 +232,11 @@ def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
             if binding.get("model", {}).get("id") != identities["model"] or binding.get("model", {}).get("revision") != identities["revision"]:
                 raise Stage1ReceiptError("inconsistent model identity across sidecars")
         rows.append(canonicalize({
+            "bindingDigest": replay["bindingDigest"],
             "bindingPath": str((directory / "pilot-a-parameterized-binding.json").resolve()),
+            "outputDir": str(directory.resolve()),
             "evaluatorReceiptDigest": binding.get("evaluatorReceiptDigest"),
-            "evaluatorReliability": evaluator.get("reliability"),
+            "evaluatorReliability": evaluator.get("reliability") if evaluator is not None else None,
             "evaluatorStatus": evaluator_status,
             "failureCode": binding.get("failureCode"),
             "outputDigest": binding.get("outputDigest"),
@@ -238,6 +250,7 @@ def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
         "bundleDigest": identities["bundleDigest"],
         "completed": counts["completed"],
         "evaluatorFail": evaluator_counts["fail"],
+        "evaluatorNotRun": sum(1 for row in rows if row["evaluatorStatus"] == "not_run"),
         "evaluatorPass": evaluator_counts["pass"],
         "evaluatorProtocolDigest": identities["evaluatorProtocolDigest"],
         "expectedTargets": len(rows),
@@ -249,6 +262,8 @@ def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
         "rows": rows,
         "schema": RUN_MANIFEST_SCHEMA,
         "sidecarReplayPass": replay_count,
+        "scientificUse": False,
+        "countsTowardScientificDenominator": False,
         "targetIds": [row["targetId"] for row in rows],
         "targetSetDigest": identities["targetSetDigest"],
     })

@@ -20,7 +20,7 @@ from .target_material import load_private_target_bundle
 from .target_set import target_set_from_canonical
 
 
-ANALYSIS_SCHEMA = "aleph-pilot-a-stage1-development-analysis/0.1.0"
+ANALYSIS_SCHEMA = "aleph-pilot-a-stage1-development-analysis/0.2.0"
 
 
 class Stage1AnalysisError(ValueError):
@@ -117,8 +117,45 @@ def analyze_stage1_development(
             raise Stage1AnalysisError(f"binding digest mismatch for {target_id}")
         if binding["targetDigest"] != target.target_digest or binding["targetSetDigest"] != target_set.digest:
             raise Stage1AnalysisError(f"target identity mismatch for {target_id}")
+        if binding["bundleDigest"] != bundle.digest:
+            raise Stage1AnalysisError(
+                "bundle digest mismatch for "
+                f"{target_id}: run-bound {binding['bundleDigest']} != private material "
+                f"digest {bundle.digest}"
+            )
+        if binding["evaluatorProtocolDigest"] != metadata.get("evaluatorProtocolDigest"):
+            raise Stage1AnalysisError(f"evaluator protocol digest mismatch for {target_id}")
         if binding["status"] != "completed":
-            raise Stage1AnalysisError(f"development analysis requires completed runner rows: {target_id}")
+            analyzed.append(canonicalize({
+                "targetId": target_id,
+                "family": target.stratum,
+                "phase": binding["targetSplit"],
+                "seed": None,
+                "targetDigest": target.target_digest,
+                "materialDigest": materials[target_id].material_digest,
+                "bundleDigest": binding["bundleDigest"],
+                "evaluatorProtocolDigest": binding["evaluatorProtocolDigest"],
+                "sourceReceiptDigest": None,
+                "outputDigest": None,
+                "evaluatorReceiptDigest": None,
+                "runnerStatus": binding["status"],
+                "failureCode": binding["failureCode"],
+                "evaluatorStatus": "not_run",
+                "reliability": None,
+                "failureReason": binding["failureCode"],
+                "inputTokens": None,
+                "outputTokens": None,
+                "generationSamples": None,
+                "outputCharacters": None,
+                "finiteOracle": {
+                    "kind": "owner-authored-finite-answer-key",
+                    "available": False,
+                    "expectedPass": None,
+                    "modelPass": None,
+                    "modelReason": "runner did not complete",
+                },
+            }))
+            continue
         output_payload = json.loads((directory / "stage1-output-receipt.json").read_text(encoding="utf-8"))["payload"]
         evaluator_payload = json.loads((directory / "stage1-evaluator-receipt.json").read_text(encoding="utf-8"))["payload"]
         material = materials[target_id].material
@@ -139,14 +176,6 @@ def analyze_stage1_development(
             }
             if any(payload_binding.get(field) != value for field, value in expected_binding.items()):
                 raise Stage1AnalysisError(f"payload binding mismatch for {target_id}")
-        if binding["bundleDigest"] != bundle.digest:
-            raise Stage1AnalysisError(
-                "bundle digest mismatch for "
-                f"{target_id}: run-bound {binding['bundleDigest']} != private material "
-                f"digest {bundle.digest}"
-            )
-        if binding["evaluatorProtocolDigest"] != metadata.get("evaluatorProtocolDigest"):
-            raise Stage1AnalysisError(f"evaluator protocol digest mismatch for {target_id}")
         if output_payload.get("schema") != "aleph-pilot-a-stage1-output/0.1.0":
             raise Stage1AnalysisError(f"unexpected output payload schema for {target_id}")
         if evaluator_payload.get("schema") != "aleph-pilot-a-stage1-evaluator-receipt/0.1.0":
@@ -170,6 +199,7 @@ def analyze_stage1_development(
             "outputDigest": binding["outputDigest"],
             "evaluatorReceiptDigest": binding["evaluatorReceiptDigest"],
             "runnerStatus": binding["status"],
+            "failureCode": binding["failureCode"],
             "evaluatorStatus": evaluator_payload.get("status"),
             "reliability": evaluator_payload.get("reliability"),
             "failureReason": evaluator_payload.get("reason") if evaluator_payload.get("status") != "pass" else None,
@@ -182,16 +212,19 @@ def analyze_stage1_development(
     families: dict[str, dict[str, Any]] = {}
     for family in sorted({row["family"] for row in analyzed}):
         group = [row for row in analyzed if row["family"] == family]
+        measured = [row for row in group if row["reliability"] is not None]
         families[family] = {
             "scheduled": len(group),
             "runnerCompleted": sum(row["runnerStatus"] == "completed" for row in group),
             "evaluatorPass": sum(row["evaluatorStatus"] == "pass" for row in group),
             "evaluatorFail": sum(row["evaluatorStatus"] == "fail" for row in group),
-            "meanReliability": sum(float(row["reliability"]) for row in group) / len(group),
-            "inputTokenQuantiles": _quantiles([int(row["inputTokens"]) for row in group]),
-            "outputTokenQuantiles": _quantiles([int(row["outputTokens"]) for row in group]),
-            "outputCharacterQuantiles": _quantiles([int(row["outputCharacters"]) for row in group]),
+            "evaluatorNotRun": sum(row["evaluatorStatus"] == "not_run" for row in group),
+            "meanReliability": sum(float(row["reliability"]) for row in measured) / len(measured) if measured else None,
+            "inputTokenQuantiles": _quantiles([int(row["inputTokens"]) for row in group if row["inputTokens"] is not None]),
+            "outputTokenQuantiles": _quantiles([int(row["outputTokens"]) for row in group if row["outputTokens"] is not None]),
+            "outputCharacterQuantiles": _quantiles([int(row["outputCharacters"]) for row in group if row["outputCharacters"] is not None]),
         }
+    oracle_rows = [row for row in analyzed if row["finiteOracle"]["available"]]
     report = {
         "schema": ANALYSIS_SCHEMA,
         "scientificUse": False,
@@ -206,11 +239,12 @@ def analyze_stage1_development(
         "rows": analyzed,
         "strata": families,
         "finiteOracle": {
-            "available": True,
-            "trackedRows": len(analyzed),
-            "expectedPass": sum(row["finiteOracle"]["expectedPass"] for row in analyzed),
-            "modelPass": sum(row["finiteOracle"]["modelPass"] for row in analyzed),
-            "mismatchRows": [row["targetId"] for row in analyzed if row["finiteOracle"]["expectedPass"] != row["finiteOracle"]["modelPass"]],
+            "available": bool(oracle_rows),
+            "trackedRows": len(oracle_rows),
+            "unavailableRows": len(analyzed) - len(oracle_rows),
+            "expectedPass": sum(row["finiteOracle"]["expectedPass"] is True for row in oracle_rows) if oracle_rows else None,
+            "modelPass": sum(row["finiteOracle"]["modelPass"] is True for row in oracle_rows) if oracle_rows else None,
+            "mismatchRows": [row["targetId"] for row in oracle_rows if row["finiteOracle"]["expectedPass"] != row["finiteOracle"]["modelPass"]],
         },
         "archiveDigest": digest({"targetSetDigest": target_set.digest, "privateBundleDigest": bundle.digest, "rows": analyzed}),
     }
@@ -243,11 +277,26 @@ def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
         if not isinstance(target_id, str) or not target_id:
             raise Stage1AnalysisError("analysis row has invalid targetId")
         target_ids.append(target_id)
-        for field in ("targetDigest", "materialDigest", "bundleDigest", "evaluatorProtocolDigest", "sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest"):
+        for field in ("targetDigest", "materialDigest", "bundleDigest", "evaluatorProtocolDigest"):
             if not is_digest(row.get(field)):
                 raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
-        if row.get("runnerStatus") != "completed" or row.get("evaluatorStatus") not in {"pass", "fail"}:
-            raise Stage1AnalysisError(f"analysis row {target_id} has invalid status")
+        runner_status = row.get("runnerStatus")
+        if runner_status == "completed":
+            for field in ("sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest"):
+                if not is_digest(row.get(field)):
+                    raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
+            if row.get("evaluatorStatus") not in {"pass", "fail"}:
+                raise Stage1AnalysisError(f"analysis row {target_id} has invalid status")
+        elif runner_status in {"blocked", "failed", "unsupported"}:
+            if row.get("evaluatorStatus") != "not_run" or not isinstance(row.get("failureCode"), str):
+                raise Stage1AnalysisError(f"analysis row {target_id} has invalid failure status")
+            if any(row.get(field) is not None for field in ("sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest", "reliability", "inputTokens", "outputTokens", "generationSamples", "outputCharacters")):
+                raise Stage1AnalysisError(f"analysis row {target_id} invents measurements for a failed runner")
+            oracle = row.get("finiteOracle")
+            if not isinstance(oracle, Mapping) or oracle.get("available") is not False or oracle.get("expectedPass") is not None or oracle.get("modelPass") is not None:
+                raise Stage1AnalysisError(f"analysis row {target_id} invents oracle outcomes for a failed runner")
+        else:
+            raise Stage1AnalysisError(f"analysis row {target_id} has invalid runnerStatus")
     if len(target_ids) != len(set(target_ids)):
         raise Stage1AnalysisError("analysis artifact contains duplicate targetId")
     expected_ids = {

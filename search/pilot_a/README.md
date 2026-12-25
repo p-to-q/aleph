@@ -95,7 +95,12 @@ their sidecars remain explicitly outside every scientific denominator.
 The pinned `Stage1MLXAdapter` emits that accounting at adapter revision
 `0.2.0`, retaining `output.samples` and nested `output.usage` for Stage-1
 analysis. Replay checks the nested token totals and sample count against the
-top-level bound usage when the nested summary is present.
+top-level bound usage when the nested summary is present. Development run
+summary and analysis replay also retain blocked, failed, and unsupported
+bindings with their runner status, `evaluatorStatus: not_run`, and unavailable
+measurements and finite-oracle outcomes. Those rows remain in target coverage
+while contributing no synthetic reliability, token, or oracle pass/fail value.
+Failure-inclusive run summaries and analysis artifacts use schemas `0.2.0`.
 
 ## Archive-aware paired analysis
 
