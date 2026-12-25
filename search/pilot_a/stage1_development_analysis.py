@@ -14,13 +14,14 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 from .stage1_evaluator import PREDICATES
-from .stage1_receipts import replay_stage1_sidecars
+from .stage1_receipts import RUN_MANIFEST_SCHEMA, derive_stage1_run_summary, replay_stage1_sidecars
 from .stage1_bundle import build_stage1_target_set
 from .target_material import load_private_target_bundle
 from .target_set import target_set_from_canonical
 
 
 ANALYSIS_SCHEMA = "aleph-pilot-a-stage1-development-analysis/0.2.0"
+LEGACY_ANALYSIS_SCHEMA = "aleph-pilot-a-stage1-development-analysis/0.1.0"
 
 
 class Stage1AnalysisError(ValueError):
@@ -42,7 +43,9 @@ def _quantiles(values: list[int]) -> dict[str, int | None]:
     return {"min": values[0], "q25": q(0.25), "median": q(0.5), "q75": q(0.75), "max": values[-1]}
 
 
-def _finite_oracle(payload: Mapping[str, Any], predicate_name: str, model_output: str) -> dict[str, Any]:
+def _finite_oracle(
+    payload: Mapping[str, Any], predicate_name: str, model_output: str | None
+) -> dict[str, Any]:
     predicate = PREDICATES.get(predicate_name)
     if predicate is None:
         raise Stage1AnalysisError(f"unknown evaluator predicate: {predicate_name}")
@@ -58,13 +61,13 @@ def _finite_oracle(payload: Mapping[str, Any], predicate_name: str, model_output
     else:
         raise Stage1AnalysisError(f"cannot construct finite oracle for {predicate_name}")
     expected = predicate(payload, oracle_output)
-    observed = predicate(payload, model_output)
+    observed = predicate(payload, model_output) if model_output is not None else None
     return {
         "kind": "owner-authored-finite-answer-key",
         "available": True,
         "expectedPass": expected["status"] == "pass",
-        "modelPass": observed["status"] == "pass",
-        "modelReason": observed["reason"],
+        "modelPass": observed["status"] == "pass" if observed is not None else None,
+        "modelReason": observed["reason"] if observed is not None else "runner did not complete",
     }
 
 
@@ -97,25 +100,41 @@ def analyze_stage1_development(
     if not summary_path.is_file():
         raise Stage1AnalysisError("missing run-summary.json")
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if not isinstance(summary, Mapping) or summary.get("schema") != RUN_MANIFEST_SCHEMA:
+        raise Stage1AnalysisError("run summary schema mismatch")
     if summary.get("scientificUse") is not False or summary.get("countsTowardScientificDenominator") is not False:
         raise Stage1AnalysisError("run summary scientific flags are unsafe")
+    replayed_summary = derive_stage1_run_summary(output_root)
+    if canonicalize(summary) != replayed_summary:
+        raise Stage1AnalysisError("run summary is stale or inconsistent with replayed sidecars")
     rows = summary.get("rows")
     if not isinstance(rows, list) or len(rows) != len(expected):
         raise Stage1AnalysisError("development summary must contain exactly 16 rows")
     analyzed: list[dict[str, Any]] = []
+    seen_target_ids: set[str] = set()
     for row in rows:
         if not isinstance(row, Mapping):
             raise Stage1AnalysisError("summary row must be an object")
         target_id = row.get("targetId")
+        if not isinstance(target_id, str) or not target_id:
+            raise Stage1AnalysisError("summary row has invalid targetId")
         target = expected.get(target_id)
         if target is None:
             raise Stage1AnalysisError(f"summary contains non-development target: {target_id}")
-        directory = Path(row.get("outputDir", ""))
+        if target_id in seen_target_ids:
+            raise Stage1AnalysisError(f"summary contains duplicate development target: {target_id}")
+        seen_target_ids.add(target_id)
+        output_dir = row.get("outputDir")
+        if not isinstance(output_dir, str) or not output_dir:
+            raise Stage1AnalysisError(f"summary row has invalid outputDir for {target_id}")
+        directory = Path(output_dir)
         replay = replay_stage1_sidecars(directory)
         binding = json.loads((directory / "pilot-a-parameterized-binding.json").read_text(encoding="utf-8"))
         if replay["bindingDigest"] != row.get("bindingDigest"):
             raise Stage1AnalysisError(f"binding digest mismatch for {target_id}")
-        if binding["targetDigest"] != target.target_digest or binding["targetSetDigest"] != target_set.digest:
+        if (binding["targetId"] != target_id or binding["targetSplit"] != target.split
+                or binding["targetDigest"] != target.target_digest
+                or binding["targetSetDigest"] != target_set.digest):
             raise Stage1AnalysisError(f"target identity mismatch for {target_id}")
         if binding["bundleDigest"] != bundle.digest:
             raise Stage1AnalysisError(
@@ -126,6 +145,8 @@ def analyze_stage1_development(
         if binding["evaluatorProtocolDigest"] != metadata.get("evaluatorProtocolDigest"):
             raise Stage1AnalysisError(f"evaluator protocol digest mismatch for {target_id}")
         if binding["status"] != "completed":
+            material = materials[target_id].material
+            predicate_name = material.get("evaluatorPredicate")
             analyzed.append(canonicalize({
                 "targetId": target_id,
                 "family": target.stratum,
@@ -147,13 +168,7 @@ def analyze_stage1_development(
                 "outputTokens": None,
                 "generationSamples": None,
                 "outputCharacters": None,
-                "finiteOracle": {
-                    "kind": "owner-authored-finite-answer-key",
-                    "available": False,
-                    "expectedPass": None,
-                    "modelPass": None,
-                    "modelReason": "runner did not complete",
-                },
+                "finiteOracle": _finite_oracle(material, predicate_name, None),
             }))
             continue
         output_payload = json.loads((directory / "stage1-output-receipt.json").read_text(encoding="utf-8"))["payload"]
@@ -209,6 +224,9 @@ def analyze_stage1_development(
             "outputCharacters": len(output_payload.get("text", "")),
             "finiteOracle": _finite_oracle(material, predicate_name, output_payload.get("text", "")),
         }))
+    if seen_target_ids != set(expected):
+        missing = sorted(set(expected) - seen_target_ids)
+        raise Stage1AnalysisError(f"development summary omits required target IDs: {missing}")
     families: dict[str, dict[str, Any]] = {}
     for family in sorted({row["family"] for row in analyzed}):
         group = [row for row in analyzed if row["family"] == family]
@@ -225,6 +243,7 @@ def analyze_stage1_development(
             "outputCharacterQuantiles": _quantiles([int(row["outputCharacters"]) for row in group if row["outputCharacters"] is not None]),
         }
     oracle_rows = [row for row in analyzed if row["finiteOracle"]["available"]]
+    model_oracle_rows = [row for row in oracle_rows if isinstance(row["finiteOracle"]["modelPass"], bool)]
     report = {
         "schema": ANALYSIS_SCHEMA,
         "scientificUse": False,
@@ -243,8 +262,10 @@ def analyze_stage1_development(
             "trackedRows": len(oracle_rows),
             "unavailableRows": len(analyzed) - len(oracle_rows),
             "expectedPass": sum(row["finiteOracle"]["expectedPass"] is True for row in oracle_rows) if oracle_rows else None,
-            "modelPass": sum(row["finiteOracle"]["modelPass"] is True for row in oracle_rows) if oracle_rows else None,
-            "mismatchRows": [row["targetId"] for row in oracle_rows if row["finiteOracle"]["expectedPass"] != row["finiteOracle"]["modelPass"]],
+            "modelObservedRows": len(model_oracle_rows),
+            "modelNotRunRows": len(oracle_rows) - len(model_oracle_rows),
+            "modelPass": sum(row["finiteOracle"]["modelPass"] is True for row in model_oracle_rows) if model_oracle_rows else None,
+            "mismatchRows": [row["targetId"] for row in model_oracle_rows if row["finiteOracle"]["expectedPass"] != row["finiteOracle"]["modelPass"]],
         },
         "archiveDigest": digest({"targetSetDigest": target_set.digest, "privateBundleDigest": bundle.digest, "rows": analyzed}),
     }
@@ -259,13 +280,19 @@ def write_stage1_development_analysis(report: Mapping[str, Any], path: Path) -> 
 def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
     """Independently verify a saved model-free analysis artifact."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(payload, Mapping) or payload.get("schema") != ANALYSIS_SCHEMA:
+    if not isinstance(payload, Mapping) or payload.get("schema") not in {LEGACY_ANALYSIS_SCHEMA, ANALYSIS_SCHEMA}:
         raise Stage1AnalysisError("analysis artifact schema mismatch")
     if payload.get("scientificUse") is not False or payload.get("countsTowardScientificDenominator") is not False:
         raise Stage1AnalysisError("analysis artifact scientific flags are unsafe")
     for field in ("targetSetDigest", "privateBundleDigest", "bundleMetadataDigest", "runBoundBundleDigest"):
         if not is_digest(payload.get(field)):
             raise Stage1AnalysisError(f"analysis artifact has invalid {field}")
+    if payload.get("privateBundleDigest") != payload.get("runBoundBundleDigest"):
+        raise Stage1AnalysisError("analysis artifact private and run-bound bundle digests disagree")
+    target_set = build_stage1_target_set()
+    expected_targets = {target.target_id: target for target in target_set.targets if target.split == "development"}
+    if payload.get("targetSetDigest") != target_set.digest:
+        raise Stage1AnalysisError("analysis artifact targetSetDigest does not match the frozen Stage-1 target set")
     rows = payload.get("rows")
     if not isinstance(rows, list) or not rows:
         raise Stage1AnalysisError("analysis artifact has no rows")
@@ -276,36 +303,65 @@ def replay_stage1_development_analysis(path: Path) -> dict[str, Any]:
         target_id = row.get("targetId")
         if not isinstance(target_id, str) or not target_id:
             raise Stage1AnalysisError("analysis row has invalid targetId")
+        target = expected_targets.get(target_id)
+        if target is None:
+            raise Stage1AnalysisError(f"analysis row {target_id} is not a development target")
         target_ids.append(target_id)
         for field in ("targetDigest", "materialDigest", "bundleDigest", "evaluatorProtocolDigest"):
             if not is_digest(row.get(field)):
                 raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
+        if row.get("targetDigest") != target.target_digest:
+            raise Stage1AnalysisError(f"analysis row {target_id} targetDigest does not match frozen target")
+        if row.get("bundleDigest") != payload.get("runBoundBundleDigest"):
+            raise Stage1AnalysisError(f"analysis row {target_id} bundleDigest does not match top-level binding")
         runner_status = row.get("runnerStatus")
+        if payload.get("schema") == LEGACY_ANALYSIS_SCHEMA:
+            for field in ("sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest"):
+                if not is_digest(row.get(field)):
+                    raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
+            if runner_status != "completed" or row.get("evaluatorStatus") not in {"pass", "fail"}:
+                raise Stage1AnalysisError(f"analysis row {target_id} has invalid legacy status")
+            continue
+        oracle = row.get("finiteOracle")
+        if not isinstance(oracle, Mapping) or oracle.get("available") is not True or not isinstance(oracle.get("expectedPass"), bool):
+            raise Stage1AnalysisError(f"analysis row {target_id} has invalid finite oracle")
         if runner_status == "completed":
             for field in ("sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest"):
                 if not is_digest(row.get(field)):
                     raise Stage1AnalysisError(f"analysis row {target_id} has invalid {field}")
             if row.get("evaluatorStatus") not in {"pass", "fail"}:
                 raise Stage1AnalysisError(f"analysis row {target_id} has invalid status")
+            if not isinstance(oracle.get("modelPass"), bool):
+                raise Stage1AnalysisError(f"analysis row {target_id} is missing observed model outcome")
         elif runner_status in {"blocked", "failed", "unsupported"}:
             if row.get("evaluatorStatus") != "not_run" or not isinstance(row.get("failureCode"), str):
                 raise Stage1AnalysisError(f"analysis row {target_id} has invalid failure status")
             if any(row.get(field) is not None for field in ("sourceReceiptDigest", "outputDigest", "evaluatorReceiptDigest", "reliability", "inputTokens", "outputTokens", "generationSamples", "outputCharacters")):
                 raise Stage1AnalysisError(f"analysis row {target_id} invents measurements for a failed runner")
-            oracle = row.get("finiteOracle")
-            if not isinstance(oracle, Mapping) or oracle.get("available") is not False or oracle.get("expectedPass") is not None or oracle.get("modelPass") is not None:
-                raise Stage1AnalysisError(f"analysis row {target_id} invents oracle outcomes for a failed runner")
+            if oracle.get("modelPass") is not None:
+                raise Stage1AnalysisError(f"analysis row {target_id} invents a model outcome for a failed runner")
         else:
             raise Stage1AnalysisError(f"analysis row {target_id} has invalid runnerStatus")
     if len(target_ids) != len(set(target_ids)):
         raise Stage1AnalysisError("analysis artifact contains duplicate targetId")
-    expected_ids = {
-        target.target_id
-        for target in build_stage1_target_set().targets
-        if target.split == "development"
-    }
-    if payload.get("schema") == ANALYSIS_SCHEMA and (len(target_ids) != 16 or set(target_ids) != expected_ids):
+    expected_ids = set(expected_targets)
+    if payload.get("schema") in {LEGACY_ANALYSIS_SCHEMA, ANALYSIS_SCHEMA} and (len(target_ids) != 16 or set(target_ids) != expected_ids):
         raise Stage1AnalysisError("Stage-1 development analysis must cover exactly the 16 development target IDs")
+    if payload.get("schema") == ANALYSIS_SCHEMA:
+        oracle_rows = [row["finiteOracle"] for row in rows]
+        model_rows = [row for row in oracle_rows if isinstance(row.get("modelPass"), bool)]
+        expected_summary = {
+            "available": bool(oracle_rows),
+            "trackedRows": len(oracle_rows),
+            "unavailableRows": len(rows) - len(oracle_rows),
+            "expectedPass": sum(row["expectedPass"] is True for row in oracle_rows) if oracle_rows else None,
+            "modelObservedRows": len(model_rows),
+            "modelNotRunRows": len(oracle_rows) - len(model_rows),
+            "modelPass": sum(row["modelPass"] is True for row in model_rows) if model_rows else None,
+            "mismatchRows": [row["targetId"] for row in rows if isinstance(row["finiteOracle"].get("modelPass"), bool) and row["finiteOracle"].get("expectedPass") != row["finiteOracle"].get("modelPass")],
+        }
+        if payload.get("finiteOracle") != expected_summary:
+            raise Stage1AnalysisError("analysis finiteOracle summary does not match rows")
     expected_archive_digest = digest(
         {
             "targetSetDigest": payload.get("targetSetDigest"),

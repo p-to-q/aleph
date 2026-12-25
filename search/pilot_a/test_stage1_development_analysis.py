@@ -104,11 +104,24 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
             self.assertEqual(len(terminal_rows), 15)
             self.assertTrue(all(row["evaluatorStatus"] == "not_run" for row in terminal_rows))
             self.assertTrue(all(row["reliability"] is None and row["finiteOracle"]["modelPass"] is None for row in terminal_rows))
-            self.assertEqual(report["finiteOracle"]["trackedRows"], 1)
+            self.assertTrue(all(row["finiteOracle"]["available"] is True and row["finiteOracle"]["expectedPass"] is True for row in terminal_rows))
+            self.assertEqual(report["finiteOracle"]["trackedRows"], 16)
+            self.assertEqual(report["finiteOracle"]["expectedPass"], 16)
+            self.assertEqual(report["finiteOracle"]["modelObservedRows"], 1)
+            self.assertEqual(report["finiteOracle"]["modelNotRunRows"], 15)
+            self.assertEqual(report["finiteOracle"]["modelPass"], 0)
             report_path = root / "analysis.json"
             write_stage1_development_analysis(report, report_path)
             replayed = replay_stage1_development_analysis(report_path)
             self.assertEqual(len(replayed["rows"]), 16)
+
+            summary["rows"][-1] = dict(summary["rows"][0])
+            (root / "receipts" / "run-summary.json").write_text(json.dumps(summary), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1AnalysisError, "run summary is stale"):
+                analyze_stage1_development(
+                    root / "receipts", target_set_path=target_set_path,
+                    records_path=records_path, bundle_metadata_path=metadata_path,
+                )
 
     def test_quantiles_are_deterministic_for_even_sample(self):
         self.assertEqual(
@@ -209,19 +222,28 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
         self.assertEqual(len(summary["rows"]), 16)
 
     def _valid_replay_report(self):
-        targets = [target for target in build_stage1_target_set().targets if target.split == "development"]
+        target_set = build_stage1_target_set()
+        targets = [target for target in target_set.targets if target.split == "development"]
+        bundle_digest = digest({"bundle": "private"})
         rows = [
             {
                 "targetId": target.target_id,
                 "targetDigest": target.target_digest,
                 "materialDigest": digest({"material": target.target_id}),
-                "bundleDigest": digest({"bundle": "private"}),
+                "bundleDigest": bundle_digest,
                 "evaluatorProtocolDigest": digest({"protocol": "stage1"}),
                 "sourceReceiptDigest": digest({"source": target.target_id}),
                 "outputDigest": digest({"output": target.target_id}),
                 "evaluatorReceiptDigest": digest({"evaluator": target.target_id}),
                 "runnerStatus": "completed",
                 "evaluatorStatus": "pass",
+                "finiteOracle": {
+                    "kind": "owner-authored-finite-answer-key",
+                    "available": True,
+                    "expectedPass": True,
+                    "modelPass": True,
+                    "modelReason": None,
+                },
             }
             for target in targets
         ]
@@ -229,11 +251,21 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
             "schema": "aleph-pilot-a-stage1-development-analysis/0.2.0",
             "scientificUse": False,
             "countsTowardScientificDenominator": False,
-            "targetSetDigest": digest({"targetSet": "stage1"}),
-            "privateBundleDigest": digest({"bundle": "private"}),
+            "targetSetDigest": target_set.digest,
+            "privateBundleDigest": bundle_digest,
             "bundleMetadataDigest": digest({"metadata": "full"}),
-            "runBoundBundleDigest": digest({"bundle": "private"}),
+            "runBoundBundleDigest": bundle_digest,
             "rows": rows,
+            "finiteOracle": {
+                "available": True,
+                "trackedRows": len(rows),
+                "unavailableRows": 0,
+                "expectedPass": len(rows),
+                "modelObservedRows": len(rows),
+                "modelNotRunRows": 0,
+                "modelPass": len(rows),
+                "mismatchRows": [],
+            },
         }
         report["archiveDigest"] = digest({
             "targetSetDigest": report["targetSetDigest"],
@@ -257,7 +289,7 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
         for description, mutate, expected_error in (
             ("omission", lambda rows: rows.pop(), "exactly the 16 development target IDs"),
             ("duplicate", lambda rows: rows.__setitem__(-1, dict(rows[0])), "duplicate targetId"),
-            ("foreign id", lambda rows: rows.__setitem__(-1, {**rows[-1], "targetId": "foreign"}), "exactly the 16 development target IDs"),
+            ("foreign id", lambda rows: rows.__setitem__(-1, {**rows[-1], "targetId": "foreign"}), "not a development target"),
         ):
             with self.subTest(description=description), TemporaryDirectory() as temporary:
                 tampered = json.loads(json.dumps(report))
@@ -289,12 +321,15 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
             "outputCharacters": None,
             "finiteOracle": {
                 "kind": "owner-authored-finite-answer-key",
-                "available": False,
-                "expectedPass": None,
+                "available": True,
+                "expectedPass": True,
                 "modelPass": None,
                 "modelReason": "runner did not complete",
             },
         })
+        report["finiteOracle"]["modelObservedRows"] = 15
+        report["finiteOracle"]["modelNotRunRows"] = 1
+        report["finiteOracle"]["modelPass"] = 15
         report["archiveDigest"] = digest({
             "targetSetDigest": report["targetSetDigest"],
             "privateBundleDigest": report["privateBundleDigest"],
@@ -307,6 +342,54 @@ class Stage1DevelopmentAnalysisTests(unittest.TestCase):
             self.assertEqual(replayed["rows"][0]["runnerStatus"], "blocked")
             self.assertEqual(replayed["rows"][0]["evaluatorStatus"], "not_run")
             self.assertIsNone(replayed["rows"][0]["finiteOracle"]["modelPass"])
+
+    def test_stage1_replay_preserves_completed_v01_analysis(self):
+        report = self._valid_replay_report()
+        report["schema"] = "aleph-pilot-a-stage1-development-analysis/0.1.0"
+        report.pop("finiteOracle")
+        for row in report["rows"]:
+            row.pop("finiteOracle")
+            row.pop("failureCode", None)
+        report["archiveDigest"] = digest({
+            "targetSetDigest": report["targetSetDigest"],
+            "privateBundleDigest": report["privateBundleDigest"],
+            "rows": report["rows"],
+        })
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "analysis-v01.json"
+            write_stage1_development_analysis(report, path)
+            replayed = replay_stage1_development_analysis(path)
+            self.assertEqual(replayed["schema"], "aleph-pilot-a-stage1-development-analysis/0.1.0")
+
+    def test_stage1_replay_rejects_inconsistent_finite_oracle_summary(self):
+        report = self._valid_replay_report()
+        report["finiteOracle"]["modelPass"] -= 1
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "analysis.json"
+            write_stage1_development_analysis(report, path)
+            with self.assertRaisesRegex(Stage1AnalysisError, "finiteOracle summary"):
+                replay_stage1_development_analysis(path)
+
+    def test_stage1_replay_rejects_rehashed_target_and_bundle_identity_changes(self):
+        original = self._valid_replay_report()
+        mutations = (
+            ("target digest", lambda value: value["rows"][0].__setitem__("targetDigest", digest("other-target")), "targetDigest does not match frozen target"),
+            ("bundle digest", lambda value: value["rows"][0].__setitem__("bundleDigest", digest("other-bundle")), "bundleDigest does not match top-level binding"),
+            ("target-set digest", lambda value: value.__setitem__("targetSetDigest", digest("other-target-set")), "targetSetDigest does not match the frozen Stage-1 target set"),
+        )
+        for description, mutate, error in mutations:
+            with self.subTest(description=description), TemporaryDirectory() as temporary:
+                report = json.loads(json.dumps(original))
+                mutate(report)
+                report["archiveDigest"] = digest({
+                    "targetSetDigest": report["targetSetDigest"],
+                    "privateBundleDigest": report["privateBundleDigest"],
+                    "rows": report["rows"],
+                })
+                path = Path(temporary) / "analysis.json"
+                write_stage1_development_analysis(report, path)
+                with self.assertRaisesRegex(Stage1AnalysisError, error):
+                    replay_stage1_development_analysis(path)
 
 
 if __name__ == "__main__":

@@ -97,10 +97,15 @@ The pinned `Stage1MLXAdapter` emits that accounting at adapter revision
 analysis. Replay checks the nested token totals and sample count against the
 top-level bound usage when the nested summary is present. Development run
 summary and analysis replay also retain blocked, failed, and unsupported
-bindings with their runner status, `evaluatorStatus: not_run`, and unavailable
-measurements and finite-oracle outcomes. Those rows remain in target coverage
-while contributing no synthetic reliability, token, or oracle pass/fail value.
-Failure-inclusive run summaries and analysis artifacts use schemas `0.2.0`.
+bindings with their runner status and `evaluatorStatus: not_run`. The
+owner-authored finite answer key remains independently checkable on these
+rows, so `expectedPass` is retained while `modelPass` stays null. Aggregate
+oracle reporting separates expected-answer coverage from observed model rows
+and does not impute a model outcome for an unrun row. Failure-inclusive run
+summaries and analysis artifacts use schemas `0.2.0`. Read-only replay still
+accepts completed `0.1.0` run summaries, analyses, bindings, and sidecars.
+Those legacy records predate the usage contract and cannot establish the
+current multidimensional budget check.
 
 ## Archive-aware paired analysis
 

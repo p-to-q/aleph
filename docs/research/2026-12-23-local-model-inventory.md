@@ -167,3 +167,9 @@ This inventory does not interpret them as model quality, target accessibility, c
 performance, or evidence for the Pilot-A scientific denominator. The six checkpoints cover three
 base model families and include two DeepSeek quantizations; they are six tested checkpoint variants,
 not six independent architecture-level replications.
+
+## December 26 additional checkpoint and synthetic calibration
+
+A subsequent 2026-12-26 cache inspection found a complete MLX checkpoint not present in the bounded December 25 inventory: `mlx-community/MiniCPM5-2B-chat-mlx-4bit`, pinned at `813f0481cfbef1e95f529c52fa6300788022247b`. Its 1,416,035,216-byte weight file matches the Hub LFS SHA-256 `c207798696a4a454e7ac211b25227625466c693335941cee8904fb922f295cc1`. The README, chat template, config, conversion metadata, generation config, safetensors index, tokenizer, and tokenizer config also match their Hub Git blob IDs. Hub metadata reports an Apache-2.0 license and names `openbmb/MiniCPM5-2B` revision `d51d4c66ed6602a87bb6db31e61f0517e04cac22` as the quantized base. These checks use public revision metadata and local file hashes only.
+
+The pinned checkpoint was run through the existing six-prefix by eight-target teacher-forced synthetic logit probe. Its 48 rows exactly reproduce on a second execution under MLX 0.31.2 and MLX-LM 0.31.3. The artifact and its limits are recorded in [`2026-12-26-local-mlx-logit-minicpm5-calibration.md`](2026-12-26-local-mlx-logit-minicpm5-calibration.md). This update makes the earlier statement about no distinct eligible checkpoint explicitly time-bounded to the December 25 scan. The added checkpoint is not a new scientific cohort, and its synthetic calibration does not establish model quality, cross-model transfer, or a benchmark result.

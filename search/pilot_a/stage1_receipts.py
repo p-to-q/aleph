@@ -15,6 +15,16 @@ from .target_runner import TargetRunnerResult
 
 
 SIDECAR_SCHEMA = "aleph-pilot-a-stage1-receipt-sidecar/0.1.0"
+LEGACY_PARAMETERIZED_LIVE_SCHEMA = "aleph-pilot-a-parameterized-live-binding/0.1.0"
+LEGACY_BINDING_FIELDS = frozenset({
+    "schema", "manifestDigest", "bundleDigest", "targetSetId", "targetSetDigest",
+    "targetId", "targetSplit", "targetDigest", "targetMaterialDigest", "methodId",
+    "adapterId", "model", "tokenizerDigest", "runtimeDigest",
+    "evaluatorProtocolDigest", "promptDigest", "sourceReceiptDigest", "outputDigest",
+    "evaluatorReceiptDigest", "ledgerDigestBefore", "ledgerDigestAfter", "status",
+    "scientificUse", "countsTowardScientificDenominator", "failureCode",
+    "failureDetailDigest", "createdAt",
+})
 DEFAULT_SEED = "pilot-a-stage1-development-v1"
 
 
@@ -91,7 +101,14 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     binding_path = output_dir / "pilot-a-parameterized-binding.json"
     if not binding_path.is_file():
         raise Stage1ReceiptError("missing parameterized binding receipt")
-    binding_payload = json.loads(binding_path.read_text(encoding="utf-8"))
+    try:
+        binding_payload = json.loads(binding_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise Stage1ReceiptError(f"could not read parameterized binding receipt: {error}") from error
+    if not isinstance(binding_payload, Mapping):
+        raise Stage1ReceiptError("parameterized binding receipt must be an object")
+    if binding_payload.get("schema") == LEGACY_PARAMETERIZED_LIVE_SCHEMA:
+        return _replay_legacy_stage1_sidecars(output_dir, binding_payload)
     if binding_payload.get("schema") != PARAMETERIZED_LIVE_SCHEMA:
         raise Stage1ReceiptError("parameterized binding schema mismatch")
     required = ("targetId", "targetDigest", "targetMaterialDigest", "targetSetDigest", "evaluatorProtocolDigest", "outputDigest", "sourceReceiptDigest", "evaluatorReceiptDigest", "declaredBudget", "usage", "status", "scientificUse", "countsTowardScientificDenominator")
@@ -111,9 +128,17 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
         raise Stage1ReceiptError("completed binding is missing measured usage")
     if status == "completed" and usage is not None and not usage.within(declared_budget):
         raise Stage1ReceiptError("completed binding usage exceeds declared budget")
-    binding = ParameterizedLiveBindingReceipt(
-        manifest_digest=binding_payload["manifestDigest"], bundle_digest=binding_payload["bundleDigest"], target_set_id=binding_payload["targetSetId"], target_set_digest=binding_payload["targetSetDigest"], target_id=binding_payload["targetId"], target_split=binding_payload["targetSplit"], target_digest=binding_payload["targetDigest"], target_material_digest=binding_payload["targetMaterialDigest"], method_id=binding_payload["methodId"], adapter_id=binding_payload["adapterId"], model_id=binding_payload["model"]["id"], model_revision=binding_payload["model"]["revision"], tokenizer_digest=binding_payload["tokenizerDigest"], runtime_digest=binding_payload["runtimeDigest"], evaluator_protocol_digest=binding_payload["evaluatorProtocolDigest"], prompt_digest=binding_payload["promptDigest"], source_receipt_digest=binding_payload["sourceReceiptDigest"], output_digest=binding_payload["outputDigest"], evaluator_receipt_digest=binding_payload["evaluatorReceiptDigest"], declared_budget=declared_budget, usage=usage, ledger_digest_before=binding_payload["ledgerDigestBefore"], ledger_digest_after=binding_payload["ledgerDigestAfter"], status=binding_payload["status"], scientific_use=binding_payload["scientificUse"], failure_code=binding_payload["failureCode"], failure_detail_digest=binding_payload["failureDetailDigest"], created_at=binding_payload["createdAt"],
-    )
+    try:
+        model = binding_payload["model"]
+        if not isinstance(model, Mapping):
+            raise Stage1ReceiptError("binding model identity is malformed")
+        binding = ParameterizedLiveBindingReceipt(
+            manifest_digest=binding_payload["manifestDigest"], bundle_digest=binding_payload["bundleDigest"], target_set_id=binding_payload["targetSetId"], target_set_digest=binding_payload["targetSetDigest"], target_id=binding_payload["targetId"], target_split=binding_payload["targetSplit"], target_digest=binding_payload["targetDigest"], target_material_digest=binding_payload["targetMaterialDigest"], method_id=binding_payload["methodId"], adapter_id=binding_payload["adapterId"], model_id=model["id"], model_revision=model["revision"], tokenizer_digest=binding_payload["tokenizerDigest"], runtime_digest=binding_payload["runtimeDigest"], evaluator_protocol_digest=binding_payload["evaluatorProtocolDigest"], prompt_digest=binding_payload["promptDigest"], source_receipt_digest=binding_payload["sourceReceiptDigest"], output_digest=binding_payload["outputDigest"], evaluator_receipt_digest=binding_payload["evaluatorReceiptDigest"], declared_budget=declared_budget, usage=usage, ledger_digest_before=binding_payload["ledgerDigestBefore"], ledger_digest_after=binding_payload["ledgerDigestAfter"], status=binding_payload["status"], scientific_use=binding_payload["scientificUse"], failure_code=binding_payload["failureCode"], failure_detail_digest=binding_payload["failureDetailDigest"], created_at=binding_payload["createdAt"],
+        )
+    except Stage1ReceiptError:
+        raise
+    except (KeyError, TypeError, ValueError) as error:
+        raise Stage1ReceiptError(f"parameterized binding receipt is malformed: {error}") from error
     if status != "completed":
         sidecars = [output_dir / f"stage1-{kind}-receipt.json" for kind in ("source", "output", "evaluator")]
         if any(path.exists() for path in sidecars):
@@ -124,7 +149,12 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
         path = output_dir / f"stage1-{kind}-receipt.json"
         if not path.is_file():
             raise Stage1ReceiptError(f"missing {kind} sidecar")
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Stage1ReceiptError(f"could not read {kind} sidecar: {error}") from error
+        if not isinstance(payload, Mapping):
+            raise Stage1ReceiptError(f"{kind} sidecar must be an object")
         if payload.get("schema") != SIDECAR_SCHEMA or payload.get("bindingReceiptDigest") != binding.digest:
             raise Stage1ReceiptError(f"{kind} sidecar binding mismatch")
         if payload.get("targetId") != binding.target_id or payload.get("phase") != binding.target_split:
@@ -181,7 +211,76 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
 
+def _replay_legacy_stage1_sidecars(output_dir: Path, binding: Mapping[str, Any]) -> dict[str, Any]:
+    """Read completed v0.1 sidecars without applying the newer usage contract.
+
+    This compatibility path is intentionally read-only and only accepts the
+    historical completed form. New runs always use the versioned v0.2 binding.
+    """
+    if set(binding) != LEGACY_BINDING_FIELDS:
+        missing = sorted(LEGACY_BINDING_FIELDS - set(binding))
+        unknown = sorted(set(binding) - LEGACY_BINDING_FIELDS)
+        raise Stage1ReceiptError(f"legacy binding fields differ from v0.1 schema (missing={missing}, unknown={unknown})")
+    if binding.get("schema") != LEGACY_PARAMETERIZED_LIVE_SCHEMA:
+        raise Stage1ReceiptError("legacy binding schema mismatch")
+    if binding["status"] != "completed" or binding["scientificUse"] is not False or binding["countsTowardScientificDenominator"] is not False:
+        raise Stage1ReceiptError("legacy binding is not a completed non-scientific Stage-1 run")
+    for field in (
+        "manifestDigest", "bundleDigest", "targetSetDigest", "targetDigest",
+        "targetMaterialDigest", "tokenizerDigest", "runtimeDigest",
+        "evaluatorProtocolDigest", "promptDigest", "ledgerDigestBefore",
+        "ledgerDigestAfter", "sourceReceiptDigest", "outputDigest",
+        "evaluatorReceiptDigest",
+    ):
+        if not is_digest(binding.get(field)):
+            raise Stage1ReceiptError(f"legacy binding has invalid {field}")
+    for field in ("targetSetId", "targetId", "targetSplit", "methodId", "adapterId", "createdAt"):
+        if not isinstance(binding.get(field), str) or not binding[field]:
+            raise Stage1ReceiptError(f"legacy binding has invalid {field}")
+    model = binding.get("model")
+    if not isinstance(model, Mapping) or any(not isinstance(model.get(field), str) or not model[field] for field in ("id", "revision")):
+        raise Stage1ReceiptError("legacy binding model identity is malformed")
+    binding_digest = digest(dict(binding))
+    results: dict[str, Any] = {}
+    for kind in ("source", "output", "evaluator"):
+        path = Path(output_dir) / f"stage1-{kind}-receipt.json"
+        if not path.is_file():
+            raise Stage1ReceiptError(f"missing {kind} sidecar")
+        try:
+            envelope = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Stage1ReceiptError(f"could not read {kind} sidecar: {error}") from error
+        if not isinstance(envelope, Mapping) or envelope.get("schema") != SIDECAR_SCHEMA or envelope.get("kind") != kind:
+            raise Stage1ReceiptError(f"{kind} sidecar schema/kind mismatch")
+        if envelope.get("bindingReceiptDigest") != binding_digest:
+            raise Stage1ReceiptError(f"{kind} sidecar binding mismatch")
+        if envelope.get("targetId") != binding.get("targetId") or envelope.get("phase") != binding.get("targetSplit"):
+            raise Stage1ReceiptError(f"{kind} sidecar target/phase mismatch")
+        expected_identities = {
+            "targetSetDigest": binding.get("targetSetDigest"),
+            "targetDigest": binding.get("targetDigest"),
+            "targetMaterialDigest": binding.get("targetMaterialDigest"),
+            "evaluatorProtocolDigest": binding.get("evaluatorProtocolDigest"),
+            "sourceMaterialDigest": binding.get("targetMaterialDigest"),
+            "sourceOutputDigest": binding.get("outputDigest"),
+        }
+        for field, expected in expected_identities.items():
+            if envelope.get(field) != expected:
+                raise Stage1ReceiptError(f"{kind} sidecar {field} mismatch")
+        if envelope.get("scientificUse") is not False or envelope.get("countsTowardScientificDenominator") is not False:
+            raise Stage1ReceiptError(f"{kind} sidecar scientific flags are unsafe")
+        payload = envelope.get("payload")
+        digest_field = {"source": "sourceReceiptDigest", "output": "outputDigest", "evaluator": "evaluatorReceiptDigest"}[kind]
+        if not isinstance(payload, Mapping) or digest(dict(payload)) != envelope.get(digest_field):
+            raise Stage1ReceiptError(f"{kind} sidecar payload digest mismatch")
+        if envelope.get(digest_field) != binding.get(digest_field):
+            raise Stage1ReceiptError(f"{kind} sidecar digest differs from legacy binding")
+        results[kind] = envelope
+    return {"bindingDigest": binding_digest, "targetId": binding["targetId"], "sidecars": results}
+
+
 RUN_MANIFEST_SCHEMA = "aleph-pilot-a-stage1-development-run/0.2.0"
+RUN_MANIFEST_SCHEMA_V1 = "aleph-pilot-a-stage1-development-run/0.1.0"
 
 
 def derive_stage1_run_summary(output_root: Path) -> dict[str, Any]:
@@ -273,9 +372,15 @@ def validate_stage1_run_manifest(manifest_path: Path, *, summary_path: Path | No
     """Reject stale or tampered run manifests by replaying every sidecar."""
     manifest_path = Path(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("schema") != RUN_MANIFEST_SCHEMA:
+    if manifest.get("schema") == RUN_MANIFEST_SCHEMA_V1:
+        expected = derive_stage1_run_summary(manifest_path.parent)
+        if any(row.get("status") != "completed" for row in expected["rows"]):
+            raise Stage1ReceiptError("run manifest schema 0.1.0 only supports completed rows")
+        expected = _legacy_run_summary(expected)
+    elif manifest.get("schema") == RUN_MANIFEST_SCHEMA:
+        expected = derive_stage1_run_summary(manifest_path.parent)
+    else:
         raise Stage1ReceiptError("run manifest schema mismatch")
-    expected = derive_stage1_run_summary(manifest_path.parent)
     if manifest.get("receiptRoot") != expected["receiptRoot"]:
         raise Stage1ReceiptError("run manifest receiptRoot does not match its sidecar directory")
     if canonicalize(manifest) != expected:
@@ -290,9 +395,25 @@ def validate_stage1_run_manifest(manifest_path: Path, *, summary_path: Path | No
     return expected
 
 
+def _legacy_run_summary(summary: Mapping[str, Any]) -> dict[str, Any]:
+    """Project current replayed rows onto the immutable v0.1 summary shape."""
+    legacy = dict(summary)
+    legacy["schema"] = RUN_MANIFEST_SCHEMA_V1
+    legacy.pop("evaluatorNotRun", None)
+    legacy.pop("scientificUse", None)
+    legacy.pop("countsTowardScientificDenominator", None)
+    legacy.pop("unsupported", None)
+    legacy["rows"] = [
+        {key: value for key, value in row.items() if key not in {"bindingDigest", "outputDir"}}
+        for row in summary["rows"]
+    ]
+    return canonicalize(legacy)
+
+
 __all__ = [
     "DEFAULT_SEED",
     "RUN_MANIFEST_SCHEMA",
+    "RUN_MANIFEST_SCHEMA_V1",
     "SIDECAR_SCHEMA",
     "Stage1ReceiptError",
     "derive_stage1_run_summary",

@@ -10,7 +10,7 @@ from search.pilot_a.live_mlx import (
     run_parameterized_development_target,
 )
 from search.pilot_a.manifest import manifest_from_canonical
-from search.pilot_a.stage1_receipts import derive_stage1_run_summary, replay_stage1_sidecars
+from search.pilot_a.stage1_receipts import derive_stage1_run_summary, replay_stage1_sidecars, validate_stage1_run_manifest
 from search.pilot_a.stage1_receipts import Stage1ReceiptError
 from search.pilot_a.stage1_mlx_adapter import Stage1MLXAdapter
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
@@ -83,6 +83,96 @@ def _manifest_and_bundle():
 
 
 class ParameterizedLiveBindingTests(unittest.TestCase):
+    def test_replay_malformed_json_fails_with_receipt_error(self):
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=root, created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            binding_path = root / "pilot-a-parameterized-binding.json"
+            original_binding = binding_path.read_text(encoding="utf-8")
+            binding_path.write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "must be an object"):
+                replay_stage1_sidecars(root)
+            binding_path.write_text(original_binding, encoding="utf-8")
+            (root / "stage1-output-receipt.json").write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "sidecar must be an object"):
+                replay_stage1_sidecars(root)
+
+    def test_historical_v01_binding_and_run_manifest_replay(self):
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=root / "dev-1", created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            binding_path = root / "dev-1" / "pilot-a-parameterized-binding.json"
+            binding = json.loads(binding_path.read_text(encoding="utf-8"))
+            binding["schema"] = "aleph-pilot-a-parameterized-live-binding/0.1.0"
+            binding.pop("declaredBudget")
+            binding.pop("usage")
+            binding.pop("engineStreamDigest", None)
+            binding_digest = digest(binding)
+            binding_path.write_text(json.dumps(binding, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            for kind in ("source", "output", "evaluator"):
+                sidecar_path = root / "dev-1" / f"stage1-{kind}-receipt.json"
+                sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+                sidecar["bindingReceiptDigest"] = binding_digest
+                sidecar_path.write_text(json.dumps(sidecar, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+            summary = derive_stage1_run_summary(root)
+            legacy = dict(summary)
+            legacy["schema"] = "aleph-pilot-a-stage1-development-run/0.1.0"
+            for field in ("evaluatorNotRun", "scientificUse", "countsTowardScientificDenominator"):
+                legacy.pop(field, None)
+            legacy["rows"] = [
+                {key: value for key, value in row.items() if key not in {"bindingDigest", "outputDir"}}
+                for row in summary["rows"]
+            ]
+            manifest_path = root / "run-manifest.json"
+            summary_path = root / "summary.json"
+            manifest_path.write_text(json.dumps(legacy, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            summary_without_manifest_index = dict(legacy)
+            summary_without_manifest_index.pop("targetIds")
+            summary_path.write_text(json.dumps(summary_without_manifest_index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            validated = validate_stage1_run_manifest(manifest_path, summary_path=summary_path)
+            self.assertEqual(validated["schema"], "aleph-pilot-a-stage1-development-run/0.1.0")
+            self.assertEqual(validated["completed"], 1)
+
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=root / "blocked", created_at="2026-12-22T00:00:01Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=None,
+            )
+            mixed = derive_stage1_run_summary(root)
+            mixed["schema"] = "aleph-pilot-a-stage1-development-run/0.1.0"
+            for field in ("evaluatorNotRun", "scientificUse", "countsTowardScientificDenominator"):
+                mixed.pop(field)
+            mixed["rows"] = [
+                {key: value for key, value in row.items() if key not in {"bindingDigest", "outputDir"}}
+                for row in mixed["rows"]
+            ]
+            mixed_path = root / "run-manifest-mixed-v01.json"
+            mixed_path.write_text(json.dumps(mixed), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "only supports completed rows"):
+                validate_stage1_run_manifest(mixed_path)
+
+            binding["unexpected"] = "field"
+            binding_path.write_text(json.dumps(binding), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "fields differ from v0.1"):
+                replay_stage1_sidecars(root / "dev-1")
+
     def test_summary_preserves_completed_and_blocked_binding_rows(self):
         manifest_value = make_manifest()
         dev2 = json.loads(json.dumps(manifest_value["targets"][0]))
@@ -328,7 +418,7 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             )
             path = Path(tmp) / "pilot-a-parameterized-binding.json"
             binding = json.loads(path.read_text(encoding="utf-8"))
-            binding["schema"] = "aleph-pilot-a-parameterized-live-binding/0.1.0"
+            binding["schema"] = "aleph-pilot-a-parameterized-live-binding/0.9.0"
             path.write_text(json.dumps(binding), encoding="utf-8")
             with self.assertRaisesRegex(Stage1ReceiptError, "schema mismatch"):
                 replay_stage1_sidecars(Path(tmp))
