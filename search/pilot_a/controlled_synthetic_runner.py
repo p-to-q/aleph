@@ -829,6 +829,14 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         }
         if canonicalize(budget.get("accountingProbe")) != canonicalize(expected_probe):
             raise ControlledStudyRunnerError("run budget accounting probe is not bound to the protocol")
+        for key in ("proposalCalls", "evaluatorCalls", "sampleCount", "inputTokens", "outputTokens"):
+            if budget["observed"].get(key) != record.get(key):
+                raise ControlledStudyRunnerError(f"run budget {key} does not match receipt accounting")
+        if float(budget["observed"].get("wallTimeSeconds", 0.0)) > float(record.get("wallTimeSeconds", 0.0)) + 1e-6:
+            raise ControlledStudyRunnerError("run budget wall time exceeds receipt wall time")
+        request_failed = record.get("failureCode") == "budget_request_exceeds_output_tokens"
+        if budget.get("requestFailure") is not request_failed:
+            raise ControlledStudyRunnerError("run receipt request-failure flag does not match terminal state")
         if status in ("completed", "failed") and budget.get("requestFailure") is not False:
             raise ControlledStudyRunnerError("terminal run receipt has an invalid request-failure flag")
         if status == "unavailable":

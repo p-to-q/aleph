@@ -532,6 +532,46 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ControlledStudyRunnerError, expected_error):
                     verify_run_replay(forged)
 
+    def test_replay_rejects_self_redigested_receipt_summary_forgery(self):
+        study = generate_study()
+        run = run_controlled_study(
+            study=study,
+            executor=DeterministicExecutor({}),
+            aleph_proposer=self._make_proposer(),
+            baseline_proposer=self._make_proposer(),
+            evaluator_receipt=build_evaluator_receipt(study),
+            seed_receipts=build_seed_receipts(study),
+        )
+
+        mutations = (
+            ("run finite oracle", lambda value: value["finiteOracleUpperBound"].__setitem__(
+                next(iter(value["finiteOracleUpperBound"])), {"prompt": "forged"}), "run finite oracle result"),
+            ("run status", lambda value: value.__setitem__("status", "failed"), "run status"),
+            ("run failure accounting", lambda value: value.__setitem__("failureInclusive", False), "run is not failure-inclusive"),
+            ("row comparison", lambda value: value["records"][0]["comparisonContract"].__setitem__("baseline", "forged"), "comparison contract"),
+            ("row objective", lambda value: value["records"][0]["objective"].__setitem__("populationReliabilityFrontier", "identified"), "objective"),
+            ("row decoder", lambda value: value["records"][0]["decoder"].__setitem__("temperature", 9), "decoder"),
+            ("row oracle", lambda value: value["records"][0]["finiteOracleUpperBound"].__setitem__("prompt", "forged"), "finite oracle"),
+            ("row proposal calls", lambda value: value["records"][0].__setitem__("proposalCalls", 999), "proposal call count"),
+            ("row input tokens", lambda value: value["records"][0].__setitem__("inputTokens", 0), "input token count"),
+            ("row output tokens", lambda value: value["records"][0]["candidates"][0].__setitem__("outputTokens", 777), "output token count"),
+            ("budget probe", lambda value: value["records"][0]["budget"]["accountingProbe"].__setitem__("targetBlind", False), "accounting probe"),
+            ("request failure flag", lambda value: value["records"][0]["budget"].__setitem__("requestFailure", True), "request-failure flag"),
+        )
+        for label, mutate, error in mutations:
+            with self.subTest(label=label):
+                forged = copy.deepcopy(run)
+                mutate(forged)
+                first = forged["records"][0]
+                first["receiptDigest"] = digest(
+                    {key: item for key, item in first.items() if key != "receiptDigest"}
+                )
+                forged["runDigest"] = digest(
+                    {key: item for key, item in forged.items() if key != "runDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, error):
+                    verify_run_replay(forged)
+
         for label, field, value, expected_error in (
             ("seed receipt", "seedReceiptDigests", {"discovery": ["sha256:" + "0" * 64]}, "seed receipts"),
             ("comparison contract", "comparisonContract", {"baseline": "forged"}, "comparison contract"),
@@ -575,16 +615,33 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
             aleph_proposer=self._make_proposer(), baseline_proposer=self._make_proposer(),
             evaluator_receipt=evaluator, seed_receipts=seeds,
         )
-        equality = copy.deepcopy(run)
-        for record in equality["records"]:
-            record["budget"]["observed"] = copy.deepcopy(record["budget"]["declared"])
-            record["receiptDigest"] = digest({k: v for k, v in record.items() if k != "receiptDigest"})
-        equality["runDigest"] = digest({k: v for k, v in equality.items() if k != "runDigest"})
+        input_limit = max(record["budget"]["observed"]["inputTokens"] for record in run["records"])
+        equality_study = copy.deepcopy(study)
+        equality_study["budget"]["inputTokens"] = input_limit
+        equality_study["manifestDigest"] = digest(
+            {key: value for key, value in equality_study.items() if key != "manifestDigest"}
+        )
+        equality = run_controlled_study(
+            study=equality_study,
+            executor=DeterministicExecutor(outputs),
+            aleph_proposer=self._make_proposer(),
+            baseline_proposer=self._make_proposer(),
+            evaluator_receipt=build_evaluator_receipt(equality_study),
+            seed_receipts=build_seed_receipts(equality_study),
+        )
         self.assertEqual(verify_run_replay(equality), equality)
 
         overage = copy.deepcopy(equality)
-        overage["records"][0]["budget"]["observed"]["inputTokens"] += 1
-        overage["records"][0]["receiptDigest"] = digest({k: v for k, v in overage["records"][0].items() if k != "receiptDigest"})
+        overage_record = next(
+            item for item in overage["records"]
+            if item["budget"]["observed"]["inputTokens"] == input_limit
+        )
+        overage_record["candidates"][0]["inputTokens"] += 1
+        overage_record["inputTokens"] += 1
+        overage_record["budget"]["observed"]["inputTokens"] += 1
+        overage_record["receiptDigest"] = digest(
+            {key: value for key, value in overage_record.items() if key != "receiptDigest"}
+        )
         overage["runDigest"] = digest({k: v for k, v in overage.items() if k != "runDigest"})
         with self.assertRaisesRegex(ControlledStudyRunnerError, "exceeds declared budget"):
             verify_run_replay(overage)

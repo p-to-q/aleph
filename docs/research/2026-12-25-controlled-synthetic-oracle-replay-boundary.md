@@ -39,6 +39,10 @@ not pass these semantic checks. Replay establishes internal consistency against
 this implementation. It does not authenticate that raw observations were
 actually produced by a model or executor.
 
+Executor-reported runtime identity and resource observations remain assertions
+inside this synthetic receipt. Their internal consistency can be checked, but
+replay does not authenticate the executor, runtime, or origin of those claims.
+
 ## Historical receipt status
 
 Checked-in historical JSON and JSONL receipts are retained byte-for-byte. In
