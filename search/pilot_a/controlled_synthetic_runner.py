@@ -31,6 +31,14 @@ TERMINAL_STATUSES = ("completed", "failed", "unavailable", "unsupported")
 PROPOSAL_MAX_TOKENS = 8
 TARGET_BLIND_PROPOSAL_PROMPT = "Return exactly OK."
 ARCHIVED_V3_STUDY_DIGEST = "sha256:df472c6454846425f36d02598c32564419e88165b20582404a502afa9c4af5a6"
+ARCHIVED_V3_BUDGET = {
+    "evaluatorCalls": 8,
+    "inputTokens": 512,
+    "outputTokens": 128,
+    "proposalCalls": 1,
+    "sampleCount": 2,
+    "wallTimeSeconds": 300,
+}
 
 
 class ControlledStudyRunnerError(ValueError):
@@ -625,7 +633,7 @@ def run_controlled_study(*, study: Mapping[str, Any], executor: BlackBoxExecutor
 
 
 def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
-    if run.get("schema") != RUN_SCHEMA or not isinstance(run.get("records"), list):
+    if not isinstance(run, Mapping) or run.get("schema") != RUN_SCHEMA or not isinstance(run.get("records"), list):
         raise ControlledStudyRunnerError("run artifact schema is invalid")
     study = generate_study()
     if run.get("studyId") != study["studyId"]:
@@ -636,8 +644,11 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     if set(declared_budget) != set(study["budget"]):
         raise ControlledStudyRunnerError("run declared budget schema is not canonical")
     for key, value in declared_budget.items():
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0:
+        if not _valid_finite_nonnegative_number(value):
             raise ControlledStudyRunnerError(f"run declared budget {key} is malformed")
+    archived_replay = run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST
+    if archived_replay and canonicalize(dict(declared_budget)) != canonicalize(ARCHIVED_V3_BUDGET):
+        raise ControlledStudyRunnerError("archived v3 declared budget does not match the frozen historical budget")
     budgeted_study = dict(study)
     budgeted_study["budget"] = canonicalize(dict(declared_budget))
     expected_study_digest = digest({key: value for key, value in budgeted_study.items() if key != "manifestDigest"})
@@ -663,7 +674,6 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     targets = {item["targetId"]: item for item in study["targets"]}
     target_indices = {item["targetId"]: index for index, item in enumerate(study["targets"])}
     methods = set(study["methods"])
-    archived_replay = run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST
     expected_run_oracle = (
         {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]}
         if archived_replay
@@ -695,11 +705,17 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         "populationReliabilityFrontier": "not identified",
     }
     for record in run["records"]:
+        if not isinstance(record, Mapping):
+            raise ControlledStudyRunnerError("run receipt is malformed")
         body = dict(record)
         declared = body.pop("receiptDigest", None)
         if not is_digest(declared) or digest(body) != declared:
             raise ControlledStudyRunnerError("immutable run receipt digest mismatch")
-        target = targets.get(record.get("targetId"))
+        target_id = record.get("targetId")
+        method_id = record.get("methodId")
+        if not isinstance(target_id, str) or not isinstance(method_id, str):
+            raise ControlledStudyRunnerError("run receipt identity fields are malformed")
+        target = targets.get(target_id)
         if target is None or record.get("studyId") != study["studyId"]:
             raise ControlledStudyRunnerError("run receipt target is outside the declared generator")
         if record.get("schema") != RECEIPT_SCHEMA:
@@ -734,16 +750,39 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         expected_confirmation_seed = study["seedProtocol"]["confirmationSeeds"][0]
         if record.get("confirmationSeed") != expected_confirmation_seed:
             raise ControlledStudyRunnerError("run receipt confirmation seed is not bound to the frozen seed set")
-        expected_confirmation_set = [
-            expected_confirmation_seed + index for index in range(sample_count_limit)
-        ]
-        if record.get("confirmationSeedSet") != expected_confirmation_set:
+        confirmation_seed_set = record.get("confirmationSeedSet")
+        if (not isinstance(confirmation_seed_set, list)
+                or len(confirmation_seed_set) != sample_count_limit
+                or any(seed != expected_confirmation_seed + index for index, seed in enumerate(confirmation_seed_set))):
             raise ControlledStudyRunnerError("run receipt confirmation seed set is not bound to the declared budget")
         candidates = record.get("candidates")
         confirmation = record.get("confirmation")
         freeze = record.get("candidateFreeze")
         if not isinstance(candidates, list) or not isinstance(confirmation, list) or not isinstance(freeze, Mapping):
             raise ControlledStudyRunnerError("run receipt observations are malformed")
+        for item in candidates:
+            if not isinstance(item, Mapping) or not isinstance(item.get("prompt"), str):
+                raise ControlledStudyRunnerError("run receipt candidate is malformed")
+            _validate_replay_resources(item, "candidate")
+        for index, item in enumerate(confirmation):
+            if not isinstance(item, Mapping):
+                raise ControlledStudyRunnerError("run receipt confirmation row is malformed")
+            sample = item.get("sample")
+            if isinstance(sample, bool) or not isinstance(sample, int) or sample != index:
+                raise ControlledStudyRunnerError("run receipt confirmation sample is malformed")
+            _validate_replay_resources(item, "confirmation")
+        freeze_candidate = freeze.get("candidate")
+        if freeze_candidate is not None and not isinstance(freeze_candidate, str):
+            raise ControlledStudyRunnerError("frozen candidate is malformed")
+        for key in ("proposalCalls", "evaluatorCalls", "sampleCount", "inputTokens", "outputTokens",
+                    "proposalInputTokens", "proposalOutputTokens"):
+            value = record.get(key)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise ControlledStudyRunnerError(f"run receipt {key} is malformed")
+        for key in ("wallTimeSeconds", "proposalWallTimeSeconds"):
+            value = record.get(key)
+            if not _valid_finite_nonnegative_number(value):
+                raise ControlledStudyRunnerError(f"run receipt {key} is malformed")
         if freeze.get("targetId") != target["targetId"] or freeze.get("methodId") != record.get("methodId"):
             raise ControlledStudyRunnerError("candidate freeze identity is not bound to the target and method")
         allowed = set(enumerate_prompt_grammar(target["payload"]["answer"]))
@@ -756,7 +795,7 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
             if (not isinstance(item, Mapping) or item.get("sample") != index
                     or item.get("matched") is not evaluate_exact(expected=target["payload"]["answer"], observed=item.get("output"))):
                 raise ControlledStudyRunnerError("confirmation status does not follow the archived evaluator")
-        frozen_candidate = freeze.get("candidate")
+        frozen_candidate = freeze_candidate
         if frozen_candidate is not None and frozen_candidate not in allowed:
             raise ControlledStudyRunnerError("frozen candidate is outside the declared grammar")
         if freeze.get("candidateDigest") != (digest(frozen_candidate) if frozen_candidate is not None else None):
@@ -807,13 +846,15 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         budget = record.get("budget")
         if not isinstance(budget, Mapping) or not isinstance(budget.get("declared"), Mapping) or not isinstance(budget.get("observed"), Mapping):
             raise ControlledStudyRunnerError("run budget receipt is malformed")
+        if archived_replay and canonicalize(dict(budget["declared"])) != canonicalize(ARCHIVED_V3_BUDGET):
+            raise ControlledStudyRunnerError("archived v3 receipt budget does not match the frozen historical budget")
         if set(budget["declared"]) != set(declared_budget) or set(budget["observed"]) != set(declared_budget):
             raise ControlledStudyRunnerError("run budget receipt schema is not canonical")
         for key, limit in budget["declared"].items():
-            if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not math.isfinite(float(limit)) or limit < 0:
+            if not _valid_finite_nonnegative_number(limit):
                 raise ControlledStudyRunnerError("run budget declaration is malformed")
             observed_value = budget["observed"].get(key)
-            if isinstance(observed_value, bool) or not isinstance(observed_value, (int, float)) or not math.isfinite(float(observed_value)) or observed_value < 0:
+            if not _valid_finite_nonnegative_number(observed_value):
                 raise ControlledStudyRunnerError("run budget observation is malformed")
         if status in ("completed", "failed"):
             for resource, limit in budget["declared"].items():
@@ -864,3 +905,22 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     if not is_digest(declared) or digest(body) != declared:
         raise ControlledStudyRunnerError("run digest mismatch")
     return canonicalize(run)
+
+
+def _validate_replay_resources(item: Mapping[str, Any], label: str) -> None:
+    for key in ("inputTokens", "outputTokens"):
+        value = item.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ControlledStudyRunnerError(f"run receipt {label} {key} is malformed")
+    wall_value = item.get("wallTimeSeconds", 0.0)
+    if not _valid_finite_nonnegative_number(wall_value):
+        raise ControlledStudyRunnerError(f"run receipt {label} wallTimeSeconds is malformed")
+
+
+def _valid_finite_nonnegative_number(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, ValueError):
+        return False

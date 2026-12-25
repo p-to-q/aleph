@@ -1,5 +1,7 @@
 import copy
+import json
 import unittest
+from pathlib import Path
 
 from search.engine.canonical import digest
 from search.pilot_a.controlled_synthetic_evaluator import (
@@ -46,6 +48,8 @@ class ResourceExecutor(DeterministicExecutor):
 
 
 class ControlledSyntheticStudyTests(unittest.TestCase):
+    ARCHIVED_RUN_PATH = Path(__file__).resolve().parent / "controlled-synthetic" / "receipt-v3-live-qwen-budget128-probeOK-20261222.json"
+
     @staticmethod
     def _make_proposer():
         def proposer(target, seed):
@@ -645,6 +649,82 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         overage["runDigest"] = digest({k: v for k, v in overage.items() if k != "runDigest"})
         with self.assertRaisesRegex(ControlledStudyRunnerError, "exceeds declared budget"):
             verify_run_replay(overage)
+
+    def test_current_and_historical_v3_receipts_replay(self):
+        study = generate_study()
+        current = run_controlled_study(
+            study=study,
+            executor=DeterministicExecutor({}),
+            aleph_proposer=self._make_proposer(),
+            baseline_proposer=self._make_proposer(),
+            evaluator_receipt=build_evaluator_receipt(study),
+            seed_receipts=build_seed_receipts(study),
+        )
+        self.assertEqual(verify_run_replay(current), current)
+        archived = json.loads(self.ARCHIVED_RUN_PATH.read_text())
+        self.assertEqual(verify_run_replay(archived), archived)
+
+    def test_archived_v3_budget_is_bound_to_historical_values(self):
+        archived = json.loads(self.ARCHIVED_RUN_PATH.read_text())
+        for key in archived["records"][0]["budget"]["declared"]:
+            with self.subTest(key=key):
+                forged = copy.deepcopy(archived)
+                forged["declaredBudget"] = copy.deepcopy(forged["records"][0]["budget"]["declared"])
+                forged["declaredBudget"][key] += 1
+                for record in forged["records"]:
+                    record["budget"]["declared"] = copy.deepcopy(forged["declaredBudget"])
+                    record["receiptDigest"] = digest(
+                        {field: value for field, value in record.items() if field != "receiptDigest"}
+                    )
+                forged["runDigest"] = digest(
+                    {field: value for field, value in forged.items() if field != "runDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, "archived v3 declared budget"):
+                    verify_run_replay(forged)
+
+    def test_malformed_replay_rows_raise_controlled_errors(self):
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "run artifact schema"):
+            verify_run_replay([])
+        study = generate_study()
+        run = run_controlled_study(
+            study=study,
+            executor=DeterministicExecutor({}),
+            aleph_proposer=self._make_proposer(),
+            baseline_proposer=self._make_proposer(),
+            evaluator_receipt=build_evaluator_receipt(study),
+            seed_receipts=build_seed_receipts(study),
+        )
+
+        malformed = copy.deepcopy(run)
+        malformed["records"][0] = None
+        malformed["runDigest"] = digest(
+            {field: value for field, value in malformed.items() if field != "runDigest"}
+        )
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "run receipt is malformed"):
+            verify_run_replay(malformed)
+
+        malformed = copy.deepcopy(run)
+        malformed["declaredBudget"]["wallTimeSeconds"] = 10**1000
+        with self.assertRaisesRegex(ControlledStudyRunnerError, "declared budget wallTimeSeconds is malformed"):
+            verify_run_replay(malformed)
+
+        for label, mutate, expected_error in (
+            ("candidate prompt", lambda record: record["candidates"][0].__setitem__("prompt", []), "candidate is malformed"),
+            ("confirmation resource", lambda record: record["confirmation"][0].__setitem__("wallTimeSeconds", []), "wallTimeSeconds is malformed"),
+            ("receipt arithmetic", lambda record: record.__setitem__("proposalInputTokens", []), "proposalInputTokens is malformed"),
+        ):
+            with self.subTest(label=label):
+                forged = copy.deepcopy(run)
+                mutate(forged["records"][0])
+                record = forged["records"][0]
+                record["receiptDigest"] = digest(
+                    {field: value for field, value in record.items() if field != "receiptDigest"}
+                )
+                forged["runDigest"] = digest(
+                    {field: value for field, value in forged.items() if field != "runDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, expected_error):
+                    verify_run_replay(forged)
 
 
 if __name__ == "__main__":
