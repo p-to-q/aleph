@@ -22,7 +22,7 @@ from search.engine.fixtures import canary as canary_fixture
 from search.engine.ledger import Reservation, new_ledger
 
 from .baselines import BudgetUsage
-from .manifest import PilotManifest
+from .manifest import BudgetVector, PilotManifest
 from .target_material import PrivateTargetBundle
 from .target_runner import (
     TargetAwareMLXAdapter,
@@ -34,7 +34,7 @@ from .target_runner import (
 
 LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.2.0"
 LIVE_FAILURE_SCHEMA = "aleph-pilot-a-live-mlx-binding-failure/0.2.0"
-PARAMETERIZED_LIVE_SCHEMA = "aleph-pilot-a-parameterized-live-binding/0.1.0"
+PARAMETERIZED_LIVE_SCHEMA = "aleph-pilot-a-parameterized-live-binding/0.2.0"
 EXPECTED_ADAPTER_ID = "aleph-mlx-canary/pinned-evaluator"
 
 
@@ -203,6 +203,8 @@ class ParameterizedLiveBindingReceipt:
     source_receipt_digest: str | None
     output_digest: str | None
     evaluator_receipt_digest: str | None
+    declared_budget: BudgetVector
+    usage: BudgetUsage | None
     ledger_digest_before: str
     ledger_digest_after: str
     status: str
@@ -246,10 +248,18 @@ class ParameterizedLiveBindingReceipt:
             raise LiveBindingError("parameterized receipt.status is unsupported")
         if not isinstance(self.scientific_use, bool):
             raise LiveBindingError("parameterized receipt.scientificUse must be boolean")
+        if not isinstance(self.declared_budget, BudgetVector):
+            raise LiveBindingError("parameterized receipt.declaredBudget must be a BudgetVector")
+        if self.usage is not None and not isinstance(self.usage, BudgetUsage):
+            raise LiveBindingError("parameterized receipt.usage must be BudgetUsage or None")
         success_digests = (self.source_receipt_digest, self.output_digest, self.evaluator_receipt_digest)
         if self.status == "completed":
             if any(not isinstance(value, str) or not is_digest(value) for value in success_digests):
                 raise LiveBindingError("completed parameterized receipt requires three receipt digests")
+            if self.usage is None:
+                raise LiveBindingError("completed parameterized receipt requires measured usage")
+            if not self.usage.within(self.declared_budget):
+                raise LiveBindingError("completed parameterized receipt exceeds declared budget")
             if self.failure_code is not None or self.failure_detail_digest is not None:
                 raise LiveBindingError("completed parameterized receipt cannot carry failure fields")
         else:
@@ -282,6 +292,8 @@ class ParameterizedLiveBindingReceipt:
                 "sourceReceiptDigest": self.source_receipt_digest,
                 "outputDigest": self.output_digest,
                 "evaluatorReceiptDigest": self.evaluator_receipt_digest,
+                "declaredBudget": self.declared_budget.to_canonical(),
+                "usage": None if self.usage is None else self.usage.to_canonical(),
                 "ledgerDigestBefore": self.ledger_digest_before,
                 "ledgerDigestAfter": self.ledger_digest_after,
                 "status": self.status,
@@ -863,6 +875,7 @@ def run_parameterized_development_target(
             renderer=renderer,
             adapter=adapter,
             scientific_use=scientific_use,
+            require_usage=True,
         )
     except Exception as error:
         pilot_ledger.settle(reservation_id, "failed")
@@ -883,6 +896,24 @@ def run_parameterized_development_target(
             failure_detail_digest=digest({"type": type(error).__name__, "message": str(error)}),
         )
     else:
+        if result.status == "completed" and result.usage is not None and not result.usage.within(method.budget):
+            result = TargetRunnerResult(
+                bundle_digest=result.bundle_digest,
+                target_set_id=result.target_set_id,
+                target_set_digest=result.target_set_digest,
+                split=result.split,
+                target_id=result.target_id,
+                target_digest=result.target_digest,
+                material_digest=result.material_digest,
+                method_id=result.method_id,
+                evaluator_protocol_digest=result.evaluator_protocol_digest,
+                prompt_digest=result.prompt_digest,
+                status="failed",
+                scientific_use=result.scientific_use,
+                usage=result.usage,
+                failure_code="failed_budget_exceeded",
+                failure_detail_digest=digest({"declaredBudget": method.budget.to_canonical(), "observedUsage": result.usage.to_canonical()}),
+            )
         pilot_ledger.settle(reservation_id, "committed" if result.status == "completed" else "failed")
     ledger_after = pilot_ledger.ledger_digest
     receipt = ParameterizedLiveBindingReceipt(
@@ -905,6 +936,8 @@ def run_parameterized_development_target(
         source_receipt_digest=result.source_receipt_digest,
         output_digest=result.output_digest,
         evaluator_receipt_digest=result.evaluator_receipt_digest,
+        declared_budget=method.budget,
+        usage=result.usage,
         ledger_digest_before=ledger_before,
         ledger_digest_after=ledger_after,
         status=result.status,

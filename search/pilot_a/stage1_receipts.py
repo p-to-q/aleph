@@ -9,6 +9,8 @@ from typing import Any, Mapping
 from search.engine.canonical import canonicalize, digest, is_digest
 
 from .live_mlx import ParameterizedLiveBindingReceipt
+from .manifest import _budget_from_canonical
+from .baselines import budget_usage_from_canonical
 from .target_runner import TargetRunnerResult
 
 
@@ -90,13 +92,20 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
     if not binding_path.is_file():
         raise Stage1ReceiptError("missing parameterized binding receipt")
     binding_payload = json.loads(binding_path.read_text(encoding="utf-8"))
-    required = ("targetId", "targetDigest", "targetMaterialDigest", "targetSetDigest", "evaluatorProtocolDigest", "outputDigest", "sourceReceiptDigest", "evaluatorReceiptDigest", "status", "scientificUse", "countsTowardScientificDenominator")
+    required = ("targetId", "targetDigest", "targetMaterialDigest", "targetSetDigest", "evaluatorProtocolDigest", "outputDigest", "sourceReceiptDigest", "evaluatorReceiptDigest", "declaredBudget", "usage", "status", "scientificUse", "countsTowardScientificDenominator")
     if any(field not in binding_payload for field in required):
         raise Stage1ReceiptError("binding receipt is missing required sidecar identity fields")
     if binding_payload["status"] != "completed" or binding_payload["scientificUse"] or binding_payload["countsTowardScientificDenominator"]:
         raise Stage1ReceiptError("binding receipt is not a completed non-scientific Stage-1 run")
+    try:
+        declared_budget = _budget_from_canonical(binding_payload["declaredBudget"], "binding.declaredBudget")
+        usage = budget_usage_from_canonical(binding_payload["usage"])
+    except (KeyError, ValueError, TypeError) as error:
+        raise Stage1ReceiptError(f"binding budget/usage is malformed: {error}") from error
+    if not usage.within(declared_budget):
+        raise Stage1ReceiptError("completed binding usage exceeds declared budget")
     binding = ParameterizedLiveBindingReceipt(
-        manifest_digest=binding_payload["manifestDigest"], bundle_digest=binding_payload["bundleDigest"], target_set_id=binding_payload["targetSetId"], target_set_digest=binding_payload["targetSetDigest"], target_id=binding_payload["targetId"], target_split=binding_payload["targetSplit"], target_digest=binding_payload["targetDigest"], target_material_digest=binding_payload["targetMaterialDigest"], method_id=binding_payload["methodId"], adapter_id=binding_payload["adapterId"], model_id=binding_payload["model"]["id"], model_revision=binding_payload["model"]["revision"], tokenizer_digest=binding_payload["tokenizerDigest"], runtime_digest=binding_payload["runtimeDigest"], evaluator_protocol_digest=binding_payload["evaluatorProtocolDigest"], prompt_digest=binding_payload["promptDigest"], source_receipt_digest=binding_payload["sourceReceiptDigest"], output_digest=binding_payload["outputDigest"], evaluator_receipt_digest=binding_payload["evaluatorReceiptDigest"], ledger_digest_before=binding_payload["ledgerDigestBefore"], ledger_digest_after=binding_payload["ledgerDigestAfter"], status=binding_payload["status"], scientific_use=binding_payload["scientificUse"], failure_code=binding_payload["failureCode"], failure_detail_digest=binding_payload["failureDetailDigest"], created_at=binding_payload["createdAt"],
+        manifest_digest=binding_payload["manifestDigest"], bundle_digest=binding_payload["bundleDigest"], target_set_id=binding_payload["targetSetId"], target_set_digest=binding_payload["targetSetDigest"], target_id=binding_payload["targetId"], target_split=binding_payload["targetSplit"], target_digest=binding_payload["targetDigest"], target_material_digest=binding_payload["targetMaterialDigest"], method_id=binding_payload["methodId"], adapter_id=binding_payload["adapterId"], model_id=binding_payload["model"]["id"], model_revision=binding_payload["model"]["revision"], tokenizer_digest=binding_payload["tokenizerDigest"], runtime_digest=binding_payload["runtimeDigest"], evaluator_protocol_digest=binding_payload["evaluatorProtocolDigest"], prompt_digest=binding_payload["promptDigest"], source_receipt_digest=binding_payload["sourceReceiptDigest"], output_digest=binding_payload["outputDigest"], evaluator_receipt_digest=binding_payload["evaluatorReceiptDigest"], declared_budget=declared_budget, usage=usage, ledger_digest_before=binding_payload["ledgerDigestBefore"], ledger_digest_after=binding_payload["ledgerDigestAfter"], status=binding_payload["status"], scientific_use=binding_payload["scientificUse"], failure_code=binding_payload["failureCode"], failure_detail_digest=binding_payload["failureDetailDigest"], created_at=binding_payload["createdAt"],
     )
     results = {}
     for kind in ("source", "output", "evaluator"):
@@ -121,9 +130,27 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
         if payload.get("scientificUse") is not False or payload.get("countsTowardScientificDenominator") is not False:
             raise Stage1ReceiptError(f"{kind} sidecar scientific flags are unsafe")
         inner = payload.get("payload")
-        if not isinstance(inner, Mapping) or digest(dict(inner)) != payload.get({"source": "sourceReceiptDigest", "output": "outputDigest", "evaluator": "evaluatorReceiptDigest"}[kind]):
+        digest_field = {"source": "sourceReceiptDigest", "output": "outputDigest", "evaluator": "evaluatorReceiptDigest"}[kind]
+        binding_digest = {"source": binding.source_receipt_digest, "output": binding.output_digest, "evaluator": binding.evaluator_receipt_digest}[kind]
+        if not isinstance(inner, Mapping) or digest(dict(inner)) != payload.get(digest_field):
             raise Stage1ReceiptError(f"{kind} sidecar payload digest mismatch")
+        if payload.get(digest_field) != binding_digest:
+            raise Stage1ReceiptError(f"{kind} sidecar payload digest does not match binding receipt")
         results[kind] = payload
+    rows = results["output"]["payload"].get("sampleTokenRows")
+    if not isinstance(rows, list) or len(rows) != usage.decoder_samples:
+        raise Stage1ReceiptError("output sample token rows do not match usage decoderSamples")
+    input_tokens = output_tokens = 0
+    for index, row in enumerate(rows):
+        if not isinstance(row, Mapping):
+            raise Stage1ReceiptError(f"output sampleTokenRows[{index}] is malformed")
+        in_count, out_count = row.get("inputTokens"), row.get("outputTokens")
+        if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in (in_count, out_count)):
+            raise Stage1ReceiptError(f"output sampleTokenRows[{index}] token counts are malformed")
+        input_tokens += in_count
+        output_tokens += out_count
+    if input_tokens != usage.decoder_input_tokens or output_tokens != usage.decoder_output_tokens:
+        raise Stage1ReceiptError("output sample token totals disagree with bound usage")
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
 

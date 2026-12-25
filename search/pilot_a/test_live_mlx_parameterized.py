@@ -29,7 +29,20 @@ class Adapter:
                 "targetId": request.target_id,
                 "model": "fixture-model",
             },
-            "output": {"text": "fixture-answer"},
+            "output": {
+                "text": "fixture-answer",
+                "sampleTokenRows": [{"inputTokens": 2, "outputTokens": 1}],
+            },
+            "usage": {
+                "schema": "aleph-pilot-a-baseline-usage/0.1.0",
+                "proposalCalls": 1,
+                "evaluationCalls": 1,
+                "decoderSamples": 1,
+                "decoderInputTokens": 2,
+                "decoderOutputTokens": 1,
+                "wallClockSeconds": 1,
+                "humanMinutes": 0,
+            },
             "evaluatorReceipt": {
                 "targetDigest": request.target_digest,
                 "reliability": 1.0,
@@ -81,15 +94,111 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             self.assertTrue(receipt.source_receipt_digest.startswith("sha256:"))
             self.assertTrue(receipt.output_digest.startswith("sha256:"))
             self.assertTrue(receipt.evaluator_receipt_digest.startswith("sha256:"))
+            self.assertEqual(receipt.usage.decoder_input_tokens, 2)
             artifact = json.loads(
                 (Path(tmp) / "pilot-a-parameterized-binding.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(artifact["schema"], "aleph-pilot-a-parameterized-live-binding/0.1.0")
+            self.assertEqual(artifact["schema"], "aleph-pilot-a-parameterized-live-binding/0.2.0")
             self.assertFalse(artifact["countsTowardScientificDenominator"])
             self.assertEqual(artifact["targetId"], "dev-1")
             replay = replay_stage1_sidecars(Path(tmp))
             self.assertEqual(replay["targetId"], "dev-1")
             self.assertEqual(set(replay["sidecars"]), {"source", "output", "evaluator"})
+
+    def test_missing_usage_cannot_complete_or_commit(self):
+        class UnmeasuredAdapter:
+            def run(self, request):
+                result = Adapter().run(request)
+                result.pop("usage")
+                return result
+
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=UnmeasuredAdapter(),
+            )
+            self.assertEqual(receipt.status, "blocked")
+            self.assertEqual(receipt.failure_code, "blocked_missing_usage")
+            self.assertIsNone(receipt.output_digest)
+            self.assertIsNone(receipt.usage)
+
+    def test_sample_count_and_aggregate_usage_must_match_adapter_rows(self):
+        mutations = (
+            ("sample count", "decoderSamples", 2),
+            ("aggregate input", "decoderInputTokens", 3),
+        )
+        for label, field, value in mutations:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                class InconsistentAdapter:
+                    def run(self, request):
+                        result = Adapter().run(request)
+                        result["usage"][field] = value
+                        return result
+
+                manifest, bundle = _manifest_and_bundle()
+                receipt = run_parameterized_development_target(
+                    manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                    output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                    evaluator_predicate="exact_match_v0",
+                    evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                    renderer=Renderer(), adapter=InconsistentAdapter(),
+                )
+                self.assertEqual(receipt.status, "blocked")
+                self.assertEqual(receipt.failure_code, "blocked_invalid_receipt_payload")
+
+    def test_over_budget_usage_is_failed_and_retained(self):
+        class OverBudgetAdapter:
+            def run(self, request):
+                result = Adapter().run(request)
+                result["usage"]["decoderOutputTokens"] = 1001
+                result["output"]["sampleTokenRows"][0]["outputTokens"] = 1001
+                return result
+
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=OverBudgetAdapter(),
+            )
+            self.assertEqual(receipt.status, "failed")
+            self.assertEqual(receipt.failure_code, "failed_budget_exceeded")
+            self.assertEqual(receipt.usage.decoder_output_tokens, 1001)
+            self.assertIsNone(receipt.output_digest)
+
+    def test_replay_rejects_usage_that_disagrees_with_sample_rows(self):
+        manifest, bundle = _manifest_and_bundle()
+        with tempfile.TemporaryDirectory() as tmp:
+            run_parameterized_development_target(
+                manifest=manifest, bundle=bundle, target_id="dev-1", method_id="aleph",
+                output_dir=Path(tmp), created_at="2026-12-22T00:00:00Z",
+                evaluator_predicate="exact_match_v0",
+                evaluator_protocol_digest=digest({"protocol": "exact-v0"}),
+                renderer=Renderer(), adapter=Adapter(),
+            )
+            sidecar = Path(tmp) / "stage1-output-receipt.json"
+            envelope = json.loads(sidecar.read_text(encoding="utf-8"))
+            envelope["payload"]["sampleTokenRows"][0]["inputTokens"] = 7
+            envelope["outputDigest"] = digest(envelope["payload"])
+            sidecar.write_text(json.dumps(envelope), encoding="utf-8")
+            binding_path = Path(tmp) / "pilot-a-parameterized-binding.json"
+            binding = json.loads(binding_path.read_text(encoding="utf-8"))
+            binding["outputDigest"] = envelope["outputDigest"]
+            binding_path.write_text(json.dumps(binding), encoding="utf-8")
+            binding_digest = digest(binding)
+            for kind in ("source", "output", "evaluator"):
+                envelope_path = Path(tmp) / f"stage1-{kind}-receipt.json"
+                sidecar_envelope = json.loads(envelope_path.read_text(encoding="utf-8"))
+                sidecar_envelope["bindingReceiptDigest"] = binding_digest
+                envelope_path.write_text(json.dumps(sidecar_envelope), encoding="utf-8")
+            with self.assertRaisesRegex(Stage1ReceiptError, "usage|token"):
+                replay_stage1_sidecars(Path(tmp))
 
     def test_sidecar_replay_rejects_each_envelope_identity_mismatch(self):
         identity_fields = (

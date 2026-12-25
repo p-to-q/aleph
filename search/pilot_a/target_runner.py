@@ -15,11 +15,12 @@ from typing import Any, Protocol
 
 from search.engine.canonical import canonicalize, digest, is_digest
 
+from .baselines import BudgetUsage, budget_usage_from_canonical
 from .target_material import PrivateTargetBundle
 
 
 TARGET_RUNNER_REQUEST_SCHEMA = "aleph-pilot-a-target-runner-request/0.1.0"
-TARGET_RUNNER_RESULT_SCHEMA = "aleph-pilot-a-target-runner-result/0.1.0"
+TARGET_RUNNER_RESULT_SCHEMA = "aleph-pilot-a-target-runner-result/0.2.0"
 RUNNER_STATUSES = ("completed", "blocked", "failed", "unsupported")
 
 
@@ -133,6 +134,7 @@ class TargetRunnerResult:
     source_receipt_digest: str | None = None
     output_digest: str | None = None
     evaluator_receipt_digest: str | None = None
+    usage: BudgetUsage | None = None
     failure_code: str | None = None
     failure_detail_digest: str | None = None
     # Retained in-memory so the live wrapper can persist append-only sidecars.
@@ -172,6 +174,8 @@ class TargetRunnerResult:
                 value = getattr(self, name)
                 if not isinstance(value, Mapping):
                     raise TargetRunnerError(f"completed result requires {name} payload")
+            if self.usage is not None and not isinstance(self.usage, BudgetUsage):
+                raise TargetRunnerError("result.usage must be BudgetUsage or None")
             if digest(dict(self.source_receipt)) != self.source_receipt_digest:
                 raise TargetRunnerError("source receipt payload does not match sourceReceiptDigest")
             if digest(dict(self.output_payload)) != self.output_digest:
@@ -208,6 +212,7 @@ class TargetRunnerResult:
                 "sourceReceiptDigest": self.source_receipt_digest,
                 "outputDigest": self.output_digest,
                 "evaluatorReceiptDigest": self.evaluator_receipt_digest,
+                "usage": None if self.usage is None else self.usage.to_canonical(),
                 "failureCode": self.failure_code,
                 "failureDetailDigest": self.failure_detail_digest,
             }
@@ -261,6 +266,7 @@ def run_target_material(
     renderer: TargetPromptRenderer | None,
     adapter: TargetAwareMLXAdapter | None,
     scientific_use: bool = False,
+    require_usage: bool = False,
 ) -> TargetRunnerResult:
     """Validate one target, render it, and dispatch to an injected adapter.
 
@@ -401,7 +407,7 @@ def run_target_material(
             error=TargetRunnerError("adapter must return a mapping"),
             scientific_use=scientific_use,
         )
-    required = ("sourceReceipt", "output", "evaluatorReceipt")
+    required = ("sourceReceipt", "output", "evaluatorReceipt") + (("usage",) if require_usage else ())
     missing = [name for name in required if name not in output]
     if missing:
         return _failure(
@@ -411,7 +417,7 @@ def run_target_material(
             evaluator_protocol_digest=evaluator_protocol_digest,
             prompt_digest=prompt_digest,
             status="blocked",
-            failure_code="blocked_missing_receipt_fields",
+            failure_code="blocked_missing_usage" if require_usage and "usage" in missing else "blocked_missing_receipt_fields",
             error=TargetRunnerError("adapter output missing " + ", ".join(missing)),
             scientific_use=scientific_use,
         )
@@ -419,6 +425,23 @@ def run_target_material(
         source_receipt_digest = digest(dict(output["sourceReceipt"]))
         output_digest = digest(dict(output["output"]))
         evaluator_receipt_digest = digest(dict(output["evaluatorReceipt"]))
+        usage = budget_usage_from_canonical(output["usage"]) if require_usage else None
+        if require_usage:
+            rows = output["output"].get("sampleTokenRows") if isinstance(output["output"], Mapping) else None
+            if not isinstance(rows, list) or len(rows) != usage.decoder_samples:
+                raise TargetRunnerError("usage decoderSamples must equal output sampleTokenRows count")
+            input_tokens = 0
+            output_tokens = 0
+            for index, row in enumerate(rows):
+                if not isinstance(row, Mapping):
+                    raise TargetRunnerError(f"output sampleTokenRows[{index}] must be an object")
+                pair = (row.get("inputTokens"), row.get("outputTokens"))
+                if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in pair):
+                    raise TargetRunnerError(f"output sampleTokenRows[{index}] token counts must be non-negative integers")
+                input_tokens += pair[0]
+                output_tokens += pair[1]
+            if input_tokens != usage.decoder_input_tokens or output_tokens != usage.decoder_output_tokens:
+                raise TargetRunnerError("usage token totals do not match output sampleTokenRows")
     except Exception as error:
         return _failure(
             bundle=bundle,
@@ -447,6 +470,7 @@ def run_target_material(
         source_receipt_digest=source_receipt_digest,
         output_digest=output_digest,
         evaluator_receipt_digest=evaluator_receipt_digest,
+        usage=usage,
         source_receipt=dict(output["sourceReceipt"]),
         output_payload=dict(output["output"]),
         evaluator_receipt=dict(output["evaluatorReceipt"]),

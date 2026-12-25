@@ -82,6 +82,17 @@ reservation is settled as failed and the failure receipt retains measured
 usage and the engine stream digest. This remains a development failure and
 does not create a successful binding or scientific result.
 
+The parameterized development adapter uses binding schema
+`aleph-pilot-a-parameterized-live-binding/0.2.0` and target-runner result schema
+`aleph-pilot-a-target-runner-result/0.2.0`. A completed adapter response must
+include canonical `BudgetUsage` and an output `sampleTokenRows` array. Replay
+checks that the row count equals `decoderSamples`, sums each row's input and
+output token counts, and compares those totals to the bound usage. The binding
+also carries the method's declared `BudgetVector`. Usage outside any declared
+dimension is recorded as a failed development run with observed usage and a
+failure digest, and cannot emit completed sidecars. Development bindings and
+their sidecars remain explicitly outside every scientific denominator.
+
 ## Archive-aware paired analysis
 
 `search.pilot_a.paired_estimator` checks the block grid, archive records,
