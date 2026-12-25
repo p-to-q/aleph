@@ -272,7 +272,7 @@ class ParameterizedLiveBindingTests(unittest.TestCase):
             )
             path = Path(tmp) / "stage1-output-receipt.json"
             envelope = json.loads(path.read_text(encoding="utf-8"))
-            envelope["payload"]["usage"] = {"inputTokens": 999, "outputTokens": 1, "samples": 1}
+            envelope["payload"]["usage"] = {"inputTokens": 2, "outputTokens": 1, "samples": True}
             envelope["outputDigest"] = digest(envelope["payload"])
             path.write_text(json.dumps(envelope), encoding="utf-8")
             binding_path = Path(tmp) / "pilot-a-parameterized-binding.json"

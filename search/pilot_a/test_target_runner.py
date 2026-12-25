@@ -2,7 +2,7 @@ import unittest
 
 from search.engine.canonical import digest
 from search.pilot_a.target_material import PrivateTargetBundle, PrivateTargetMaterial
-from search.pilot_a.target_runner import run_target_material
+from search.pilot_a.target_runner import TargetRunnerError, TargetRunnerResult, run_target_material
 
 
 class Renderer:
@@ -108,6 +108,26 @@ class TargetRunnerTests(unittest.TestCase):
                 method_id="fixture-method",
                 renderer=Renderer(),
                 adapter=Adapter(),
+            )
+
+    def test_noncompleted_result_rejects_invalid_usage_type(self):
+        with self.assertRaisesRegex(TargetRunnerError, "result.usage"):
+            TargetRunnerResult(
+                bundle_digest=self.bundle.digest,
+                target_set_id=self.bundle.target_set_id,
+                target_set_digest=self.bundle.target_set_digest,
+                split="development",
+                target_id=self.target.target_id,
+                target_digest=self.target.target_digest,
+                material_digest=self.target.material_digest,
+                method_id="fixture-method",
+                evaluator_protocol_digest=self.evaluator_digest,
+                prompt_digest=digest("prompt"),
+                status="failed",
+                scientific_use=False,
+                usage={"decoderSamples": 1},
+                failure_code="failed_test",
+                failure_detail_digest=digest({"failure": True}),
             )
 
 

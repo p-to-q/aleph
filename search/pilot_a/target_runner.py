@@ -164,6 +164,8 @@ class TargetRunnerResult:
             raise TargetRunnerError(f"result.status must be one of {RUNNER_STATUSES!r}")
         if not isinstance(self.scientific_use, bool):
             raise TargetRunnerError("result.scientificUse must be boolean")
+        if self.usage is not None and not isinstance(self.usage, BudgetUsage):
+            raise TargetRunnerError("result.usage must be BudgetUsage or None")
         if self.status == "completed":
             for name in ("source_receipt_digest", "output_digest", "evaluator_receipt_digest"):
                 if not is_digest(getattr(self, name)):
@@ -174,8 +176,6 @@ class TargetRunnerResult:
                 value = getattr(self, name)
                 if not isinstance(value, Mapping):
                     raise TargetRunnerError(f"completed result requires {name} payload")
-            if self.usage is not None and not isinstance(self.usage, BudgetUsage):
-                raise TargetRunnerError("result.usage must be BudgetUsage or None")
             if digest(dict(self.source_receipt)) != self.source_receipt_digest:
                 raise TargetRunnerError("source receipt payload does not match sourceReceiptDigest")
             if digest(dict(self.output_payload)) != self.output_digest:

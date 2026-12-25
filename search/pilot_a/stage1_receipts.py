@@ -160,7 +160,13 @@ def replay_stage1_sidecars(output_dir: Path) -> dict[str, Any]:
             "outputTokens": usage.decoder_output_tokens,
             "samples": usage.decoder_samples,
         }
-        if not isinstance(nested_usage, Mapping) or any(nested_usage.get(key) != value for key, value in expected_nested.items()):
+        if not isinstance(nested_usage, Mapping) or any(
+            isinstance(nested_usage.get(key), bool)
+            or not isinstance(nested_usage.get(key), int)
+            or nested_usage[key] < 0
+            or nested_usage[key] != value
+            for key, value in expected_nested.items()
+        ):
             raise Stage1ReceiptError("output nested usage disagrees with bound usage")
     return {"bindingDigest": binding.digest, "targetId": binding.target_id, "sidecars": results}
 
