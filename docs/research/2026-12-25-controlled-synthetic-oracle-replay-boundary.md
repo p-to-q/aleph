@@ -31,10 +31,13 @@ Replay binds the archived evaluator implementation and predicate, reconstructs
 the generator's target identities, verifies candidate membership, recomputes
 candidate and confirmation match values from raw observations, recomputes
 terminal statuses from confirmation rows, validates candidate freeze rules,
-and checks declared resource limits. A self-redigested status or match value
-does not pass these semantic checks. Replay establishes internal consistency
-against this implementation. It does not authenticate that raw observations
-were actually produced by a model or executor.
+checks declared resource limits, and binds the frozen seed receipts, comparison
+contract, target/method freeze identities, confirmation seed set, observation
+counts, and canonical manifest and budget schemas. A self-redigested status,
+match value, identity field, protocol field, or non-budget manifest change does
+not pass these semantic checks. Replay establishes internal consistency against
+this implementation. It does not authenticate that raw observations were
+actually produced by a model or executor.
 
 ## Historical receipt status
 
