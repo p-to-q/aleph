@@ -518,6 +518,8 @@ def run_development_canary(
     try:
         engine_manifest = _read_json(engine_bundle / "manifest.json")
         resource_ledger = _read_json(engine_bundle / "materialized" / "resource-ledger.json")
+        projection = _read_json(engine_bundle / "exports" / "aleph-run.json")
+        verification = _read_json(engine_bundle / "verify.json")
         usage = _usage_from_engine_ledger(resource_ledger, elapsed)
     except LiveBindingError as error:
         pilot_ledger.settle(reservation_id, "failed")
@@ -526,6 +528,16 @@ def run_development_canary(
             method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
             ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
             failure_code="blocked_missing_materialization", error=error, created_at=created_at,
+        )
+    try:
+        _validate_canary_summary(summary, engine_manifest, projection, verification)
+    except LiveBindingError as error:
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
+            failure_code="blocked_invalid_canary_summary", error=error, created_at=created_at,
         )
     model_manifest = engine_manifest.get("modelManifest")
     if not isinstance(model_manifest, Mapping):
@@ -608,7 +620,7 @@ def run_development_canary(
         target_split=target.split,
         method_id=method_id,
         adapter_id=method.adapter_id,
-        engine_run_id=str(summary.get("runId")),
+        engine_run_id=summary["runId"],
         engine_bundle_digest=engine_stream_digest,
         engine_stream_digest=engine_stream_digest,
         model_id=manifest.model_id,
@@ -619,9 +631,9 @@ def run_development_canary(
         target_material_digest=target_material_digest,
         ledger_digest_before=ledger_before,
         ledger_digest_after=ledger_after,
-        status=str(summary.get("status")),
+        status=summary["status"],
         usage=usage,
-        confirmation_outcome=str(summary.get("confirmationOutcome")),
+        confirmation_outcome=summary["confirmationOutcome"],
         confirmed_candidate_id=summary.get("confirmedCandidateId"),
         output_digest=output_digest,
         created_at=created_at,
@@ -630,6 +642,75 @@ def run_development_canary(
         json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     return receipt
+
+
+def _validate_canary_summary(
+    summary: Mapping[str, Any],
+    engine_manifest: Mapping[str, Any],
+    projection: Mapping[str, Any],
+    materialized_verification: Mapping[str, Any],
+) -> None:
+    """Bind the successful runner summary to the engine manifest and verifier."""
+    run_id = summary.get("runId")
+    status = summary.get("status")
+    outcome = summary.get("confirmationOutcome")
+    candidate_id = summary.get("confirmedCandidateId")
+    stream_digest = summary.get("streamDigest")
+    if not isinstance(run_id, str) or not run_id or run_id != engine_manifest.get("runId"):
+        raise LiveBindingError("canary summary runId does not match the engine manifest")
+    if status != "completed":
+        raise LiveBindingError("canary summary status is not completed")
+    if outcome not in ("confirmed", "rejected", "indeterminate", "no_confirmed_candidate"):
+        raise LiveBindingError("canary summary confirmationOutcome is invalid")
+    if outcome == "confirmed":
+        if not isinstance(candidate_id, str) or not is_digest(candidate_id):
+            raise LiveBindingError("confirmed canary summary requires a candidate digest")
+        if summary.get("selectedCandidateId") != candidate_id:
+            raise LiveBindingError("canary summary selected candidate does not match confirmation")
+    elif candidate_id is not None:
+        raise LiveBindingError("unconfirmed canary summary cannot name a confirmed candidate")
+    if not isinstance(stream_digest, str) or not is_digest(stream_digest):
+        raise LiveBindingError("canary summary streamDigest is invalid")
+    if stream_digest != engine_manifest.get("streamDigest"):
+        raise LiveBindingError("canary summary streamDigest does not match the engine manifest")
+
+    artifact_ref = projection.get("artifactRef")
+    if not isinstance(artifact_ref, Mapping):
+        raise LiveBindingError("engine projection artifactRef is missing")
+    projection_body = dict(projection)
+    projection_body.pop("artifactRef", None)
+    projection_digest = artifact_ref.get("projectionDigest")
+    if (artifact_ref.get("runId") != run_id
+            or artifact_ref.get("bundleDigest") != stream_digest
+            or not isinstance(projection_digest, str)
+            or not is_digest(projection_digest)
+            or digest(projection_body) != projection_digest):
+        raise LiveBindingError("engine projection identity or digest is invalid")
+    if (summary.get("projectionDigest") != projection_digest
+            or summary.get("selectedCandidateId") != projection.get("selectedCandidateId")):
+        raise LiveBindingError("canary summary disagrees with the engine projection")
+    if outcome == "confirmed" and projection.get("selectedCandidateId") != candidate_id:
+        raise LiveBindingError("confirmed candidate does not match the engine projection")
+
+    verification = summary.get("verify")
+    if not isinstance(verification, Mapping):
+        raise LiveBindingError("canary summary verify report is missing")
+    if canonicalize(dict(verification)) != canonicalize(dict(materialized_verification)):
+        raise LiveBindingError("canary summary verify report does not match the materialized report")
+    if (verification.get("schemaVersion") != "aleph-verify/0.1.0"
+            or verification.get("ok") is not True
+            or verification.get("errors") != []):
+        raise LiveBindingError("canary summary verify report is not successful")
+    if (verification.get("runId") != run_id
+            or verification.get("confirmationOutcome") != outcome
+            or verification.get("streamDigest") != stream_digest):
+        raise LiveBindingError("canary summary fields disagree with the engine verification report")
+    materialized = verification.get("materializedDigests")
+    if not isinstance(materialized, Mapping) or any(
+        not isinstance(materialized.get(key), str) or not is_digest(materialized[key])
+        for key in ("archive", "confirmation", "resource-ledger", "views")
+    ):
+        raise LiveBindingError("canary summary verification digests are malformed")
 
 
 def run_parameterized_development_target(

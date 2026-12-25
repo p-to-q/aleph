@@ -37,13 +37,17 @@ def _fake_runner(*, bundle, created_at):
     )
     target_bytes = canary_fixture.CANARY_TARGET.encode("utf-8")
     target_blob_digest = digest_bytes(target_bytes)
+    stream_digest = "sha256:" + "a" * 64
+    run_id = "fake-run"
+    candidate_id = digest({"candidate": "fake-confirmed"})
     target_blob = bundle / "blobs" / "sha256" / target_blob_digest.split(":", 1)[1]
     target_blob.parent.mkdir(parents=True)
     target_blob.write_bytes(target_bytes)
     (bundle / "manifest.json").write_text(
         json.dumps(
             {
-                "streamDigest": "sha256:" + "a" * 64,
+                "runId": run_id,
+                "streamDigest": stream_digest,
                 "targetDigest": canary_fixture.canary_target_digest(),
                 "targetBlobDigest": target_blob_digest,
                 "adapterDigests": [digest({"adapter": "fake-proposal"}), evaluator.adapter_digest],
@@ -70,11 +74,41 @@ def _fake_runner(*, bundle, created_at):
         ),
         encoding="utf-8",
     )
+    projection = {"runId": run_id, "selectedCandidateId": candidate_id}
+    projection_digest = digest(projection)
+    projection["artifactRef"] = {
+        "runId": run_id,
+        "bundleDigest": stream_digest,
+        "projectionDigest": projection_digest,
+    }
+    exports = bundle / "exports"
+    exports.mkdir()
+    (exports / "aleph-run.json").write_text(json.dumps(projection), encoding="utf-8")
+    verification = {
+        "schemaVersion": "aleph-verify/0.1.0",
+        "runId": run_id,
+        "ok": True,
+        "errors": [],
+        "materializedDigests": {
+            "archive": digest({"archive": 1}),
+            "confirmation": digest({"confirmation": 1}),
+            "resource-ledger": digest({"resource-ledger": 1}),
+            "views": digest({"views": 1}),
+        },
+        "streamDigest": stream_digest,
+        "confirmationOutcome": "confirmed",
+        "archiveDigestAtFreeze": digest({"archive": 1}),
+    }
+    (bundle / "verify.json").write_text(json.dumps(verification), encoding="utf-8")
     return {
-        "runId": "fake-run",
+        "runId": run_id,
         "status": "completed",
         "confirmationOutcome": "confirmed",
-        "confirmedCandidateId": "candidate-1",
+        "confirmedCandidateId": candidate_id,
+        "selectedCandidateId": candidate_id,
+        "projectionDigest": projection_digest,
+        "streamDigest": stream_digest,
+        "verify": verification,
     }
 
 
@@ -190,6 +224,39 @@ class LiveMlxBindingTests(unittest.TestCase):
                 canary_runner=non_mapping_runner,
             )
             self._assert_blocked_receipt(receipt, tmp, code="blocked_runner_error")
+
+    def test_inconsistent_canary_summary_is_blocked_before_success_receipt(self):
+        manifest = _live_manifest()
+        mutations = (
+            ("status", lambda value: value.__setitem__("status", "failed")),
+            ("malformed status", lambda value: value.__setitem__("status", [])),
+            ("confirmation outcome", lambda value: value.__setitem__("confirmationOutcome", "rejected")),
+            ("malformed confirmation outcome", lambda value: value.__setitem__("confirmationOutcome", {})),
+            ("confirmed candidate", lambda value: value.__setitem__("confirmedCandidateId", digest({"candidate": "other"}))),
+            ("candidate claims disagree with engine projection", lambda value: (value.__setitem__("confirmedCandidateId", digest({"candidate": "other"})), value.__setitem__("selectedCandidateId", digest({"candidate": "other"})))),
+            ("malformed confirmed candidate", lambda value: value.__setitem__("confirmedCandidateId", [])),
+            ("run id", lambda value: value.__setitem__("runId", "other-run")),
+            ("malformed run id", lambda value: value.__setitem__("runId", [])),
+            ("verification stream digest", lambda value: value["verify"].__setitem__("streamDigest", digest({"stream": "other"}))),
+            ("verification verdict", lambda value: value["verify"].__setitem__("ok", False)),
+        )
+        for label, mutate in mutations:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                def inconsistent_runner(*, bundle, created_at, mutate=mutate):
+                    summary = _fake_runner(bundle=bundle, created_at=created_at)
+                    mutate(summary)
+                    return summary
+
+                receipt = run_development_canary(
+                    manifest=manifest,
+                    target_id="dev-1",
+                    method_id="aleph",
+                    output_dir=Path(tmp),
+                    created_at="2026-12-22T00:00:00Z",
+                    canary_runner=inconsistent_runner,
+                )
+                self._assert_blocked_receipt(receipt, tmp, code="blocked_invalid_canary_summary")
+                self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
 
     def test_missing_engine_manifest_writes_typed_blocked_receipt(self):
         manifest = _live_manifest()
