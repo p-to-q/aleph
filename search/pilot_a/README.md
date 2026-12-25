@@ -74,6 +74,14 @@ the declared `BudgetVector` without collapsing access tiers into one scalar.
 Unsupported, blocked, and indeterminate failure codes remain in the archive,
 and request/receipt binding is validated by digest and reservation identity.
 
+`run_development_canary` uses failure-only schema
+`aleph-pilot-a-live-mlx-binding-failure/0.2.0`. A runner or materialization
+failure is recorded as blocked without claiming verified usage. If an engine
+bundle passes bundle and measurement replay but exceeds its frozen budget, the
+reservation is settled as failed and the failure receipt retains measured
+usage and the engine stream digest. This remains a development failure and
+does not create a successful binding or scientific result.
+
 ## Archive-aware paired analysis
 
 `search.pilot_a.paired_estimator` checks the block grid, archive records,

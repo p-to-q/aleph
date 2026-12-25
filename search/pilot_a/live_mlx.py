@@ -33,7 +33,7 @@ from .target_runner import (
 
 
 LIVE_BINDING_SCHEMA = "aleph-pilot-a-live-mlx-binding/0.2.0"
-LIVE_FAILURE_SCHEMA = "aleph-pilot-a-live-mlx-binding-failure/0.1.0"
+LIVE_FAILURE_SCHEMA = "aleph-pilot-a-live-mlx-binding-failure/0.2.0"
 PARAMETERIZED_LIVE_SCHEMA = "aleph-pilot-a-parameterized-live-binding/0.1.0"
 EXPECTED_ADAPTER_ID = "aleph-mlx-canary/pinned-evaluator"
 
@@ -102,11 +102,13 @@ class LiveBindingReceipt:
 
 @dataclass(frozen=True)
 class LiveBindingFailureReceipt:
-    """Typed terminal receipt when the runner or materialization is unavailable.
+    """Typed failure receipt for a blocked or invalid development canary.
 
     The receipt preserves study/target/method identity and the reservation
-    ledger even when no engine bundle can be materialized. It is never a
-    scientific success row and carries no output digest.
+    ledger even when no engine bundle can be materialized. When an engine run
+    is structurally and measurement-replay valid but exceeds its budget, it
+    also preserves the measured usage and engine stream digest. It is never a
+    scientific success row and carries no selected-output digest.
     """
 
     manifest_digest: str
@@ -121,24 +123,31 @@ class LiveBindingFailureReceipt:
     failure_code: str
     failure_detail_digest: str
     created_at: str
+    usage: BudgetUsage | None = None
+    engine_stream_digest: str | None = None
 
     def __post_init__(self) -> None:
         for name in (
             "manifest_digest",
+            "reservation_id",
             "ledger_digest_before",
             "ledger_digest_after",
             "failure_detail_digest",
         ):
             value = getattr(self, name)
-            if not isinstance(value, str) or not value.startswith("sha256:"):
+            if not is_digest(value):
                 raise LiveBindingError(f"failure receipt.{name} must be a sha256 digest")
-        for name in ("target_id", "target_split", "method_id", "adapter_id", "reservation_id", "created_at"):
+        for name in ("target_id", "target_split", "method_id", "adapter_id", "created_at"):
             if not isinstance(getattr(self, name), str) or not getattr(self, name):
                 raise LiveBindingError(f"failure receipt.{name} must be a non-empty string")
         if self.status not in ("failed", "blocked", "indeterminate"):
             raise LiveBindingError("failure receipt.status must be failed, blocked, or indeterminate")
         if not isinstance(self.failure_code, str) or not self.failure_code:
             raise LiveBindingError("failure receipt.failure_code must be non-empty")
+        if self.usage is not None and not isinstance(self.usage, BudgetUsage):
+            raise LiveBindingError("failure receipt.usage must be BudgetUsage or None")
+        if self.engine_stream_digest is not None and not is_digest(self.engine_stream_digest):
+            raise LiveBindingError("failure receipt.engine_stream_digest must be null or a sha256 digest")
 
     def to_canonical(self) -> dict[str, Any]:
         return canonicalize({
@@ -155,6 +164,8 @@ class LiveBindingFailureReceipt:
             "failureCode": self.failure_code,
             "failureDetailDigest": self.failure_detail_digest,
             "createdAt": self.created_at,
+            "usage": None if self.usage is None else self.usage.to_canonical(),
+            "engineStreamDigest": self.engine_stream_digest,
         })
 
     @property
@@ -411,6 +422,8 @@ def _write_failure_receipt(
     failure_code: str,
     error: BaseException,
     created_at: str,
+    usage: BudgetUsage | None = None,
+    engine_stream_digest: str | None = None,
 ) -> LiveBindingFailureReceipt:
     receipt = LiveBindingFailureReceipt(
         manifest_digest=manifest.digest,
@@ -425,6 +438,8 @@ def _write_failure_receipt(
         failure_code=failure_code,
         failure_detail_digest=digest({"type": type(error).__name__, "message": str(error)}),
         created_at=created_at,
+        usage=usage,
+        engine_stream_digest=engine_stream_digest,
     )
     (output_dir / "pilot-a-binding-failure.json").write_text(
         json.dumps(receipt.to_canonical(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -606,8 +621,6 @@ def run_development_canary(
             ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="blocked",
             failure_code="blocked_invalid_canary_summary", error=error, created_at=created_at,
         )
-    if not usage.within(method.budget):
-        raise LiveBindingError("real canary usage exceeds the Pilot-A budget")
     pilot_ledger.search_work.add(
         proposal_calls=usage.proposal_calls,
         evaluation_calls=usage.evaluation_calls,
@@ -630,6 +643,16 @@ def run_development_canary(
         fresh_samples=resource_ledger["V_verify"].get("freshSamples", 0),
         replays=1,
     )
+    if not usage.within(method.budget):
+        error = LiveBindingError("real canary usage exceeds the Pilot-A budget")
+        pilot_ledger.settle(reservation_id, "failed")
+        return _write_failure_receipt(
+            output_dir=output_dir, manifest=manifest, target_id=target_id, target_split=target.split,
+            method_id=method_id, adapter_id=method.adapter_id, reservation_id=reservation_id,
+            ledger_before=ledger_before, ledger_after=pilot_ledger.ledger_digest, status="failed",
+            failure_code="budget_exceeded", error=error, created_at=created_at,
+            usage=usage, engine_stream_digest=verification["streamDigest"],
+        )
     pilot_ledger.settle(reservation_id, "committed")
     ledger_after = pilot_ledger.ledger_digest
     engine_stream_digest = _bundle_digest(engine_bundle)

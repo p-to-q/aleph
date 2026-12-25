@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from search.engine.adapters.mlx import canary_metrics
@@ -170,14 +171,51 @@ class LiveMlxBindingTests(unittest.TestCase):
         self.assertNotEqual(receipt.ledger_digest_before, receipt.ledger_digest_after)
         self.assertTrue(receipt.failure_detail_digest.startswith("sha256:"))
         artifact = json.loads((Path(output_dir) / "pilot-a-binding-failure.json").read_text(encoding="utf-8"))
-        self.assertEqual(artifact["schema"], "aleph-pilot-a-live-mlx-binding-failure/0.1.0")
+        self.assertEqual(artifact["schema"], "aleph-pilot-a-live-mlx-binding-failure/0.2.0")
         self.assertEqual(artifact["manifestDigest"], receipt.manifest_digest)
         self.assertEqual(artifact["reservationId"], receipt.reservation_id)
         self.assertEqual(artifact["ledgerDigestBefore"], receipt.ledger_digest_before)
         self.assertEqual(artifact["ledgerDigestAfter"], receipt.ledger_digest_after)
 
+    def test_over_budget_canary_writes_failure_receipt_with_measured_usage(self):
+        manifest_value = _live_manifest().to_canonical()
+        manifest_value["methods"][0]["budget"]["evaluationCalls"] = 5
+        manifest = manifest_from_canonical(manifest_value)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            receipt = run_development_canary(
+                manifest=manifest,
+                target_id="dev-1",
+                method_id="aleph",
+                output_dir=Path(tmp),
+                created_at="2026-12-22T00:00:00Z",
+                canary_runner=_fake_runner,
+            )
+
+            self.assertIsInstance(receipt, LiveBindingFailureReceipt)
+            self.assertEqual(receipt.status, "failed")
+            self.assertEqual(receipt.failure_code, "budget_exceeded")
+            self.assertEqual(receipt.usage.evaluation_calls, 6)
+            self.assertEqual(receipt.usage.decoder_samples, 12)
+            self.assertNotEqual(receipt.ledger_digest_before, receipt.ledger_digest_after)
+            self.assertTrue(verify_bundle(Path(tmp) / "engine-bundle").ok)
+            engine_stream_digest = verify_bundle(Path(tmp) / "engine-bundle").stream_digest
+            self.assertEqual(receipt.engine_stream_digest, engine_stream_digest)
+            self.assertFalse((Path(tmp) / "pilot-a-binding.json").exists())
+
+            artifact = json.loads(
+                (Path(tmp) / "pilot-a-binding-failure.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(artifact["schema"], "aleph-pilot-a-live-mlx-binding-failure/0.2.0")
+            self.assertEqual(artifact["status"], "failed")
+            self.assertEqual(artifact["failureCode"], "budget_exceeded")
+            self.assertEqual(artifact["usage"], receipt.usage.to_canonical())
+            self.assertEqual(artifact["engineStreamDigest"], engine_stream_digest)
+
     def test_binds_development_target_and_writes_receipt(self):
-        manifest = _live_manifest()
+        manifest_value = _live_manifest().to_canonical()
+        manifest_value["methods"][0]["budget"]["evaluationCalls"] = 6
+        manifest = manifest_from_canonical(manifest_value)
         with tempfile.TemporaryDirectory() as tmp:
             receipt = run_development_canary(
                 manifest=manifest,
@@ -252,6 +290,9 @@ class LiveMlxBindingTests(unittest.TestCase):
                 canary_runner=raising_runner,
             )
             self._assert_blocked_receipt(receipt, tmp, code="blocked_runner_error")
+            for field in ("manifest_digest", "reservation_id", "ledger_digest_before", "failure_detail_digest"):
+                with self.subTest(field=field), self.assertRaisesRegex(LiveBindingError, field):
+                    replace(receipt, **{field: "sha256:not-a-valid-digest"})
 
     def test_non_mapping_runner_result_writes_typed_blocked_receipt(self):
         manifest = _live_manifest()
