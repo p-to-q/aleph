@@ -235,6 +235,14 @@ listed in the surveys and mirrored in "Current gaps".
   independent Python checks and scoped, axiom-audited Lean theorems (issues #102/#105 closed).
   Neither tranche verifies the Python frontier-selection implementation or exercises a
   statement-fidelity protocol on an Aleph claim.
+- For the bounded-coordinate-v0 experiment, `search/bounded/README.md` is the experiment guide and
+  `search/bounded/results/receipt.json` is the `bounded-coordinate-receipt/v0` result schema. Its
+  `model.exact_optimum` helper requires at least one feasible exact witness and raises `ValueError`
+  otherwise; this is the bounded experiment's constructive-witness precondition, not the generic
+  finite-oracle no-witness contract. Equal-length exact witnesses are resolved by ascending
+  `candidate_id` after length, using `(length, candidate_id)`. Candidate IDs are `candidate-` plus
+  lowercase SHA-256 of the canonical manifest-digest/landscape/coordinate identity. This tie-break
+  picks a representative witness and does not change optimum length.
 - No long-run compute study yet publishes all six `ResourceLedger/0.1.0` accounts, typed human
   provenance, and a stable discovery scaling curve.
 - PR #100 fixed the frontier mutation bug in code, and the public MLX frontier has now been
