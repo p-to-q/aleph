@@ -255,13 +255,15 @@ The current PR head includes the following useful contracts: Stage-2 target
 rights and contamination receipts, target/tetrad/construct/split/source-kind
 identity, evaluator code/protocol digests, split and selection freeze digests,
 resource-vector budgets and ledgers, baseline fairness/budget matching, paired
-archive coverage, a family-map object, and a human-panel artifact.
+archive coverage, a family-map object, a human-panel artifact, and a separate
+versioned binary endpoint whose lineage inference remains disabled without a
+verifiable independent-lineage attestation.
 
 | Required item | Current PR state | Required next action |
 | --- | --- | --- |
 | Protected payload and executable evaluator receipts | Documented blocker; checked-in new Qwen execution is synthetic calibration | Obtain legally cleared private materials and real evaluator replay before scientific execution |
 | Independent generator/source lineage | Missing; `Stage2TargetRecord.family` is one of four construct strata and `Stage2FamilyMap.has_independent_family_ids` returns false | Add a separately named `generatorFamilyId`/lineage receipt to frozen protected metadata and bind it into the family map |
-| Primary/secondary estimands and failure mapping | No frozen primary/secondary registry; current paired estimator rejects any incomplete family | Add a versioned endpoint/analysis declaration and versioned failure-inclusive estimator, or retain fail-closed inconclusive behavior |
+| Primary/secondary estimands and failure mapping | No frozen primary/secondary registry; the existing paired estimator remains complete-case. A separate binary endpoint v0.2 assigns zero only to explicit non-completed terminal statuses, rejects missing/corrupt receipts, and remains inconclusive without independently verifiable lineage | Freeze the primary endpoint and estimand with the protected cohort, then implement and verify the lineage trust gate before interval estimation, or keep results inconclusive |
 | Complete phase-level execution grid | Archive coverage exists but its scientific use depends on supplied manifest and expected cells | Bind target × method × seed × phase × criterion expected grid before dispatch and seal terminal rows |
 | Confirmation freshness | Candidate freeze is represented in baseline fairness; Stage-2 bundle lacks confirmation seed, fresh evaluator-instance, and execution receipt identities | Add digest-bound confirmation manifest and receipt with new seeds, instance/revision, timestamps, no-search assertion, and terminal coverage |
 | Blind panel | Artifact structure exists, including target-blind/decoy flags and assignment/rating receipts | Pre-register delivery, rater training, reliability estimator, panel power, and independent verification that labels were concealed |
