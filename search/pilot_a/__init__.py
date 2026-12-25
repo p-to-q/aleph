@@ -259,6 +259,32 @@ __all__ += [
     "validate_archive_coverage",
 ]
 
+from .binary_endpoint_estimator import (
+    BINARY_ENDPOINT_SCHEMA,
+    BINARY_FAMILY_MAP_SCHEMA,
+    BINARY_UNCERTAINTY_METHOD,
+    BinaryEndpointError,
+    BinaryEndpointFamilyMember,
+    BinaryEndpointFamilyMap,
+    binary_family_map_digest,
+    BinaryEndpointPair,
+    BinaryEndpointEstimate,
+    estimate_binary_endpoint,
+)
+
+__all__ += [
+    "BINARY_ENDPOINT_SCHEMA",
+    "BINARY_FAMILY_MAP_SCHEMA",
+    "BINARY_UNCERTAINTY_METHOD",
+    "BinaryEndpointError",
+    "BinaryEndpointFamilyMember",
+    "BinaryEndpointFamilyMap",
+    "binary_family_map_digest",
+    "BinaryEndpointPair",
+    "BinaryEndpointEstimate",
+    "estimate_binary_endpoint",
+]
+
 from .protected_store import (
     ACCESS_STATUSES,
     PHASES,
