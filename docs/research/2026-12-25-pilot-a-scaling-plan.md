@@ -38,6 +38,33 @@ and runtime costs are all accounted for against a declared reuse baseline.
   receipts. A hosted alias without an independently recorded service identity is not a
   checkpoint receipt.
 
+The current paired estimator preserves explicit terminal states and refuses to emit an effect
+when any family has incomplete paired coverage. It does not yet implement the protected-cohort
+protocol's proposed binary endpoint, where an explicit terminal method failure scores zero for
+confirmed success. That endpoint needs its own versioned analysis rule and estimator. Missing
+expected rows or unbound receipts remain integrity defects and cannot be converted into observed
+zeros.
+
+## Candidate empirical questions
+
+The primary paper claim should come from a predeclared contrast that survives fresh,
+failure-inclusive confirmation at the target-family level. Three candidate questions are ready
+for later operationalization.
+
+1. Do exact, semantic, or behavioral criteria change the measured prompt-coordinate frontier or
+   method ordering beyond a predeclared practical margin?
+2. Does discovery selection optimism change candidate reliability or method ordering on fresh
+   confirmation families?
+3. On common support, do readable and raw coordinates differ in transfer performance after source
+   fidelity, visibility, length, and method budgets are matched?
+
+These are questions, not current findings. Each needs its own estimand, independent family unit,
+resource envelope, uncertainty method, and practical margin. If an interval is wide, the result is
+inconclusive. A calibrated negative result is available only when the interval excludes the
+predeclared practically important effect. A reusable benchmark instrument is scientifically
+motivated only when it makes at least one such contrast identifiable and changes an interpretation
+or ranking. Its schema, leaderboard, and replay machinery are engineering prerequisites.
+
 ## Stage 1 — local MLX mechanism and plumbing pilot
 
 Use the existing local MLX adapters to validate coordinate handling, target-visible and
@@ -124,3 +151,15 @@ Stage 1 or Stage 2 calibration alone.
 
 Until these blockers are cleared, the defensible output is a bounded engineering protocol and
 research plan. Current local receipts do not establish scientific readiness.
+
+## Related protocol notes
+
+- The [local model inventory](2026-12-23-local-model-inventory.md) records the bounded store
+  coverage, current snapshot identities, and the six existing target-blind receipts.
+- The [local MLX mechanism plan](2026-12-23-local-mlx-causal-intervention-design.md) separates
+  exploratory logits and activation screens from a future family-blocked causal confirmation.
+- The [frontier API replication plan](2026-12-22-frontier-api-replication-plan.md) defines hosted
+  model roles, matched budget fields, physical-attempt receipts, and the offline-to-protected gates.
+- The [protected cohort protocol](2026-12-22-stage2-cohort-and-provenance-protocol.md) and
+  [power audit](2026-12-22-pilot-a-power-cohort-audit.md) describe family lineage, rights and
+  contamination evidence, and the limits of current cohort-size information.
