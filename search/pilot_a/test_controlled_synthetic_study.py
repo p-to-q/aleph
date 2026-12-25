@@ -81,6 +81,8 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
 
     def test_finite_oracle_evaluates_success_cost_and_feasibility(self):
         candidates = enumerate_prompt_grammar("42")
+        with self.assertRaisesRegex(ValueError, "candidate_outputs must be a mapping"):
+            exhaustive_optimum("42", candidate_outputs=[])
         outputs = {candidate: "wrong" for candidate in candidates}
         outputs["answer 42"] = " 42 "
         optimum = exhaustive_optimum("42", candidate_outputs=outputs)

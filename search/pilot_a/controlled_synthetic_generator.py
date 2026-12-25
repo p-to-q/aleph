@@ -5,6 +5,7 @@ from the evaluator module and never calls a model.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, timezone
 from itertools import product
 from typing import Any
@@ -54,7 +55,7 @@ def enumerate_prompt_grammar(target: str) -> tuple[str, ...]:
 def exhaustive_optimum(
     target: str,
     *,
-    candidate_outputs: dict[str, Any] | None = None,
+    candidate_outputs: Mapping[str, Any] | None = None,
     max_prompt_utf8_bytes: int | None = None,
     evaluator_call_budget: int | None = None,
 ) -> dict[str, Any]:
@@ -65,6 +66,8 @@ def exhaustive_optimum(
     synthetic observations for adversarial tests and replay fixtures.
     """
     candidates = enumerate_prompt_grammar(target)
+    if candidate_outputs is not None and not isinstance(candidate_outputs, Mapping):
+        raise ValueError("candidate_outputs must be a mapping from candidate prompt to observed output")
     outputs = candidate_outputs if candidate_outputs is not None else {candidate: candidate for candidate in candidates}
     if max_prompt_utf8_bytes is not None and (isinstance(max_prompt_utf8_bytes, bool) or not isinstance(max_prompt_utf8_bytes, int) or max_prompt_utf8_bytes < 0):
         raise ValueError("max_prompt_utf8_bytes must be a non-negative integer")
