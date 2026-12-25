@@ -147,12 +147,12 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
         ))
         return archive, sidecar, observations, family_map
 
-    def test_explicit_failure_scores_zero_and_pairs_by_lineage(self):
-        archive, _, observations, family_map = self._fixture()
+    def test_explicit_failure_scores_zero_but_lineage_inference_stays_gated(self):
+        archive, sidecar, _, family_map = self._fixture()
         result = estimate_binary_endpoint(
             archive,
             self.manifest,
-            observations,
+            sidecar.to_canonical(),
             self.coverage,
             method_a="raw-coordinate",
             method_b="readable-search",
@@ -161,11 +161,13 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
         failed_pair = next(pair for pair in result.pairs if pair.status_b == "failed")
         self.assertEqual(failed_pair.score_b, 0)
         self.assertEqual(failed_pair.difference, 1)
-        self.assertEqual(result.lineage_effects, (("lineage-a", 1.0), ("lineage-b", -1.0)))
-        self.assertEqual(result.paired_effect, 0.0)
+        self.assertEqual(result.lineage_effects, ())
+        self.assertIsNone(result.paired_effect)
+        self.assertIsNone(result.interval)
         self.assertEqual(result.state, "inconclusive")
-        self.assertEqual(result.reason, "fewer_than_six_independent_lineages")
-        self.assertEqual(result.to_canonical()["schema"], "aleph-pilot-a-binary-endpoint-estimator/0.1.0")
+        self.assertEqual(result.reason, "validated_independent_lineage_attestation_unavailable")
+        self.assertEqual(result.to_canonical()["schema"], "aleph-pilot-a-binary-endpoint-estimator/0.2.0")
+        self.assertEqual(result.to_canonical()["observationArtifactDigest"], sidecar.digest)
 
     def test_missing_receipt_or_row_never_becomes_zero(self):
         archive, sidecar, _, family_map = self._fixture()
@@ -183,12 +185,25 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
                 family_map=family_map,
             )
 
-    def test_digest_mismatch_invalid_status_and_unmatched_family_fail_closed(self):
+    def test_forged_typed_observation_object_is_rejected(self):
         archive, _, observations, family_map = self._fixture()
-        stale = replace(observations, archive_digest=digest({"stale": True}))
-        with self.assertRaisesRegex(BinaryEndpointError, "observations archive digest"):
+        first = observations.observations[0]
+        forged_row = replace(first.calibration_row, reliable=not first.calibration_row.reliable)
+        forged_first = replace(first, calibration_row=forged_row,
+                               evaluator_receipt_digest=digest({"forged": "receipt"}),
+                               evaluator_protocol_digest=digest({"forged": "protocol"}))
+        forged = replace(observations, observations=(forged_first,) + observations.observations[1:])
+        with self.assertRaisesRegex(BinaryEndpointError, "canonical observation sidecar required"):
             estimate_binary_endpoint(
-                archive, self.manifest, stale, self.coverage,
+                archive, self.manifest, forged, self.coverage,
+                method_a="raw-coordinate", method_b="readable-search", family_map=family_map,
+            )
+
+    def test_digest_mismatch_invalid_status_and_unmatched_family_fail_closed(self):
+        archive, sidecar, observations, family_map = self._fixture()
+        with self.assertRaisesRegex(BinaryEndpointError, "canonical observation sidecar required"):
+            estimate_binary_endpoint(
+                archive, self.manifest, observations, self.coverage,
                 method_a="raw-coordinate", method_b="readable-search", family_map=family_map,
             )
         incomplete_map = BinaryEndpointFamilyMap((
@@ -196,12 +211,12 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
         ))
         with self.assertRaisesRegex(BinaryEndpointError, "family map does not match"):
             estimate_binary_endpoint(
-                archive, self.manifest, observations, self.coverage,
+                archive, self.manifest, sidecar.to_canonical(), self.coverage,
                 method_a="raw-coordinate", method_b="readable-search", family_map=incomplete_map,
             )
         with self.assertRaisesRegex(BinaryEndpointError, "family map digest"):
             estimate_binary_endpoint(
-                archive, self.manifest, observations, self.coverage,
+                archive, self.manifest, sidecar.to_canonical(), self.coverage,
                 method_a="raw-coordinate", method_b="readable-search",
                 family_map=family_map, family_map_digest=digest({"wrong": True}),
             )
@@ -210,7 +225,7 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
         bad_archive = PairedArchive(self.manifest.digest, (bad_record,) + archive.records[1:])
         with self.assertRaisesRegex(BinaryEndpointError, "invalid terminal status"):
             estimate_binary_endpoint(
-                bad_archive, self.manifest, observations, self.coverage,
+                bad_archive, self.manifest, sidecar.to_canonical(), self.coverage,
                 method_a="raw-coordinate", method_b="readable-search", family_map=family_map,
             )
 
@@ -224,9 +239,55 @@ class BinaryEndpointEstimatorTests(unittest.TestCase):
         # estimator's complete-case behavior remains covered by its regression
         # suite and is not imported or changed here.
         self.assertNotEqual(
-            "aleph-pilot-a-binary-endpoint-estimator/0.1.0",
+            "aleph-pilot-a-binary-endpoint-estimator/0.2.0",
             "aleph-pilot-a-paired-estimator/0.1.0",
         )
+
+    def test_invented_labels_aliases_and_synthetic_attestation_never_estimate(self):
+        archive, sidecar, _, _ = self._fixture()
+        invented = BinaryEndpointFamilyMap(tuple(
+            BinaryEndpointFamilyMember(target.target_id, f"invented-{index}")
+            for index, target in enumerate(self.targets)
+        ))
+        baseline = estimate_binary_endpoint(
+            archive, self.manifest, sidecar.to_canonical(), self.coverage,
+            method_a="raw-coordinate", method_b="readable-search", family_map=invented,
+        )
+        self.assertEqual(baseline.state, "inconclusive")
+        self.assertIsNone(baseline.interval)
+        aliases = BinaryEndpointFamilyMap(tuple(
+            BinaryEndpointFamilyMember(target.target_id, "same-alias") for target in self.targets
+        ))
+        alias_result = estimate_binary_endpoint(
+            archive, self.manifest, sidecar.to_canonical(), self.coverage,
+            method_a="raw-coordinate", method_b="readable-search", family_map=aliases,
+        )
+        self.assertEqual(alias_result.lineage_effects, ())
+
+        body = {
+            "schema": "aleph-pilot-a-independent-lineage-attestation/0.1.0",
+            "familyMapDigest": aliases.digest,
+            "coverageDigest": baseline.coverage_digest,
+            "issuerId": "synthetic-reviewer",
+            "issuerIndependenceReceiptDigest": digest({"issuer": "synthetic-reviewer"}),
+            "lineageEvidenceDigest": digest({"synthetic": True}),
+            "syntheticOnly": True,
+        }
+        attestation = {**body, "attestationDigest": digest(body)}
+        validated_synthetic = estimate_binary_endpoint(
+            archive, self.manifest, sidecar.to_canonical(), self.coverage,
+            method_a="raw-coordinate", method_b="readable-search", family_map=aliases,
+            lineage_attestation=attestation,
+        )
+        self.assertEqual(validated_synthetic.state, "inconclusive")
+        self.assertIsNone(validated_synthetic.interval)
+        malformed = {**attestation, "lineageEvidenceDigest": digest({"tampered": True})}
+        with self.assertRaisesRegex(BinaryEndpointError, "digest does not bind"):
+            estimate_binary_endpoint(
+                archive, self.manifest, sidecar.to_canonical(), self.coverage,
+                method_a="raw-coordinate", method_b="readable-search", family_map=aliases,
+                lineage_attestation=malformed,
+            )
 
 
 if __name__ == "__main__":

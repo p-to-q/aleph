@@ -86,3 +86,26 @@ metric or an outcome that disagrees with its evaluator receipt is rejected,
 even when the caller recomputes the block-analysis digest. New scientific
 metrics need a versioned evaluator-receipt field and binding before entering
 the public estimator.
+
+`search.pilot_a.binary_endpoint_estimator` is a separate, versioned
+failure-inclusive path. Version `0.2.0` accepts only the canonical
+calibration-observation sidecar and reparses it against the supplied archive.
+Pre-parsed Python objects are rejected because their row values and receipt
+digests can be altered without replaying sidecar validation. The result binds
+`observationArtifactDigest` as well as the archive and coverage digests.
+
+Binary endpoint inference currently remains inconclusive. The existing Stage-2
+family map freezes target, tetrad, and construct-family membership, and does
+not establish independent lineage identities. A caller-created label map or
+self-digested synthetic attestation cannot establish issuer independence.
+Before the estimator can report a lineage-level interval, the protocol needs a
+versioned frozen attestation with exact target coverage and an independently
+verifiable issuer credential or signature. Its signed payload must bind the
+frozen lineage assignments, Stage-2 bundle and target-set digests, split,
+target coverage, and provenance/evidence digest. The verifier must check issuer
+independence under a repository-defined trust rule. The repository has no such
+receipt format, issuer registry, or signature verifier, so the gate exposes no
+lineage effects or interval even for a structurally valid synthetic
+attestation. Synthetic fixtures test this boundary only and provide no
+scientific independence evidence. The legacy `paired_estimator` contract and
+receipts are unchanged.

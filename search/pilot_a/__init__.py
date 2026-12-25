@@ -262,6 +262,7 @@ __all__ += [
 from .binary_endpoint_estimator import (
     BINARY_ENDPOINT_SCHEMA,
     BINARY_FAMILY_MAP_SCHEMA,
+    BINARY_LINEAGE_ATTESTATION_SCHEMA,
     BINARY_UNCERTAINTY_METHOD,
     BinaryEndpointError,
     BinaryEndpointFamilyMember,
@@ -270,11 +271,13 @@ from .binary_endpoint_estimator import (
     BinaryEndpointPair,
     BinaryEndpointEstimate,
     estimate_binary_endpoint,
+    validate_binary_lineage_attestation,
 )
 
 __all__ += [
     "BINARY_ENDPOINT_SCHEMA",
     "BINARY_FAMILY_MAP_SCHEMA",
+    "BINARY_LINEAGE_ATTESTATION_SCHEMA",
     "BINARY_UNCERTAINTY_METHOD",
     "BinaryEndpointError",
     "BinaryEndpointFamilyMember",
@@ -283,6 +286,7 @@ __all__ += [
     "BinaryEndpointPair",
     "BinaryEndpointEstimate",
     "estimate_binary_endpoint",
+    "validate_binary_lineage_attestation",
 ]
 
 from .protected_store import (

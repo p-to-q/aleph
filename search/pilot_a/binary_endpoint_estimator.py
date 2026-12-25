@@ -2,18 +2,14 @@
 
 The existing :mod:`paired_estimator` is deliberately complete-case.  This
 module is a separate opt-in rule for the protected protocol's binary endpoint.
-It keeps a terminal status and its evaluator receipt identity alongside the
-binary score.  A row scores zero only when its explicit, validated terminal
-status or evaluator outcome says so.  Missing rows or receipts never become
-observed zeros.
-
-The caller supplies the frozen target-to-lineage map.  Lineage membership is
-not inferred from target text, construct categories, or outcomes.
+It keeps terminal statuses and evaluator receipt identities alongside binary
+scores. Missing rows or receipts never become observed zeros. Until a
+verifiable independent-lineage attestation protocol exists, it emits no
+lineage effects or interval.
 """
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass
 from itertools import product
 from typing import Any, Mapping
@@ -32,11 +28,11 @@ from .calibration_observations import (
 )
 from .manifest import PilotManifest
 from .paired import MethodRunRecord, PairedArchive, RUN_STATUSES
-from .paired_estimator import _median_interval
 
 
-BINARY_ENDPOINT_SCHEMA = "aleph-pilot-a-binary-endpoint-estimator/0.1.0"
+BINARY_ENDPOINT_SCHEMA = "aleph-pilot-a-binary-endpoint-estimator/0.2.0"
 BINARY_FAMILY_MAP_SCHEMA = "aleph-pilot-a-binary-endpoint-family-map/0.1.0"
+BINARY_LINEAGE_ATTESTATION_SCHEMA = "aleph-pilot-a-independent-lineage-attestation/0.1.0"
 BINARY_UNCERTAINTY_METHOD = "paired-sign-interval-v1"
 
 
@@ -44,12 +40,32 @@ class BinaryEndpointError(ValueError):
     """Raised when binary endpoint evidence is absent, malformed, or unbound."""
 
 
-def _median(values: list[int]) -> float:
-    ordered = sorted(values)
-    middle = len(ordered) // 2
-    if len(ordered) % 2:
-        return float(ordered[middle])
-    return (ordered[middle - 1] + ordered[middle]) / 2.0
+def validate_binary_lineage_attestation(value: Mapping[str, Any], *, family_map_digest: str,
+                                        coverage_digest: str) -> None:
+    """Check envelope structure and bindings without attesting independence.
+
+    The repository has no issuer registry, signature verifier, or frozen lineage
+    receipt protocol. A self-digested envelope can therefore be checked for
+    structure and binding, but cannot authorize population-level estimation.
+    """
+    required = {"schema", "familyMapDigest", "coverageDigest", "issuerId",
+                "issuerIndependenceReceiptDigest", "lineageEvidenceDigest",
+                "syntheticOnly", "attestationDigest"}
+    if not isinstance(value, Mapping) or set(value) != required:
+        raise BinaryEndpointError("lineage attestation fields do not match versioned schema")
+    if value["schema"] != BINARY_LINEAGE_ATTESTATION_SCHEMA:
+        raise BinaryEndpointError("unsupported lineage attestation schema")
+    for key in ("familyMapDigest", "coverageDigest", "issuerIndependenceReceiptDigest",
+                "lineageEvidenceDigest", "attestationDigest"):
+        _digest(value[key], f"lineageAttestation.{key}")
+    if value["familyMapDigest"] != family_map_digest or value["coverageDigest"] != coverage_digest:
+        raise BinaryEndpointError("lineage attestation does not bind family map and target coverage")
+    _string(value["issuerId"], "lineageAttestation.issuerId")
+    if not isinstance(value["syntheticOnly"], bool):
+        raise BinaryEndpointError("lineageAttestation.syntheticOnly must be boolean")
+    body = {key: item for key, item in value.items() if key != "attestationDigest"}
+    if digest(body) != value["attestationDigest"]:
+        raise BinaryEndpointError("lineage attestation digest does not bind declaration")
 
 
 def _string(value: Any, where: str) -> str:
@@ -178,6 +194,7 @@ class BinaryEndpointEstimate:
     analysis_id: str
     manifest_digest: str
     archive_digest: str
+    observation_artifact_digest: str
     coverage_digest: str
     family_map_digest: str
     method_a: str
@@ -194,7 +211,7 @@ class BinaryEndpointEstimate:
 
     def __post_init__(self) -> None:
         _string(self.analysis_id, "analysisId")
-        for name in ("manifest_digest", "archive_digest", "coverage_digest", "family_map_digest"):
+        for name in ("manifest_digest", "archive_digest", "observation_artifact_digest", "coverage_digest", "family_map_digest"):
             _digest(getattr(self, name), name)
         _string(self.method_a, "methodA")
         _string(self.method_b, "methodB")
@@ -213,6 +230,7 @@ class BinaryEndpointEstimate:
             "analysisId": self.analysis_id,
             "manifestDigest": self.manifest_digest,
             "archiveDigest": self.archive_digest,
+            "observationArtifactDigest": self.observation_artifact_digest,
             "coverageDigest": self.coverage_digest,
             "familyMapDigest": self.family_map_digest,
             "methodA": self.method_a,
@@ -253,7 +271,7 @@ def _coerce_observations(
     archive: PairedArchive,
 ) -> ParsedCalibrationObservations:
     if isinstance(value, ParsedCalibrationObservations):
-        return value
+        raise BinaryEndpointError("canonical observation sidecar required; parsed objects are not trusted")
     if isinstance(value, Mapping):
         try:
             return calibration_observations_from_canonical(value, archive=archive)
@@ -299,6 +317,7 @@ def estimate_binary_endpoint(
     method_b: str,
     family_map: BinaryEndpointFamilyMap | Mapping[str, str],
     family_map_digest: str | None = None,
+    lineage_attestation: Mapping[str, Any] | None = None,
     analysis_id: str = "pilot-a-binary-endpoint-v1",
 ) -> BinaryEndpointEstimate:
     """Estimate paired confirmed success with explicit terminal failures as zero.
@@ -366,6 +385,16 @@ def estimate_binary_endpoint(
     if len(evaluator_ids) != len(set(evaluator_ids)):
         raise BinaryEndpointError("observations contain duplicate evaluator receipt identity")
 
+    # The current Stage-2 protocol freezes construct/tetrad membership only.
+    # No independently issued, verifiable lineage attestation format exists.
+    # Validate any supplied envelope for provenance/binding, then remain
+    # inconclusive because its self-digest cannot prove issuer independence.
+    if lineage_attestation is not None:
+        validate_binary_lineage_attestation(
+            lineage_attestation, family_map_digest=map_value.digest,
+            coverage_digest=coverage.coverage_digest,
+        )
+
     pairs: list[BinaryEndpointPair] = []
     for target_id, seed in sorted(product(coverage_spec.target_ids, coverage_spec.seeds)):
         record_a = archive_by_id.get(key_by_record.get((method_a, target_id, seed), ""))
@@ -390,27 +419,17 @@ def estimate_binary_endpoint(
             score_b=score_b,
         ))
 
-    grouped: dict[str, list[int]] = {}
-    for pair in pairs:
-        grouped.setdefault(pair.lineage_id, []).append(pair.difference)
-    lineage_effects = tuple(sorted((lineage, _median(values)) for lineage, values in grouped.items()))
-    effects = tuple(effect for _, effect in lineage_effects)
-    paired_effect = _median(list(effects)) if effects else None
-    interval = _median_interval(effects) if effects else None
-    state = "estimated"
-    reason = None
-    if len(effects) < 6:
-        state = "inconclusive"
-        reason = "fewer_than_six_independent_lineages"
-    elif interval is None:
-        state = "inconclusive"
-        reason = "exact_sign_interval_unavailable"
-    counts = Counter(effects)
+    lineage_effects: tuple[tuple[str, float], ...] = ()
+    paired_effect = None
+    interval = None
+    state = "inconclusive"
+    reason = "validated_independent_lineage_attestation_unavailable"
     status_pairs = tuple(pairs)
     return BinaryEndpointEstimate(
         analysis_id=analysis_id,
         manifest_digest=manifest.digest,
         archive_digest=archive.digest,
+        observation_artifact_digest=parsed.artifact_digest,
         coverage_digest=coverage.coverage_digest,
         family_map_digest=map_value.digest,
         method_a=method_a,
@@ -419,9 +438,9 @@ def estimate_binary_endpoint(
         lineage_effects=lineage_effects,
         paired_effect=paired_effect,
         interval=interval,
-        positive_lineages=sum(value > 0 for value in counts.elements()),
-        negative_lineages=sum(value < 0 for value in counts.elements()),
-        zero_lineages=sum(value == 0 for value in counts.elements()),
+        positive_lineages=0,
+        negative_lineages=0,
+        zero_lineages=0,
         state=state,
         reason=reason,
     )
@@ -430,6 +449,7 @@ def estimate_binary_endpoint(
 __all__ = [
     "BINARY_ENDPOINT_SCHEMA",
     "BINARY_FAMILY_MAP_SCHEMA",
+    "BINARY_LINEAGE_ATTESTATION_SCHEMA",
     "BINARY_UNCERTAINTY_METHOD",
     "BinaryEndpointError",
     "BinaryEndpointFamilyMember",
@@ -438,4 +458,5 @@ __all__ = [
     "BinaryEndpointPair",
     "BinaryEndpointEstimate",
     "estimate_binary_endpoint",
+    "validate_binary_lineage_attestation",
 ]
