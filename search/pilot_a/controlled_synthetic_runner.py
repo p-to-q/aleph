@@ -663,6 +663,37 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     targets = {item["targetId"]: item for item in study["targets"]}
     target_indices = {item["targetId"]: index for index, item in enumerate(study["targets"])}
     methods = set(study["methods"])
+    archived_replay = run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST
+    expected_run_oracle = (
+        {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]}
+        if archived_replay
+        else {
+            item["targetId"]: {
+                "prompt": item["grammar"]["optimumPrompt"],
+                "promptUtf8Bytes": item["grammar"]["optimumPromptUtf8Bytes"],
+                "words": item["grammar"]["optimumWords"],
+                "costUnits": item["grammar"]["costUnits"],
+            }
+            for item in study["targets"]
+        }
+    )
+    if canonicalize(run.get("finiteOracleUpperBound")) != canonicalize(expected_run_oracle):
+        raise ControlledStudyRunnerError("run finite oracle result does not match the declared generator")
+    expected_decoder = {
+        "temperature": 0,
+        "maxTokens": study["modelSnapshot"]["decoding"]["maxTokens"],
+        "chatTemplate": study["modelSnapshot"]["decoding"]["chatTemplate"],
+    }
+    expected_objective = {
+        "finiteOracle": "synthetic finite candidate optimum under normalized exact match and UTF-8 byte cost",
+        "confirmation": "fixed-seed empirical success rate",
+        "populationReliabilityFrontier": "not identified",
+    }
+    legacy_objective = {
+        "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+        "confirmation": "fixed-seed empirical success rate",
+        "populationReliabilityFrontier": "not identified",
+    }
     for record in run["records"]:
         body = dict(record)
         declared = body.pop("receiptDigest", None)
@@ -677,6 +708,22 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
             raise ControlledStudyRunnerError("run receipt target fields do not match the generator")
         if record.get("methodId") not in methods or record.get("failureInclusive") is not True:
             raise ControlledStudyRunnerError("run receipt is not failure-inclusive")
+        expected_objective_value = legacy_objective if archived_replay else expected_objective
+        if canonicalize(record.get("comparisonContract")) != canonicalize(run["comparisonContract"]):
+            raise ControlledStudyRunnerError("run receipt comparison contract is not bound to the run")
+        if canonicalize(record.get("objective")) != canonicalize(expected_objective_value):
+            raise ControlledStudyRunnerError("run receipt objective is not bound to the frozen study")
+        if canonicalize(record.get("decoder")) != canonicalize(expected_decoder):
+            raise ControlledStudyRunnerError("run receipt decoder is not bound to the frozen study")
+        expected_record_oracle = (
+            {"prompt": expected_run_oracle[record["targetId"]], "words": target["grammar"]["optimumWords"]}
+            if archived_replay
+            else expected_run_oracle[record["targetId"]]
+        )
+        if canonicalize(record.get("finiteOracleUpperBound")) != canonicalize(expected_record_oracle):
+            raise ControlledStudyRunnerError("run receipt finite oracle is not bound to the run")
+        if record.get("populationReliabilityOptimum") != "not_identified":
+            raise ControlledStudyRunnerError("run receipt population reliability frontier is not identified")
         expected_discovery_seed = (
             None
             if target["split"] == "fresh_confirmation"
@@ -737,6 +784,21 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
                 raise ControlledStudyRunnerError("run receipt sample count does not match confirmation rows")
             if record.get("evaluatorCalls") != len(candidates) + len(confirmation):
                 raise ControlledStudyRunnerError("run receipt evaluator call count does not match observations")
+            expected_proposal_calls = 0 if target["split"] == "fresh_confirmation" else 1
+            if record.get("proposalCalls") != expected_proposal_calls:
+                raise ControlledStudyRunnerError("run receipt proposal call count does not match the target split")
+            expected_sample_count = len(confirmation)
+            if record.get("sampleCount") != expected_sample_count:
+                raise ControlledStudyRunnerError("run receipt sample count does not match confirmation rows")
+            row_input = sum(item.get("inputTokens", 0) for item in candidates + confirmation)
+            row_output = sum(item.get("outputTokens", 0) for item in candidates + confirmation)
+            row_wall = sum(float(item.get("wallTimeSeconds", 0.0)) for item in candidates + confirmation)
+            if record.get("inputTokens") != row_input + record.get("proposalInputTokens", 0):
+                raise ControlledStudyRunnerError("run receipt input token count does not match observations")
+            if record.get("outputTokens") != row_output + record.get("proposalOutputTokens", 0):
+                raise ControlledStudyRunnerError("run receipt output token count does not match observations")
+            if float(record.get("wallTimeSeconds", 0.0)) + 1e-6 < row_wall + float(record.get("proposalWallTimeSeconds", 0.0)):
+                raise ControlledStudyRunnerError("run receipt wall time does not cover observations")
             expected_status = "completed" if confirmation and all(item["matched"] for item in confirmation) else "failed"
             if status != expected_status:
                 raise ControlledStudyRunnerError("terminal status does not follow confirmation observations")
@@ -760,6 +822,15 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
                     raise ControlledStudyRunnerError("terminal run receipt exceeds declared budget")
         if canonicalize(budget["declared"]) != canonicalize(declared_budget):
             raise ControlledStudyRunnerError("run budget does not match the declared study")
+        expected_probe = {
+            "prompt": TARGET_BLIND_PROPOSAL_PROMPT,
+            "maxTokens": PROPOSAL_MAX_TOKENS,
+            "targetBlind": True,
+        }
+        if canonicalize(budget.get("accountingProbe")) != canonicalize(expected_probe):
+            raise ControlledStudyRunnerError("run budget accounting probe is not bound to the protocol")
+        if status in ("completed", "failed") and budget.get("requestFailure") is not False:
+            raise ControlledStudyRunnerError("terminal run receipt has an invalid request-failure flag")
         if status == "unavailable":
             exceeded = any(
                 isinstance(budget["observed"].get(resource), (int, float))
@@ -778,20 +849,6 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     observed_pairs = {(item.get("targetId"), item.get("methodId")) for item in run["records"]}
     if observed_pairs != expected_pairs or len(run["records"]) != len(expected_pairs):
         raise ControlledStudyRunnerError("run does not contain the complete generator-method record matrix")
-    if run.get("studyDigest") == ARCHIVED_V3_STUDY_DIGEST:
-        expected_oracle = {item["targetId"]: item["grammar"]["optimumPrompt"] for item in study["targets"]}
-    else:
-        expected_oracle = {
-            item["targetId"]: {
-                "prompt": item["grammar"]["optimumPrompt"],
-                "promptUtf8Bytes": item["grammar"]["optimumPromptUtf8Bytes"],
-                "words": item["grammar"]["optimumWords"],
-                "costUnits": item["grammar"]["costUnits"],
-            }
-            for item in study["targets"]
-        }
-    if canonicalize(run.get("finiteOracleUpperBound")) != canonicalize(expected_oracle):
-        raise ControlledStudyRunnerError("run finite oracle result does not match the declared generator")
     if run.get("status") != ("completed" if run["records"] and all(item["terminalStatus"] in TERMINAL_STATUSES for item in run["records"]) else "failed"):
         raise ControlledStudyRunnerError("run status does not follow receipt statuses")
     body = dict(run)
