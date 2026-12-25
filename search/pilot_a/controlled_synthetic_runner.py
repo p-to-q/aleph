@@ -626,7 +626,23 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         raise ControlledStudyRunnerError("run study digest is not a declared current or archived study")
     if run.get("evaluatorReceiptDigest") != build_evaluator_receipt(study)["receiptDigest"]:
         raise ControlledStudyRunnerError("run evaluator binding is not the archived evaluator")
+    expected_seed_digests = {
+        phase: [item["receiptDigest"] for item in rows]
+        for phase, rows in build_seed_receipts(budgeted_study).items()
+    }
+    if canonicalize(run.get("seedReceiptDigests")) != canonicalize(expected_seed_digests):
+        raise ControlledStudyRunnerError("run seed receipts are not bound to the frozen study")
+    if canonicalize(run.get("comparisonContract")) != canonicalize(study["comparisonContract"]):
+        raise ControlledStudyRunnerError("run comparison contract is not bound to the frozen study")
+    if run.get("failureInclusive") is not True:
+        raise ControlledStudyRunnerError("run is not failure-inclusive")
+    if run.get("confirmationGate") != "closed-pilot-power-insufficient":
+        raise ControlledStudyRunnerError("run confirmation gate is not the closed pilot gate")
+    sample_count_limit = declared_budget.get("sampleCount", study["budget"]["sampleCount"])
+    if isinstance(sample_count_limit, bool) or not isinstance(sample_count_limit, int) or sample_count_limit < 0:
+        raise ControlledStudyRunnerError("run declared sampleCount is malformed")
     targets = {item["targetId"]: item for item in study["targets"]}
+    target_indices = {item["targetId"]: index for index, item in enumerate(study["targets"])}
     methods = set(study["methods"])
     for record in run["records"]:
         body = dict(record)
@@ -636,15 +652,34 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         target = targets.get(record.get("targetId"))
         if target is None or record.get("studyId") != study["studyId"]:
             raise ControlledStudyRunnerError("run receipt target is outside the declared generator")
+        if record.get("schema") != RECEIPT_SCHEMA:
+            raise ControlledStudyRunnerError("run receipt schema is invalid")
         if (record.get("family"), record.get("split")) != (target["family"], target["split"]):
             raise ControlledStudyRunnerError("run receipt target fields do not match the generator")
         if record.get("methodId") not in methods or record.get("failureInclusive") is not True:
             raise ControlledStudyRunnerError("run receipt is not failure-inclusive")
+        expected_discovery_seed = (
+            None
+            if target["split"] == "fresh_confirmation"
+            else study["seedProtocol"]["discoverySeeds"][target_indices[target["targetId"]] % len(study["seedProtocol"]["discoverySeeds"])]
+        )
+        if record.get("discoverySeed") != expected_discovery_seed:
+            raise ControlledStudyRunnerError("run receipt discovery seed is not bound to the target split")
+        expected_confirmation_seed = study["seedProtocol"]["confirmationSeeds"][0]
+        if record.get("confirmationSeed") != expected_confirmation_seed:
+            raise ControlledStudyRunnerError("run receipt confirmation seed is not bound to the frozen seed set")
+        expected_confirmation_set = [
+            expected_confirmation_seed + index for index in range(sample_count_limit)
+        ]
+        if record.get("confirmationSeedSet") != expected_confirmation_set:
+            raise ControlledStudyRunnerError("run receipt confirmation seed set is not bound to the declared budget")
         candidates = record.get("candidates")
         confirmation = record.get("confirmation")
         freeze = record.get("candidateFreeze")
         if not isinstance(candidates, list) or not isinstance(confirmation, list) or not isinstance(freeze, Mapping):
             raise ControlledStudyRunnerError("run receipt observations are malformed")
+        if freeze.get("targetId") != target["targetId"] or freeze.get("methodId") != record.get("methodId"):
+            raise ControlledStudyRunnerError("candidate freeze identity is not bound to the target and method")
         allowed = set(enumerate_prompt_grammar(target["payload"]["answer"]))
         for item in candidates:
             if not isinstance(item, Mapping) or item.get("prompt") not in allowed:
@@ -677,6 +712,12 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
                 raise ControlledStudyRunnerError("frozen candidate does not follow candidate observations")
         status = record.get("terminalStatus")
         if status in ("completed", "failed"):
+            if freeze.get("frozenBeforeConfirmation") is not True:
+                raise ControlledStudyRunnerError("completed run receipt is not frozen before confirmation")
+            if record.get("sampleCount") != len(confirmation):
+                raise ControlledStudyRunnerError("run receipt sample count does not match confirmation rows")
+            if record.get("evaluatorCalls") != len(candidates) + len(confirmation):
+                raise ControlledStudyRunnerError("run receipt evaluator call count does not match observations")
             expected_status = "completed" if confirmation and all(item["matched"] for item in confirmation) else "failed"
             if status != expected_status:
                 raise ControlledStudyRunnerError("terminal status does not follow confirmation observations")

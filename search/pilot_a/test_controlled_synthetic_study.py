@@ -471,6 +471,59 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
         with self.assertRaisesRegex(ControlledStudyRunnerError, "candidate match status"):
             verify_run_replay(forged)
 
+    def test_replay_rejects_self_redigested_identity_and_protocol_forgery(self):
+        study = generate_study()
+        evaluator = build_evaluator_receipt(study)
+        seeds = build_seed_receipts(study)
+        run = run_controlled_study(
+            study=study,
+            executor=DeterministicExecutor({}),
+            aleph_proposer=self._make_proposer(),
+            baseline_proposer=self._make_proposer(),
+            evaluator_receipt=evaluator,
+            seed_receipts=seeds,
+        )
+
+        for label, mutate_record, expected_error in (
+            (
+                "confirmation seed",
+                lambda record: record.__setitem__("confirmationSeed", 9999),
+                "confirmation seed",
+            ),
+            (
+                "freeze target",
+                lambda record: record["candidateFreeze"].__setitem__("targetId", "forged-target"),
+                "candidate freeze identity",
+            ),
+        ):
+            with self.subTest(label=label):
+                forged = copy.deepcopy(run)
+                mutate_record(forged["records"][0])
+                forged["records"][0]["receiptDigest"] = digest(
+                    {key: value for key, value in forged["records"][0].items() if key != "receiptDigest"}
+                )
+                forged["runDigest"] = digest(
+                    {key: value for key, value in forged.items() if key != "runDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, expected_error):
+                    verify_run_replay(forged)
+
+        for label, field, value, expected_error in (
+            ("seed receipt", "seedReceiptDigests", {"discovery": ["sha256:" + "0" * 64]}, "seed receipts"),
+            ("comparison contract", "comparisonContract", {"baseline": "forged"}, "comparison contract"),
+        ):
+            with self.subTest(label=label):
+                forged = copy.deepcopy(run)
+                if field == "seedReceiptDigests":
+                    forged[field]["discovery"] = value["discovery"]
+                else:
+                    forged[field] = value
+                forged["runDigest"] = digest(
+                    {key: item for key, item in forged.items() if key != "runDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, expected_error):
+                    verify_run_replay(forged)
+
     def test_duplicate_candidates_and_ties_are_deterministic(self):
         study = generate_study()
         evaluator = build_evaluator_receipt(study)
