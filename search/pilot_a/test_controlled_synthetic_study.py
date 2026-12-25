@@ -253,6 +253,30 @@ class ControlledSyntheticStudyTests(unittest.TestCase):
                 seed_receipts=seeds,
             )
 
+    def test_runner_rejects_self_redigested_nonbudget_manifest_changes(self):
+        evaluator = build_evaluator_receipt(generate_study())
+        seeds = build_seed_receipts(generate_study())
+        for field, mutate in (
+            ("modelSnapshot", lambda study: study["modelSnapshot"].__setitem__("revision", "forged")),
+            ("objective", lambda study: study["objective"].__setitem__("populationReliabilityFrontier", "identified")),
+            ("budget", lambda study: study["budget"].__setitem__("unknown", 1)),
+        ):
+            with self.subTest(field=field):
+                altered = copy.deepcopy(generate_study())
+                mutate(altered)
+                altered["manifestDigest"] = digest(
+                    {key: value for key, value in altered.items() if key != "manifestDigest"}
+                )
+                with self.assertRaisesRegex(ControlledStudyRunnerError, "canonical|budget schema"):
+                    run_controlled_study(
+                        study=altered,
+                        executor=DeterministicExecutor({}),
+                        aleph_proposer=self._make_proposer(),
+                        baseline_proposer=self._make_proposer(),
+                        evaluator_receipt=evaluator,
+                        seed_receipts=seeds,
+                    )
+
     def test_target_blind_proposal_request_is_capped_by_declared_output_budget(self):
         study = generate_study()
         evaluator = build_evaluator_receipt(study)

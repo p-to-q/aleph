@@ -116,17 +116,31 @@ def validate_study_inputs(study: Mapping[str, Any], evaluator_receipt: Mapping[s
     if not set(DISCOVERY_FAMILIES).isdisjoint(HOLDOUT_FAMILIES):
         raise ControlledStudyRunnerError("discovery and holdout families overlap")
     expected_study = generate_study()
+    if study.get("powerPlan", {}).get("confirmatoryEligible") is True:
+        raise ControlledStudyRunnerError("this bounded design must remain pilot-only until its sensitivity gate is met")
+    for field in expected_study:
+        if field in {"manifestDigest", "budget"}:
+            continue
+        if canonicalize(study.get(field)) != canonicalize(expected_study.get(field)):
+            raise ControlledStudyRunnerError(f"study manifest {field} is not canonical generator output")
     for field in ("generator", "grammar", "holdout", "targets"):
         if canonicalize(study.get(field)) != canonicalize(expected_study.get(field)):
             raise ControlledStudyRunnerError(f"study manifest {field} is not canonical generator output")
+    budget = study.get("budget")
+    if not isinstance(budget, Mapping) or set(budget) != set(expected_study["budget"]):
+        raise ControlledStudyRunnerError("study budget schema is not canonical")
+    for key, value in budget.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0:
+            raise ControlledStudyRunnerError(f"study budget {key} is malformed")
+    expected_manifest_digest = digest({key: value for key, value in study.items() if key != "manifestDigest"})
+    if study.get("manifestDigest") != expected_manifest_digest:
+        raise ControlledStudyRunnerError("study manifest digest does not bind its canonical body")
     expected_eval = build_evaluator_receipt(study)
     if evaluator_receipt.get("receiptDigest") != expected_eval["receiptDigest"]:
         raise ControlledStudyRunnerError("evaluator receipt is not bound to the independent implementation")
     expected_seeds = build_seed_receipts(study)
     if canonicalize(seed_receipts) != canonicalize(expected_seeds):
         raise ControlledStudyRunnerError("seed checkpoint receipts do not match the post-freeze declaration")
-    if study.get("powerPlan", {}).get("confirmatoryEligible") is True:
-        raise ControlledStudyRunnerError("this bounded design must remain pilot-only until its sensitivity gate is met")
 
 
 def _resource(result: Mapping[str, Any]) -> tuple[int, int, float]:
@@ -619,6 +633,11 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
     declared_budget = run.get("declaredBudget", study["budget"])
     if not isinstance(declared_budget, Mapping):
         raise ControlledStudyRunnerError("run declared budget is malformed")
+    if set(declared_budget) != set(study["budget"]):
+        raise ControlledStudyRunnerError("run declared budget schema is not canonical")
+    for key, value in declared_budget.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0:
+            raise ControlledStudyRunnerError(f"run declared budget {key} is malformed")
     budgeted_study = dict(study)
     budgeted_study["budget"] = canonicalize(dict(declared_budget))
     expected_study_digest = digest({key: value for key, value in budgeted_study.items() if key != "manifestDigest"})
@@ -726,6 +745,14 @@ def verify_run_replay(run: Mapping[str, Any]) -> dict[str, Any]:
         budget = record.get("budget")
         if not isinstance(budget, Mapping) or not isinstance(budget.get("declared"), Mapping) or not isinstance(budget.get("observed"), Mapping):
             raise ControlledStudyRunnerError("run budget receipt is malformed")
+        if set(budget["declared"]) != set(declared_budget) or set(budget["observed"]) != set(declared_budget):
+            raise ControlledStudyRunnerError("run budget receipt schema is not canonical")
+        for key, limit in budget["declared"].items():
+            if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not math.isfinite(float(limit)) or limit < 0:
+                raise ControlledStudyRunnerError("run budget declaration is malformed")
+            observed_value = budget["observed"].get(key)
+            if isinstance(observed_value, bool) or not isinstance(observed_value, (int, float)) or not math.isfinite(float(observed_value)) or observed_value < 0:
+                raise ControlledStudyRunnerError("run budget observation is malformed")
         if status in ("completed", "failed"):
             for resource, limit in budget["declared"].items():
                 value = budget["observed"].get(resource)
