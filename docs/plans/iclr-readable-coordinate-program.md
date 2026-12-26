@@ -1,8 +1,8 @@
-# ICLR Research Program: Aleph Coordinates and Source Attribution
+# Research Program: Typed Inverse Access and Target-First Prompt Coordinates
 
 - Status: proposed research program; no empirical claim is validated yet
 - Started: 2026-09-26
-- Last reviewed: 2026-09-27
+- Last reviewed: 2026-12-23
 - Owner role: research lead and engineering lead
 - Decision scope: the scientific mainline for Aleph after the current prototype
 
@@ -44,14 +44,139 @@ primary empirical claim and its raw frontier is an essential comparator. Counter
 attribution is the interpretive and causal layer that prevents “short” from being mistaken for “the
 model supplied the information.” None replaces the others.
 
-Working title:
+Historical proposal title:
 
-> **When Is a Prompt a Coordinate? Readable Prompt Complexity and Counterfactual Source Attribution**
+> **Typed Inverse Access: Measuring Target-First Prompt Coordinates Across Criteria and Confirmation Phases**
+
+The current paper title is maintained in [`notes/aleph-paper-candidate-v1.md`](../../notes/aleph-paper-candidate-v1.md): *Target-Conditioned Prompt Search: Measuring Typed Prompt Coordinates Across Criteria and Confirmation Phases*. This title is provisional and result-contingent.
 
 This plan is deliberately a claim boundary, not a claim of success. Either evidence program may be
 narrowed if its decisive pilot fails. In particular, Pilot B may demote source attribution without
 changing the primary compression-path object; prior-art pressure alone is not a reason to abandon
 Aleph's original direction.
+
+## Current study framing and reporting contract — 2026-12-22
+
+The proposed headline is a **criterion-sensitive, selection-aware target-first prompt-coordinate
+frontier**. Transfer across checkpoints or models is secondary external-validity evidence, not the
+headline estimand. Eligibility is stratified jointly by model access, target visibility, evaluator
+access, and candidate domain. The primary contrast fixes evaluator, tokenizer, rendered template, and
+copy policy within a declared tier; cross-tier ranking or compression-superiority claims are out of
+scope. Budgets remain a vector of access and compute costs, never a single scalar. Log every attempt,
+failure, retry, and cache event, and retain every terminal state in the denominator. Freeze the
+candidate set before independent fresh confirmation; adaptive discovery evidence does not confirm a
+selected candidate.
+
+A fresh frozen confirmation supports a one-shot research claim only. A reusable public leaderboard
+requires a separate protected evaluation pool and a predeclared feedback/query policy; exposed
+item-level outcomes retire that split from future leaderboard claims. Theory is layered as follows:
+provenance non-identifiability is the main measurement boundary, the nested frontier result is the
+main short lemma, and selection-aware confirmation is a method guarantee. Adaptive-transcript
+extensions and overlap-null results remain appendix or exploratory material unless separately
+proved and preregistered as primary.
+
+Any post-results report must state the protected interaction, block-level estimand and inferential
+unit, uncertainty interval, and failure-inclusive coverage, alongside the frozen decision rule.
+These are proposed design requirements, not results. Aleph has a 16-target,
+owner-authored development calibration on one pinned local model. The `receipt-v2-live-20261222.json` artifact remains a historical feasibility receipt bound to
+source commit `c5327616fb9382cef4852d1d22d130281439d1d0`; the fairness-invalid rerun associated with source commit `3ae755dd74725c19fb8abc0b70515dc7bb5916c4` is superseded and not a scientific comparison. The current budget-compliant runtime artifact is
+`search/pilot_a/controlled-synthetic/receipt-v3-live-qwen-budget128-probeOK-20261222.json`, with
+immutable wrapper
+`search/pilot_a/controlled-synthetic/execution-v3-live-qwen-budget128-probeOK-20261222.json` bound to
+source commit `463a57ef75bc9a777d6e234fb943ea3fed7dd286`, wrapper digest
+`sha256:f622507a51de34d3a9dc99c6901a1ca5b1d138fe49082af764b65795655a1cdf`, raw run digest
+`sha256:ffe468f32423dc9424f279e16c4c19e903eb456ca8b73194ba103463cc184f08`, and raw artifact digest
+`sha256:c470fe7742ca84c5bb7945511a2b98d102475fa0c8d6529d5296f0c15d804d99`. It contains 16 failure-inclusive rows, 12
+discovery and 4 fresh-confirmation holdout rows, all `failed` under the exact predicate. Replay,
+evaluator, seed, source-commit, raw-artifact, and budget-accounting checks verify, but the gate remains
+`closed-pilot-power-insufficient`; this supports feasibility and accounting only, with no optimizer or
+scientific performance claim. The study is synthetic-only owner-authored material with
+`protectedNaturalDataUsed=false`, so it does not open the natural-task, population, or human-validity
+scope. Advancement requires natural legal payloads with rights and contamination records, a second
+pinned model or model family, powered fresh confirmation with preregistered uncertainty, and blinded
+human validity for the surface and target-link constructs. The run remains explicitly excluded from
+any headline scientific denominator, and Aleph is not benchmark-ready.
+
+## Literature recheck and claim boundary — 2026-12-22
+
+The primary-source recheck is recorded in [`docs/research/prior-art.md`](../research/prior-art.md). It distinguishes direct overlap with ACR/MiniPrompt (NeurIPS 2024), Prompting Complexity (arXiv:2607.06145), and output-to-prompt inversion work from supplied-context compression benchmarks including Nagle et al. (NeurIPS 2024, arXiv:2407.15504), Kummer et al. (arXiv:2604.02985), Cmprsr (arXiv:2511.12281), BenchPress (arXiv:2510.20797), GACC-Bench (arXiv:2610.21893), and CAVEWOMAN (EMNLP 2026, Anthology 2026.emnlp-main.1235). Preserve those links and identifiers in any paper draft.
+
+Do not use “first prompt-compression benchmark.” A tightly defined subcategory is only discussable if the category is operationally specified and a documented search supports the distinction. The present literature map does not establish such priority.
+
+Separate the status of claims explicitly. **Established facts** are the constructs and study scopes stated by the primary sources, plus Aleph's current documented infrastructure and calibration-only status. **Hypotheses** include criterion-sensitive frontiers and discovery-to-confirmation changes. **Unknowns** include whether either effect exists on protected targets, whether any result changes interpretation relative to matched baselines, and whether the evidence supports any benchmark contribution. Do not convert the hypotheses or infrastructure into results or readiness claims.
+
+The candidate title is result-contingent. Retain a measurement title only if the typed distinctions are exercised in a complete protected study; name a specific empirical contrast only after its predeclared analysis passes; use a protocol-development title if protected evidence remains unavailable; and use a calibrated-null title only if a complete, sufficiently precise interval excludes the declared practical effect.
+
+## Bounded local MLX pre-experiment update — 2026-12-23
+
+The bounded inventory found six complete local MLX text-generation checkpoints in the recorded
+Full Moon and Hugging Face stores. Each ran through a source-bound synthetic target-blind grid and
+paired prompt-sensitivity probe under MLX 0.31.2 and mlx-lm 0.31.3. All six current snapshot
+digests match the local files. Across 288 target-blind prefix checks, the exact evaluator returned
+zero matches. The paired probe logged 55 generation units and 104 target-evaluator pairs per
+checkpoint. Its 30 model-by-prefix contrasts include 27 with lower target NLL for at least seven
+of the same eight finite synthetic strings. The target-visible copy control returned 11/288 exact
+matches. These are finite descriptive observations from a fixed synthetic grid. They are not
+population estimates or a model ranking.
+
+Qwen3-1.7B-4bit also ran a 24-cell activation-interchange instrumentation screen over one addition
+task family. Capture-only and same-prompt no-op checks passed in every cell. The answer-margin
+changes were mixed and no larger than 0.25 in absolute value. The earlier single-pair `+0.375`
+remains a one-pair observation because the 24-cell screen did not show a consistent direction. The
+screen estimates no independent-family effect and retains no raw activation tensors. It is useful
+as a bounded instrument check and hypothesis screen, with no mechanism, circuit, benchmark, or
+cross-model claim.
+
+A separate Qwen3-1.7B teacher-forced query trace covers six fixed generic prompts crossed with eight
+synthetic strings. All 48 rows completed. It records target token IDs, per-token negative
+log-likelihood, first-token target rank, and top-five next-token log-probabilities. The target had
+first-token rank 1 in one of the 48 rows. The source-bound receipt excludes hidden activations and
+chain-of-thought. This is a finite query diagnostic for discovery; it does not provide an
+intervention-based mechanism result.
+
+A later six-checkpoint follow-up froze a separate 64-string tokenizer-conditioned construction grid
+and one shared set of six prompts. It completed 2,304 target-prompt rows and 4,608 model calls
+across generation and teacher-forced diagnostics, with no execution failures and zero exact matches.
+It retains NLL and top-five token alternatives at both continuation positions. The first-down,
+second-up pattern varies by checkpoint, from 25/320 to 86/320 fixed target-by-prefix contrasts.
+The strings were not lexically screened, and the four construction families are not sampled
+independent task families. This adds inspectable output-layer diagnostics, but no mechanism,
+benchmark, population, or Aleph-compression result. See the full
+[`local position follow-up`](../research/2026-12-23-local-mlx-position-followup.md).
+
+A separate associative-cue probe crossed six checkpoints with eight fixed targets and three prompt
+arms. All 144 rows completed. Association cues produced five normalized exact matches among 48
+association-cue rows, literal-copy controls produced 32/48, and neutral prompts produced 0/48.
+Teacher-forced target NLL was lower under the association cue than under the neutral prompt on 35 of 48
+checkpoint-by-target comparisons. These are finite descriptive tallies over hand-authored cases,
+not independent-family estimates, model rankings, or a causal semantic-cue estimate. The frequent
+likelihood shift alongside failed exact generation motivates keeping likelihood and behavior
+separate in future designs. The original six-model receipts redact nonmatching output text. A
+separate Qwen-only replay of its same 24 rows matches all 24 original raw-output digests and
+retains visible completions. Five of seven association nonmatches contain the target string with
+additional text or punctuation, while two reach the output cap before the target. This is an
+evaluator-format audit, not a semantic endpoint, independent replication, or change to the
+historical counts. See the full
+[`association probe`](../research/2026-12-23-local-mlx-association-probe.md) and
+[`Qwen visible-output audit`](../research/2026-12-23-local-qwen-visible-output-audit.md).
+
+These local model experiments do not alter the primary accessibility estimand or the protected
+scientific denominator. The next mechanism step is a separately frozen, family-blocked Qwen design
+with same-answer and wrong-answer donors, permutation and sham controls, a predeclared site and
+readout, and untouched confirmation families. The independent unit is the task/template family.
+The family count and minimum meaningful effect need a design-specific precision or power analysis
+before any confirmation run. Broader open-model comparisons follow only after this contract is
+stable. Frontier API models remain a separate black-box tier and require a separate synthetic
+calibration and explicit call-cost authorization.
+
+The proposed compressed-coordinate Stage-B probe is secondary because it studies instructions for
+functions over queries rather than a fixed target output. It must not be presented as a result about
+Aleph's target-first frontier or included in its scientific denominator. A local white-box experiment
+intended to inform the primary construct must instead pair candidate prompts for the same fixed
+target output, include explicit-reconstruction and target-blind controls, bind proposer and
+evaluator budgets, and use fresh confirmation. See
+[`2026-12-23-local-mlx-compressed-coordinate-protocol.md`](../research/2026-12-23-local-mlx-compressed-coordinate-protocol.md)
+for the narrower Stage-B scope.
 
 ## Research role, north star, and operating principles
 
@@ -197,6 +322,7 @@ The practical implication is a strengthening of the original line:
 | [Language Model Inversion / logit2prompt](https://arxiv.org/abs/2311.13647), [output2prompt](https://aclanthology.org/2024.emnlp-main.819/), and [Reverse Prompt Engineering](https://aclanthology.org/2025.emnlp-main.1333/) | Recovering an original or semantically similar hidden prompt from logits or multiple observed outputs, including black-box transfer | Finding any shorter coordinate for a declared target rather than recovering its historical prompt; inversion methods remain explicit neighboring baselines on compatible synthetic tasks |
 | [GEPA](https://arxiv.org/abs/2507.19457) and [TextGrad](https://arxiv.org/abs/2406.07496) | Strong general prompt optimization procedures | A source-attribution objective, adversarial leakage tests, and target-specific reverse-search evidence |
 | [FluentPrompt](https://aclanthology.org/2023.findings-emnlp.733/), [MePO](https://aclanthology.org/2026.eacl-long.38/), and [BayesPrompt](https://arxiv.org/abs/2608.17866) | Fluency-constrained or merit-guided optimization and LM-prior notions of natural prompts | Independent human measurement of surface intelligibility and target-link legibility; LM probability or an LLM judge remains only a discovery surrogate |
+| [iPOE: Interpretable Prompt Optimization via Explanations](https://aclanthology.org/2026.emnlp-main.1631/) | Explanation-guided optimization of annotation instructions and human/LLM judgments about guideline contributions | Aleph's target-conditioned shortest-coordinate estimand and separate surface-intelligibility and target-link tests; do not claim general prompt interpretability or human-readable prompt optimization as new |
 | [What Makes a Good Natural Language Prompt?](https://aclanthology.org/2025.acl-long.292/) | A broad taxonomy of prompt properties and an attempted judge calibration | A narrow, behaviorally observable construct with a declared reader population, reference-game outcome, uncertainty, and frozen certification use |
 | [RG-PT](https://papers.neurips.cc/paper_files/paper/2025/hash/38853020527b0f84187870114ff7a686-Abstract-Conference.html), Pareto Testing, and Learn-Then-Test | Selection of short/reliable members from a finite prompt-template family with formal false-discovery control and a reliability graph | Open variable-length discovery followed by a frozen finite selection problem; Aleph must reuse or compare valid multiple-testing selection rather than claim reliable shortest-prompt selection as new |
 | [Probing for Knowledge Attribution](https://arxiv.org/abs/2602.22787) | Hidden-state probes for context-versus-weight knowledge attribution | Black-box-compatible interventions, known randomized assignment, and reverse-search integration |
@@ -401,6 +527,34 @@ Every distortion \(\delta\) is named and versioned. The primary text experiment 
 reproduction \(\delta_{\mathrm{exact}}\); edit, semantic, or execution-based distortion is a separate
 regime with its own blind calibration and can never appear as a silent fallback.
 
+#### Paper-facing estimand and finite-oracle boundary
+
+For the paper's compact notation, let \(I\) pin the checkpoint, tokenizer and chat template,
+decoder, runtime, and declared compute/resource budget. Let \(c\) be an executable criterion
+predicate with implementation \(P_{\phi_c}\), let \(F_I(p;\xi)\) be the decoder output under fresh
+randomness \(\xi\), and define
+
+\[
+r_I(p,z,c)=\Pr_{\xi}\left[P_{\phi_c}\big(F_I(p;\xi),z\big)=1\right].
+\]
+
+For a declared finite grammar \(G\) and token-count function \(\operatorname{token}_\tau\), the
+finite-oracle quantity is
+
+\[
+\ell^*_{I,c,G}(z,\rho)=\min_{p\in G}\left\{\operatorname{token}_\tau(p):r_I(p,z,c)\ge\rho\right\},
+\]
+
+with \(+\infty\) for an empty feasible set. This is a grammar-relative, model/interface-relative
+minimum and is never a global shortest prompt. Keep four outputs separate: discovery output from the
+adaptive search, the frozen-candidate fresh-confirmation estimate with its confidence interval, the
+exact finite-oracle optimum when the finite grammar and deterministic pinned decoder/criterion make
+enumeration exact, and human readability/target-link constructs. On a stochastic decoder, finite
+samples on a frozen seed set can yield an empirical finite-set optimum and a confidence interval, but
+cannot establish the exact true reliability frontier. State decoder and seed identities for every
+frontier. Transfer is conditional on common support across target, interface, criterion, and grammar
+domains, and the report must retain a vector frontier rather than inventing a single score.
+
 For formal comparisons define a total computable typed encoder
 \(E_{\tau,\iota}:\mathcal P_\iota\to\mathcal A_{\tau,\iota}^*\) that is strictly injective over exact
 legal prompt objects and has a computable decoder included in \(\bar c\). No renderer-equivalence
@@ -430,6 +584,22 @@ subsidy; cross-interface compression claims use full cost unless a conditional c
 Report tokenizer tokens, UTF-8 bytes, and Unicode scalar counts as separate operational views. Raw
 token count is not invariant to tokenizer or placement and must not be treated as Kolmogorov
 complexity.
+
+Prompt-coordinate length and end-to-end lifecycle cost are separate estimands. If resource or monetary
+savings are discussed, the ledger must separate discovery proposal/search calls and tokens, evaluator
+calls and tokens, frozen-candidate confirmation calls and samples, input/output generation, wall time,
+hardware or GPU-seconds, retries, peak memory, and billed cost where available. Discovery and
+confirmation budgets are reported separately. Against an explicit baseline with per-use cost
+\(C_{0}\), a reuse claim requires a predeclared break-even count
+
+\[
+N_{\mathrm{BE}}=\left\lceil\frac{C_{\mathrm{disc}}+C_{\mathrm{conf}}}
+{C_{0}-C_{\mathrm{reuse}}}\right\rceil
+\]
+
+when \(C_{0}>C_{\mathrm{reuse}}\); otherwise no break-even savings claim is defined. In the absence of
+that evidence, restrict wording to prompt-coordinate length, reliability, and legibility, and do not
+imply net inference or monetary savings.
 
 When \(c,\delta,\epsilon,\beta\), or readability thresholds are suppressed later, they are fixed by
 the surrounding preregistered regime rather than silently changed.
@@ -2328,6 +2498,15 @@ Research validity and public portability share artifacts but have different gate
 and portability runs while the research protocols mature. It must not promote those runs into an
 official scientific ranking until the corresponding target, prompt, scorer, and analysis release is
 frozen. Kaggle job completion is runtime evidence; it is not by itself a benchmark result.
+
+The paper's fresh, frozen confirmation supports a one-shot research claim. It does not automatically
+support an ongoing public leaderboard on the same targets. If a released study publishes item-level
+outcomes, Pareto views, or provenance profiles, retire that split from future leaderboard claims.
+Persistent reuse needs its own sealed evaluation pool and a predeclared feedback/query policy whose
+adaptive-reuse properties match the outputs exposed; the ordinary frozen-threshold procedure is not
+a reusable-holdout guarantee. See the [Reusable Holdout](https://arxiv.org/abs/1506.02629),
+[How Reusable Are Benchmarks with Richer Feedback?](https://arxiv.org/abs/2609.32109), and the
+positioning note in [`prior-art.md`](../research/prior-art.md).
 
 The implementation survey yields a compositional design rather than a repository to copy wholesale:
 

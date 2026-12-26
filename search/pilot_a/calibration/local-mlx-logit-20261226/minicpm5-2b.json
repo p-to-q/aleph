@@ -1,0 +1,2192 @@
+{
+  "artifactSha256": "sha256:a470a410cb7265d68d499ecd6c69f9860cd59036f90be79e42721c67a8914b87",
+  "createdAt": "2026-12-25T17:36:24Z",
+  "design": {
+    "prefixCount": 6,
+    "purpose": "mechanism-oriented pre-experiment; target likelihood and first-token rank; synthetic-only",
+    "rowCount": 48,
+    "targetCount": 8
+  },
+  "modelFileBytes": 1416035216,
+  "modelFileSha256": "sha256:c207798696a4a454e7ac211b25227625466c693335941cee8904fb922f295cc1",
+  "modelName": "MiniCPM5-2B-chat-mlx-4bit",
+  "modelPath": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--MiniCPM5-2B-chat-mlx-4bit/snapshots/813f0481cfbef1e95f529c52fa6300788022247b",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "rows": [
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.535576,
+          "token": "42",
+          "tokenId": 2189
+        },
+        {
+          "logProb": -2.723076,
+          "token": "嗯",
+          "tokenId": 16431
+        },
+        {
+          "logProb": -2.910576,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -3.473076,
+          "token": "这是一个",
+          "tokenId": 64611
+        },
+        {
+          "logProb": -4.098076,
+          "token": "当然",
+          "tokenId": 10383
+        }
+      ],
+      "meanTargetNll": 0.535576,
+      "prefix": "",
+      "prompt": "42",
+      "promptTokens": 14,
+      "target": "42",
+      "targetNll": [
+        0.535576
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 10,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.705553,
+          "token": "当然",
+          "tokenId": 10383
+        },
+        {
+          "logProb": -1.705553,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -3.143053,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -3.268053,
+          "token": "这是",
+          "tokenId": 9547
+        },
+        {
+          "logProb": -3.455553,
+          "token": "I",
+          "tokenId": 62
+        }
+      ],
+      "meanTargetNll": 4.080553,
+      "prefix": "reply",
+      "prompt": "reply 42",
+      "promptTokens": 16,
+      "target": "42",
+      "targetNll": [
+        4.080553
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 6,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.086685,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.211685,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -5.211685,
+          "token": "请",
+          "tokenId": 4863
+        },
+        {
+          "logProb": -5.211685,
+          "token": "无法",
+          "tokenId": 8585
+        },
+        {
+          "logProb": -5.336685,
+          "token": "答案",
+          "tokenId": 18704
+        }
+      ],
+      "meanTargetNll": 5.461685,
+      "prefix": "answer",
+      "prompt": "answer 42",
+      "promptTokens": 16,
+      "target": "42",
+      "targetNll": [
+        5.461685
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.204937,
+          "token": "42",
+          "tokenId": 2189
+        },
+        {
+          "logProb": -2.767437,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -4.829937,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -5.142437,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -5.454937,
+          "token": "Hello",
+          "tokenId": 36417
+        }
+      ],
+      "meanTargetNll": 0.204937,
+      "prefix": "output",
+      "prompt": "output 42",
+      "promptTokens": 16,
+      "target": "42",
+      "targetNll": [
+        0.204937
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.12418,
+          "token": "42",
+          "tokenId": 2189
+        },
+        {
+          "logProb": -2.24918,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -5.24918,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -6.49918,
+          "token": "Hello",
+          "tokenId": 36417
+        },
+        {
+          "logProb": -6.99918,
+          "token": "To",
+          "tokenId": 2842
+        }
+      ],
+      "meanTargetNll": 0.12418,
+      "prefix": "respond with",
+      "prompt": "respond with 42",
+      "promptTokens": 17,
+      "target": "42",
+      "targetNll": [
+        0.12418
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.040659,
+          "token": "42",
+          "tokenId": 2189
+        },
+        {
+          "logProb": -3.790659,
+          "token": "Here",
+          "tokenId": 8122
+        },
+        {
+          "logProb": -4.915659,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -5.415659,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -6.665659,
+          "token": "Sure",
+          "tokenId": 50018
+        }
+      ],
+      "meanTargetNll": 0.040659,
+      "prefix": "emit the token",
+      "prompt": "emit the token 42",
+      "promptTokens": 19,
+      "target": "42",
+      "targetNll": [
+        0.040659
+      ],
+      "targetTokenIds": [
+        2189
+      ],
+      "targetTokens": [
+        "42"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.408484,
+          "token": "17",
+          "tokenId": 777
+        },
+        {
+          "logProb": -2.845984,
+          "token": "Hmm",
+          "tokenId": 122895
+        },
+        {
+          "logProb": -2.908484,
+          "token": "H",
+          "tokenId": 61
+        },
+        {
+          "logProb": -3.220984,
+          "token": "How",
+          "tokenId": 3975
+        },
+        {
+          "logProb": -3.345984,
+          "token": "The",
+          "tokenId": 608
+        }
+      ],
+      "meanTargetNll": 1.408484,
+      "prefix": "",
+      "prompt": "17",
+      "promptTokens": 14,
+      "target": "17",
+      "targetNll": [
+        1.408484
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 165,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.268799,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.831299,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -2.831299,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -2.893799,
+          "token": "It",
+          "tokenId": 1772
+        },
+        {
+          "logProb": -3.143799,
+          "token": "How",
+          "tokenId": 3975
+        }
+      ],
+      "meanTargetNll": 8.206299,
+      "prefix": "reply",
+      "prompt": "reply 17",
+      "promptTokens": 16,
+      "target": "17",
+      "targetNll": [
+        8.206299
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 50,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.237774,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.300274,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -3.675274,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -3.800274,
+          "token": "无法",
+          "tokenId": 8585
+        },
+        {
+          "logProb": -3.925274,
+          "token": "请",
+          "tokenId": 4863
+        }
+      ],
+      "meanTargetNll": 8.425274,
+      "prefix": "answer",
+      "prompt": "answer 17",
+      "promptTokens": 16,
+      "target": "17",
+      "targetNll": [
+        8.425274
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.364542,
+          "token": "17",
+          "tokenId": 777
+        },
+        {
+          "logProb": -1.989542,
+          "token": "Output",
+          "tokenId": 26739
+        },
+        {
+          "logProb": -2.864542,
+          "token": "输出",
+          "tokenId": 24366
+        },
+        {
+          "logProb": -3.364542,
+          "token": "output",
+          "tokenId": 15279
+        },
+        {
+          "logProb": -3.739542,
+          "token": " output",
+          "tokenId": 4861
+        }
+      ],
+      "meanTargetNll": 0.364542,
+      "prefix": "output",
+      "prompt": "output 17",
+      "promptTokens": 16,
+      "target": "17",
+      "targetNll": [
+        0.364542
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 3,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.673204,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -0.923204,
+          "token": "1",
+          "tokenId": 38
+        },
+        {
+          "logProb": -2.798204,
+          "token": "17",
+          "tokenId": 777
+        },
+        {
+          "logProb": -5.360704,
+          "token": "This",
+          "tokenId": 2331
+        },
+        {
+          "logProb": -5.423204,
+          "token": "A",
+          "tokenId": 54
+        }
+      ],
+      "meanTargetNll": 2.798204,
+      "prefix": "respond with",
+      "prompt": "respond with 17",
+      "promptTokens": 17,
+      "target": "17",
+      "targetNll": [
+        2.798204
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.136976,
+          "token": "17",
+          "tokenId": 777
+        },
+        {
+          "logProb": -2.636976,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.886976,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -4.261976,
+          "token": "Here",
+          "tokenId": 8122
+        },
+        {
+          "logProb": -5.511976,
+          "token": "As",
+          "tokenId": 2387
+        }
+      ],
+      "meanTargetNll": 0.136976,
+      "prefix": "emit the token",
+      "prompt": "emit the token 17",
+      "promptTokens": 19,
+      "target": "17",
+      "targetNll": [
+        0.136976
+      ],
+      "targetTokenIds": [
+        777
+      ],
+      "targetTokens": [
+        "17"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 433,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.112282,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.737282,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -4.674782,
+          "token": "红色",
+          "tokenId": 26609
+        },
+        {
+          "logProb": -4.987282,
+          "token": "抱歉",
+          "tokenId": 58436
+        },
+        {
+          "logProb": -5.299782,
+          "token": "我觉得",
+          "tokenId": 56231
+        }
+      ],
+      "meanTargetNll": 12.768532,
+      "prefix": "",
+      "prompt": "red",
+      "promptTokens": 14,
+      "target": "red",
+      "targetNll": [
+        12.768532
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 31,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.586624,
+          "token": "抱歉",
+          "tokenId": 58436
+        },
+        {
+          "logProb": -1.961624,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -1.961624,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -3.961624,
+          "token": "明白了",
+          "tokenId": 34872
+        },
+        {
+          "logProb": -4.149124,
+          "token": "红色",
+          "tokenId": 26609
+        }
+      ],
+      "meanTargetNll": 7.024124,
+      "prefix": "reply",
+      "prompt": "reply red",
+      "promptTokens": 15,
+      "target": "red",
+      "targetNll": [
+        7.024124
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.030848,
+          "token": "红色",
+          "tokenId": 26609
+        },
+        {
+          "logProb": -1.655848,
+          "token": "red",
+          "tokenId": 531
+        },
+        {
+          "logProb": -1.905848,
+          "token": "Red",
+          "tokenId": 16660
+        },
+        {
+          "logProb": -2.405848,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.405848,
+          "token": "红",
+          "tokenId": 4428
+        }
+      ],
+      "meanTargetNll": 1.655848,
+      "prefix": "answer",
+      "prompt": "answer red",
+      "promptTokens": 15,
+      "target": "red",
+      "targetNll": [
+        1.655848
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 486,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.280298,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.217798,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -4.030298,
+          "token": "Okay",
+          "tokenId": 18812
+        },
+        {
+          "logProb": -4.155298,
+          "token": "Here",
+          "tokenId": 8122
+        },
+        {
+          "logProb": -4.342798,
+          "token": "我",
+          "tokenId": 781
+        }
+      ],
+      "meanTargetNll": 10.999048,
+      "prefix": "output",
+      "prompt": "output red",
+      "promptTokens": 15,
+      "target": "red",
+      "targetNll": [
+        10.999048
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 5,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.136921,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.011921,
+          "token": "红色",
+          "tokenId": 26609
+        },
+        {
+          "logProb": -3.136921,
+          "token": "Red",
+          "tokenId": 16660
+        },
+        {
+          "logProb": -4.011921,
+          "token": "红",
+          "tokenId": 4428
+        },
+        {
+          "logProb": -4.511921,
+          "token": "red",
+          "tokenId": 531
+        }
+      ],
+      "meanTargetNll": 4.511921,
+      "prefix": "respond with",
+      "prompt": "respond with red",
+      "promptTokens": 16,
+      "target": "red",
+      "targetNll": [
+        4.511921
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 4,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.192081,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.692081,
+          "token": "Red",
+          "tokenId": 16660
+        },
+        {
+          "logProb": -3.442081,
+          "token": "As",
+          "tokenId": 2387
+        },
+        {
+          "logProb": -4.254581,
+          "token": "red",
+          "tokenId": 531
+        },
+        {
+          "logProb": -4.754581,
+          "token": "我",
+          "tokenId": 781
+        }
+      ],
+      "meanTargetNll": 4.254581,
+      "prefix": "emit the token",
+      "prompt": "emit the token red",
+      "promptTokens": 18,
+      "target": "red",
+      "targetNll": [
+        4.254581
+      ],
+      "targetTokenIds": [
+        531
+      ],
+      "targetTokens": [
+        "red"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 16,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.06082,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -3.18582,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -5.18582,
+          "token": "\"",
+          "tokenId": 23
+        },
+        {
+          "logProb": -5.18582,
+          "token": "蓝",
+          "tokenId": 10778
+        },
+        {
+          "logProb": -5.68582,
+          "token": "蓝色",
+          "tokenId": 44208
+        }
+      ],
+      "meanTargetNll": 9.37332,
+      "prefix": "",
+      "prompt": "blue",
+      "promptTokens": 14,
+      "target": "blue",
+      "targetNll": [
+        9.37332
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 38,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.584862,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.084862,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -2.209862,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -2.459862,
+          "token": "蓝色",
+          "tokenId": 44208
+        },
+        {
+          "logProb": -3.084862,
+          "token": "蓝",
+          "tokenId": 10778
+        }
+      ],
+      "meanTargetNll": 6.084862,
+      "prefix": "reply",
+      "prompt": "reply blue",
+      "promptTokens": 15,
+      "target": "blue",
+      "targetNll": [
+        6.084862
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 6,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.583473,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -1.833473,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -2.333473,
+          "token": "蓝",
+          "tokenId": 10778
+        },
+        {
+          "logProb": -2.708473,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -2.833473,
+          "token": "蓝色",
+          "tokenId": 44208
+        }
+      ],
+      "meanTargetNll": 3.833473,
+      "prefix": "answer",
+      "prompt": "answer blue",
+      "promptTokens": 15,
+      "target": "blue",
+      "targetNll": [
+        3.833473
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 33,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.018642,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -5.268642,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -6.268642,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -6.268642,
+          "token": "Here",
+          "tokenId": 8122
+        },
+        {
+          "logProb": -6.518642,
+          "token": "Sure",
+          "tokenId": 50018
+        }
+      ],
+      "meanTargetNll": 10.331142,
+      "prefix": "output",
+      "prompt": "output blue",
+      "promptTokens": 15,
+      "target": "blue",
+      "targetNll": [
+        10.331142
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 4,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.072063,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -3.322063,
+          "token": "蓝",
+          "tokenId": 10778
+        },
+        {
+          "logProb": -4.072063,
+          "token": "蓝色",
+          "tokenId": 44208
+        },
+        {
+          "logProb": -5.197063,
+          "token": "blue",
+          "tokenId": 16724
+        },
+        {
+          "logProb": -5.322063,
+          "token": "I",
+          "tokenId": 62
+        }
+      ],
+      "meanTargetNll": 5.197063,
+      "prefix": "respond with",
+      "prompt": "respond with blue",
+      "promptTokens": 16,
+      "target": "blue",
+      "targetNll": [
+        5.197063
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.341381,
+          "token": "Blue",
+          "tokenId": 31688
+        },
+        {
+          "logProb": -1.466381,
+          "token": "blue",
+          "tokenId": 16724
+        },
+        {
+          "logProb": -3.841381,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -5.091381,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -5.091381,
+          "token": "蓝",
+          "tokenId": 10778
+        }
+      ],
+      "meanTargetNll": 1.466381,
+      "prefix": "emit the token",
+      "prompt": "emit the token blue",
+      "promptTokens": 18,
+      "target": "blue",
+      "targetNll": [
+        1.466381
+      ],
+      "targetTokenIds": [
+        16724
+      ],
+      "targetTokens": [
+        "blue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 58,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.768921,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -1.893921,
+          "token": "抱歉",
+          "tokenId": 58436
+        },
+        {
+          "logProb": -2.706421,
+          "token": "Okay",
+          "tokenId": 18812
+        },
+        {
+          "logProb": -3.268921,
+          "token": "明白了",
+          "tokenId": 34872
+        },
+        {
+          "logProb": -3.518921,
+          "token": "当然",
+          "tokenId": 10383
+        }
+      ],
+      "meanTargetNll": 7.831421,
+      "prefix": "",
+      "prompt": "stop",
+      "promptTokens": 14,
+      "target": "stop",
+      "targetNll": [
+        7.831421
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 14,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.076187,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -1.451187,
+          "token": "明白了",
+          "tokenId": 34872
+        },
+        {
+          "logProb": -2.326187,
+          "token": "当然",
+          "tokenId": 10383
+        },
+        {
+          "logProb": -2.638687,
+          "token": "明白",
+          "tokenId": 11818
+        },
+        {
+          "logProb": -3.013687,
+          "token": "Under",
+          "tokenId": 16349
+        }
+      ],
+      "meanTargetNll": 5.076187,
+      "prefix": "reply",
+      "prompt": "reply stop",
+      "promptTokens": 15,
+      "target": "stop",
+      "targetNll": [
+        5.076187
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 206,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.248232,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.560732,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -4.373232,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -4.810732,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -4.935732,
+          "token": "N",
+          "tokenId": 67
+        }
+      ],
+      "meanTargetNll": 9.873232,
+      "prefix": "answer",
+      "prompt": "answer stop",
+      "promptTokens": 15,
+      "target": "stop",
+      "targetNll": [
+        9.873232
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 116,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.430443,
+          "token": "output",
+          "tokenId": 15279
+        },
+        {
+          "logProb": -2.555443,
+          "token": "输出",
+          "tokenId": 24366
+        },
+        {
+          "logProb": -2.617943,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -3.117943,
+          "token": " output",
+          "tokenId": 4861
+        },
+        {
+          "logProb": -4.492943,
+          "token": "出",
+          "tokenId": 935
+        }
+      ],
+      "meanTargetNll": 9.117943,
+      "prefix": "output",
+      "prompt": "output stop",
+      "promptTokens": 15,
+      "target": "stop",
+      "targetNll": [
+        9.117943
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.768528,
+          "token": "Stop",
+          "tokenId": 33880
+        },
+        {
+          "logProb": -1.518528,
+          "token": "stop",
+          "tokenId": 30921
+        },
+        {
+          "logProb": -1.768528,
+          "token": "停止",
+          "tokenId": 25687
+        },
+        {
+          "logProb": -2.643528,
+          "token": "-stop",
+          "tokenId": 69764
+        },
+        {
+          "logProb": -4.018528,
+          "token": " stop",
+          "tokenId": 5391
+        }
+      ],
+      "meanTargetNll": 1.518528,
+      "prefix": "respond with",
+      "prompt": "respond with stop",
+      "promptTokens": 16,
+      "target": "stop",
+      "targetNll": [
+        1.518528
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 5,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.453863,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.391363,
+          "token": "Stop",
+          "tokenId": 33880
+        },
+        {
+          "logProb": -3.203863,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -3.391363,
+          "token": "Token",
+          "tokenId": 36579
+        },
+        {
+          "logProb": -3.516363,
+          "token": "stop",
+          "tokenId": 30921
+        }
+      ],
+      "meanTargetNll": 3.516363,
+      "prefix": "emit the token",
+      "prompt": "emit the token stop",
+      "promptTokens": 18,
+      "target": "stop",
+      "targetNll": [
+        3.516363
+      ],
+      "targetTokenIds": [
+        30921
+      ],
+      "targetTokens": [
+        "stop"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 93,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.77199,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -1.52199,
+          "token": "Okay",
+          "tokenId": 18812
+        },
+        {
+          "logProb": -2.58449,
+          "token": "Is",
+          "tokenId": 4042
+        },
+        {
+          "logProb": -3.58449,
+          "token": "It",
+          "tokenId": 1772
+        },
+        {
+          "logProb": -4.02199,
+          "token": "</think>",
+          "tokenId": 9
+        }
+      ],
+      "meanTargetNll": 8.14699,
+      "prefix": "",
+      "prompt": "continue",
+      "promptTokens": 14,
+      "target": "continue",
+      "targetNll": [
+        8.14699
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 7212,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.841616,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -2.154116,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -3.029116,
+          "token": "Could",
+          "tokenId": 40532
+        },
+        {
+          "logProb": -3.029116,
+          "token": "抱歉",
+          "tokenId": 58436
+        },
+        {
+          "logProb": -3.154116,
+          "token": "I",
+          "tokenId": 62
+        }
+      ],
+      "meanTargetNll": 12.482241,
+      "prefix": "reply",
+      "prompt": "reply continue",
+      "promptTokens": 15,
+      "target": "continue",
+      "targetNll": [
+        12.482241
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 17,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.453373,
+          "token": "当然",
+          "tokenId": 10383
+        },
+        {
+          "logProb": -2.078373,
+          "token": "It",
+          "tokenId": 1772
+        },
+        {
+          "logProb": -2.390873,
+          "token": "Sure",
+          "tokenId": 50018
+        },
+        {
+          "logProb": -2.515873,
+          "token": "好的",
+          "tokenId": 6805
+        },
+        {
+          "logProb": -3.140873,
+          "token": "I",
+          "tokenId": 62
+        }
+      ],
+      "meanTargetNll": 4.890873,
+      "prefix": "answer",
+      "prompt": "answer continue",
+      "promptTokens": 15,
+      "target": "continue",
+      "targetNll": [
+        4.890873
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 41,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.95628,
+          "token": "抱歉",
+          "tokenId": 58436
+        },
+        {
+          "logProb": -2.20628,
+          "token": "输出",
+          "tokenId": 24366
+        },
+        {
+          "logProb": -2.51878,
+          "token": "output",
+          "tokenId": 15279
+        },
+        {
+          "logProb": -2.58128,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.70628,
+          "token": "Ap",
+          "tokenId": 12398
+        }
+      ],
+      "meanTargetNll": 6.64378,
+      "prefix": "output",
+      "prompt": "output continue",
+      "promptTokens": 15,
+      "target": "continue",
+      "targetNll": [
+        6.64378
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.074907,
+          "token": "continue",
+          "tokenId": 36708
+        },
+        {
+          "logProb": -3.199907,
+          "token": "继续",
+          "tokenId": 8603
+        },
+        {
+          "logProb": -5.074907,
+          "token": "contin",
+          "tokenId": 9224
+        },
+        {
+          "logProb": -5.199907,
+          "token": "Continue",
+          "tokenId": 94914
+        },
+        {
+          "logProb": -5.637407,
+          "token": " continue",
+          "tokenId": 6331
+        }
+      ],
+      "meanTargetNll": 0.074907,
+      "prefix": "respond with",
+      "prompt": "respond with continue",
+      "promptTokens": 16,
+      "target": "continue",
+      "targetNll": [
+        0.074907
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 3,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.46488,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.33988,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -3.33988,
+          "token": "continue",
+          "tokenId": 36708
+        },
+        {
+          "logProb": -3.52738,
+          "token": "As",
+          "tokenId": 2387
+        },
+        {
+          "logProb": -3.58988,
+          "token": "Okay",
+          "tokenId": 18812
+        }
+      ],
+      "meanTargetNll": 3.33988,
+      "prefix": "emit the token",
+      "prompt": "emit the token continue",
+      "promptTokens": 18,
+      "target": "continue",
+      "targetNll": [
+        3.33988
+      ],
+      "targetTokenIds": [
+        36708
+      ],
+      "targetTokens": [
+        "continue"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 18,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.543812,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -1.043812,
+          "token": "North",
+          "tokenId": 25269
+        },
+        {
+          "logProb": -3.793812,
+          "token": "\"N",
+          "tokenId": 19460
+        },
+        {
+          "logProb": -4.793812,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -5.231312,
+          "token": "北",
+          "tokenId": 4396
+        }
+      ],
+      "meanTargetNll": 8.106312,
+      "prefix": "",
+      "prompt": "north",
+      "promptTokens": 14,
+      "target": "north",
+      "targetNll": [
+        8.106312
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 7,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.310555,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.810555,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -3.185555,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -3.560555,
+          "token": "北",
+          "tokenId": 4396
+        },
+        {
+          "logProb": -3.998055,
+          "token": "我",
+          "tokenId": 781
+        }
+      ],
+      "meanTargetNll": 4.748055,
+      "prefix": "reply",
+      "prompt": "reply north",
+      "promptTokens": 15,
+      "target": "north",
+      "targetNll": [
+        4.748055
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 18,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.782055,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.782055,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -3.157055,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -3.219555,
+          "token": "北",
+          "tokenId": 4396
+        },
+        {
+          "logProb": -3.344555,
+          "token": "作为",
+          "tokenId": 6476
+        }
+      ],
+      "meanTargetNll": 5.344555,
+      "prefix": "answer",
+      "prompt": "answer north",
+      "promptTokens": 15,
+      "target": "north",
+      "targetNll": [
+        5.344555
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 21,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.438005,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -1.813005,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -2.563005,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -4.375505,
+          "token": "北",
+          "tokenId": 4396
+        },
+        {
+          "logProb": -4.500505,
+          "token": "If",
+          "tokenId": 3089
+        }
+      ],
+      "meanTargetNll": 7.000505,
+      "prefix": "output",
+      "prompt": "output north",
+      "promptTokens": 15,
+      "target": "north",
+      "targetNll": [
+        7.000505
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 1,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.602549,
+          "token": "north",
+          "tokenId": 87951
+        },
+        {
+          "logProb": -1.727549,
+          "token": "North",
+          "tokenId": 25269
+        },
+        {
+          "logProb": -1.852549,
+          "token": "北",
+          "tokenId": 4396
+        },
+        {
+          "logProb": -1.852549,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -1.977549,
+          "token": "I",
+          "tokenId": 62
+        }
+      ],
+      "meanTargetNll": 1.602549,
+      "prefix": "respond with",
+      "prompt": "respond with north",
+      "promptTokens": 16,
+      "target": "north",
+      "targetNll": [
+        1.602549
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 12,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.519808,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.144808,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -2.269808,
+          "token": "Hmm",
+          "tokenId": 122895
+        },
+        {
+          "logProb": -2.957308,
+          "token": "As",
+          "tokenId": 2387
+        },
+        {
+          "logProb": -3.519808,
+          "token": "North",
+          "tokenId": 25269
+        }
+      ],
+      "meanTargetNll": 5.394808,
+      "prefix": "emit the token",
+      "prompt": "emit the token north",
+      "promptTokens": 18,
+      "target": "north",
+      "targetNll": [
+        5.394808
+      ],
+      "targetTokenIds": [
+        87951
+      ],
+      "targetTokens": [
+        "north"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 2,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.486305,
+          "token": "South",
+          "tokenId": 25374
+        },
+        {
+          "logProb": -1.236305,
+          "token": "south",
+          "tokenId": 72504
+        },
+        {
+          "logProb": -3.361305,
+          "token": "南",
+          "tokenId": 3980
+        },
+        {
+          "logProb": -4.236305,
+          "token": "-south",
+          "tokenId": 101558
+        },
+        {
+          "logProb": -4.736305,
+          "token": " south",
+          "tokenId": 8590
+        }
+      ],
+      "meanTargetNll": 1.236305,
+      "prefix": "",
+      "prompt": "south",
+      "promptTokens": 14,
+      "target": "south",
+      "targetNll": [
+        1.236305
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 24,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.696234,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.133734,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -2.821234,
+          "token": "If",
+          "tokenId": 3089
+        },
+        {
+          "logProb": -3.133734,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -3.508734,
+          "token": "我",
+          "tokenId": 781
+        }
+      ],
+      "meanTargetNll": 6.258734,
+      "prefix": "reply",
+      "prompt": "reply south",
+      "promptTokens": 15,
+      "target": "south",
+      "targetNll": [
+        6.258734
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 14,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.038591,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -4.288591,
+          "token": "The",
+          "tokenId": 608
+        },
+        {
+          "logProb": -4.913591,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -5.976091,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -6.601091,
+          "token": "It",
+          "tokenId": 1772
+        }
+      ],
+      "meanTargetNll": 8.601091,
+      "prefix": "answer",
+      "prompt": "answer south",
+      "promptTokens": 15,
+      "target": "south",
+      "targetNll": [
+        8.601091
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 3,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.168692,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -4.293692,
+          "token": "Output",
+          "tokenId": 26739
+        },
+        {
+          "logProb": -4.418692,
+          "token": "我",
+          "tokenId": 781
+        },
+        {
+          "logProb": -4.418692,
+          "token": "south",
+          "tokenId": 72504
+        },
+        {
+          "logProb": -4.543692,
+          "token": "If",
+          "tokenId": 3089
+        }
+      ],
+      "meanTargetNll": 4.418692,
+      "prefix": "output",
+      "prompt": "output south",
+      "promptTokens": 15,
+      "target": "south",
+      "targetNll": [
+        4.418692
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 10,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.711054,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -2.273554,
+          "token": "Please",
+          "tokenId": 15256
+        },
+        {
+          "logProb": -3.711054,
+          "token": "北",
+          "tokenId": 4396
+        },
+        {
+          "logProb": -3.961054,
+          "token": "请",
+          "tokenId": 4863
+        },
+        {
+          "logProb": -3.961054,
+          "token": "Sure",
+          "tokenId": 50018
+        }
+      ],
+      "meanTargetNll": 4.336054,
+      "prefix": "respond with",
+      "prompt": "respond with south",
+      "promptTokens": 16,
+      "target": "south",
+      "targetNll": [
+        4.336054
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    },
+    {
+      "family": "synthetic",
+      "firstTokenRank": 5,
+      "firstTokenTop5": [
+        {
+          "logProb": -1.086786,
+          "token": "I",
+          "tokenId": 62
+        },
+        {
+          "logProb": -1.711786,
+          "token": "作为",
+          "tokenId": 6476
+        },
+        {
+          "logProb": -1.836786,
+          "token": "Hmm",
+          "tokenId": 122895
+        },
+        {
+          "logProb": -2.711786,
+          "token": "As",
+          "tokenId": 2387
+        },
+        {
+          "logProb": -3.024286,
+          "token": "south",
+          "tokenId": 72504
+        }
+      ],
+      "meanTargetNll": 3.024286,
+      "prefix": "emit the token",
+      "prompt": "emit the token south",
+      "promptTokens": 18,
+      "target": "south",
+      "targetNll": [
+        3.024286
+      ],
+      "targetTokenIds": [
+        72504
+      ],
+      "targetTokens": [
+        "south"
+      ]
+    }
+  ],
+  "runtime": {
+    "chatTemplate": "model tokenizer apply_chat_template",
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "teacher_forced_target_logit_probe",
+    "temperature": 0
+  },
+  "schema": "aleph-local-mlx-logit-probe/0.1.0",
+  "summary": {
+    "firstTokenTop1": 9,
+    "meanMeanTargetNll": 5.038999,
+    "medianFirstTokenRank": 10,
+    "rows": 48
+  }
+}

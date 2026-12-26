@@ -1,0 +1,16 @@
+{
+  "schema": "aleph-local-mlx-target-blind-grid/0.1.0",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "purpose": "target-blind negative-control grid; mechanism/calibration only",
+  "modelCount": 1,
+  "receipts": [
+    {
+      "modelName": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+      "output": "search/pilot_a/calibration/local-mlx-target-blind-grid-refresh-20261223/receipts/mlx-community-Llama-3.2-1B-Instruct-4bit.json",
+      "receiptSha256": "sha256:f7efd2710d8870450346875a0df0039a0c7cc5211d75295d18a81092a6965bd2"
+    }
+  ],
+  "gridSha256": "sha256:86d30b43d50d367ac4a0abf9faef04accc3558b2431bfb03db29c48ff683ba4d"
+}

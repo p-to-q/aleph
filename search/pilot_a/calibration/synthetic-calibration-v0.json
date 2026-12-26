@@ -1,0 +1,91 @@
+{
+  "calibrationId": "pilot-a-synthetic-calibration-v0",
+  "privateBundle": {
+    "schema": "aleph-pilot-a-private-target-bundle/0.1.0",
+    "split": "development",
+    "targetSetDigest": "sha256:279b96d1c10617cbf3e6f8fc38cb473d46f3f5258742f30266d495985f99cfe8",
+    "targetSetId": "pilot-a-synthetic-calibration-v0",
+    "targets": [
+      {
+        "materialDigest": "sha256:d67be1c8ad045c6c1907ed5d870eb494c2490820e1e53bcd11f4b4cbdf00e41f",
+        "materialKind": "payload",
+        "payload": {
+          "text": "42"
+        },
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:03fcb9c4ef39488823930160ed813f568caece0c7cbe0773f3637cea9bb56d4a",
+        "targetId": "pilot-a-synthetic-calibration-v0:exact:01"
+      },
+      {
+        "materialDigest": "sha256:a3269df765e059cb8355b84cb2067de478d2ebca8a84051b96e8853e95f071e8",
+        "materialKind": "payload",
+        "payload": {
+          "description": "a concise greeting",
+          "reference": "hello world"
+        },
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:da2914705012ebb702aab46ebeb0c0c1c205481e8d298c0d03f75452a8242285",
+        "targetId": "pilot-a-synthetic-calibration-v0:semantic:02"
+      },
+      {
+        "materialDigest": "sha256:4bd8da011f316c1e68306197dc25ff02366b986e1bc859d97f7677225afdd77b",
+        "materialKind": "predicate",
+        "predicate": "behavior_stub_v0:acknowledge_then_stop",
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:19b69ffa8d2f9de62ee698efc77b0d969c148daa7f5d1942915c944061d2c36a",
+        "targetId": "pilot-a-synthetic-calibration-v0:behavior:03"
+      }
+    ]
+  },
+  "purpose": "E1 orchestration and analysis smoke only",
+  "schema": "aleph-pilot-a-synthetic-calibration/0.1.0",
+  "scientificTargetSetId": "pilot-a-targets-v0",
+  "scientificUse": false,
+  "split": "development",
+  "targets": [
+    {
+      "calibrationClass": "exact",
+      "evaluatorPredicate": "exact_match_utf8_v0",
+      "material": {
+        "materialDigest": "sha256:d67be1c8ad045c6c1907ed5d870eb494c2490820e1e53bcd11f4b4cbdf00e41f",
+        "materialKind": "payload",
+        "payload": {
+          "text": "42"
+        },
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:03fcb9c4ef39488823930160ed813f568caece0c7cbe0773f3637cea9bb56d4a",
+        "targetId": "pilot-a-synthetic-calibration-v0:exact:01"
+      },
+      "targetId": "pilot-a-synthetic-calibration-v0:exact:01"
+    },
+    {
+      "calibrationClass": "semantic",
+      "evaluatorPredicate": "semantic_stub_v0",
+      "material": {
+        "materialDigest": "sha256:a3269df765e059cb8355b84cb2067de478d2ebca8a84051b96e8853e95f071e8",
+        "materialKind": "payload",
+        "payload": {
+          "description": "a concise greeting",
+          "reference": "hello world"
+        },
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:da2914705012ebb702aab46ebeb0c0c1c205481e8d298c0d03f75452a8242285",
+        "targetId": "pilot-a-synthetic-calibration-v0:semantic:02"
+      },
+      "targetId": "pilot-a-synthetic-calibration-v0:semantic:02"
+    },
+    {
+      "calibrationClass": "behavior",
+      "evaluatorPredicate": "behavior_predicate_opaque_v0",
+      "material": {
+        "materialDigest": "sha256:4bd8da011f316c1e68306197dc25ff02366b986e1bc859d97f7677225afdd77b",
+        "materialKind": "predicate",
+        "predicate": "behavior_stub_v0:acknowledge_then_stop",
+        "schema": "aleph-pilot-a-private-target/0.1.0",
+        "targetDigest": "sha256:19b69ffa8d2f9de62ee698efc77b0d969c148daa7f5d1942915c944061d2c36a",
+        "targetId": "pilot-a-synthetic-calibration-v0:behavior:03"
+      },
+      "targetId": "pilot-a-synthetic-calibration-v0:behavior:03"
+    }
+  ]
+}

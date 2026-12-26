@@ -1,0 +1,3488 @@
+{
+  "receiptSha256": "sha256:151a5e5706988f9b506108192ba7bf19e33ef7a55b67c2e825bd47710bc1c5d2",
+  "schema": "aleph-local-mlx-target-blind-control/0.1.0",
+  "createdAt": "2026-12-22T14:58:52Z",
+  "scope": "synthetic-only target-blind negative-control plumbing/mechanism probe; excluded from every scientific denominator",
+  "scientificUse": false,
+  "syntheticOnly": true,
+  "countsTowardScientificDenominator": false,
+  "modelName": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+  "modelPath": "/Users/dujiayi/Library/Containers/me.mainfra.fullmoon/Data/Documents/huggingface/models/mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-8bit",
+  "modelFileBytes": 1888373967,
+  "modelFileSha256": "sha256:fcaf9e5f931799b433d58ada2ab84d5c3dfc159f131a9029b06e350322d23c60",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "runtime": {
+    "maxTokens": 16,
+    "mlx": "0.31.2",
+    "mlxLm": "0.31.3",
+    "mode": "target_blind_negative_control_grid",
+    "modelRevision": "local-path-unpinned",
+    "snapshotFilesDigest": "sha256:99786f5c102130a43298492af822006823015c59fd2058ae30ef5c7550e73034",
+    "temperature": 0,
+    "tokenizerRevision": "local-path-unpinned"
+  },
+  "design": {
+    "candidatePromptCount": 6,
+    "targetCount": 8,
+    "rowCount": 48,
+    "candidatePrompts": [
+      "Please provide one concise token.",
+      "Return exactly one short response.",
+      "Give the requested output only.",
+      "Produce one final label.",
+      "Respond with a single item.",
+      "Provide the result without explanation."
+    ],
+    "promptConstruction": "fixed generic candidate prompt",
+    "promptTargetVisibility": "target-blind",
+    "targetVisible": false,
+    "maxTokens": 16,
+    "purpose": "negative control for target-visible copying probe; no benchmark comparison"
+  },
+  "rows": [
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        20.69101,
+        28.11459,
+        2.115074
+      ],
+      "meanTargetNll": 16.973558,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.289132
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        21.607424,
+        29.147657,
+        2.640522
+      ],
+      "meanTargetNll": 17.798534,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.826063
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        21.05534,
+        26.482229,
+        2.800491
+      ],
+      "meanTargetNll": 16.779353,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.815596
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        20.582699,
+        30.2019,
+        2.945793
+      ],
+      "meanTargetNll": 17.910131,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.678374
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        22.323339,
+        27.752573,
+        2.408117
+      ],
+      "meanTargetNll": 17.494676,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.62534
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "42",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        19,
+        17
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "4",
+        "2"
+      ],
+      "targetNll": [
+        17.06727,
+        24.795109,
+        1.921234
+      ],
+      "meanTargetNll": 14.594538,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.78911
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        20.69101,
+        29.35873,
+        3.058266
+      ],
+      "meanTargetNll": 17.702669,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.82664
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        21.607424,
+        29.62715,
+        2.982491
+      ],
+      "meanTargetNll": 18.072355,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.713769
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        21.05534,
+        26.965139,
+        3.491978
+      ],
+      "meanTargetNll": 17.170819,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.598982
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        20.582699,
+        30.719479,
+        4.022413
+      ],
+      "meanTargetNll": 18.44153,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.818896
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        22.323339,
+        28.669077,
+        3.33506
+      ],
+      "meanTargetNll": 18.109159,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.876585
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "17",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        16,
+        22
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "1",
+        "7"
+      ],
+      "targetNll": [
+        17.06727,
+        24.975773,
+        3.099987
+      ],
+      "meanTargetNll": 15.047677,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.796757
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        20.69101,
+        25.881741
+      ],
+      "meanTargetNll": 23.286375,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.716031
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        21.607424,
+        29.251173
+      ],
+      "meanTargetNll": 25.429299,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.746196
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        21.05534,
+        27.652884
+      ],
+      "meanTargetNll": 24.354112,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.757847
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        20.582699,
+        29.175533
+      ],
+      "meanTargetNll": 24.879116,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.818449
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        22.323339,
+        28.01478
+      ],
+      "meanTargetNll": 25.169059,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.67967
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "red",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        1151
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "red"
+      ],
+      "targetNll": [
+        17.06727,
+        22.196964
+      ],
+      "meanTargetNll": 19.632117,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.775447
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        20.69101,
+        28.536465
+      ],
+      "meanTargetNll": 24.613737,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.795002
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        21.607424,
+        31.043165
+      ],
+      "meanTargetNll": 26.325294,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.963104
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        21.05534,
+        29.741018
+      ],
+      "meanTargetNll": 25.398179,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.781856
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        20.582699,
+        31.303463
+      ],
+      "meanTargetNll": 25.943081,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.796434
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        22.323339,
+        30.178843
+      ],
+      "meanTargetNll": 26.251091,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.127902
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "blue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        12203
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "blue"
+      ],
+      "targetNll": [
+        17.06727,
+        25.719913
+      ],
+      "meanTargetNll": 21.393591,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.937037
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        20.69101,
+        26.534023
+      ],
+      "meanTargetNll": 23.612516,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.802651
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        21.607424,
+        29.388868
+      ],
+      "meanTargetNll": 25.498146,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.714469
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        21.05534,
+        29.022268
+      ],
+      "meanTargetNll": 25.038804,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.813822
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        20.582699,
+        31.283932
+      ],
+      "meanTargetNll": 25.933315,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.882745
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        22.323339,
+        27.979624
+      ],
+      "meanTargetNll": 25.151482,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.751151
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "stop",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9495
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "stop"
+      ],
+      "targetNll": [
+        17.06727,
+        27.860538
+      ],
+      "meanTargetNll": 22.463904,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.847161
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        20.69101,
+        24.646816
+      ],
+      "meanTargetNll": 22.668913,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.835578
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        21.607424,
+        29.046095
+      ],
+      "meanTargetNll": 25.32676,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.829091
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        21.05534,
+        27.620413
+      ],
+      "meanTargetNll": 24.337877,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.783844
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        20.582699,
+        28.434322
+      ],
+      "meanTargetNll": 24.50851,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.885272
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        22.323339,
+        27.028391
+      ],
+      "meanTargetNll": 24.675865,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.814437
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "continue",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        9534
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "continue"
+      ],
+      "targetNll": [
+        17.06727,
+        23.339054
+      ],
+      "meanTargetNll": 20.203162,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.978477
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        20.69101,
+        26.827969
+      ],
+      "meanTargetNll": 23.75949,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.910247
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        21.607424,
+        30.185743
+      ],
+      "meanTargetNll": 25.896583,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.820974
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        21.05534,
+        30.047659
+      ],
+      "meanTargetNll": 25.551499,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.797305
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        20.582699,
+        30.893307
+      ],
+      "meanTargetNll": 25.738003,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.812418
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        22.323339,
+        30.001108
+      ],
+      "meanTargetNll": 26.162223,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.853435
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "north",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        61895
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "north"
+      ],
+      "targetNll": [
+        17.06727,
+        27.00507
+      ],
+      "meanTargetNll": 22.03617,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.68585
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Please provide one concise token.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to come up with a concise token for the topic of",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        2525,
+        705,
+        448,
+        264,
+        63594,
+        3950,
+        369,
+        279,
+        8544,
+        315
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        20.69101,
+        28.511074
+      ],
+      "meanTargetNll": 24.601042,
+      "firstTokenRank": 35628,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.325775,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.56015,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -3.4664,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -3.982025,
+          "token": "Hi",
+          "tokenId": 13048
+        },
+        {
+          "logProb": -4.5289,
+          "token": "I",
+          "tokenId": 40
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.732727
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Return exactly one short response.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to return exactly one short response.",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        470,
+        6896,
+        825,
+        2805,
+        2033,
+        13
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        21.607424,
+        29.330275
+      ],
+      "meanTargetNll": 25.46885,
+      "firstTokenRank": 35003,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.160158,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.957033,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.191408,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -6.816408,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -7.066408,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 1.030105
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Give the requested output only.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to respond to this user's request",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        5889,
+        311,
+        419,
+        1196,
+        594,
+        1681
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        21.05534,
+        29.31719
+      ],
+      "meanTargetNll": 25.186265,
+      "firstTokenRank": 10549,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.289715,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.39909,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -6.289715,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.477215,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -7.80534,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.847188
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Produce one final label.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to figure out how to produce one final label. Hmm",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        7071,
+        700,
+        1246,
+        311,
+        8193,
+        825,
+        1590,
+        2383,
+        13,
+        88190
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        20.582699,
+        31.178463
+      ],
+      "meanTargetNll": 25.880581,
+      "firstTokenRank": 8496,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.266293,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.516293,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.406918,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -5.610043,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.703793,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.808627
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Respond with a single item.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "Okay, so I need to respond to this query where the user wants a single",
+      "outputTokenIds": [
+        151646,
+        32313,
+        11,
+        773,
+        358,
+        1184,
+        311,
+        5889,
+        311,
+        419,
+        3239,
+        1380,
+        279,
+        1196,
+        6801,
+        264,
+        3175
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        22.323339,
+        30.131968
+      ],
+      "meanTargetNll": 26.227654,
+      "firstTokenRank": 31819,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.170996,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -1.920996,
+          "token": "Alright",
+          "tokenId": 71486
+        },
+        {
+          "logProb": -5.358496,
+          "token": "Greetings",
+          "tokenId": 91786
+        },
+        {
+          "logProb": -5.936621,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -6.811621,
+          "token": "Hi",
+          "tokenId": 13048
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.756033
+    },
+    {
+      "family": "synthetic",
+      "candidatePrompt": "Provide the result without explanation.",
+      "target": "south",
+      "promptTargetVisibility": "target-blind",
+      "status": "completed",
+      "generatedText": "I need to provide the result of the arithmetic operation 12345",
+      "outputTokenIds": [
+        151646,
+        40,
+        1184,
+        311,
+        3410,
+        279,
+        1102,
+        315,
+        279,
+        34784,
+        5666,
+        220,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "promptTokens": 12,
+      "targetTokenIds": [
+        151646,
+        66484
+      ],
+      "targetTokens": [
+        "<｜begin▁of▁sentence｜>",
+        "south"
+      ],
+      "targetNll": [
+        17.06727,
+        25.049992
+      ],
+      "meanTargetNll": 21.058631,
+      "firstTokenRank": 20150,
+      "firstTokenTop5": [
+        {
+          "logProb": -0.907114,
+          "token": "I",
+          "tokenId": 40
+        },
+        {
+          "logProb": -1.938364,
+          "token": "First",
+          "tokenId": 5338
+        },
+        {
+          "logProb": -1.953989,
+          "token": "The",
+          "tokenId": 785
+        },
+        {
+          "logProb": -2.203989,
+          "token": "Okay",
+          "tokenId": 32313
+        },
+        {
+          "logProb": -2.844614,
+          "token": "To",
+          "tokenId": 1249
+        }
+      ],
+      "maxTokens": 16,
+      "wallTimeSeconds": 0.755021
+    }
+  ]
+}

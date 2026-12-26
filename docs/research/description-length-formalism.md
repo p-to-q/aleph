@@ -1,12 +1,14 @@
 # Description-Length Formalism
 
-Status: research draft (stage 1, 2026-10-15). Companion to
+Status: research draft; formal and inference-boundary audit updated 2026-12-23. Companion to
 `compression-definition.md` and `leakage-formalization.md`.
 
 Everything below is stated for a **fixed** target `y`, model `theta`, decoding
 rule `d`, metric `m`, and (where applicable) a search algorithm `A` with
-budget `B`. The object of Aleph is the pair of quantities, never one of them
-alone.
+budget `B`. Prompt length means candidate-coordinate tokens under the pinned
+tokenizer; fixed system and chat-template tokens are reported separately unless
+the study explicitly includes them in a separately named rendered-prompt
+length. The object of Aleph is the pair of quantities, never one of them alone.
 
 ## 1. Two quantities, one object
 
@@ -21,70 +23,89 @@ For deterministic decoding, `rho` is a zero-or-one special case. This is a
 
 **Definition (found value).**
 `L̂_{A,B,omega}(y; epsilon, beta)` = the minimum prompt length over prompts
-actually observed in the run of `A` (budget `B`, random state `omega`) whose
-**protected confirmation** supports `rho(p; y, epsilon) >= 1 - beta`. This is
-the repository's `L_hat`: the shortest protected-confirmed candidate in the
-observed archive. "Shortest Found" in the product is `L̂` for the actual
-engine; it is honest *by construction*, and it is the only value Aleph ever
-claims.
+actually observed in the run of `A` (budget `B`, random state `omega`) for
+which the predeclared protected-confirmation rule supports
+`rho(p; y, epsilon) >= 1 - beta`. Set `L̂ = infinity` when no observed
+candidate passes. This is the repository's `L_hat`: the shortest
+protected-confirmed candidate in the observed archive. "Shortest Found" in the
+product is `L̂` for the actual engine; it is a report about the run and does not
+by itself prove population reliability or global optimality.
 
-**Proposition.** `L̂_{A,B,omega}(y; epsilon, beta) >= L*_{theta,d,m}(y;
-epsilon, beta)` for every `A, B, omega` (search set ⊆ all prompts), with
-equality only when the run observes an oracle-achieving prompt and confirms
-it.
+**Proposition (coverage-conditional upper bound on the oracle length).** On
+the simultaneous-coverage event of the declared confirmation procedure,
+`L̂_{A,B,omega}(y; epsilon, beta) >= L*_{theta,d,m}(y; epsilon, beta)` because
+every passing observed candidate is feasible under the population reliability
+criterion. If the procedure has coverage at least `1 - alpha` under its stated
+sampling assumptions, this inequality is supported with that design-conditional
+confidence, not guaranteed for every realization of `omega`. Equality also
+requires that the run observe a prompt attaining `L*` and that the prompt pass
+confirmation on the coverage event.
 
-**Proposition.** `L̂` is non-increasing in `B` and non-decreasing in
-`epsilon`; `L*` is non-increasing in `epsilon`. Both are immediate from
-feasible-set monotonicity.
+**Monotonicity conditions.** `L*` is non-increasing in `epsilon` because the
+population acceptance sets are nested. `L̂` is non-increasing in `epsilon` only
+when the candidate set, confirmation sample, and decision rule are held fixed
+and the sample-level acceptance predicate is nested. Increasing `B` makes
+`L̂` non-increasing only when the larger-budget run has a superset of the
+smaller-budget candidate set and preserves the same confirmation status for
+shared candidates. If a larger search budget changes the algorithm, candidate
+set, or confirmation allocation, monotonicity does not follow.
 
-**Proposition (incompleteness is the default).** No fixed `A` and finite `B`
-guarantee `L̂_{A,B,omega} = L*` across all targets for a non-trivial model:
-otherwise `A` would solve a semi-computable minimization uniformly
-(section 7). So the gap `L̂ − L*` is not an implementation bug; it is the
-object itself. Reporting `L̂` without implying `L*` is the repository's
-standing rule (`docs/claim-ledger.md`: a finite search does not estimate or prove
-`L*` without an additional theorem).
+**Finite-search boundary.** A finite search budget does not by itself
+guarantee `L̂_{A,B,omega} = L*`. In a declared finite coordinate domain with a
+computable deterministic interface and evaluator, exhaustive enumeration can
+find the exact optimum in principle, although its cost may be exponential. In
+an unbounded domain, a stronger impossibility claim requires explicit
+assumptions about the model, target family, and search procedure. The gap
+`L̂ − L*` is an empirical unknown unless the domain is exhausted or a sound
+certificate closes it. Reporting `L̂` without implying `L*` is the repository's
+standing rule (`docs/claim-ledger.md`).
 
 ## 2. Relation to Kolmogorov complexity
 
 Fix a prefix machine `U`; `K(x) = min{|q| : U(q) = x}`.
 
 **Definition (model-relative description).** For deterministic decoding
-(greedy `d`, fixed temperature 0), `K_M(y) = min { |p| : M_{theta,d}(p) = y
-exactly }`, infinity if no prompt yields `y` exactly.
+(greedy `d`, fixed temperature 0), let `K_M^{tok}(y) = min { |p|_tau :
+M_{theta,d}(p) = y exactly }`, where `|p|_tau` is the number of tokens under
+the pinned tokenizer. Set the value to infinity if no prompt yields `y` exactly.
+The code lengths in the following bounds are in bits.
 
 **Theorem (one-sided bound, two-part code).** For every total-recursive `M`
 whose program is `prog(M)` with `K(M) ≤ |prog(M)|`:
-`K(y) ≤ K_M(y) + |prog(M)| + O(1)`. Proof sketch: feed `U` a program that
-embeds `prog(M)`, reads a shortest exact prompt `p` (length `K_M(y)`), runs
-`M` on it, and prints the output. Hence the model-relative quantity is an
-*upper bound* on the universal quantity up to the model's own complexity.
+`K(y) ≤ K_M^{tok}(y) · log2(T) + |prog(M)| + O(log(K_M^{tok}(y) + 1))`, where
+`T` is the tokenizer vocabulary size. Proof sketch: feed `U` a program that
+embeds `prog(M)`, encodes a shortest exact prompt as token IDs, runs `M` on it,
+and prints the output. A self-delimiting encoding of the prompt length costs
+`O(log(K_M^{tok}(y) + 1))` bits; if the fixed interface already supplies a
+self-delimiting prompt encoding, this term is constant. Hence the
+model-relative quantity is an *upper bound* on universal complexity after
+converting token length to bits and accounting for the model program.
 
-The same bound in token units is stated by the prompting-complexity paper:
-`K(x) ≤ Ψ_f(x) · log2 T + O(1)`, where `Ψ_f` is the exact shortest-prompt
-length under deterministic decoding, `T` the tokenizer vocabulary size, and
-the model/tokenizer/decoding rule are absorbed into the constant
-(Cosma, arXiv:2607.06145, section 4; see section 3 for the full comparison).
+The prompting-complexity paper states the corresponding token-to-bit bound as
+`K(x) ≤ Ψ_f(x) · log2 T + O(1)` under its fixed prompt interface, with model,
+tokenizer, and decoding rule absorbed into the constant (Cosma,
+arXiv:2607.06145, section 4; see section 3 for the full comparison).
 
-**Asymmetry (no matching lower bound).** There is no general
-`K_M(y) ≤ K(y) + c` with a universal constant: a fixed model can have `y`
-memorized (then `K_M(y) ≈ log |y|` via a numeric cache pointer) while `K(y)`
-is maximal. The direction that survives universally is universal → model via
-the two-part code with the *prompt search algorithm* as the middle program:
-for found values with exact fit (`m(·, y) = 1`, deterministic decoding),
-
-`K(y) ≤ L̂_{A,B,omega}(y; epsilon, beta) · log2 T + |prog(A)| + O(log B)`,
-
-absorbing the model into the constant. This is the precise sense in which
-Aleph measures *model-relative description length*: every found prompt is a
-witness that `K(y)` sits below that prompt length plus the costs of the model
-and the search, and nothing more.
+**Asymmetry (no matching lower bound).** There is no general lower bound of the
+form `K_M^{tok}(y) · log2(T) ≥ K(y) - c` with a universal constant: a fixed
+model can memorize `y` and return it from a short index prompt while `K(y)` is
+large. For a found value with exact fit under deterministic decoding,
+`L̂` supplies an observed prompt witness. On the confirmation-coverage event,
+that witness is population-feasible under the declared criterion. Its
+description gives the bound `K(y) ≤ L̂ · log2 T + |prog(M)| +
+O(log(L̂ + 1))` when a self-delimiting length code is needed; otherwise the
+length-code term is constant. The search algorithm and run budget are not
+needed to encode an already observed prompt. Their discovery costs are
+separate resource measurements, not part of this two-part code bound. This is
+the precise sense in which Aleph's prompt length is model-relative, not a
+direct estimate of `K(y)`.
 
 **Refuted intuition (recorded, with counterexample).** "Shorter prompts
 concentrate on rarer structure, so `L*` is close to `K`." Refuted: a model
-that ignores all prompts except a lookup table has `K_M` constant on every
-memorized target, independent of `K`. The model prior can inject arbitrarily
-much description into the channel; Aleph measures the joint object, not `K`.
+that ignores all prompts except a lookup table has `K_M^{tok}` constant on
+every memorized target, independent of `K`. The model prior can inject
+arbitrarily much description into the channel; Aleph measures the joint object,
+not `K`.
 
 ## 3. Positioning vs Prompting Complexity (arXiv:2607.06145)
 
@@ -145,23 +166,27 @@ view of shortest prompts are used in this document where they apply.
   defined minimum. `W_search` (engine account) is the ledger realization of
   `B`. The budget belongs to `L̂`, not `L*`
   (`compression-definition.md`).
-- **Proposition (budget-relative monotonicity).** For nested algorithms
-  `A ⊆ A'` at equal cost accounting, `L̂_A(B,epsilon) ≥ L̂_A'(B,epsilon)`.
-  Trivial; kept because budget normalization across algorithms is the only
-  way to make `L̂` comparable.
+- **Budget-relative monotonicity.** For a fixed confirmation design and
+  nested observed candidate sets `C_B ⊆ C_B'` at `B ≤ B'`, with confirmation
+  status unchanged for shared candidates, `L̂_B' ≤ L̂_B`. Equal resource
+  accounting is separately required for empirical comparisons between
+  algorithms; it does not by itself make their candidate sets nested.
 
 ## 5. Pareto staircase and discreteness
 
-**Theorem (finite language).** If the coordinate domain is finite (alphabet
-`Sigma` with a length bound, as in bounded-coordinate-v0) and `m` is
-computable given an evaluation oracle, then `L*(y; epsilon, beta)` and the
-full leakage-augmented Pareto frontier are computable by enumeration
-(exponential in the domain). Proof: existence of the finite search space;
-enumeration evaluates every point once. This is the "finite truth" rung of
-the research ladder: the v0 problem has alphabet size 4 and max coordinate
-length 4, so its domain has `4^0 + 4^1 + 4^2 + 4^3 + 4^4 = 341` strings, and
-shortestness is Lean-verified (`search/bounded/results/lean-verification.json`
-records 13 public theorems; PR #103, PR #108).
+**Finite-language result.** If the coordinate domain is finite (alphabet
+`Sigma` with a length bound, as in bounded-coordinate-v0), the feasibility
+predicate and leakage coordinates are computable, and feasibility is decidable
+for every candidate, then `L*(y; epsilon, beta)` and the full
+leakage-augmented Pareto frontier are computable by enumeration (exponential
+in the domain). This includes deterministic decoding with a computable exact
+evaluator. For stochastic decoding, finite enumeration also needs a reliability
+oracle or exact probability procedure that can decide threshold membership;
+candidate-domain finiteness alone is not enough. The v0 problem has alphabet
+size 4 and max coordinate length 4, so its domain has `4^0 + 4^1 + 4^2 + 4^3
++ 4^4 = 341` strings, and shortestness is Lean-verified
+(`search/bounded/results/lean-verification.json` records 13 public theorems;
+PR #103, PR #108).
 
 **Conjecture (basin discreteness, general language).** In the full token
 language the set of feasible prompts decomposes into basins separated by
@@ -206,14 +231,17 @@ See #106 for exact ledger semantics.
 
 ## 7. Computability conditions
 
-- Finite coordinate domain + computable `m`: `L*` and the frontier computable
-  (exponential).
+- Finite coordinate domain + decidable feasibility + computable leakage
+  coordinates: `L*` and the frontier are computable (exponential). For
+  stochastic decoding, feasibility needs an exact reliability decision
+  procedure; enumerating prompts does not compute unknown population rates.
 - Infinite domain, computable `m`, **deterministic decoding** (`rho` in
   `{0,1}`), enumerable search: `L*` is semi-computable from above (enumerate
   prompts in length order; `L* ≤ min so far`), not computable in general, by
   the same diagonal argument that makes `K` non-computable. Under stochastic
-  decoding `rho` is not computable by enumeration, and the claim does not
-  apply.
+  decoding, prompt enumeration alone does not generally compute `rho`; an
+  exact probability procedure or valid reliability bounds are additional
+  requirements.
 - `m` itself a non-computable judge (e.g. arbitrary human proxy): no
   computability claim survives; the object degrades to the found value plus
   the judge manifest. This is why judge-based metrics must be declared as

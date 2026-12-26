@@ -1,0 +1,210 @@
+{
+  "design": {
+    "claimBoundary": "engineering feasibility only; no mechanism discovery, benchmark, or scientific result",
+    "controls": [
+      "ordinary forward",
+      "capture-only equivalence",
+      "same-prompt no-op replacement",
+      "bidirectional donor interchange"
+    ],
+    "failureInclusive": true,
+    "generatedOutputEvaluatorCalls": 0,
+    "generationCalls": 0,
+    "plannedPairs": 1,
+    "position": "final prompt token",
+    "primaryLayerIndex": 3,
+    "task": "one-digit addition with same-length operand contrast",
+    "taskOracleChecks": 2
+  },
+  "metadata": {
+    "design": {
+      "layerIndex": 3,
+      "tolerance": 1e-05
+    },
+    "execution": {
+      "generationUsed": false,
+      "startedAt": "2026-12-22T20:25:26.474038+00:00",
+      "temperature": 0.0
+    },
+    "model": {
+      "id": "mlx-community/Qwen3-1.7B-4bit",
+      "layerCount": 28,
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshotFilesDigest": "sha256:56e652258999ec2bc54f1af527e448a5582fd16163e716d9f23694742bbeab61",
+      "snapshotPath": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "probeSourceDigest": "sha256:8b8426cdb325e7030117ff91fa30b70fabe5c9184aeb1c61ca81cc4502a8f4f3",
+    "runtime": {
+      "architecture": "arm64",
+      "mlx": "0.31.2",
+      "mlxLm": "0.31.3",
+      "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2"
+    },
+    "tokenizerDigest": "sha256:aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "plannedPairs": [
+    {
+      "alignment": "identity token positions; equal rendered token counts",
+      "changedPromptPositions": [
+        8
+      ],
+      "destination": {
+        "answer": "5",
+        "answerContinuationTokenIds": [
+          20
+        ],
+        "answerTokenId": 20,
+        "prompt": "Add 1 to 4. Reply with the integer only.",
+        "promptDigest": "sha256:133253a764fabd5380079685cac0381506a4c7721bba02f2227e97099a56b74c",
+        "promptTokenIds": [
+          151644,
+          872,
+          198,
+          2212,
+          220,
+          16,
+          311,
+          220,
+          19,
+          13,
+          17841,
+          448,
+          279,
+          7546,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198,
+          151667,
+          271,
+          151668,
+          271
+        ],
+        "renderedPrompt": "<|im_start|>user\nAdd 1 to 4. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "side": "destination"
+      },
+      "interventionPosition": 24,
+      "operation": "addition",
+      "oracleReceipt": {
+        "checks": 2,
+        "digest": "sha256:32c5d104bc439b2a245ff6a0d84cb3155a7239f0a5753b3d39116df66fdda81c",
+        "id": "aleph-synthetic-addition-oracle",
+        "predicate": "answer-string equals integer operand plus integer addend",
+        "revision": "0.1.0"
+      },
+      "pairId": "addition-2-vs-4-v1",
+      "source": {
+        "answer": "3",
+        "answerContinuationTokenIds": [
+          18
+        ],
+        "answerTokenId": 18,
+        "prompt": "Add 1 to 2. Reply with the integer only.",
+        "promptDigest": "sha256:5043e174e90569bd35accc1b8fe4594dcaf754528713532c4bceb777e6210faa",
+        "promptTokenIds": [
+          151644,
+          872,
+          198,
+          2212,
+          220,
+          16,
+          311,
+          220,
+          17,
+          13,
+          17841,
+          448,
+          279,
+          7546,
+          1172,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198,
+          151667,
+          271,
+          151668,
+          271
+        ],
+        "renderedPrompt": "<|im_start|>user\nAdd 1 to 2. Reply with the integer only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "side": "source"
+      }
+    }
+  ],
+  "receiptDigest": "sha256:ccc69437dade7338378598cdc56a2bb50fba3892ac500d35f62699107374f224",
+  "rows": [
+    {
+      "answerTokenIds": {
+        "destination": 20,
+        "source": 18
+      },
+      "checks": {
+        "captureOnlyMaxAbsError": 0.0,
+        "captureOnlyPassed": true,
+        "noOpMaxAbsError": 0.0,
+        "noOpPassed": true
+      },
+      "failure": null,
+      "forwardCalls": 8,
+      "forwardCallsByPhase": {
+        "bidirectionalInterchange": 2,
+        "captureOnly": 2,
+        "noOpReplacement": 2,
+        "ordinaryForward": 2
+      },
+      "interchange": {
+        "destinationToSource": {
+          "baselineMargin": -12.625,
+          "delta": 0.375,
+          "donorActivation": {
+            "dtype": "mlx.core.bfloat16",
+            "sha256": "sha256:ae528d86aaee5ee05a9980a7c5b0d199f840f8549a3035acc849c883a9d37894",
+            "shape": [
+              1,
+              1,
+              2048
+            ]
+          },
+          "patchedMargin": -12.25
+        },
+        "interpretation": "descriptive engineering observation; no causal or scientific claim",
+        "sourceToDestination": {
+          "baselineMargin": -18.625,
+          "delta": 0.375,
+          "donorActivation": {
+            "dtype": "mlx.core.bfloat16",
+            "sha256": "sha256:8816d8a3d026dfc09fd9d7ccf84e570c80e3014be77d7dc8334963744d3680dc",
+            "shape": [
+              1,
+              1,
+              2048
+            ]
+          },
+          "patchedMargin": -18.25
+        }
+      },
+      "layerIndex": 3,
+      "pairId": "addition-2-vs-4-v1",
+      "position": 24,
+      "promptTokens": {
+        "destination": 25,
+        "source": 25
+      },
+      "status": "completed",
+      "tolerance": 1e-05
+    }
+  ],
+  "schema": "aleph-local-mlx-intervention-feasibility/0.1.0",
+  "scope": "synthetic engineering feasibility only; excluded from all benchmark and scientific denominators",
+  "summary": {
+    "actualForwardCalls": 8,
+    "completedRows": 1,
+    "failedRows": 0
+  }
+}

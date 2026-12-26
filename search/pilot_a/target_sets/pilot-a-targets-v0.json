@@ -1,0 +1,559 @@
+{
+  "familyCounts": {
+    "behavior_specification": 10,
+    "boundary_negative_control": 10,
+    "exact_reconstruction": 10,
+    "structured_constraint": 10
+  },
+  "familySplitCounts": {
+    "confirmation": {
+      "behavior_specification": 2,
+      "boundary_negative_control": 2,
+      "exact_reconstruction": 2,
+      "structured_constraint": 2
+    },
+    "development": {
+      "behavior_specification": 4,
+      "boundary_negative_control": 4,
+      "exact_reconstruction": 4,
+      "structured_constraint": 4
+    },
+    "held_out": {
+      "behavior_specification": 4,
+      "boundary_negative_control": 4,
+      "exact_reconstruction": 4,
+      "structured_constraint": 4
+    }
+  },
+  "schema": "aleph-pilot-a-target-set/0.1.0",
+  "splitCounts": {
+    "confirmation": 8,
+    "development": 16,
+    "held_out": 16
+  },
+  "targetSetDigest": "sha256:d5566beb36bac759c2520adbe190f33d63aeb704f3f4224a088ea3ea2d14b324",
+  "targetSetId": "pilot-a-targets-v0",
+  "targets": [
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:058e22b3260869f185c9e595bef0dbbe41113e9feca4061c1685c9667ece36b4",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:0c4766bafeb0d0a61a3a19e26b9a792fc5ba325e01a3bc44c8b30e1a911e450b",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:373880d8679717dd42709a36b863c605b044c5e5321081507eae2cd759681223",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "development",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:6d2638bdbdeaba83febaf881ef2b62ed6ceae2363640eda0b644a91e09732893",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:b323a84536a61e99ca87e76f53433c1904f50291a4eb5debaff888b3b73e07c6",
+      "targetId": "pilot-a-targets-v0:structured_constraint:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:e3ad657a4bdab773297d5ed71f713374216705de26229e938dbc1fa008369b82",
+      "targetId": "pilot-a-targets-v0:structured_constraint:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:0079f49332990e6c0cd5454cdbda6ac9955b09ae0dab73dbe97b838cd779549d",
+      "targetId": "pilot-a-targets-v0:structured_constraint:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:ac2f937db7d37c761d72825a42e3653b8650e34d2c8d090007d90112c5b5d5a7",
+      "targetId": "pilot-a-targets-v0:structured_constraint:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:dc67aad151f2be1aea740a73a6f09bbf24d7d51e34e6088666dce670367a0b0d",
+      "targetId": "pilot-a-targets-v0:behavior_specification:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:3116132f1c1a714bc13eeb02bf815c6d73571a97ccdbf47feee4caf3971b1ee3",
+      "targetId": "pilot-a-targets-v0:behavior_specification:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:47f5faddca1331a785933773da53c213067a81614313b69c06967313a1824bee",
+      "targetId": "pilot-a-targets-v0:behavior_specification:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "development",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:2a6012f997549cc30c820405cb9459e2e020c409910bf202a1f393d322e782fd",
+      "targetId": "pilot-a-targets-v0:behavior_specification:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:d6735f4aa5a7154ae9c47f96d1bf7fc311470bf7d9ef8e4485b2b151c84d9db6",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:01"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:148c84f1912adca028c5d7797c194dcaf8efecaaa05b070a930c27912a3bd521",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:02"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:504d05c6366e2e6ad30f2b6ff5530548997be696158d19bba2d4f6f4bd23c2ea",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:03"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "development",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:3f76ebeedc813085f8fe9b39dec3f291649d4cb1751dd955cfde2de7e2735e18",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:04"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "confirmation",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:868de1549d5dd71c80088d5f75497d88cef754c12d4d73dff0ffea84fc00dc2e",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:05"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "confirmation",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:9b9e2adc57f18c2f3dfce17189acad06dcff20f79269ac41394f3d77a4c88020",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:06"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:f4958e8efcd81bdc3fa68ac3a0a28f92885f80569c922ad566c857d13edf7e99",
+      "targetId": "pilot-a-targets-v0:structured_constraint:05"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:59ac813fc988a018bc2df5f221de9bf78bda577b33d8cb9e0c9b809175e0bb87",
+      "targetId": "pilot-a-targets-v0:structured_constraint:06"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:de3e6bf5900126a2b5d2609d498aae04667fd06c8671b37a4cba48c42cce23fc",
+      "targetId": "pilot-a-targets-v0:behavior_specification:05"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "confirmation",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:90171b68ac27f6ea2e817916c6dfb952d4261a7db78b3ef23760e892265849f3",
+      "targetId": "pilot-a-targets-v0:behavior_specification:06"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "confirmation",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:4434ca997b292e13f6e3e25dad9c7ffcdc19d0abbfb09376eec4a8219b7d7913",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:05"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "confirmation",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:5c0780563ba99fa94e3e8a52fd18e8959a81c3871c6c5e0bb50bff755db41e1f",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:06"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:916ef5467a84fbae0b86b05308831f1c6f0dcd6e9d9104f33c10a06d5774ea3f",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:07"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:449dfa5f34462b9e7927a94e5c759c577f2737632afecc31cec52790294fc7fb",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:08"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:968b671cea7c41402368a54e47d4768c584134644d67f06e5fa1a017928590bd",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:09"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "canonical",
+      "split": "held_out",
+      "stratum": "exact_reconstruction",
+      "targetDigest": "sha256:206b663afe350d86f0486135dd3cecb678868c536d29740c75a1d68eb9c89c3c",
+      "targetId": "pilot-a-targets-v0:exact_reconstruction:10"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:7fc70f462e18dfccbcaffc7ebfd91bbda2c300cfddf743489b3611f5ad610c99",
+      "targetId": "pilot-a-targets-v0:structured_constraint:07"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:a7e956365d8144d1ca5bb5cb148939d3187dea7736c2b95c53f65eeb18f196c0",
+      "targetId": "pilot-a-targets-v0:structured_constraint:08"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:b5a64c3087b8db761b926a1b5f88600065fb97395308efbfef6fceea124a39c5",
+      "targetId": "pilot-a-targets-v0:structured_constraint:09"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "structured_constraint",
+      "targetDigest": "sha256:1f03910c6ec524e462a6c7869ffccca7ba9356df004c32b9725273eb78509308",
+      "targetId": "pilot-a-targets-v0:structured_constraint:10"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:51c23ef0b4b3aaaea63aa13fbb0892c46511c1231e38c3c6331c16e151c9f972",
+      "targetId": "pilot-a-targets-v0:behavior_specification:07"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:2578224fdd26d59b979a48f09f518b326b1f26fc3b92ecc8fa8bab4f7ea56141",
+      "targetId": "pilot-a-targets-v0:behavior_specification:08"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:b6b3627ca2b09d7246eee2bd92044cef30018b6b998a26da5781b2c9a0189c06",
+      "targetId": "pilot-a-targets-v0:behavior_specification:09"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "synthetic",
+      "split": "held_out",
+      "stratum": "behavior_specification",
+      "targetDigest": "sha256:456132def460d9f5ff0cfa3bc7267483f31eef09a31e941e674797b797ab22a1",
+      "targetId": "pilot-a-targets-v0:behavior_specification:10"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:bd46d7379d07d38994012bdac6c931735417348d232d4c3ea108109bec8442b3",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:07"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:1e9b85e13bb8cca3e08699441467e8dd8435c7a3cd239c247b374b5488600659",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:08"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:185ae2e1c132547dd9bcf1760de1f615d5feaded5bd243314a409c56110857dd",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:09"
+    },
+    {
+      "contamination": {
+        "evidenceDigest": null,
+        "screenVersion": "contamination-screen/0.1.0",
+        "status": "unassessed"
+      },
+      "schema": "aleph-pilot-a-target/0.1.0",
+      "sourceKind": "control",
+      "split": "held_out",
+      "stratum": "boundary_negative_control",
+      "targetDigest": "sha256:90db11783078f238becfe864aa9cbd27f81b15d88c8f3467ab145e96107ee90b",
+      "targetId": "pilot-a-targets-v0:boundary_negative_control:10"
+    }
+  ],
+  "version": "0.1.0"
+}

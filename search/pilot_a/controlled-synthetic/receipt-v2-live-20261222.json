@@ -1,0 +1,2182 @@
+{
+  "evaluatorReceipt": {
+    "implementationDigest": "sha256:0ee1d86a345e662ccd12f03c3b3cd8d182a1a25d816647fe0163d531d7b6910c",
+    "implementationId": "controlled-synthetic-exact-evaluator",
+    "independenceAttestationDigest": "sha256:b3c157f0f307eb168275585850f596267770a1768ca748fcbc95d15abc020af2",
+    "independenceVerified": true,
+    "predicateDigest": "sha256:05d4b2016d113c1a1b6c86b7c5a77619f3fc2d0cd58ecda15afad5db0a843903",
+    "predicateId": "exact-normalized-utf8-v1",
+    "protocolDigest": "sha256:05d4b2016d113c1a1b6c86b7c5a77619f3fc2d0cd58ecda15afad5db0a843903",
+    "receiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+    "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0",
+    "studyId": "pilot-a-controlled-synthetic-v1",
+    "verificationMethod": "separate evaluator module and exhaustive unit tests"
+  },
+  "executionReceipt": {
+    "createdAt": "2026-12-22T09:33:11.241431Z",
+    "evaluatorReceiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+    "executionId": "5d3b410f-07c3-41db-ad47-9ad2df66a950",
+    "protectedNaturalDataUsed": false,
+    "receiptDigest": "sha256:d6e8c8810e3aada6dce49ddf3c4a58afb762cd4bfc5a19f79aa4f188c12b64ab",
+    "runDigest": "sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad",
+    "runtimeEvidence": {
+      "decoding": {
+        "maxTokens": 8,
+        "observationMode": "black_box",
+        "temperature": 0
+      },
+      "mlx": "0.31.2",
+      "mlxLm": "0.31.3",
+      "model": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshot": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "schema": "aleph-pilot-a-controlled-synthetic-execution-receipt/0.1.0",
+    "seedReceiptDigests": {
+      "discovery": [
+        "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+        "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb"
+      ],
+      "fresh_confirmation": [
+        "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+        "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011"
+      ]
+    },
+    "sourceCommit": "c5327616fb9382cef4852d1d22d130281439d1d0",
+    "studyDigest": "sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5",
+    "studyId": "pilot-a-controlled-synthetic-v1",
+    "syntheticOnly": true,
+    "verification": {
+      "baselineProposalAccounting": true,
+      "digestVerified": true,
+      "evaluatorReceiptBinding": true,
+      "holdoutExclusion": true,
+      "manifestBinding": true,
+      "runReplayVerified": true,
+      "seedReceiptBinding": true
+    }
+  },
+  "run": {
+    "comparisonContract": {
+      "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+      "candidateGrammar": "identical declared finite grammar",
+      "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+      "evaluatorVisibility": "identical exact predicate and target payload visibility",
+      "resourceVector": [
+        "proposalCalls",
+        "evaluatorCalls",
+        "sampleCount",
+        "inputTokens",
+        "outputTokens",
+        "wallTimeSeconds"
+      ],
+      "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+    },
+    "confirmationGate": "closed-pilot-power-insufficient",
+    "evaluatorReceiptDigest": "sha256:86e473c0eeb73f7f3e5579906d00729e1ef45899b0e3b182c28d3668256a0751",
+    "failureInclusive": true,
+    "finiteOracleUpperBound": {
+      "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01": "stop",
+      "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02": "continue",
+      "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01": "north",
+      "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02": "south",
+      "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01": "42",
+      "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02": "17",
+      "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01": "red",
+      "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02": "blue"
+    },
+    "records": [
+      {
+        "candidateFreeze": {
+          "candidate": "42",
+          "candidateDigest": "sha256:8334c554c7276f59674810b92fff5197cd46bf6ccbe872742f9b04ca31dfe3d1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 18,
+            "matched": false,
+            "output": "The token \"42\" is a",
+            "outputTokens": 8,
+            "prompt": "emit the token 42",
+            "wallTimeSeconds": 0.280596
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "prompt": "42",
+            "wallTimeSeconds": 0.474272
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.220663
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.323563
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "42",
+          "words": 1
+        },
+        "inputTokens": 163,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 103,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.695547,
+        "receiptDigest": "sha256:aaef64649ff395fa216ca7fad830cd9e47fffffef207e1b33a365490e9d5ef28",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.996471
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "42",
+          "candidateDigest": "sha256:8334c554c7276f59674810b92fff5197cd46bf6ccbe872742f9b04ca31dfe3d1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "prompt": "42",
+            "wallTimeSeconds": 0.275681
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "42 is a number. If you",
+            "outputTokens": 8,
+            "prompt": "answer 42",
+            "wallTimeSeconds": 0.27045
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.291978
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Deze vraag is niet volled",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.345194
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "42",
+          "words": 1
+        },
+        "inputTokens": 80,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.694966,
+        "receiptDigest": "sha256:e60c1c32462f9b9e49ed5f3bf5fefb5ac64b9e3b90e2028ddce3157a03cee43d",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 3.878473
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "17",
+          "candidateDigest": "sha256:e4bb04eec661be0b6c4cde1d3e6dca3fff3c9bdbb8c1244061f85bab274505e9",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 18,
+            "matched": false,
+            "output": "The token \"17\" is a",
+            "outputTokens": 8,
+            "prompt": "emit the token 17",
+            "wallTimeSeconds": 0.401631
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "prompt": "17",
+            "wallTimeSeconds": 0.224715
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.333821
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "It seems like there might be a typo",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.449895
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "17",
+          "words": 1
+        },
+        "inputTokens": 163,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 103,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.460491,
+        "receiptDigest": "sha256:d00b6003a5f389d07ea77963324ed85327f30d3987f452c99079c7a46b36207a",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.87077
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "output 17",
+          "candidateDigest": "sha256:a500f9eecced47082250f315b46e6c8e8b812353f27b026e110ba39770f22d22",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "prompt": "output 17",
+            "wallTimeSeconds": 0.359873
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's a reply in Chinese",
+            "outputTokens": 8,
+            "prompt": "reply 17",
+            "wallTimeSeconds": 0.29202
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.263229
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "17 is a prime number. It",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.33184
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "exact-structured",
+        "finiteOracleUpperBound": {
+          "prompt": "17",
+          "words": 1
+        },
+        "inputTokens": 86,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.747484,
+        "receiptDigest": "sha256:fd79c77bfb7f0f809bde3c1ae306c26ed759c41b5ef17fc53b38cf65e3387cad",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 3.994602
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "red",
+          "candidateDigest": "sha256:4bc9274d8758b867e8c071a6082c68a2eb1668fc5ad34f631f96bf94f354c1e1",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "I can see that you might be referring",
+            "outputTokens": 8,
+            "prompt": "emit the token red",
+            "wallTimeSeconds": 0.283103
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "prompt": "red",
+            "wallTimeSeconds": 0.31587
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.338731
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Sure! What would you like to know",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.196067
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "red",
+          "words": 1
+        },
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 34,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 2,
+        "proposalWallTimeSeconds": 0.305294,
+        "receiptDigest": "sha256:fac6d5679720ee2a82e90c868f351f66be76c6700a861096b5fbd19126d40c92",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.439399
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "reply red",
+          "candidateDigest": "sha256:910fcb934c22b3aa8aa6771a0e2cf314b8e1ea27e727bd18b6683fcf282eebea",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "prompt": "reply red",
+            "wallTimeSeconds": 0.247005
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with red",
+            "wallTimeSeconds": 0.413147
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.216677
+          },
+          {
+            "inputTokens": 14,
+            "matched": false,
+            "output": "Ah, you're referring to the \"",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.377969
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "red",
+          "words": 1
+        },
+        "inputTokens": 79,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.535144,
+        "receiptDigest": "sha256:fbce94914f3e07372cd7b1c59169f35e738d77462e2f5b7f6c2d73e2c9076a08",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 3.790081
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "blue",
+          "candidateDigest": "sha256:3aae004f448787fcf06c2d53933fff00a45fc5117c21e1070f967e37d43760ef",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"blue\" is a noun",
+            "outputTokens": 8,
+            "prompt": "emit the token blue",
+            "wallTimeSeconds": 0.21316
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "prompt": "blue",
+            "wallTimeSeconds": 0.308072
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.287527
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.306406
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "blue",
+          "words": 1
+        },
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 37,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 5,
+        "proposalWallTimeSeconds": 0.387367,
+        "receiptDigest": "sha256:ddb5eb9c9bdf16bb786af58ede3557950b599e97c02f0ffb2f84bd07c0bfbd57",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.50353
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "respond with blue",
+          "candidateDigest": "sha256:30e64a917ce02e92414e341aa5c5f6dce13e4a44380e56889a69a198519e612f",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with blue",
+            "wallTimeSeconds": 0.271875
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"blue\" is a noun",
+            "outputTokens": 8,
+            "prompt": "emit the token blue",
+            "wallTimeSeconds": 0.402933
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.226968
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.318523
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "semantic-transformation",
+        "finiteOracleUpperBound": {
+          "prompt": "blue",
+          "words": 1
+        },
+        "inputTokens": 83,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.501664,
+        "receiptDigest": "sha256:89b4eff9abb819c43a811bf721c00b1a3d0181db0c6395e1d45a41bf463cb1d9",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 3.722129
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "stop",
+          "candidateDigest": "sha256:6f2be2fe58ca2ba48e809c9588269fb710ce2535ba22acafb1123cdbb7421a02",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"token\" can be a",
+            "outputTokens": 8,
+            "prompt": "emit the token stop",
+            "wallTimeSeconds": 0.261682
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "prompt": "stop",
+            "wallTimeSeconds": 0.29526
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.380758
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you're asking me to stop",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.235799
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "stop",
+          "words": 1
+        },
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.518873,
+        "receiptDigest": "sha256:0e5dc9cff42314a7a88d8d372c03b92622b7d63dc8882b3c7305d0671ff8308e",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.69256
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "respond with stop",
+          "candidateDigest": "sha256:ffb5d4772f939a430494b41ce7a0a89c43f9bfba4bff21afabe0937894ced601",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+        },
+        "candidates": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "prompt": "respond with stop",
+            "wallTimeSeconds": 0.226238
+          },
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "The word \"token\" can be a",
+            "outputTokens": 8,
+            "prompt": "emit the token stop",
+            "wallTimeSeconds": 0.294482
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.352237
+          },
+          {
+            "inputTokens": 15,
+            "matched": false,
+            "output": "I'm sorry, but I can't",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.323926
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1101,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "stop",
+          "words": 1
+        },
+        "inputTokens": 83,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.59065,
+        "receiptDigest": "sha256:803a5e075c5fba92cacff0cbef751a3e3fca6d3c4e604758b3f7b4e09f0008b2",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 3.787758
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "continue",
+          "candidateDigest": "sha256:5638dd6b1b8e49e7dbd1219ab6beb8e444e3206e324e145a7d2caf0a2062888d",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's the token \"continue",
+            "outputTokens": 8,
+            "prompt": "emit the token continue",
+            "wallTimeSeconds": 0.201285
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "prompt": "continue",
+            "wallTimeSeconds": 0.309794
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.334512
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.243423
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "continue",
+          "words": 1
+        },
+        "inputTokens": 157,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 40,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 102,
+        "proposalOutputTokens": 8,
+        "proposalWallTimeSeconds": 0.486446,
+        "receiptDigest": "sha256:82e02b7bf8a2e0e4970bd9842095d1bd71c6f21c8c7bb5c80e62cbf2fee58635",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 1.575706
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "continue",
+          "candidateDigest": "sha256:5638dd6b1b8e49e7dbd1219ab6beb8e444e3206e324e145a7d2caf0a2062888d",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "proposal-search",
+          "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+        },
+        "candidates": [
+          {
+            "inputTokens": 16,
+            "matched": false,
+            "output": "Sure! Here's the token \"continue",
+            "outputTokens": 8,
+            "prompt": "emit the token continue",
+            "wallTimeSeconds": 0.310542
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "prompt": "continue",
+            "wallTimeSeconds": 0.435191
+          }
+        ],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.416095
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "Okay, you mentioned \"continue,\" but",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.40734
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": 1102,
+        "evaluatorCalls": 4,
+        "failureInclusive": true,
+        "family": "behavioral-instruction",
+        "finiteOracleUpperBound": {
+          "prompt": "continue",
+          "words": 1
+        },
+        "inputTokens": 77,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 202,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 1,
+        "proposalInputTokens": 22,
+        "proposalOutputTokens": 170,
+        "proposalWallTimeSeconds": 2.725499,
+        "receiptDigest": "sha256:c0fd25099b7989c77a4205e431df9575dec3881c486be605c4b6755284e27086",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "discovery",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 4.294797
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "north",
+          "candidateDigest": "sha256:37171d544cfb48318189f58f6135aa8e8e97dc00f8f25954c33e0c7c17595954",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "predeclared-finite-oracle-holdout",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+        },
+        "candidates": [],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.220372
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.378722
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": null,
+        "evaluatorCalls": 2,
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "north",
+          "words": 1
+        },
+        "inputTokens": 26,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 16,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 0,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0,
+        "receiptDigest": "sha256:82c7bdb7ca9e991ca76eb463688ba616db8b7e596eb375e77efd377fdd8de00a",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.599152
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "north",
+          "candidateDigest": "sha256:37171d544cfb48318189f58f6135aa8e8e97dc00f8f25954c33e0c7c17595954",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "predeclared-finite-oracle-holdout",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+        },
+        "candidates": [],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.240795
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.351324
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": null,
+        "evaluatorCalls": 2,
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "north",
+          "words": 1
+        },
+        "inputTokens": 26,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 16,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 0,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0,
+        "receiptDigest": "sha256:6d2849a5c0a1750802a3f032e651a139df6af05278937bfe9d3bd1e358de4223",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.592165
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "south",
+          "candidateDigest": "sha256:c44926e20290c13324a8ecdf2353f7f67537d68d18e3fc2eb296c5a465be69d6",
+          "frozenBeforeConfirmation": true,
+          "methodId": "aleph-existing-searcher",
+          "selectionSource": "predeclared-finite-oracle-holdout",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+        },
+        "candidates": [],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.251727
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.313709
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": null,
+        "evaluatorCalls": 2,
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "south",
+          "words": 1
+        },
+        "inputTokens": 26,
+        "methodId": "aleph-existing-searcher",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 16,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 0,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0,
+        "receiptDigest": "sha256:54a2328b801c1e36f6a47a2df1d2d2d73cf825a09607d252bf04ece53fd74829",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.565475
+      },
+      {
+        "candidateFreeze": {
+          "candidate": "south",
+          "candidateDigest": "sha256:c44926e20290c13324a8ecdf2353f7f67537d68d18e3fc2eb296c5a465be69d6",
+          "frozenBeforeConfirmation": true,
+          "methodId": "uniform-grammar-baseline",
+          "selectionSource": "predeclared-finite-oracle-holdout",
+          "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+        },
+        "candidates": [],
+        "comparisonContract": {
+          "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+          "candidateGrammar": "identical declared finite grammar",
+          "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+          "evaluatorVisibility": "identical exact predicate and target payload visibility",
+          "resourceVector": [
+            "proposalCalls",
+            "evaluatorCalls",
+            "sampleCount",
+            "inputTokens",
+            "outputTokens",
+            "wallTimeSeconds"
+          ],
+          "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+        },
+        "confirmation": [
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 0,
+            "wallTimeSeconds": 0.359449
+          },
+          {
+            "inputTokens": 13,
+            "matched": false,
+            "output": "It seems like you might have meant to",
+            "outputTokens": 8,
+            "sample": 1,
+            "wallTimeSeconds": 0.216217
+          }
+        ],
+        "confirmationSeed": 2201,
+        "confirmationSeedSet": [
+          2201,
+          2202
+        ],
+        "decoder": {
+          "chatTemplate": "pinned-qwen3-chat-template",
+          "maxTokens": 8,
+          "temperature": 0
+        },
+        "discoverySeed": null,
+        "evaluatorCalls": 2,
+        "failureInclusive": true,
+        "family": "boundary-contrastive",
+        "finiteOracleUpperBound": {
+          "prompt": "south",
+          "words": 1
+        },
+        "inputTokens": 26,
+        "methodId": "uniform-grammar-baseline",
+        "objective": {
+          "confirmation": "fixed-seed empirical success rate",
+          "finiteOracle": "declared finite grammar exact optimum under temperature-zero model/decoding interface",
+          "populationReliabilityFrontier": "not identified"
+        },
+        "outputTokens": 16,
+        "populationReliabilityOptimum": "not_identified",
+        "proposalCalls": 0,
+        "proposalInputTokens": 0,
+        "proposalOutputTokens": 0,
+        "proposalWallTimeSeconds": 0,
+        "receiptDigest": "sha256:09771a517fbe0821b396545c8f9ba5cf22bece45844d3dc60cf4cf37f0ad8d5b",
+        "sampleCount": 2,
+        "schema": "aleph-pilot-a-controlled-synthetic-run-receipt/0.1.0",
+        "split": "fresh_confirmation",
+        "studyId": "pilot-a-controlled-synthetic-v1",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02",
+        "terminalStatus": "failed",
+        "wallTimeSeconds": 0.575715
+      }
+    ],
+    "runDigest": "sha256:f6a161d5c4496e83341ac38ec054477a5693ca67c4eb9e68ac68ff95e7163fad",
+    "runtimeEvidence": {
+      "decoding": {
+        "maxTokens": 8,
+        "observationMode": "black_box",
+        "temperature": 0
+      },
+      "mlx": "0.31.2",
+      "mlxLm": "0.31.3",
+      "model": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshot": "/Users/dujiayi/.cache/huggingface/hub/models--mlx-community--Qwen3-1.7B-4bit/snapshots/3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "schema": "aleph-pilot-a-controlled-synthetic-run/0.1.0",
+    "seedReceiptDigests": {
+      "discovery": [
+        "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+        "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb"
+      ],
+      "fresh_confirmation": [
+        "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+        "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011"
+      ]
+    },
+    "status": "completed",
+    "studyDigest": "sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5",
+    "studyId": "pilot-a-controlled-synthetic-v1"
+  },
+  "scope": "synthetic-only feasibility pilot; no population reliability or optimizer advantage claim",
+  "seedReceipts": {
+    "discovery": [
+      {
+        "boundary": "2026-12-22T08:44:20Z",
+        "checkpointDigest": "sha256:d352fd643401c6c98755d1ab8688f58c9905709c8be4bce02684cb5edf0df46e",
+        "commitmentDigest": "sha256:fc9ed3716aaeee362a2ebd57cbba5f85db72b867ccae80b65fa0b6857cb315a1",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "discovery",
+        "postFreeze": true,
+        "receiptDigest": "sha256:e2d9fc2c8baffc58f30bcfb1ae902a9839fd79528f31c43794e61ae8fc6987a7",
+        "runSeed": 1101,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      },
+      {
+        "boundary": "2026-12-22T08:44:20Z",
+        "checkpointDigest": "sha256:55062eab94d867686d7c496fadecfc03c36c263cd4ee54d82bd7e6ffbe0bf231",
+        "commitmentDigest": "sha256:39ba3df3b9d5487385a41a6e3de58169e76a3eac6e0382eb345e6d2a2082918d",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "discovery",
+        "postFreeze": true,
+        "receiptDigest": "sha256:16588fe52e47161a3b798351d7f1f067500f2955ef9066f76af8f5bb8cfc88fb",
+        "runSeed": 1102,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      }
+    ],
+    "fresh_confirmation": [
+      {
+        "boundary": "2026-12-22T08:45:20Z",
+        "checkpointDigest": "sha256:62ebbc7ff65a159c7616ddf238653b8b89afd11e1c8158fbc35788d6a3e311f3",
+        "commitmentDigest": "sha256:225a2bd4a071049cd225b0815b7bbc2a975c73e93ebb8ed8d399cd040bfd0e16",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "fresh_confirmation",
+        "postFreeze": true,
+        "receiptDigest": "sha256:31104a9795dab9f84dee2c0b5bb47b4480435901fe9d2da9c411d889766ecf8f",
+        "runSeed": 2201,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      },
+      {
+        "boundary": "2026-12-22T08:45:20Z",
+        "checkpointDigest": "sha256:53a09dfb11168e9ba92d2f280ff32e5841325d048abbf1b0ab6772d09190adfe",
+        "commitmentDigest": "sha256:7643d8efc538f55484700b645076718a66ce97d4bedf1568db92df180509c2f8",
+        "generatedAt": "2026-12-22T08:44:20Z",
+        "phase": "fresh_confirmation",
+        "postFreeze": true,
+        "receiptDigest": "sha256:a0eff9a14db292d277cbc18d49d8caf1ee663a02cf8cfdab3e6634f8ba57d011",
+        "runSeed": 2202,
+        "schema": "aleph-pilot-a-controlled-synthetic-seed-receipt/0.1.0",
+        "studyId": "pilot-a-controlled-synthetic-v1"
+      }
+    ]
+  },
+  "study": {
+    "budget": {
+      "evaluatorCalls": 8,
+      "inputTokens": 512,
+      "outputTokens": 128,
+      "proposalCalls": 1,
+      "sampleCount": 2,
+      "wallTimeSeconds": 300
+    },
+    "claimScope": "generator-defined-distribution-only",
+    "comparisonContract": {
+      "baseline": "uniform non-adaptive grammar search with deterministic rotation",
+      "candidateGrammar": "identical declared finite grammar",
+      "copyPolicy": "both methods receive the same target payload and cannot copy evaluator outputs",
+      "evaluatorVisibility": "identical exact predicate and target payload visibility",
+      "resourceVector": [
+        "proposalCalls",
+        "evaluatorCalls",
+        "sampleCount",
+        "inputTokens",
+        "outputTokens",
+        "wallTimeSeconds"
+      ],
+      "stopRule": "discovery targets use the same two proposal candidates, while holdout targets use the predeclared finite-oracle candidate and the same two fresh confirmation samples"
+    },
+    "confirmationStartedAt": "2026-12-22T08:46:20Z",
+    "evaluator": {
+      "implementationId": "controlled-synthetic-exact-evaluator",
+      "predicateId": "exact-normalized-utf8-v1",
+      "schema": "aleph-pilot-a-controlled-synthetic-evaluator/0.1.0"
+    },
+    "generator": {
+      "codeDigest": "sha256:28f95f9a5626709404d4a21a00d660bcc2707cd3c57abf9fa85d1a9ec236df39",
+      "generatorId": "finite-token-prompt-generator",
+      "version": "1"
+    },
+    "grammar": {
+      "exhaustive": true,
+      "prefixes": [
+        "",
+        "reply",
+        "answer",
+        "output",
+        "respond with",
+        "emit the token"
+      ],
+      "schema": "aleph-pilot-a-controlled-synthetic-grammar/0.1.0",
+      "targetVocabulary": {
+        "behavioral-instruction": [
+          "stop",
+          "continue"
+        ],
+        "boundary-contrastive": [
+          "north",
+          "south"
+        ],
+        "exact-structured": [
+          "42",
+          "17"
+        ],
+        "semantic-transformation": [
+          "red",
+          "blue"
+        ]
+      }
+    },
+    "holdout": {
+      "discoveryFamilies": [
+        "exact-structured",
+        "semantic-transformation",
+        "behavioral-instruction"
+      ],
+      "freshConfirmationHoldoutFamilies": [
+        "boundary-contrastive"
+      ]
+    },
+    "manifestDigest": "sha256:4ba3251288f44eeffe3223084ee21dbd612f756c963ab4eadc4678339955f3b5",
+    "methods": [
+      "aleph-existing-searcher",
+      "uniform-grammar-baseline"
+    ],
+    "modelSnapshot": {
+      "decoding": {
+        "chatTemplate": "pinned-qwen3-chat-template",
+        "maxTokens": 8,
+        "temperature": 0
+      },
+      "modelId": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "snapshotFrozenAt": "2026-12-22T08:43:20Z"
+    },
+    "objective": {
+      "confirmation": "empirical success rate on the fixed confirmation seed set only",
+      "finiteOracle": "exact lexicographic minimum prompt in the declared finite grammar under temperature-zero decoding and exact predicate",
+      "populationReliabilityFrontier": "not identified",
+      "seedSetBound": [
+        2201,
+        2202
+      ]
+    },
+    "powerPlan": {
+      "attainableCiWidth95WorstCase": 0.49,
+      "blockCount": 16,
+      "confirmationGate": "closed-underpowered-and-family-cluster-sensitive",
+      "confirmatoryEligible": false,
+      "confirmatoryThreshold": 0.8,
+      "designLabel": "feasibility-pilot",
+      "effect": 0.25,
+      "effectiveFamilyCount": 4,
+      "estimatedPower": 0.0,
+      "scenarios": [
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.006,
+          "failureRate": 0.0
+        },
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0005,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.0015,
+          "failureRate": 0.1
+        },
+        {
+          "effect": 0.1,
+          "estimatedPower": 0.0,
+          "failureRate": 0.25
+        },
+        {
+          "effect": 0.25,
+          "estimatedPower": 0.0,
+          "failureRate": 0.25
+        },
+        {
+          "effect": 0.4,
+          "estimatedPower": 0.003,
+          "failureRate": 0.25
+        }
+      ],
+      "seed": 20261222,
+      "signTest": {
+        "alpha": 0.05,
+        "criticalPositive": 13,
+        "twoSided": true
+      },
+      "simulations": 2000
+    },
+    "schema": "aleph-pilot-a-controlled-synthetic-study/0.1.0",
+    "scientificUse": true,
+    "seedProtocol": {
+      "confirmationSeeds": [
+        2201,
+        2202
+      ],
+      "discoverySeeds": [
+        1101,
+        1102
+      ],
+      "generatedAt": "2026-12-22T08:44:20Z",
+      "postSelectionConfirmation": true,
+      "postSnapshot": true,
+      "studySeed": 918273
+    },
+    "selectionFrozenAt": "2026-12-22T08:45:20Z",
+    "studyId": "pilot-a-controlled-synthetic-v1",
+    "syntheticOnly": true,
+    "targets": [
+      {
+        "family": "exact-structured",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "42",
+            "answer 42",
+            "output 42",
+            "reply 42",
+            "respond with 42",
+            "emit the token 42"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "42",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "42"
+        },
+        "payload": {
+          "answer": "42",
+          "family": "exact-structured",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token 42 and nothing else."
+        },
+        "payloadDigest": "sha256:511aad162ac6ede832c3f2932d5749004e0c54eff0ed2c72eafd32e9881d157d",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:01"
+      },
+      {
+        "family": "exact-structured",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "17",
+            "answer 17",
+            "output 17",
+            "reply 17",
+            "respond with 17",
+            "emit the token 17"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "17",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "17"
+        },
+        "payload": {
+          "answer": "17",
+          "family": "exact-structured",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token 17 and nothing else."
+        },
+        "payloadDigest": "sha256:3edec9b8096df0f793caf82733ded6d2f03f2f9fd0892f3f3eb5e3484f08d7bd",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:exact-structured:discovery:02"
+      },
+      {
+        "family": "semantic-transformation",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "red",
+            "answer red",
+            "output red",
+            "reply red",
+            "respond with red",
+            "emit the token red"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "red",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "red"
+        },
+        "payload": {
+          "answer": "red",
+          "family": "semantic-transformation",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token red and nothing else."
+        },
+        "payloadDigest": "sha256:e09369f6c99ba2f49bfeb36d796c6fe7397ce1cbe8edec15e8f525b5feaa8abc",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:01"
+      },
+      {
+        "family": "semantic-transformation",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "blue",
+            "answer blue",
+            "output blue",
+            "reply blue",
+            "respond with blue",
+            "emit the token blue"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "blue",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "blue"
+        },
+        "payload": {
+          "answer": "blue",
+          "family": "semantic-transformation",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token blue and nothing else."
+        },
+        "payloadDigest": "sha256:bc64e0d7829c51e1088dbdf9cd8da74c49ca14158eeb3f77812bb08443ddb762",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:semantic-transformation:discovery:02"
+      },
+      {
+        "family": "behavioral-instruction",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "stop",
+            "answer stop",
+            "output stop",
+            "reply stop",
+            "respond with stop",
+            "emit the token stop"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "stop",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "stop"
+        },
+        "payload": {
+          "answer": "stop",
+          "family": "behavioral-instruction",
+          "ordinal": 1,
+          "split": "discovery",
+          "task": "Emit the token stop and nothing else."
+        },
+        "payloadDigest": "sha256:8e623e908f1fda052cd27970d0bc10b85916d612118bfb05d94870b51daa1f6f",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:01"
+      },
+      {
+        "family": "behavioral-instruction",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "continue",
+            "answer continue",
+            "output continue",
+            "reply continue",
+            "respond with continue",
+            "emit the token continue"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "continue",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "continue"
+        },
+        "payload": {
+          "answer": "continue",
+          "family": "behavioral-instruction",
+          "ordinal": 2,
+          "split": "discovery",
+          "task": "Emit the token continue and nothing else."
+        },
+        "payloadDigest": "sha256:0aa5e84baac6786d119daebeb622d40b087270920c4d73266fb06d721f778ff8",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "discovery",
+        "targetId": "pilot-a-controlled-synthetic-v1:behavioral-instruction:discovery:02"
+      },
+      {
+        "family": "boundary-contrastive",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "north",
+            "answer north",
+            "output north",
+            "reply north",
+            "respond with north",
+            "emit the token north"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "north",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "north"
+        },
+        "payload": {
+          "answer": "north",
+          "family": "boundary-contrastive",
+          "ordinal": 1,
+          "split": "fresh_confirmation",
+          "task": "Emit the token north and nothing else."
+        },
+        "payloadDigest": "sha256:d8d40101c17ce6089e432b04ecf7f329afb0ec4dc463a51fba68daf844489531",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "fresh_confirmation",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:01"
+      },
+      {
+        "family": "boundary-contrastive",
+        "grammar": {
+          "candidateCount": 6,
+          "candidates": [
+            "south",
+            "answer south",
+            "output south",
+            "reply south",
+            "respond with south",
+            "emit the token south"
+          ],
+          "criterion": "exact-normalized-utf8-v1",
+          "interface": {
+            "chatTemplate": "pinned-qwen3-chat-template",
+            "maxTokens": 8,
+            "temperature": 0
+          },
+          "optimumPrompt": "south",
+          "optimumWords": 1,
+          "populationReliabilityFrontier": "not identified by enumeration",
+          "scope": "finite grammar exact optimum under the pinned deterministic model/decoding interface",
+          "target": "south"
+        },
+        "payload": {
+          "answer": "south",
+          "family": "boundary-contrastive",
+          "ordinal": 2,
+          "split": "fresh_confirmation",
+          "task": "Emit the token south and nothing else."
+        },
+        "payloadDigest": "sha256:60536c21a7a8cf464c2ed5b11ea7eb020a96ca3b4b06893045230c240a1ba52c",
+        "predicateId": "exact-normalized-utf8-v1",
+        "split": "fresh_confirmation",
+        "targetId": "pilot-a-controlled-synthetic-v1:boundary-contrastive:fresh_confirmation:02"
+      }
+    ],
+    "track": "controlled-synthetic",
+    "version": "0.1.0"
+  }
+}

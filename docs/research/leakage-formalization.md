@@ -1,6 +1,6 @@
 # Leakage Formalization
 
-Status: research draft (stage 1, 2026-10-15). Companion to
+Status: research draft; measurement and causal-interpretation audit updated 2026-12-23. Companion to
 `compression-definition.md` and `description-length-formalism.md`.
 
 This file formalizes the leakage object and its measurement. It defines
@@ -25,33 +25,41 @@ from `y`, rather than by coordinate information?
 
 ## 2. Definitions (surface-copy proxies)
 
-Let `chars(p)`, `toks(p)` denote the character sequence and token sequence of
-`p` under the pinned tokenizer `tau` (special tokens included).
+Let `chars(x)` be the Unicode-scalar sequence after the run's declared string
+normalizer, and `toks(x)` the token sequence under pinned tokenizer `tau`
+(special tokens included).
 
 **Definition (copy ratios).** `CR_char(p,y) = LCS_char(p,y) / |chars(y)|` and
 `CR_tok(p,y) = LCS_tok(p,y) / |toks(y)|`, where `LCS` is the length of a
-longest common subsequence. Both lie in `[0,1]`, are asymmetric
-(`CR(p,y) != CR(y,p)` in general), and are monotone under insertions into `p`.
-For `|y| = 0` define `CR = 0`.
+longest common subsequence. Both lie in `[0,1]`; in general
+`CR_char(p,y) != CR_char(y,p)` because their denominators differ. `CR_char` is
+monotone under character-sequence insertions that preserve all existing code
+points. `CR_tok` is monotone only for insertion operations on a token sequence
+that preserve the existing token IDs. An arbitrary text edit can change
+normalization or tokenization, so no overlap monotonicity is assumed. For
+`|y| = 0` define `CR = 0`.
 
 **Definition (n-gram overlap).** For `n >= 1`,
-`O_n(p,y) = |n-grams(p) ∩ n-grams(y)| / |n-grams(y)|` (denominator 0 ⇒
-`O_n = 0`). This is the empirical probability that a uniformly sampled n-gram
-of `y` also occurs in `p`.
+let `c_x(g)` be the count of token n-gram `g` in `toks(x)` under `tau`. Define
+`O_n(p,y) = sum_g min(c_p(g), c_y(g)) / sum_g c_y(g)` (denominator 0 ⇒
+`O_n = 0`). This is the empirical fraction of n-gram occurrences in `y` that
+also occur in `p`, respecting repeated n-grams.
 
 **Definition (leakage vector).**
 `ℓ(p,y) = (CR_char, CR_tok, O_1, O_2, O_3, O_4, ENT_overlap)`, where
 `ENT_overlap` is the fraction of token-level named-entity/number spans of `y`
-that appear verbatim in `p`. The vector is deliberately multi-scale: a single
+that appear verbatim in `p` (defined as zero when `y` has no such spans). The
+vector is deliberately multi-scale: a single
 scalar cannot separate verbatim copy (`CR_char ≈ 1`), structural paraphrase
 (low `CR_char`, high `O_4`), and rare-span reuse (low everything except
 `ENT_overlap`).
 
 **Definition (leakage-aware effective length).**
-`|p|_eff(ℓ) = |p| − λ · leaked(p,y)`, with `leaked = max(CR_char, CR_tok, O_4)`
-and a fixed `λ ∈ [0,1]` declared in the run manifest. This is a measurement
-convention, **not** a theorem; different `λ` only rescale the penalty and must
-be declared, never implied.
+`|p|_eff(ℓ) = |p|_tau · (1 − λ · leaked(p,y))`, with
+`leaked = max(CR_char, CR_tok, O_4)` and a fixed `λ ∈ [0,1]` declared in the
+run manifest. This scales the prompt token count by a bounded overlap proxy. It
+is a measurement convention, **not** a theorem or a causal estimate of copied
+information; different `λ` values must be declared, never implied.
 
 **Scope note.** Every component of `ℓ` measures surface overlap between `p`
 and `y`. The vector is a **surface-copy proxy suite**, one typed channel of
@@ -96,19 +104,22 @@ the part that still demands coordinate information.
 
 **Fact (semi-computability).** `K` is upper semi-computable but not computable
 (Li & Vitányi, textbook). Consequently the *minimal* two-part code length over
-all decompositions is upper semi-computable but not computable in general; the
-greedy maximal-common-substring decomposition used by `CR_char` is computable
-and is a conservative upper bound on the minimal decomposition. No black-box
-observable certifies the minimal one. This is the formal reason leakage must
-remain a *reported measurement*, never a claimed optimum.
+all decompositions is upper semi-computable but not computable in general. A
+deterministic longest-common-subsequence alignment for `CR_char` is
+computable. Its selected spans, remainder, and alignment metadata define one
+possible decomposition and hence one upper-bound witness for the minimal
+decomposition cost; the overlap ratio itself is not a complexity bound. No
+black-box observable certifies the minimal decomposition cost. Surface overlap
+therefore remains a *reported measurement*, never a claimed optimum.
 
 **Note (interpretation).** n-gram overlap is not a lower bound on mutual
 information `I(p; y)`: a prompt can share little surface text with `y` while
 still being highly informative about it (garden-path prompts, see
 `garden-path-prompts.md`), and share much surface text while the model
 independently memorized `y` (Schwarzschild et al. 2024; Carlini et al. 2023).
-In black-box mode, `ℓ` is the only honest surface observable; logit access
-would allow the stronger estimator in section 8.
+In black-box mode, `ℓ` is a surface-overlap observable. Logit access adds
+model-conditional diagnostics, but does not by itself identify information
+provenance.
 
 ## 5. What leakage does to the length object
 
@@ -131,16 +142,17 @@ additional constraint `leaked(p,y) ≤ δ` (same model, decoding, metric, target
 L*(y; epsilon, beta)` for all `δ`: the leakage constraint only removes
 feasible prompts.
 
-**Theorem (copy makes the free endpoint degenerate).** If the metric tolerates
+**Proposition (copy baseline gives an upper bound).** If the metric tolerates
 reproduction — i.e. the explicit-reconstruction prompt `copy(y)` lies in the
 declared coordinate domain and satisfies
 `rho(copy(y); y, epsilon) ≥ 1 − beta` — then
 `L*(y; epsilon, beta) ≤ |copy(y)|`. For the canonical
 explicit-reconstruction template, which contains `y` verbatim,
-`CR_char(copy(y), y) = 1` and `leaked ≈ 1`. In words: without a
-leakage constraint the free minimum is dominated by carriers, not coordinates.
-This is the formal restatement of "explicit reconstruction is a baseline, and
-a leaky shortest prompt is a fake left endpoint" (`compression-definition.md`).
+`CR_char(copy(y), y) = 1` and `leaked ≈ 1`. This shows that a carrier is a
+feasible prompt and supplies an upper bound. It does not imply that the
+shortest unconstrained prompt is a carrier. If the study intends to measure
+non-carrier coordinates, it must declare and report an additional leakage
+constraint.
 
 **Conjecture C1 (gap growth).** For natural target families and standard fit
 metrics, the gap `L*_{ℓ≤δ}(y; epsilon, beta) − L*(y; epsilon, beta)` grows
@@ -159,12 +171,14 @@ it is falsifiable on finite languages where both values are computable
 - **Entity/number reuse**: isolated `ENT_overlap` spikes. Channel: surface
   copy on the entity span.
 - **Garden-path steering**: low `ℓ`, high fit; see `garden-path-prompts.md`.
-  This is the pattern a leakage-aware workbench must be able to *distinguish*,
-  because it is the only low-`ℓ` pattern.
+  This is one important low-surface-overlap, high-fit pattern. Low `ℓ` alone
+  does not distinguish it from memorization, an external reference, or a
+  deterministic encoding.
 - **Memorization**: unobservable in black-box mode; a low-`ℓ`, high-fit
   candidate on a widely memorized target is indistinguishable from a genuine
-  coordinate without logits. White-box follow-up: teacher-forced NLL
-  comparison against a leakage-removed control (section 8).
+  coordinate from surface overlap alone. Logits can add model-conditional
+  diagnostics but do not identify information provenance without a controlled
+  source or training intervention.
 - **Tokenizer confound**: every overlap metric is tokenizer-relative; the
   pinned `tau` must be declared in the run manifest (engine contract).
   CJK/emoji/whitespace normalization cases are covered by the engine test
@@ -191,13 +205,13 @@ evaluate the frozen shortlist.
 
 ## 8. White-box extensions (requires logits; not product claims)
 
-With logits, define token-level leakage of `p` relative to `y` as the
-difference between the teacher-forced NLL of `y` given `p` and given the
-leakage-removed prompt `p \ copy-spans`, i.e. how much of the likelihood is
-supplied by copied spans. This is a computable, model-internal estimator that
-dominates the string proxies in principle. It stays a research measurement
-until a local adapter exposes it; per `docs/claim-ledger.md`, no white-box label
-without logits or model internals.
+With logits, a teacher-forced NLL difference between `p` and a prompt with
+declared copy spans removed is a model-conditional context-intervention
+diagnostic. Removal changes context and may alter interactions, so the
+difference does not isolate how much likelihood was causally supplied by the
+copied spans and does not dominate the surface proxies. A causal interpretation
+requires matched deletion controls and an intervention design. The diagnostic
+stays a research measurement, not a product claim.
 
 ## 9. Open questions
 
